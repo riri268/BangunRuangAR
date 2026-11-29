@@ -16,33 +16,145 @@
  const back=view.querySelector('#prismaBack'); if(back)back.addEventListener('click',()=>{if(typeof window.navigateToPage==='function')window.navigateToPage('Materi');else{body.classList.remove('page-prisma');body.classList.add('page-materi');view.classList.add('app-page-hidden');document.getElementById('materiView')?.classList.remove('app-page-hidden');}});
  const next=view.querySelector('#prismaContinue');if(next)next.addEventListener('click',()=>{let current=build&&!build.hidden?'build':formula&&!formula.hidden?'formula':shape&&!shape.hidden?'shape':'observe';stage(({observe:'shape',shape:'build',build:'formula',formula:'observe'})[current]);});
  const video=view.querySelector('#prismaWatchVideo');if(video)video.addEventListener('click',()=>document.querySelector('[data-page="Video"]')?.click());
- // Bongkar-bentuk: lima bidang SVG bergerak dengan transisi CSS; GLB khusus dipakai untuk jaring-jaring.
- const buildInfo={whole:['Prisma Segitiga Utuh','Prisma segitiga memiliki dua alas berbentuk segitiga yang kongruen dan tiga sisi tegak berbentuk persegi panjang.','5 sisi • 9 rusuk • 6 titik sudut'],explode:['Lima Sisi Terpisah','Dua sisi segitiga dan tiga sisi persegi panjang bergerak menjauh dari posisi semula. Amati bentuk setiap bidang penyusun prisma.','2 segitiga + 3 persegi panjang'],net:['Jaring-jaring Prisma','Jaring-jaring prisma segitiga tersusun atas tiga persegi panjang dan dua segitiga.','5 bidang datar'],rebuild:['Prisma Terbentuk Kembali','Kelima bidang bergerak kembali dan bertemu pada rusuk yang sesuai sehingga membentuk prisma segitiga.','5 sisi • 9 rusuk • 6 titik sudut']};
- function buildState(s){
-   const d=buildInfo[s];if(!d)return;
-   const stageEl=view.querySelector('#prismaBuildStage'), buildModel=view.querySelector('#prismaBuildModel'), svg=view.querySelector('#prismaBuildSvg');
-   if(stageEl){stageEl.dataset.buildState=s;stageEl.dataset.buildAction=s;}
-   const isNet=s==='net';
-   // Tiga keadaan utama memakai lima bidang SVG yang sama agar perpindahan
-   // utuh -> terurai -> utuh berlangsung di tempat, bukan mengganti ilustrasi.
-   if(buildModel){
-     buildModel.hidden=!isNet;
-     if(isNet){
-       if(!buildModel.dataset.netLoaded){buildModel.src=paths.net;buildModel.dataset.netLoaded='true';}
-       buildModel.setAttribute('camera-controls','');
-       buildModel.setAttribute('auto-rotate','');
-       buildModel.setAttribute('auto-rotate-delay','0');
-       buildModel.setAttribute('rotation-per-second','12deg');
-       buildModel.setAttribute('camera-orbit','35deg 72deg 3.4m');
-     }
-   }
-   if(svg)svg.hidden=isNet;
-   const labels={whole:'BENTUK AWAL',explode:'PROSES PEMBONGKARAN',net:'BENTUK JARING-JARING',rebuild:'MENYUSUN KEMBALI'};
-   const captions={whole:'Prisma utuh — dua alas segitiga dan tiga sisi tegak.',explode:'Lima bidang terpisah — dua segitiga dan tiga persegi panjang.',net:'Jaring-jaring prisma — lima bidang datar yang saling terhubung.',rebuild:'Berhasil! Lima bidang kembali membentuk prisma segitiga.'};
-   [['#prismaBuildKicker',labels[s]],['#prismaBuildTitle',d[0]],['#prismaBuildText',d[1]],['#prismaBuildFact',d[2]],['#prismaBuildCaption',captions[s]]].forEach(([q,v])=>{let e=view.querySelector(q);if(e)e.textContent=v});
-   view.querySelectorAll('[data-build-action]').forEach(b=>{let on=b.dataset.buildAction===s;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on))});
+ // Bongkar & Bentuk: lima bidang geometri yang sama dianimasikan dalam ruang 3D.
+ const buildInfo={
+   whole:['Prisma Segitiga Utuh','Prisma tersusun atas dua sisi segitiga yang kongruen dan tiga sisi tegak berbentuk persegi panjang.','5 sisi • 9 rusuk • 6 titik sudut'],
+   explode:['Lima Sisi Terurai','Dua sisi segitiga dan tiga sisi persegi panjang bergerak menjauh dari prisma agar dapat diamati.','2 segitiga + 3 persegi panjang'],
+   net:['Jaring-jaring Prisma','Kelima bidang terbuka menjadi satu jaring-jaring yang saling terhubung.','5 bidang datar: 3 persegi panjang + 2 segitiga'],
+   rebuild:['Prisma Terbentuk Kembali','Kelima bidang bergerak kembali dan menyatu membentuk prisma segitiga.','5 sisi • 9 rusuk • 6 titik sudut']
+ };
+ const buildStageEl=view.querySelector('#prismaBuildStage');
+ const buildScene=view.querySelector('#prismaBuildScene');
+ const buildSvg=view.querySelector('#prismaBuildSvg');
+ const faceEls=buildSvg?[...buildSvg.querySelectorAll('.prisma-svg-face')]:[];
+ const faceIds=['rect-1','rect-2','rect-3','tri-front','tri-back'];
+ // Alas segitiga sama sisi; panjang prisma = 1.4 satuan.
+ const A=[-1,-.577,-.7], B=[1,-.577,-.7], C=[0,1.155,-.7];
+ const A2=[-1,-.577,.7], B2=[1,-.577,.7], C2=[0,1.155,.7];
+ const clone=v=>v.map(p=>p.slice());
+ const wholeFaces=[ [A,B,B2,A2], [B,C,C2,B2], [C,A,A2,C2], [A,B,C], [A2,C2,B2] ];
+ // Jaring-jaring valid: tiga persegi panjang berjajar dan dua segitiga pada sisi panjang bidang tengah.
+ const netFaces=[
+   [[-1,-.7,0],[1,-.7,0],[1,.7,0],[-1,.7,0]],
+   [[1,-.7,0],[3,-.7,0],[3,.7,0],[1,.7,0]],
+   [[-3,-.7,0],[-1,-.7,0],[-1,.7,0],[-3,.7,0]],
+   [[-1,-.7,0],[1,-.7,0],[0,-2.432,0]],
+   [[-1,.7,0],[0,2.432,0],[1,.7,0]]
+ ];
+ const centroid=face=>face.reduce((a,p)=>a.map((v,i)=>v+p[i]/face.length),[0,0,0]);
+ const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+ const explodeFaces=wholeFaces.map((face,i)=>{const c=centroid(face);let n;
+   if(i===0)n=[0,-1,0]; else if(i===1)n=[.87,.5,0]; else if(i===2)n=[-.87,.5,0]; else n=i===3?[0,0,-1]:[0,0,1];
+   const d=i<3?.95:1.05; return face.map(p=>p.map((v,k)=>v+n[k]*d));
+ });
+ let currentFaces=clone(wholeFaces), yaw=-.55, pitch=-.28, animFrame=0, rotateFrame=0, activeBuild='whole', dragging=false,lastX=0,lastY=0,lastRotateTime=0;
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ function rotatePoint(p){const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);const x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy;return [x,p[1]*cx-z*sx,p[1]*sx+z*cx]}
+ function project(p){const r=rotatePoint(p);return {x:320+r[0]*74,y:195-r[1]*74,z:r[2]}}
+ function renderFaces(faces){if(!buildSvg)return;const rendered=faces.map((face,i)=>({i,pts:face.map(project)})).sort((a,b)=>a.pts.reduce((s,p)=>s+p.z,0)/a.pts.length-b.pts.reduce((s,p)=>s+p.z,0)/b.pts.length);
+   rendered.forEach(item=>{const el=faceEls[item.i];if(!el)return;el.setAttribute('points',item.pts.map(p=>`${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' '));buildSvg.appendChild(el)});
  }
- view.querySelectorAll('[data-build-action]').forEach(b=>b.addEventListener('click',()=>buildState(b.dataset.buildAction)));
+ // Interpolasi kaku per bidang: bentuk dan panjang rusuk tidak berubah selama animasi.
+ // Tiap bidang bergerak sebagai satu panel 3D dengan orientasi quaternion, bukan morph titik.
+ const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0);
+ const scale=(v,k)=>v.map(x=>x*k);
+ const add=(a,b)=>a.map((v,i)=>v+b[i]);
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ function quatFromBasis(e1,e2,e3){
+   const m00=e1[0],m01=e2[0],m02=e3[0],m10=e1[1],m11=e2[1],m12=e3[1],m20=e1[2],m21=e2[2],m22=e3[2];
+   const tr=m00+m11+m22;let w,x,y,z;
+   if(tr>0){const q=Math.sqrt(tr+1)*2;w=.25*q;x=(m21-m12)/q;y=(m02-m20)/q;z=(m10-m01)/q;}
+   else if(m00>m11&&m00>m22){const q=Math.sqrt(1+m00-m11-m22)*2;w=(m21-m12)/q;x=.25*q;y=(m01+m10)/q;z=(m02+m20)/q;}
+   else if(m11>m22){const q=Math.sqrt(1+m11-m00-m22)*2;w=(m02-m20)/q;x=(m01+m10)/q;y=.25*q;z=(m12+m21)/q;}
+   else{const q=Math.sqrt(1+m22-m00-m11)*2;w=(m10-m01)/q;x=(m02+m20)/q;y=(m12+m21)/q;z=.25*q;}
+   return [w,x,y,z];
+ }
+ function slerpQuat(a,b,t){
+   let cos=a.reduce((sum,v,i)=>sum+v*b[i],0),end=b;
+   if(cos<0){cos=-cos;end=b.map(v=>-v);}
+   if(cos>.9995){const q=a.map((v,i)=>v+(end[i]-v)*t),l=Math.hypot(...q);return q.map(v=>v/l);}
+   const theta=Math.acos(Math.max(-1,Math.min(1,cos))),sin=Math.sin(theta);
+   const wa=Math.sin((1-t)*theta)/sin,wb=Math.sin(t*theta)/sin;
+   return a.map((v,i)=>v*wa+end[i]*wb);
+ }
+ function rotateByQuat(q,v){
+   const [w,x,y,z]=q, u=[x,y,z], uv=cross(u,v), uuv=cross(u,uv);
+   return add(v,add(scale(uv,2*w),scale(uuv,2)));
+ }
+ function faceFrame(face){
+   const origin=face[0],second=face.length===4?face[3]:face[2];
+   const e1=norm(sub(face[1],origin));let raw=sub(second,origin);raw=sub(raw,scale(e1,dot(raw,e1)));
+   const e2=norm(raw),e3=norm(cross(e1,e2));
+   const center=face.reduce((a,p)=>add(a,scale(p,1/face.length)),[0,0,0]);
+   return {center,quaternion:quatFromBasis(e1,e2,e3),coords:face.map(p=>{const d=sub(p,center);return [dot(d,e1),dot(d,e2),dot(d,e3)]})};
+ }
+ function rigidFaceAt(fromFace,toFace,t){
+   const a=faceFrame(fromFace),b=faceFrame(toFace),q=slerpQuat(a.quaternion,b.quaternion,t);
+   const center=a.center.map((v,i)=>v+(b.center[i]-v)*t);
+   return a.coords.map(c=>add(center,rotateByQuat(q,c)));
+ }
+ function animateTo(target,state){
+   cancelAnimationFrame(animFrame);
+   const from=clone(currentFaces),to=clone(target),start=performance.now();
+   const duration=1120,stagger=115,total=duration+stagger*(from.length-1);
+   const reverse=state==='rebuild';
+   function tick(now){
+     const elapsed=now-start;
+     const frame=from.map((face,i)=>{
+       const order=reverse?(from.length-1-i):i;
+       const local=Math.max(0,Math.min(1,(elapsed-order*stagger)/duration));
+       return rigidFaceAt(face,to[i],ease(local));
+     });
+     currentFaces=clone(frame);renderFaces(frame);
+     if(elapsed<total)animFrame=requestAnimationFrame(tick);
+     else{currentFaces=clone(to);renderFaces(currentFaces);activeBuild=state;}
+   }
+   animFrame=requestAnimationFrame(tick);
+ }
+ const captions={whole:'Prisma utuh — 2 sisi segitiga dan 3 sisi persegi panjang.',explode:'Bongkar prisma — lima bidang bergerak terpisah secara bertahap.',net:'Jaring-jaring prisma — tiga persegi panjang dan dua segitiga terbentang.',rebuild:'Susun kembali — kelima bidang menyatu menjadi prisma utuh.'};
+ function buildState(s){
+   if(!buildStageEl)return;
+   const d=buildInfo[s];if(!d)return;
+   const labels={whole:'BENTUK AWAL',explode:'PROSES PEMBONGKARAN',net:'BENTUK JARING-JARING',rebuild:'MENYUSUN KEMBALI'};
+   buildStageEl.dataset.buildState=s;
+   [['#prismaBuildKicker',labels[s]],['#prismaBuildTitle',d[0]],['#prismaBuildText',d[1]],['#prismaBuildFact',d[2]],['#prismaBuildCaption',captions[s]]]
+     .forEach(([q,v])=>{const e=view.querySelector(q);if(e)e.textContent=v;});
+   view.querySelectorAll('[data-build-action]').forEach(btn=>{
+     const on=btn.dataset.buildAction===s;
+     btn.classList.toggle('is-active',on);
+     btn.setAttribute('aria-pressed',String(on));
+   });
+   buildScene?.setAttribute('aria-label',d[0]);
+
+   // Bongkar & Bentuk kembali menggunakan satu sistem geometri SVG 3D.
+   // Ini menghindari pergantian GLB yang gagal dimuat dan ukuran kamera berbeda.
+   const target=s==='explode'?explodeFaces:s==='net'?netFaces:wholeFaces;
+   animateTo(target,s);
+   lastRotateTime=0;
+ }
+ view.querySelectorAll('[data-build-action]').forEach(btn=>btn.addEventListener('click',()=>buildState(btn.dataset.buildAction)));
+ if(buildScene&&buildSvg){
+   buildScene.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;buildScene.classList.add('is-dragging');buildScene.setPointerCapture?.(e.pointerId)});
+   buildScene.addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-lastX)*.009;pitch=Math.max(-.9,Math.min(.9,pitch+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY;renderFaces(currentFaces)});
+   const stop=()=>{dragging=false;lastRotateTime=0;buildScene.classList.remove('is-dragging')};buildScene.addEventListener('pointerup',stop);buildScene.addEventListener('pointercancel',stop);buildScene.addEventListener('lostpointercapture',stop);
+ }
+ renderFaces(currentFaces);
+
+ // Putaran otomatis lambat dan stabil seperti materi Balok.
+ // Berhenti ketika siswa menyeret model atau melihat jaring-jaring.
+ function autoRotate(now){
+   if(!lastRotateTime) lastRotateTime=now;
+   const dt=Math.min(40,now-lastRotateTime);
+   lastRotateTime=now;
+   if(!dragging && (activeBuild==='whole' || activeBuild==='explode')){
+     yaw += dt * 0.00022;
+     renderFaces(currentFaces);
+   }
+   rotateFrame=requestAnimationFrame(autoRotate);
+ }
+ rotateFrame=requestAnimationFrame(autoRotate);
+
  // Rumus interaktif: alas segitiga sama sisi (sisi a) dan panjang prisma (t).
  const range=view.querySelector('#prismaSideRange'), input=view.querySelector('#prismaSideInput');let formulaMode='volume';
  function calc(v){let a=Math.max(1,Math.min(20,Number(v)||4)),t=Math.max(1,Math.min(20,Number(view.querySelector('#prismaLengthInput')?.value)||8));if(range)range.value=a;if(input)input.value=a;const area=Math.sqrt(3)/4*a*a,per=3*a,vol=area*t,lp=2*area+per*t;const put=(id,val)=>{let e=view.querySelector(id);if(e)e.textContent=val};let isV=formulaMode==='volume';put('#prismaFormulaKicker',isV?'RUMUS VOLUME':'RUMUS LUAS PERMUKAAN');put('#prismaFormulaEquation',isV?'V = L alas × tinggi prisma':'LP = 2 × L alas + K alas × tinggi prisma');put('#prismaFormulaExplanation',isV?'Volume diperoleh dengan mengalikan luas alas segitiga dan panjang prisma.':'Luas permukaan merupakan jumlah dua alas segitiga dan tiga sisi tegak.');put('#prismaFormulaCalculation',isV?`V = (${area.toFixed(2)}) × ${t}`:`LP = 2 × (${area.toFixed(2)}) + (${per.toFixed(2)} × ${t})`);put('#prismaFormulaAnswerLabel',isV?'Volume prisma':'Luas permukaan prisma');put('#prismaFormulaAnswer',`${(isV?vol:lp).toFixed(2)} cm${isV?'³':'²'}`);put('#prismaExampleSide',`${a} cm`);put('#prismaExampleText',`Untuk sisi alas ${a} cm dan panjang prisma ${t} cm, ${isV?'volume':'luas permukaan'} prisma adalah ${(isV?vol:lp).toFixed(2)} cm${isV?'³':'²'}.`);}

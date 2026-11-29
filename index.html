@@ -22,6 +22,7 @@
     <link href="css/latihan-soal.css" rel="stylesheet" />
     <link href="css/kuis.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/materi-limas.css" rel="stylesheet" />
     <script
       src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
       type="module"
@@ -545,7 +546,7 @@
                   memiliki ukuran yang sama.
                 </p>
                 <div class="kubus-count-pill" id="kubusSelectedCount">
-                  1 dari 6 sisi dipilih
+                  5 sisi pada prisma segitiga
                 </div>
               </article>
               <div class="kubus-learning-tip">
@@ -565,8 +566,9 @@
                   <h1>Bongkar &amp; Bentuk Prisma!</h1>
                 </div>
                 <p>
-                  Amati bagaimana lima sisi prisma segitiga dapat terbuka,
-                  terpisah, lalu disusun kembali.
+                  Amati bagaimana dua sisi segitiga dan tiga sisi persegi
+                  panjang membentuk prisma, kemudian terbuka dan disusun
+                  kembali.
                 </p>
               </header>
               <div
@@ -716,8 +718,8 @@
               <div class="kubus-learning-tip">
                 <span>🌟</span>
                 <p>
-                  Ingat! Walaupun dibongkar, keenam sisi tetap memiliki bentuk
-                  dan ukuran yang sama.
+                  Ingat! Prisma memiliki dua segitiga yang kongruen dan tiga
+                  persegi panjang sebagai sisi tegaknya.
                 </p>
               </div>
             </aside>
@@ -1185,11 +1187,11 @@
                 </div>
                 <h2 id="prismaSelectedTitle">Sisi Prisma</h2>
                 <p id="prismaSelectedText">
-                  Prisma memiliki 6 sisi. Setiap sisi berbentuk persegi dan
-                  memiliki ukuran yang sama.
+                  Prisma segitiga memiliki 5 sisi: 2 sisi segitiga dan 3 sisi
+                  tegak berbentuk persegi panjang.
                 </p>
                 <div class="prisma-count-pill" id="prismaSelectedCount">
-                  1 dari 6 sisi dipilih
+                  5 sisi pada prisma segitiga
                 </div>
               </article>
               <div class="prisma-learning-tip">
@@ -1209,8 +1211,9 @@
                   <h1>Bongkar &amp; Bentuk Prisma!</h1>
                 </div>
                 <p>
-                  Amati bagaimana lima sisi prisma segitiga dapat terbuka,
-                  terpisah, lalu disusun kembali.
+                  Amati bagaimana dua sisi segitiga dan tiga sisi persegi
+                  panjang membentuk prisma, kemudian terbuka dan disusun
+                  kembali.
                 </p>
               </header>
               <div
@@ -1220,113 +1223,54 @@
               >
                 <div aria-hidden="true" class="prisma-build-glow"></div>
                 <div
-                  aria-label="Model 3D prisma segitiga untuk diamati"
+                  aria-label="Ilustrasi interaktif lima bidang prisma segitiga"
                   class="prisma-build-scene"
                   id="prismaBuildScene"
                 >
                   <svg
                     class="prisma-build-svg"
                     id="prismaBuildSvg"
-                    viewBox="0 0 640 390"
+                    viewBox="0 0 620 390"
                     role="img"
-                    aria-label="Prisma segitiga dengan lima bidang sisi"
+                    aria-labelledby="prismaSvgTitle prismaSvgDesc"
                   >
-                    <defs>
-                      <linearGradient
-                        id="prismaFaceA"
-                        x1="0"
-                        y1="0"
-                        x2="1"
-                        y2="1"
-                      >
-                        <stop offset="0" stop-color="#ffe9a8" />
-                        <stop offset="1" stop-color="#ffc96b" />
-                      </linearGradient>
-                      <linearGradient
-                        id="prismaFaceB"
-                        x1="0"
-                        y1="0"
-                        x2="1"
-                        y2="1"
-                      >
-                        <stop offset="0" stop-color="#ffbd91" />
-                        <stop offset="1" stop-color="#f79b79" />
-                      </linearGradient>
-                      <linearGradient
-                        id="prismaFaceC"
-                        x1="0"
-                        y1="0"
-                        x2="1"
-                        y2="1"
-                      >
-                        <stop offset="0" stop-color="#b9e8ff" />
-                        <stop offset="1" stop-color="#82c9f1" />
-                      </linearGradient>
-                      <filter
-                        id="prismaFaceShadow"
-                        x="-30%"
-                        y="-30%"
-                        width="160%"
-                        height="160%"
-                      >
-                        <feDropShadow
-                          dx="0"
-                          dy="7"
-                          stdDeviation="6"
-                          flood-color="#6c72a8"
-                          flood-opacity=".20"
-                        />
-                      </filter>
-                    </defs>
-                    <g
-                      class="prisma-svg-object"
-                      filter="url(#prismaFaceShadow)"
-                    >
+                    <title id="prismaSvgTitle">Prisma segitiga</title>
+                    <desc id="prismaSvgDesc">
+                      Model geometri prisma segitiga dengan dua bidang segitiga
+                      dan tiga bidang persegi panjang yang dianimasikan dalam
+                      ruang tiga dimensi.
+                    </desc>
+                    <g class="prisma-svg-object">
                       <polygon
                         class="prisma-svg-face face-rect-1"
-                        points="150,80 330,45 330,245 150,280"
-                        fill="url(#prismaFaceA)"
+                        points="175,190 325,190 425,245 275,245"
+                        fill="#8fd5ee"
                       />
                       <polygon
                         class="prisma-svg-face face-rect-2"
-                        points="150,280 330,245 500,280 320,320"
-                        fill="url(#prismaFaceB)"
+                        points="325,190 250,65 350,120 425,245"
+                        fill="#f8c879"
                       />
                       <polygon
                         class="prisma-svg-face face-rect-3"
-                        points="320,320 500,280 330,45 150,80"
-                        fill="url(#prismaFaceC)"
+                        points="250,65 175,190 275,245 350,120"
+                        fill="#a9a2ef"
                       />
                       <polygon
                         class="prisma-svg-face face-tri-front"
-                        points="150,80 150,280 320,320"
-                        fill="#ffca82"
+                        points="175,190 325,190 250,65"
+                        fill="#f4a8c5"
                       />
                       <polygon
                         class="prisma-svg-face face-tri-back"
-                        points="330,45 500,280 330,245"
-                        fill="#cbb9f4"
+                        points="275,245 425,245 350,120"
+                        fill="#f6d88b"
                       />
                     </g>
                   </svg>
-                  <model-viewer
-                    alt="Jaring-jaring prisma segitiga"
-                    class="prisma-build-model-viewer prisma-build-net-viewer"
-                    id="prismaBuildModel"
-                    camera-controls
-                    auto-rotate
-                    auto-rotate-delay="0"
-                    camera-orbit="35deg 72deg 3.4m"
-                    environment-image="neutral"
-                    exposure="1.1"
-                    interaction-prompt="none"
-                    shadow-intensity="0.8"
-                    src="assets/models/materi/prisma/05_jaring_jaring_prisma_pastel.glb"
-                    touch-action="pan-y"
-                  ></model-viewer>
                 </div>
                 <div class="prisma-build-caption" id="prismaBuildCaption">
-                  Prisma segitiga utuh — 5 sisi, 9 rusuk, dan 6 titik sudut
+                  Prisma utuh — 2 sisi segitiga dan 3 sisi persegi panjang
                 </div>
               </div>
               <div
@@ -1393,24 +1337,30 @@
                 >
                 <h2 id="prismaBuildTitle">Prisma Utuh</h2>
                 <p id="prismaBuildText">
-                  Prisma tersusun dari enam sisi berbentuk persegi yang saling
-                  bertemu pada rusuknya.
+                  Prisma segitiga tersusun atas dua sisi segitiga yang kongruen
+                  dan tiga sisi tegak berbentuk persegi panjang.
                 </p>
                 <div class="prisma-build-fact" id="prismaBuildFact">
                   5 sisi • 9 rusuk • 6 titik sudut
                 </div>
               </article>
               <div class="prisma-build-mini-legend">
-                <div><i class="legend-pink"></i><span>Sisi depan</span></div>
-                <div><i class="legend-blue"></i><span>Sisi samping</span></div>
-                <div><i class="legend-yellow"></i><span>Sisi atas</span></div>
-                <div><i class="legend-green"></i><span>Sisi bawah</span></div>
+                <div><i class="legend-pink"></i><span>Alas segitiga</span></div>
+                <div>
+                  <i class="legend-blue"></i><span>Tutup segitiga</span>
+                </div>
+                <div>
+                  <i class="legend-yellow"></i><span>Sisi tegak 1</span>
+                </div>
+                <div>
+                  <i class="legend-green"></i><span>Sisi tegak 2 dan 3</span>
+                </div>
               </div>
               <div class="prisma-learning-tip">
                 <span>🌟</span>
                 <p>
-                  Ingat! Walaupun dibongkar, keenam sisi tetap memiliki bentuk
-                  dan ukuran yang sama.
+                  Ingat! Prisma memiliki dua segitiga yang kongruen dan tiga
+                  persegi panjang sebagai sisi tegaknya.
                 </p>
               </div>
             </aside>
@@ -1891,7 +1841,7 @@
                   yang berhadapan memiliki bentuk dan ukuran yang sama.
                 </p>
                 <div class="kubus-count-pill" id="balokSelectedCount">
-                  1 dari 6 sisi dipilih
+                  5 sisi pada prisma segitiga
                 </div>
               </article>
               <div class="kubus-learning-tip">
@@ -1911,8 +1861,9 @@
                   <h1>Bongkar &amp; Bentuk Prisma!</h1>
                 </div>
                 <p>
-                  Amati bagaimana lima sisi prisma segitiga dapat terbuka,
-                  terpisah, lalu disusun kembali.
+                  Amati bagaimana dua sisi segitiga dan tiga sisi persegi
+                  panjang membentuk prisma, kemudian terbuka dan disusun
+                  kembali.
                 </p>
               </header>
               <div
@@ -2305,6 +2256,658 @@
           </button>
         </div>
       </section>
+      <section
+        aria-label="Materi Limas Segiempat"
+        class="limas-view"
+        id="limasView"
+      >
+        <div class="kubus-page-shell">
+          <nav
+            aria-label="Tahapan belajar Limas Segiempat"
+            class="kubus-step-nav"
+          >
+            <button
+              class="kubus-step is-active"
+              data-kubus-step="observe"
+              type="button"
+            >
+              <img alt="" src="assets/images/materi/icons/01_target.png" /><span
+                >Ayo Mengamati!</span
+              >
+            </button>
+            <button class="kubus-step" data-kubus-step="shape" type="button">
+              <img alt="" src="assets/images/Eksplorasi3D/04_Limas.png" /><span
+                >Amati Bentuknya!</span
+              >
+            </button>
+            <button class="kubus-step" data-kubus-step="build" type="button">
+              <img alt="" src="assets/images/materi/icons/04_plus.png" /><span
+                >Bongkar &amp; Bentuk!</span
+              >
+            </button>
+            <button class="kubus-step" data-kubus-step="formula" type="button">
+              <span aria-hidden="true" class="kubus-sigma">∑</span
+              ><span>Pahami Rumus!</span>
+            </button>
+          </nav>
+          <main class="kubus-observe-layout">
+            <section class="kubus-left-column">
+              <article class="kubus-welcome-panel">
+                <div class="kubus-ribbon-title">
+                  <img alt="" src="assets/images/materi/icons/05_gamepad.png" />
+                  <h1>Ayo Mengamati!</h1>
+                </div>
+                <div class="kubus-welcome-content">
+                  <img
+                    alt="Siswa mengajak mengamati"
+                    class="kubus-student"
+                    src="assets/images/siswa.png"
+                  />
+                  <div class="kubus-speech">
+                    Pernahkah kamu melihat benda-benda di sekitarmu yang
+                    berbentuk seperti ini?
+                  </div>
+                </div>
+              </article>
+              <article class="kubus-goal-panel">
+                <div class="kubus-ribbon-title kubus-goal-ribbon">
+                  <img
+                    alt=""
+                    src="assets/images/materi/icons/07_clipboard.png"
+                  />
+                  <h2>Tujuan Pembelajaran</h2>
+                </div>
+                <p class="kubus-goal-lead">
+                  Setelah mempelajari materi ini, kamu diharapkan mampu:
+                </p>
+                <ul class="kubus-goal-list">
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span
+                      >Mengidentifikasi limas dan benda-benda di sekitar yang
+                      berbentuk limas.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span
+                      >Menentukan unsur-unsur limas (sisi, rusuk, dan titik
+                      sudut).</span
+                    >
+                  </li>
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span>Menjelaskan sifat-sifat limas.</span>
+                  </li>
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span
+                      >Mengidentifikasi jaring-jaring limas serta hubungan
+                      antara bentuk dua dimensi dan bangun ruang.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span
+                      >Menentukan luas permukaan dan volume limas serta
+                      menyelesaikan masalah sederhana dalam kehidupan
+                      sehari-hari.</span
+                    >
+                  </li>
+                </ul>
+              </article>
+            </section>
+            <section class="kubus-right-column">
+              <article class="kubus-observation-panel">
+                <header class="kubus-observation-heading">
+                  <div class="kubus-ribbon-title kubus-small-ribbon">
+                    <img
+                      alt=""
+                      src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                    />
+                    <h2>Ayo Amati!</h2>
+                  </div>
+                  <p>Perhatikan beberapa benda di bawah ini!</p>
+                </header>
+                <div class="kubus-objects-stage">
+                  <div class="limas-object-gallery">
+                    <figure class="limas-object-card">
+                      <img
+                        alt="Tenda berbentuk limas segiempat"
+                        src="assets/images/materi/limas/01_contoh_tenda_piramida.png"
+                      />
+                      <figcaption>Tenda Piramida</figcaption>
+                    </figure>
+                    <figure class="limas-object-card">
+                      <img
+                        alt="Atap rumah berbentuk limas"
+                        src="assets/images/materi/limas/02_contoh_atap_piramida.png"
+                      />
+                      <figcaption>Atap Rumah</figcaption>
+                    </figure>
+                    <figure class="limas-object-card">
+                      <img
+                        alt="Hiasan berbentuk piramida"
+                        src="assets/images/materi/limas/03_contoh_hiasan_piramida.png"
+                      />
+                      <figcaption>Hiasan Piramida</figcaption>
+                    </figure>
+                  </div>
+                  <div class="kubus-question">
+                    <span class="kubus-question-icon">?</span
+                    ><strong
+                      >Apa persamaan bentuk dari benda-benda tersebut?</strong
+                    >
+                  </div>
+                </div>
+              </article>
+              <button
+                class="kubus-video-button"
+                id="limasWatchVideo"
+                type="button"
+              >
+                <img
+                  alt=""
+                  src="assets/images/materi/icons/08_video.png"
+                /><span>Tonton Video Pengantar</span>
+              </button>
+            </section>
+          </main>
+          <main class="kubus-shape-layout" hidden="" id="limasShapeView">
+            <section class="kubus-model-card">
+              <header class="kubus-model-heading">
+                <div class="kubus-ribbon-title">
+                  <img alt="" src="assets/images/Eksplorasi3D/04_Limas.png" />
+                  <h1>Ayo Amati Bentuk Limas!</h1>
+                </div>
+                <p>Pilih bagian limas atau sentuh langsung model 3D-nya.</p>
+              </header>
+              <div class="kubus-interactive-stage">
+                <model-viewer
+                  alt="Model limas interaktif dengan sisi, rusuk, dan titik sudut"
+                  ar=""
+                  ar-modes="webxr scene-viewer quick-look"
+                  ar-scale="auto"
+                  auto-rotate=""
+                  auto-rotate-delay="0"
+                  camera-controls=""
+                  camera-orbit="35deg 72deg 3.4m"
+                  environment-image="neutral"
+                  exposure="1.1"
+                  field-of-view="32deg"
+                  id="limasInteractiveModel"
+                  interaction-prompt="none"
+                  max-camera-orbit="auto 110deg 6m"
+                  min-camera-orbit="auto 20deg 2.2m"
+                  rotation-per-second="16deg"
+                  shadow-intensity="0.8"
+                  src="assets/models/materi/limas/01_limas_segiempat_utuh_pastel.glb"
+                  touch-action="pan-y"
+                >
+                  <button
+                    class="kubus-ar-button"
+                    slot="ar-button"
+                    type="button"
+                  >
+                    <span aria-hidden="true">⌖</span> Lihat dalam AR
+                  </button>
+                </model-viewer>
+                <div class="kubus-model-hint">
+                  ↻ Seret untuk memutar · Scroll atau cubit untuk zoom · Sentuh
+                  bagian limas untuk memilih
+                </div>
+                <p class="kubus-ar-note">
+                  Mode AR memerlukan perangkat dan browser yang mendukung. Jika
+                  tidak tersedia, kamu tetap dapat mengeksplorasi model 3D di
+                  atas.
+                </p>
+              </div>
+              <div class="kubus-model-controls">
+                <button data-kubus-zoom="in" type="button">＋ Perbesar</button>
+                <button data-kubus-zoom="out" type="button">－ Perkecil</button>
+                <button data-kubus-zoom="reset" type="button">↺ Reset</button>
+              </div>
+            </section>
+            <aside class="kubus-explore-card">
+              <div class="kubus-ribbon-title kubus-info-ribbon">
+                <img
+                  alt=""
+                  src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                />
+                <h2>Jelajahi Bagian Limas</h2>
+              </div>
+              <p class="kubus-explore-intro">
+                Pilih salah satu tombol berikut, lalu sentuh bagian yang ingin
+                kamu pelajari.
+              </p>
+              <div
+                aria-label="Pilih unsur limas"
+                class="kubus-part-tabs"
+                role="group"
+              >
+                <button class="is-active" data-kubus-part="face" type="button">
+                  <span class="kubus-part-icon face-icon">▦</span
+                  ><span>Sisi</span><small>5 bagian</small>
+                </button>
+                <button data-kubus-part="edge" type="button">
+                  <span class="kubus-part-icon edge-icon">━</span
+                  ><span>Rusuk</span><small>8 bagian</small>
+                </button>
+                <button data-kubus-part="vertex" type="button">
+                  <span class="kubus-part-icon vertex-icon">●</span
+                  ><span>Titik Sudut</span><small>5 bagian</small>
+                </button>
+              </div>
+              <article aria-live="polite" class="kubus-selected-info">
+                <div class="kubus-selected-kicker" id="limasSelectedKicker">
+                  BAGIAN YANG DIPILIH
+                </div>
+                <h2 id="limasSelectedTitle">Sisi Limas Segiempat</h2>
+                <p id="limasSelectedText">
+                  Limas segiempat memiliki 5 sisi, yaitu 1 alas berbentuk
+                  persegi dan 4 sisi tegak berbentuk segitiga.
+                </p>
+                <div class="kubus-count-pill" id="limasSelectedCount">
+                  Semua 5 sisi ditampilkan
+                </div>
+              </article>
+              <div class="kubus-learning-tip">
+                <span>💡</span>
+                <p>
+                  Coba pilih bagian yang berbeda. Perhatikan warna sorotan pada
+                  model 3D dan amati perbedaannya!
+                </p>
+              </div>
+            </aside>
+          </main>
+          <main class="kubus-build-layout" hidden="" id="limasBuildView">
+            <section class="kubus-build-model-card">
+              <header class="kubus-model-heading">
+                <div class="kubus-ribbon-title kubus-build-ribbon">
+                  <img
+                    alt=""
+                    src="assets/images/materi/limas/04_limas_segiempat_3d.png"
+                  />
+                  <h1>Bongkar &amp; Bentuk Limas!</h1>
+                </div>
+                <p>
+                  Amati bagaimana satu alas persegi dan empat sisi segitiga
+                  membentuk limas, kemudian kenali susunan sisi dan
+                  jaring-jaringnya.
+                </p>
+              </header>
+              <div
+                class="kubus-build-stage limas-build-stage"
+                data-build-state="whole"
+                data-build-action="whole"
+                id="limasBuildStage"
+              >
+                <div aria-hidden="true" class="kubus-build-glow"></div>
+                <div
+                  aria-label="Model 3D limas segiempat yang dapat diputar"
+                  class="kubus-build-scene limas-build-scene"
+                  id="limasBuildScene"
+                  role="group"
+                >
+                  <div class="limas-build-rotator" id="limasBuildRotator">
+                    <div class="limas-build-object" id="limasBuildObject">
+                      <button
+                        aria-label="Alas persegi"
+                        class="limas-build-face limas-base"
+                        data-build-face="Alas persegi"
+                        type="button"
+                      >
+                        <span>ALAS PERSEGI</span>
+                      </button>
+                      <button
+                        aria-label="Sisi segitiga depan"
+                        class="limas-build-face limas-triangle limas-triangle-front"
+                        data-build-face="Segitiga depan"
+                        type="button"
+                      >
+                        <span>SEGITIGA 1</span>
+                      </button>
+                      <button
+                        aria-label="Sisi segitiga belakang"
+                        class="limas-build-face limas-triangle limas-triangle-back"
+                        data-build-face="Segitiga belakang"
+                        type="button"
+                      >
+                        <span>SEGITIGA 2</span>
+                      </button>
+                      <button
+                        aria-label="Sisi segitiga kanan"
+                        class="limas-build-face limas-triangle limas-triangle-right"
+                        data-build-face="Segitiga kanan"
+                        type="button"
+                      >
+                        <span>SEGITIGA 3</span>
+                      </button>
+                      <button
+                        aria-label="Sisi segitiga kiri"
+                        class="limas-build-face limas-triangle limas-triangle-left"
+                        data-build-face="Segitiga kiri"
+                        type="button"
+                      >
+                        <span>SEGITIGA 4</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="kubus-build-caption" id="limasBuildCaption">
+                  Limas utuh — satu alas persegi dan empat sisi segitiga.
+                </div>
+              </div>
+              <div
+                aria-label="Kontrol model limas"
+                class="kubus-build-actions"
+                role="group"
+              >
+                <button
+                  aria-pressed="true"
+                  class="build-action-pink is-active"
+                  data-build-action="whole"
+                  type="button"
+                >
+                  <span aria-hidden="true" class="build-action-icon">🧊</span
+                  ><span>Limas Utuh</span>
+                </button>
+                <button
+                  aria-pressed="false"
+                  class="build-action-blue"
+                  data-build-action="explode"
+                  type="button"
+                >
+                  <span aria-hidden="true" class="build-action-icon">✨</span
+                  ><span>Bongkar Limas</span>
+                </button>
+                <button
+                  aria-pressed="false"
+                  class="build-action-yellow"
+                  data-build-action="net"
+                  type="button"
+                >
+                  <span aria-hidden="true" class="build-action-icon">▦</span
+                  ><span>Jaring-jaring</span>
+                </button>
+                <button
+                  aria-pressed="false"
+                  class="build-action-green"
+                  data-build-action="rebuild"
+                  type="button"
+                >
+                  <span aria-hidden="true" class="build-action-icon">🔄</span
+                  ><span>Susun Kembali</span>
+                </button>
+              </div>
+              <p class="kubus-build-hint">
+                💡 Seret model untuk memutar dan amati bentuk limas dari
+                berbagai sudut.
+              </p>
+            </section>
+            <aside class="kubus-build-info-card">
+              <div class="kubus-ribbon-title kubus-info-ribbon">
+                <img
+                  alt=""
+                  src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                />
+                <h2>Bagaimana Limas Tersusun?</h2>
+              </div>
+              <p class="kubus-build-intro">
+                Pilih tombol untuk mengamati bentuk dan susunan sisi limas.
+              </p>
+              <article aria-live="polite" class="kubus-build-detail">
+                <span class="kubus-build-kicker" id="limasBuildKicker"
+                  >BENTUK AWAL</span
+                >
+                <h2 id="limasBuildTitle">Limas Segiempat Utuh</h2>
+                <p id="limasBuildText">
+                  Limas segiempat tersusun dari satu alas persegi dan empat sisi
+                  tegak berbentuk segitiga yang bertemu pada satu titik puncak.
+                </p>
+                <div class="kubus-build-fact" id="limasBuildFact">
+                  Semua 5 sisi ditampilkan
+                </div>
+              </article>
+              <div class="kubus-build-mini-legend">
+                <div><i class="legend-pink"></i><span>Alas persegi</span></div>
+                <div>
+                  <i class="legend-blue"></i><span>Sisi segitiga 1</span>
+                </div>
+                <div>
+                  <i class="legend-yellow"></i><span>Sisi segitiga 2</span>
+                </div>
+                <div>
+                  <i class="legend-green"></i><span>Sisi segitiga 3 dan 4</span>
+                </div>
+              </div>
+              <div class="kubus-learning-tip">
+                <span>🌟</span>
+                <p>
+                  Ingat! Limas segiempat memiliki satu alas persegi dan empat
+                  sisi tegak berbentuk segitiga yang bertemu di satu titik
+                  puncak.
+                </p>
+              </div>
+            </aside>
+          </main>
+          <main class="kubus-formula-layout" hidden="" id="limasFormulaView">
+            <section class="formula-learning-column">
+              <header class="formula-page-heading">
+                <div class="kubus-ribbon-title formula-ribbon">
+                  <img
+                    alt=""
+                    src="assets/images/materi/limas/08_ukuran_limas.png"
+                  />
+                  <h1>Yuk, Pahami Rumus Limas Segiempat!</h1>
+                </div>
+              </header>
+              <div
+                aria-label="Petunjuk memahami rumus limas"
+                class="formula-instruction-card"
+                role="note"
+              >
+                <img
+                  alt="Siswa mengajak belajar"
+                  class="formula-student-boy"
+                  src="assets/images/siswa.png"
+                />
+                <div class="formula-instruction-bubble">
+                  <p>
+                    Amati bentuk limas, atur panjang sisi alas dan tinggi, lalu
+                    temukan cara menghitung volume serta luas permukaannya.
+                  </p>
+                </div>
+              </div>
+              <div class="formula-model-card">
+                <div class="formula-card-topline">
+                  <span class="formula-chip"
+                    ><img
+                      alt=""
+                      src="assets/images/materi/limas/04_limas_segiempat_3d.png"
+                    />
+                    LABORATORIUM RUMUS</span
+                  >
+                  <span class="formula-hint">↻ Seret model untuk memutar</span>
+                </div>
+                <model-viewer
+                  alt="Model 3D limas untuk mempelajari rumus"
+                  auto-rotate=""
+                  auto-rotate-delay="0"
+                  camera-controls=""
+                  camera-orbit="35deg 72deg 3.4m"
+                  environment-image="neutral"
+                  exposure="1.05"
+                  field-of-view="32deg"
+                  id="limasFormulaModel"
+                  interaction-prompt="none"
+                  rotation-per-second="12deg"
+                  shadow-intensity="0.7"
+                  src="assets/models/materi/limas/01_limas_segiempat_utuh_pastel.glb"
+                >
+                </model-viewer>
+                <div class="formula-model-caption">
+                  <span class="formula-dot pink"></span
+                  ><span class="formula-dot blue"></span
+                  ><span class="formula-dot yellow"></span>
+                  <strong
+                    >Limas segiempat beraturan memiliki alas persegi dan satu
+                    tinggi tegak.</strong
+                  >
+                </div>
+              </div>
+              <div class="formula-side-control limas-dimension-control">
+                <div class="formula-control-heading">
+                  <img
+                    alt=""
+                    src="assets/images/materi/limas/08_ukuran_limas.png"
+                  />
+                  <div>
+                    <h2>Atur Ukuran Limas Segiempat</h2>
+                    <p>Geser pengatur atau masukkan ukuran sendiri.</p>
+                  </div>
+                </div>
+                <div class="limas-dimension-row">
+                  <label for="limasSideRange">Sisi alas (a)</label
+                  ><input
+                    id="limasSideRange"
+                    max="20"
+                    min="1"
+                    type="range"
+                    value="6"
+                  /><input
+                    aria-label="Panjang sisi alas persegi dalam cm"
+                    id="limasSideInput"
+                    max="20"
+                    min="1"
+                    type="number"
+                    value="6"
+                  /><span>cm</span>
+                </div>
+                <div class="limas-dimension-row">
+                  <label for="limasHeightRange">Tinggi (t)</label
+                  ><input
+                    id="limasHeightRange"
+                    max="20"
+                    min="1"
+                    type="range"
+                    value="8"
+                  /><input
+                    aria-label="Tinggi limas dalam cm"
+                    id="limasHeightInput"
+                    max="20"
+                    min="1"
+                    type="number"
+                    value="8"
+                  /><span>cm</span>
+                </div>
+              </div>
+            </section>
+            <aside class="formula-result-column">
+              <div class="formula-choice-card">
+                <div class="formula-card-title">
+                  <img
+                    alt=""
+                    src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                  />
+                  <div>
+                    <h2>Pilih yang ingin dihitung</h2>
+                    <p>Ketuk salah satu kartu rumus.</p>
+                  </div>
+                </div>
+                <div
+                  aria-label="Pilih jenis perhitungan"
+                  class="formula-choice-buttons"
+                  role="group"
+                >
+                  <button
+                    aria-pressed="true"
+                    class="formula-choice is-active"
+                    data-formula-mode="volume"
+                    type="button"
+                  >
+                    <span class="formula-choice-icon volume-icon">▦</span
+                    ><strong>Volume</strong><small>Isi ruang limas</small>
+                  </button>
+                  <button
+                    aria-pressed="false"
+                    class="formula-choice"
+                    data-formula-mode="area"
+                    type="button"
+                  >
+                    <span class="formula-choice-icon area-icon">▧</span
+                    ><strong>Luas Permukaan</strong
+                    ><small>Luas seluruh sisi</small>
+                  </button>
+                </div>
+                <div aria-live="polite" class="formula-equation-card">
+                  <span class="formula-equation-kicker" id="limasFormulaKicker"
+                    >RUMUS VOLUME</span
+                  >
+                  <div class="formula-equation" id="limasFormulaEquation">
+                    V = ⅓ × a² × t
+                  </div>
+                  <p id="limasFormulaExplanation">
+                    Sepertiga hasil kali luas alas persegi dengan tinggi limas.
+                  </p>
+                  <div class="formula-calculation" id="limasFormulaCalculation">
+                    V = ⅓ × 6² × 8
+                  </div>
+                  <div class="formula-answer">
+                    <span id="limasFormulaAnswerLabel">Volume limas</span
+                    ><strong id="limasFormulaAnswer">96 cm³</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="formula-example-card">
+                <div class="formula-card-title">
+                  <img
+                    alt=""
+                    src="assets/images/materi/limas/08_ukuran_limas.png"
+                  />
+                  <div>
+                    <h2>Contoh dalam kehidupan</h2>
+                    <p>Bayangkan sebuah hiasan berbentuk limas segiempat.</p>
+                  </div>
+                </div>
+                <div class="formula-example-visual">
+                  <img
+                    alt="Hiasan berbentuk limas segiempat"
+                    class="limas-example-image"
+                    src="assets/images/materi/limas/03_contoh_hiasan_piramida.png"
+                  />
+                  <div>
+                    <strong>Hiasan piramida</strong
+                    ><small>Sisi alas <b id="limasExampleSide">6 cm</b></small>
+                  </div>
+                </div>
+                <p id="limasExampleText">
+                  Atur ukuran sisi alas dan tinggi untuk melihat perubahan
+                  volume serta luas permukaan.
+                </p>
+              </div>
+            </aside>
+          </main>
+          <div class="kubus-bottom-navigation">
+            <div aria-label="Tahap 1 dari 4" class="kubus-progress-dots">
+              <span class="active"></span><span></span><span></span
+              ><span></span>
+            </div>
+            <button
+              aria-label="Lanjut ke Amati Bentuknya"
+              class="kubus-next-arrow"
+              id="limasContinue"
+              type="button"
+            >
+              ➜
+            </button>
+          </div>
+          <button class="kubus-back-button" id="limasBack" type="button">
+            ‹ Kembali ke Materi
+          </button>
+        </div>
+      </section>
+
       <section
         aria-label="Eksplorasi 3D Bangun Ruang"
         class="explore-view"
@@ -3484,6 +4087,7 @@
     <script src="js/materi-kubus.js"></script>
     <script src="js/materi-prisma.js"></script>
     <script src="js/materi-balok.js"></script>
+    <script src="js/materi-limas.js"></script>
     <script src="js/eksplorasi3d.js"></script>
     <script src="js/video.js"></script>
     <script src="js/latihan-soal.js"></script>

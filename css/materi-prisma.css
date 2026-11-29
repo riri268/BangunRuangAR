@@ -2787,33 +2787,41 @@ body.page-prisma .prisma-view {
   }
 }
 
-/* Animasi lima bidang Prisma Segitiga — mengikuti alur interaksi materi Balok. */
-body.page-prisma #prismaBuildScene { display:grid; place-items:center; perspective:1100px; }
-body.page-prisma .prisma-build-svg { display:block; width:min(100%,690px); height:100%; max-height:100%; overflow:visible; filter:drop-shadow(0 12px 14px rgba(77,83,145,.10)); }
-body.page-prisma .prisma-build-svg[hidden], body.page-prisma .prisma-build-net-viewer[hidden] { display:none !important; }
-body.page-prisma .prisma-svg-object { transform-box:view-box; transform-origin:320px 195px; }
-body.page-prisma .prisma-svg-face { stroke:rgba(255,255,255,.98); stroke-width:5; stroke-linejoin:round; vector-effect:non-scaling-stroke; transition:transform 900ms cubic-bezier(.2,.78,.2,1),opacity 550ms ease,filter 550ms ease; transform-box:fill-box; transform-origin:center; }
-/* Prisma utuh bergerak perlahan agar siswa dapat mengamati beberapa sisinya. */
-body.page-prisma #prismaBuildStage[data-build-state="whole"] .prisma-svg-object { animation:prismaWholeFloat 5.5s ease-in-out infinite; }
-@keyframes prismaWholeFloat { 0%,100%{transform:rotate(-2deg) scale(.98)} 50%{transform:rotate(2deg) scale(1.02)} }
-/* Lima bidang bergerak ke arah berbeda, tetapi tetap terlihat sebagai satu susunan. */
-body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-rect-1 { transform:translate(-46px,-43px) rotate(-7deg); }
-body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-rect-2 { transform:translate(-4px,67px) rotate(6deg); }
-body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-rect-3 { transform:translate(58px,9px) rotate(8deg); }
-body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-tri-front { transform:translate(-102px,27px) rotate(-12deg); }
-body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-tri-back { transform:translate(94px,-53px) rotate(11deg); }
-body.page-prisma #prismaBuildStage[data-build-state="explode"] .prisma-svg-face { filter:drop-shadow(0 9px 8px rgba(66,74,130,.16)); }
-/* Saat disusun kembali, kelima bidang kembali ke koordinat awal dengan transisi. */
-body.page-prisma #prismaBuildStage[data-build-state="rebuild"] .prisma-svg-object { animation:prismaRebuildPulse 900ms ease both; }
-@keyframes prismaRebuildPulse { 0%{transform:scale(.94);opacity:.78} 65%{transform:scale(1.025);opacity:1} 100%{transform:scale(1);opacity:1} }
-body.page-prisma .prisma-build-net-viewer { width:100%; height:100%; min-height:280px; --poster-color:transparent; background:transparent; }
-@media (max-width:700px) {
-  body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-rect-1 { transform:translate(-25px,-28px) rotate(-6deg); }
-  body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-rect-2 { transform:translate(0,42px) rotate(5deg); }
-  body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-rect-3 { transform:translate(34px,4px) rotate(7deg); }
-  body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-tri-front { transform:translate(-58px,18px) rotate(-10deg); }
-  body.page-prisma #prismaBuildStage[data-build-state="explode"] .face-tri-back { transform:translate(57px,-34px) rotate(9deg); }
+/* ===== Bongkar & Bentuk Prisma — prinsip animasi mengikuti materi Balok ===== */
+/* Koordinat bidang dikendalikan JavaScript; CSS tidak memberi transform kedua. */
+body.page-prisma #prismaBuildStage { position:relative; overflow:hidden; isolation:isolate; }
+body.page-prisma #prismaBuildScene {
+  position:relative; width:100%; height:100%; min-height:0;
+  display:grid; place-items:center; overflow:hidden;
+  cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
 }
+body.page-prisma #prismaBuildScene.is-dragging { cursor:grabbing; }
+body.page-prisma #prismaBuildSvg {
+  display:block; width:min(100%,720px); height:100%; max-height:100%;
+  overflow:hidden; filter:drop-shadow(0 12px 14px rgba(77,83,145,.10));
+}
+body.page-prisma #prismaBuildSvg[hidden] { display:none !important; }
+body.page-prisma #prismaBuildSvg .prisma-svg-face {
+  stroke:rgba(255,255,255,.98); stroke-width:2.4;
+  stroke-linejoin:round; stroke-linecap:round;
+  vector-effect:non-scaling-stroke; transform:none !important;
+  transition:filter 260ms ease, opacity 260ms ease;
+}
+body.page-prisma #prismaBuildStage[data-build-state="explode"] #prismaBuildSvg .prisma-svg-face {
+  filter:drop-shadow(0 8px 8px rgba(66,74,130,.17));
+}
+body.page-prisma #prismaBuildStage[data-build-state="net"] #prismaBuildSvg .prisma-svg-face {
+  filter:drop-shadow(0 4px 5px rgba(66,74,130,.10));
+}
+body.page-prisma .prisma-build-caption { z-index:3; }
+body.page-prisma .prisma-build-actions button {
+  transition:transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+body.page-prisma .prisma-build-actions button.is-active {
+  transform:translateY(-2px); box-shadow:0 0 0 2px #fff, 0 5px 14px rgba(89,77,145,.16);
+}
+@media (max-width:700px) { body.page-prisma #prismaBuildSvg { width:100%; } }
 @media (prefers-reduced-motion:reduce) {
-  body.page-prisma .prisma-svg-object, body.page-prisma .prisma-svg-face { transition:none !important; animation:none !important; }
+  body.page-prisma .prisma-build-actions button,
+  body.page-prisma #prismaBuildSvg .prisma-svg-face { transition:none !important; }
 }

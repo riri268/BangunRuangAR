@@ -1,0 +1,1053 @@
+/* Materi Limas: salinan sistem desain Balok, dengan selector khusus Limas. */
+/* HALAMAN DETAIL MATERI BALOK — mengikuti kerangka halaman Kubus.
+   Seluruh aturan dibatasi pada body.page-limas agar halaman lain aman. */
+.limas-view {
+  display: none;
+  width: 100%;
+  padding: 0 0 28px;
+  color: #101f5b;
+  animation: kubusPageIn 0.28s ease both;
+}
+body.page-limas .dashboard-view,
+body.page-limas .materi-view,
+body.page-limas .explore-view,
+body.page-limas .video-view,
+body.page-limas .latihan-view,
+body.page-limas .kuis-view,
+body.page-limas .kubus-view {
+  display: none !important;
+}
+body.page-limas .limas-view {
+  display: block !important;
+}
+body.page-limas .page-bg {
+  background: url("../assets/images/materi/background_materi.png") center center / cover no-repeat fixed;
+}
+body.page-limas .main-content { min-width: 0; }
+body.page-limas .kubus-page-shell {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: 0 clamp(10px, 1.5vw, 22px) 20px;
+}
+
+/* Kartu objek pengamatan Limas — satu caption per gambar. */
+body.page-limas #limasView .limas-object-gallery {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(8px, 1.2vw, 16px);
+  width: 100%;
+  margin: 0 auto 12px;
+}
+body.page-limas #limasView .limas-object-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(8px, 1vw, 13px) clamp(6px, .8vw, 10px) 10px;
+  border: 1px solid rgba(255,255,255,.96);
+  border-radius: 20px;
+  background: linear-gradient(155deg, #e6f6ff 0%, #f5edff 55%, #fff1e6 100%);
+  box-shadow: 0 5px 14px rgba(81, 91, 160, .12), inset 0 1px 0 #fff;
+}
+body.page-limas #limasView .limas-object-card img {
+  display: block;
+  width: 100%;
+  height: clamp(112px, 12vw, 175px);
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 5px 5px rgba(60, 70, 120, .12));
+}
+body.page-limas #limasView .limas-object-card figcaption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 31px;
+  max-width: 100%;
+  margin-top: 7px;
+  padding: 5px 13px;
+  border: 1px solid #e8e5ff;
+  border-radius: 999px;
+  background: rgba(255,255,255,.96);
+  color: #17245e;
+  box-shadow: 0 3px 7px rgba(72,74,140,.1);
+  font-size: clamp(11px, .95vw, 15px);
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  body.page-limas #limasView .limas-object-gallery { gap: 7px; }
+  body.page-limas #limasView .limas-object-card { border-radius: 14px; padding: 7px 4px 8px; }
+  body.page-limas #limasView .limas-object-card img { height: clamp(82px, 25vw, 125px); }
+  body.page-limas #limasView .limas-object-card figcaption { padding: 4px 7px; font-size: 10px; white-space: normal; }
+}
+
+
+/* Limas: bentuk 3D berbasis prisma segi empat, bukan kubus. */
+body.page-limas #limasView .kubus-build-object {
+  --limas-w: clamp(150px, 19vw, 220px);
+  --limas-h: calc(var(--limas-w) * .62);
+  --limas-d: calc(var(--limas-w) * .48);
+  --build-size: var(--limas-w);
+  width: var(--limas-w);
+  height: var(--limas-h);
+  margin-top: calc((var(--limas-w) - var(--limas-h)) / 2);
+}
+body.page-limas #limasView .build-face {
+  inset: auto;
+  width: auto;
+  height: auto;
+  border-radius: 9px;
+}
+body.page-limas #limasView .build-front,
+body.page-limas #limasView .build-back {
+  width: var(--limas-w);
+  height: var(--limas-h);
+  left: 0;
+  top: 0;
+}
+body.page-limas #limasView .build-front {
+  transform: translateZ(calc(var(--limas-d) / 2));
+  background: linear-gradient(145deg, #ff9acb, #f36fb0);
+}
+body.page-limas #limasView .build-back {
+  transform: rotateY(180deg) translateZ(calc(var(--limas-d) / 2));
+  background: linear-gradient(145deg, #bba2ff, #9474e8);
+}
+body.page-limas #limasView .build-right,
+body.page-limas #limasView .build-left {
+  width: var(--limas-d);
+  height: var(--limas-h);
+  left: calc((var(--limas-w) - var(--limas-d)) / 2);
+  top: 0;
+}
+body.page-limas #limasView .build-right {
+  transform: rotateY(90deg) translateZ(calc(var(--limas-w) / 2));
+  background: linear-gradient(145deg, #8bdcff, #55b9ed);
+}
+body.page-limas #limasView .build-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--limas-w) / 2));
+  background: linear-gradient(145deg, #91e8ca, #55cba7);
+}
+body.page-limas #limasView .build-top,
+body.page-limas #limasView .build-bottom {
+  width: var(--limas-w);
+  height: var(--limas-d);
+  left: 0;
+  top: calc((var(--limas-h) - var(--limas-d)) / 2);
+}
+body.page-limas #limasView .build-top {
+  transform: rotateX(90deg) translateZ(calc(var(--limas-h) / 2));
+  background: linear-gradient(145deg, #ffe99a, #ffd16b);
+}
+body.page-limas #limasView .build-bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--limas-h) / 2));
+  background: linear-gradient(145deg, #c9ddff, #91b9f4);
+}
+
+/* Animasi pembongkaran: tiap bidang bergerak keluar sesuai orientasinya. */
+body.page-limas #limasView .kubus-build-stage[data-build-state="explode"] .build-front {
+  transform: translateZ(calc(var(--limas-d) * 1.8));
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="explode"] .build-back {
+  transform: rotateY(180deg) translateZ(calc(var(--limas-d) * 1.8));
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="explode"] .build-right {
+  transform: rotateY(90deg) translateZ(calc(var(--limas-w) * .95));
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="explode"] .build-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--limas-w) * .95));
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="explode"] .build-top {
+  transform: rotateX(90deg) translateZ(calc(var(--limas-h) * 1.9));
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="explode"] .build-bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--limas-h) * 1.9));
+}
+
+/* Jaring-jaring limas: empat sisi tegak berjajar, dua sisi penutup di atas/bawah. */
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .kubus-build-object {
+  transform: rotateX(0deg) rotateY(0deg) scale(.72);
+  margin: 0;
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-front {
+  transform: translate3d(0, 0, 0);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-back {
+  transform: translate3d(0, calc(var(--limas-h) * 1.02), 0);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-right {
+  transform: translate3d(calc(var(--limas-w) * 1.02), 0, 0);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-left {
+  transform: translate3d(calc(var(--limas-w) * -1.02), 0, 0);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-top {
+  transform: translate3d(0, calc(var(--limas-h) * -1.02), 0);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-bottom {
+  transform: translate3d(0, calc(var(--limas-h) * 2.04), 0);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-front,
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-back {
+  width: var(--limas-w);
+  height: var(--limas-h);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-right,
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-left {
+  width: var(--limas-d);
+  height: var(--limas-h);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-top,
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-bottom {
+  width: var(--limas-w);
+  height: var(--limas-d);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-right,
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-left {
+  left: calc((var(--limas-w) - var(--limas-d)) / 2);
+}
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-top,
+body.page-limas #limasView .kubus-build-stage[data-build-state="net"] .build-bottom {
+  top: calc((var(--limas-h) - var(--limas-d)) / 2);
+}
+@media (max-width: 640px) {
+  body.page-limas #limasView .kubus-build-object {
+    --limas-w: min(54vw, 190px);
+  }
+}
+
+/* Navigasi empat tahap: sama dengan Kubus, tanpa bidang gabungan di belakang tombol. */
+body.page-limas .kubus-step-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 0.85vw, 13px);
+  padding: 0;
+  margin: 0 0 clamp(14px, 1.25vw, 19px);
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.page-limas .kubus-step {
+  min-height: 54px;
+  padding: 7px clamp(8px, 0.9vw, 14px);
+  gap: 9px;
+  border: 2px solid color-mix(in srgb, var(--step-accent) 24%, white);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff, var(--step-soft));
+  color: #20336f;
+  box-shadow: 0 4px 10px rgba(76,83,150,.10);
+  font-size: clamp(11px, .9vw, 14px);
+  line-height: 1.2;
+  white-space: normal;
+}
+body.page-limas .kubus-step:nth-child(1) { --step-accent:#258fe9; --step-soft:#e2f4ff; }
+body.page-limas .kubus-step:nth-child(2) { --step-accent:#19b978; --step-soft:#e2fff1; }
+body.page-limas .kubus-step:nth-child(3) { --step-accent:#f0a51c; --step-soft:#fff4d9; }
+body.page-limas .kubus-step:nth-child(4) { --step-accent:#e85ba9; --step-soft:#ffe7f4; }
+body.page-limas .kubus-step img {
+  width: clamp(30px, 2.6vw, 38px);
+  height: clamp(30px, 2.6vw, 38px);
+  flex-basis: clamp(30px, 2.6vw, 38px);
+  object-fit: contain;
+}
+body.page-limas .kubus-step.is-active {
+  border-color: #fff;
+  color: #fff;
+  background: linear-gradient(110deg, var(--step-accent), color-mix(in srgb, var(--step-accent) 72%, #8055f5));
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--step-accent) 25%, white), 0 8px 16px color-mix(in srgb, var(--step-accent) 28%, transparent);
+}
+body.page-limas .kubus-step:not(.is-active) .kubus-sigma { color: var(--step-accent); }
+body.page-limas .kubus-step:focus-visible { outline: 3px solid #58b8ff; outline-offset: 3px; }
+@media (max-width: 760px) {
+  body.page-limas .kubus-step-nav { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+}
+
+/* Empat tahap tampil sebagai halaman terpisah; formula tidak menyatu dengan shell. */
+body.page-limas .kubus-formula-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(330px, .98fr);
+  align-items: start;
+  gap: clamp(18px, 1.8vw, 26px);
+  width: 100%;
+  padding: 8px 0 22px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.page-limas .formula-learning-column,
+body.page-limas .formula-result-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+}
+body.page-limas .formula-model-card,
+body.page-limas .formula-side-control,
+body.page-limas .formula-choice-card,
+body.page-limas .formula-example-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(211,220,255,.95);
+  border-radius: 22px;
+  box-shadow: 0 7px 20px rgba(77,91,160,.10);
+}
+body.page-limas .formula-model-card { background:linear-gradient(145deg,#fff,#eef8ff 58%,#f4efff); }
+body.page-limas .formula-side-control { background:linear-gradient(145deg,#fffaf0,#fff2f8 55%,#eff8ff); }
+body.page-limas .formula-choice-card { background:linear-gradient(145deg,#fff,#f5efff 60%,#eef8ff); }
+body.page-limas .formula-example-card { background:linear-gradient(145deg,#fff,#fff6e8 55%,#fff0f7); }
+body.page-limas #limasFormulaModel {
+  display:block;
+  width:100%;
+  height:clamp(230px,30vw,350px);
+  margin-top:10px;
+  border-radius:17px;
+  background:radial-gradient(ellipse at 50% 58%,#fff 0%,#edf5ff 55%,#e7eaff 100%);
+  --poster-color:transparent;
+}
+
+/* Kartu instruksi ringkas: avatar cowok di kiri, balon perintah di kanan. */
+body.page-limas .formula-instruction-card {
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,1.4vw,20px);
+  min-width:0;
+  padding:12px 16px;
+  border:1px solid rgba(255,255,255,.96);
+  border-radius:22px;
+  background:linear-gradient(115deg,#eaf7ff 0%,#f1edff 48%,#fff0f7 100%);
+  box-shadow:0 7px 18px rgba(87,100,169,.10), inset 0 1px 0 #fff;
+}
+body.page-limas .formula-student-boy {
+  display:block;
+  flex:0 0 clamp(104px,12vw,148px);
+  width:clamp(104px,12vw,148px);
+  height:clamp(104px,12vw,148px);
+  object-fit:contain;
+  object-position:center bottom;
+  border-radius:16px;
+}
+body.page-limas .formula-instruction-bubble {
+  position:relative;
+  flex:1 1 auto;
+  min-width:0;
+  padding:16px 19px;
+  border:2px solid #a9caff;
+  border-radius:21px;
+  background:linear-gradient(145deg,#fff,#f8fbff);
+  box-shadow:0 5px 13px rgba(83,129,205,.10);
+}
+body.page-limas .formula-instruction-bubble::before {
+  content:"";
+  position:absolute;
+  left:-10px;
+  top:50%;
+  width:17px;
+  height:17px;
+  transform:translateY(-50%) rotate(45deg);
+  border-left:2px solid #a9caff;
+  border-bottom:2px solid #a9caff;
+  background:#fff;
+}
+body.page-limas .formula-instruction-bubble p {
+  position:relative;
+  margin:0;
+  color:#20366f;
+  font-size:clamp(13px,1.12vw,16px);
+  font-weight:850;
+  line-height:1.55;
+}
+body.page-limas .formula-model-caption { color:#43558d; }
+
+@media (max-width:1050px) {
+  body.page-limas .kubus-formula-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+  body.page-limas .formula-result-column { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+}
+@media (max-width:760px) {
+  body.page-limas .kubus-step-nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+}
+@media (max-width:680px) {
+  body.page-limas .kubus-formula-layout { gap:12px; padding-top:4px; }
+  body.page-limas .formula-learning-column,
+  body.page-limas .formula-result-column { display:flex; gap:12px; }
+  body.page-limas .formula-model-card,
+  body.page-limas .formula-side-control,
+  body.page-limas .formula-choice-card,
+  body.page-limas .formula-example-card { padding:13px; border-radius:18px; }
+  body.page-limas #limasFormulaModel { height:245px; }
+  body.page-limas .formula-instruction-card { gap:8px; padding:9px; border-radius:18px; }
+  body.page-limas .formula-student-boy { flex-basis:88px; width:88px; height:104px; }
+  body.page-limas .formula-instruction-bubble { padding:12px 13px; border-radius:16px; }
+  body.page-limas .formula-instruction-bubble::before { left:-8px; width:13px; height:13px; }
+  body.page-limas .formula-instruction-bubble p { font-size:12px; line-height:1.45; }
+}
+@media (max-width:380px) {
+  body.page-limas .formula-student-boy { flex-basis:72px; width:72px; height:92px; }
+  body.page-limas .formula-instruction-bubble { padding:10px; }
+}
+
+/* Pastikan atribut hidden tetap dihormati pada keempat tahap Limas. */
+body.page-limas .kubus-observe-layout[hidden],
+body.page-limas .kubus-shape-layout[hidden],
+body.page-limas .kubus-build-layout[hidden],
+body.page-limas .kubus-formula-layout[hidden] { display: none !important; }
+
+
+/* Penyelarasan akhir: navigasi Limas memakai pola visual yang sama dengan Kubus. */
+body.page-limas .kubus-step-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  padding: 9px 11px;
+  margin: 0 0 14px;
+  border: 2px solid rgba(255,255,255,.95) !important;
+  border-radius: 28px;
+  background: rgba(245,242,255,.88) !important;
+  box-shadow: 0 7px 20px rgba(75,83,160,.16), inset 0 2px 5px rgba(255,255,255,.95) !important;
+}
+body.page-limas .kubus-step {
+  min-height: 49px;
+  padding: 6px 9px;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 999px;
+  background: linear-gradient(145deg,#fff,#f2efff);
+  color: #17245f;
+  box-shadow: 0 3px 8px rgba(83,83,160,.08);
+  font: 900 clamp(10px,.95vw,14px) Nunito,Arial,sans-serif;
+  white-space: nowrap;
+}
+body.page-limas .kubus-step img {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  object-fit: contain;
+}
+body.page-limas .kubus-step.is-active {
+  color: #fff;
+  border-color: #8150ff;
+  background: linear-gradient(105deg,#9a58ff,#6030e9);
+  box-shadow: 0 5px 12px rgba(112,62,226,.28);
+}
+body.page-limas .kubus-step:not(.is-active) .kubus-sigma { color:#7544f4; }
+body.page-limas .kubus-step.is-active .kubus-sigma { color:#fff; }
+
+/* Tahapan Limas benar-benar berganti halaman; tidak boleh saling menumpuk. */
+body.page-limas #limasView .kubus-observe-layout[hidden],
+body.page-limas #limasView .kubus-shape-layout[hidden],
+body.page-limas #limasView .kubus-build-layout[hidden],
+body.page-limas #limasView .kubus-formula-layout[hidden] {
+  display: none !important;
+}
+body.page-limas #limasView .kubus-observe-layout:not([hidden]) { display:grid; }
+body.page-limas #limasView .kubus-shape-layout:not([hidden]) { display:grid; }
+body.page-limas #limasView .kubus-build-layout:not([hidden]) { display:grid; }
+body.page-limas #limasView .kubus-formula-layout:not([hidden]) { display:grid; }
+
+/* Formula: dua kolom seimbang pada desktop, satu kolom pada layar kecil. */
+body.page-limas #limasFormulaView {
+  grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr);
+  align-items: start;
+  gap: clamp(14px,1.5vw,22px);
+}
+body.page-limas #limasFormulaView .formula-result-column {
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-width:0;
+}
+body.page-limas #limasFormulaView .formula-equation-card {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.page-limas #limasFormulaView .formula-equation {
+  font-size:clamp(24px,2.3vw,34px);
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+body.page-limas #limasFormulaView .formula-calculation {
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+body.page-limas #limasFormulaView .limas-dimension-row {
+  display:grid;
+  grid-template-columns:minmax(74px,.72fr) minmax(70px,1.5fr) minmax(58px,.55fr) auto;
+  align-items:center;
+  gap:9px;
+}
+body.page-limas #limasFormulaView .limas-dimension-row input[type="range"] {
+  width:100%;
+  min-width:0;
+  accent-color:#8750ed;
+}
+body.page-limas #limasFormulaView .limas-dimension-row input[type="number"] {
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+@media (max-width:760px) {
+  body.page-limas .kubus-step-nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body.page-limas #limasFormulaView { grid-template-columns:minmax(0,1fr); }
+  body.page-limas #limasFormulaView .limas-dimension-row {
+    grid-template-columns:74px minmax(65px,1fr) 58px auto;
+    gap:6px;
+  }
+}
+@media (max-width:390px) {
+  body.page-limas #limasFormulaView .limas-dimension-row {
+    grid-template-columns:1fr 1fr;
+  }
+  body.page-limas #limasFormulaView .limas-dimension-row label { grid-column:1; }
+  body.page-limas #limasFormulaView .limas-dimension-row input[type="range"] { grid-column:2; }
+  body.page-limas #limasFormulaView .limas-dimension-row input[type="number"] { grid-column:1; }
+}
+
+/* Revisi khusus Limas: hilangkan bidang latar pada tombol Sisi, Rusuk,
+   dan Titik Sudut. Ikon tetap berwarna sebagai penanda tiap unsur.
+   Aturan dibatasi pada halaman Limas; tampilan Kubus tidak berubah. */
+body.page-limas .kubus-part-tabs button,
+body.page-limas .kubus-part-tabs button:hover,
+body.page-limas .kubus-part-tabs button.is-active,
+body.page-limas .kubus-part-tabs button.is-active[data-kubus-part="face"],
+body.page-limas .kubus-part-tabs button.is-active[data-kubus-part="edge"],
+body.page-limas .kubus-part-tabs button.is-active[data-kubus-part="vertex"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+body.page-limas .kubus-part-tabs button.is-active[data-kubus-part="face"] { color: #9d205f; }
+body.page-limas .kubus-part-tabs button.is-active[data-kubus-part="edge"] { color: #075c9a; }
+body.page-limas .kubus-part-tabs button.is-active[data-kubus-part="vertex"] { color: #8a5100; }
+
+/* Navigasi tahap Limas: empat tombol pastel terpisah, mengikuti gaya navigasi Kubus. */
+body.page-limas #limasView .kubus-step-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 15px);
+  padding: 0;
+  margin: 0 0 clamp(14px, 1.25vw, 19px);
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.page-limas #limasView .kubus-step-nav .kubus-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 62px;
+  padding: 8px clamp(8px, 1vw, 15px);
+  border: 2px solid rgba(255,255,255,.98) !important;
+  border-radius: 999px !important;
+  color: #17245f !important;
+  font: 900 clamp(11px, .95vw, 15px) Nunito, Arial, sans-serif;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--step-bg) !important;
+  box-shadow: 0 4px 10px rgba(75, 91, 150, .13), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  transform: none;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+body.page-limas #limasView .kubus-step-nav .kubus-step:nth-child(1) {
+  --step-bg: linear-gradient(110deg, #e4f4ff, #d8edff);
+  --step-active: linear-gradient(110deg, #3298ed, #3975e9);
+  --step-border: #b9ddff;
+}
+body.page-limas #limasView .kubus-step-nav .kubus-step:nth-child(2) {
+  --step-bg: linear-gradient(110deg, #effff8, #ddf9ed);
+  --step-active: linear-gradient(110deg, #27c58c, #159e91);
+  --step-border: #c5f0dd;
+}
+body.page-limas #limasView .kubus-step-nav .kubus-step:nth-child(3) {
+  --step-bg: linear-gradient(110deg, #fffaf0, #fff0d2);
+  --step-active: linear-gradient(110deg, #ffbd42, #f39a18);
+  --step-border: #ffe2a8;
+}
+body.page-limas #limasView .kubus-step-nav .kubus-step:nth-child(4) {
+  --step-bg: linear-gradient(110deg, #fff5fb, #ffe6f2);
+  --step-active: linear-gradient(110deg, #f47dbb, #df5ba6);
+  --step-border: #f8c9e2;
+}
+
+body.page-limas #limasView .kubus-step-nav .kubus-step:not(.is-active) {
+  border-color: var(--step-border) !important;
+}
+body.page-limas #limasView .kubus-step-nav .kubus-step:hover {
+  filter: saturate(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 13px rgba(75, 91, 150, .16), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+body.page-limas #limasView .kubus-step-nav .kubus-step.is-active {
+  color: #fff !important;
+  border-color: rgba(255,255,255,.98) !important;
+  background: var(--step-active) !important;
+  box-shadow: 0 5px 0 rgba(100, 91, 160, .12), 0 8px 15px rgba(75, 91, 150, .20) !important;
+}
+body.page-limas #limasView .kubus-step-nav .kubus-step img {
+  width: clamp(30px, 2.6vw, 38px);
+  height: clamp(30px, 2.6vw, 38px);
+  flex: 0 0 clamp(30px, 2.6vw, 38px);
+  object-fit: contain;
+}
+body.page-limas #limasView .kubus-step-nav .kubus-step:focus-visible {
+  outline: 3px solid #7b5bf2;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  body.page-limas #limasView .kubus-step-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body.page-limas #limasView .kubus-step-nav .kubus-step {
+    min-height: 54px;
+    white-space: normal;
+  }
+}
+/* Model 3D Limas — samakan ukuran dan pemusatan dengan model Kubus.
+   CSS ini khusus halaman Limas dan tidak memengaruhi halaman lain. */
+body.page-limas #limasView #limasInteractiveModel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  background: transparent;
+  --poster-color: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+body.page-limas #limasView #limasInteractiveModel:active {
+  cursor: grabbing;
+}
+@media (max-width: 760px) {
+  body.page-limas #limasView #limasInteractiveModel {
+    min-height: 340px;
+  }
+}
+
+/* Tombol Sisi Limas: satu tombol dengan aksen enam warna pastel.
+   Hanya tombol data-kubus-part="face" pada halaman Limas yang ditata di sini. */
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="face"],
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="face"]:hover,
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="face"].is-active {
+  position: relative;
+  overflow: hidden;
+  color: #783d70 !important;
+  background: #fff !important;
+  border: 1px solid #eadcf3 !important;
+  border-radius: 14px;
+  box-shadow: 0 3px 9px rgba(95, 79, 145, .10) !important;
+}
+
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="face"]::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #ff91c8 0% 16.66%,
+    #a98bfa 16.66% 33.33%,
+    #70c7f5 33.33% 50%,
+    #ffd16e 50% 66.66%,
+    #83ddb5 66.66% 83.33%,
+    #ff9b83 83.33% 100%
+  );
+}
+
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="face"].is-active {
+  border-color: #d9c5ed !important;
+  box-shadow: 0 4px 11px rgba(135, 91, 170, .16) !important;
+}
+
+
+/* =========================================================
+   Tombol tahap Limas — diselaraskan dengan desain Prisma.
+   Aturan dibatasi pada halaman Limas agar bagian lain tetap.
+   ========================================================= */
+body.page-limas .kubus-build-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 15px 2px 3px;
+}
+
+body.page-limas .kubus-build-actions button {
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 7px;
+  border: 1.5px solid #e6ddff;
+  border-radius: 19px;
+  color: #344274;
+  background: linear-gradient(150deg, #fff, #f8f5ff);
+  box-shadow: 0 4px 11px rgba(93, 79, 153, 0.08);
+  font: 900 12px Nunito, Arial, sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+body.page-limas .kubus-build-actions button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(93, 79, 153, 0.13);
+}
+
+body.page-limas .kubus-build-actions .build-action-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  font-size: 20px;
+  box-shadow: 0 3px 8px rgba(70, 70, 120, 0.12);
+}
+
+body.page-limas .kubus-build-actions .build-action-pink {
+  border-color: #ffc5e2;
+  background: linear-gradient(145deg, #fff3fa, #ffe2f1);
+  color: #a63878;
+}
+body.page-limas .kubus-build-actions .build-action-pink .build-action-icon {
+  background: linear-gradient(145deg, #ffb7dc, #f477b8);
+}
+
+body.page-limas .kubus-build-actions .build-action-blue {
+  border-color: #bde7ff;
+  background: linear-gradient(145deg, #f0fbff, #ddf3ff);
+  color: #176b9e;
+}
+body.page-limas .kubus-build-actions .build-action-blue .build-action-icon {
+  background: linear-gradient(145deg, #9ce0ff, #54b8f0);
+}
+
+body.page-limas .kubus-build-actions .build-action-yellow {
+  border-color: #ffe2a3;
+  background: linear-gradient(145deg, #fffaf0, #fff0ce);
+  color: #94610b;
+}
+body.page-limas .kubus-build-actions .build-action-yellow .build-action-icon {
+  background: linear-gradient(145deg, #ffe08c, #ffc34b);
+}
+
+body.page-limas .kubus-build-actions .build-action-green {
+  border-color: #b9efdc;
+  background: linear-gradient(145deg, #f0fff8, #dcf8eb);
+  color: #197b61;
+}
+body.page-limas .kubus-build-actions .build-action-green .build-action-icon {
+  background: linear-gradient(145deg, #a5eed2, #57cda6);
+}
+
+body.page-limas .kubus-build-actions button.is-active {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 5px 14px rgba(89, 77, 145, 0.16);
+}
+
+body.page-limas .kubus-build-actions .build-action-pink.is-active {
+  border-color: #f18abd;
+  background: #ffe5f2;
+}
+body.page-limas .kubus-build-actions .build-action-blue.is-active {
+  border-color: #69c4f2;
+  background: #e0f5ff;
+}
+body.page-limas .kubus-build-actions .build-action-yellow.is-active {
+  border-color: #f4c15b;
+  background: #fff2d3;
+}
+body.page-limas .kubus-build-actions .build-action-green.is-active {
+  border-color: #69d5b0;
+  background: #e1faef;
+}
+
+@media (max-width: 760px) {
+  body.page-limas .kubus-build-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  body.page-limas .kubus-build-actions button {
+    min-height: 68px;
+    font-size: 11px;
+  }
+}
+
+/* ============================================================
+   Bongkar & Bentuk Limas — mengikuti arsitektur animasi Balok.
+   Lima bidang DOM yang sama dipakai pada bentuk utuh, terurai,
+   jaring-jaring, dan susun kembali (tanpa mengganti GLB per tombol).
+   Seluruh aturan dibatasi pada halaman Limas.
+   ============================================================ */
+body.page-limas #limasView .limas-build-stage {
+  perspective: 1050px;
+  isolation: isolate;
+}
+body.page-limas #limasView .limas-build-scene {
+  display: grid;
+  place-items: center;
+  perspective: 1050px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+body.page-limas #limasView .limas-build-scene.is-dragging { cursor: grabbing; }
+body.page-limas #limasView .limas-build-rotator {
+  width: 1px;
+  height: 1px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg) rotateY(-34deg);
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+  animation: limasBuildFloat 4.5s ease-in-out infinite;
+}
+body.page-limas #limasView .limas-build-object {
+  --limas-base: clamp(148px, 18vw, 198px);
+  --limas-half: calc(var(--limas-base) / 2);
+  --limas-slant: calc(var(--limas-base) * .96);
+  --limas-lift: calc(var(--limas-base) * .016);
+  position: relative;
+  width: var(--limas-base);
+  height: var(--limas-base);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%);
+}
+body.page-limas #limasView .limas-build-face {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 8px;
+  color: #27356e;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.2;
+  appearance: none;
+  text-shadow: 0 1px 2px rgba(255,255,255,.8);
+  backface-visibility: visible;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 7px 13px rgba(70,78,135,.13);
+  cursor: pointer;
+  transition: transform 950ms cubic-bezier(.2,.72,.2,1), filter .45s ease, opacity .45s ease, box-shadow .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+body.page-limas #limasView .limas-build-face span {
+  opacity: 0;
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.48);
+  transition: opacity .2s ease;
+}
+body.page-limas #limasView .limas-build-face:hover span,
+body.page-limas #limasView .limas-build-face:focus-visible span,
+body.page-limas #limasView .limas-build-face.is-picked span { opacity: 1; }
+body.page-limas #limasView .limas-build-face.is-picked {
+  filter: brightness(1.08) saturate(1.12);
+  box-shadow: 0 0 0 4px rgba(255,255,255,.92), 0 0 0 7px rgba(132,83,238,.55), 0 12px 20px rgba(70,78,135,.2);
+}
+body.page-limas #limasView .limas-base {
+  width: var(--limas-base);
+  height: var(--limas-base);
+  left: calc(var(--limas-base) / -2);
+  top: calc(var(--limas-base) / -2);
+  transform: rotateX(-90deg) translateZ(var(--limas-half));
+  transform-origin: center;
+  background: linear-gradient(145deg,#ffb6d8,#f27eb8);
+}
+body.page-limas #limasView .limas-triangle {
+  width: var(--limas-base);
+  height: var(--limas-slant);
+  left: calc(var(--limas-base) / -2);
+  top: calc(var(--limas-slant) / -2 + var(--limas-lift));
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+  transform-origin: center;
+}
+body.page-limas #limasView .limas-triangle-front {
+  transform: translateY(var(--limas-lift)) translateZ(calc(var(--limas-half) * .5)) rotateX(31deg);
+  background: linear-gradient(145deg,#ffe99a,#ffc95d);
+}
+body.page-limas #limasView .limas-triangle-back {
+  transform: translateY(var(--limas-lift)) translateZ(calc(var(--limas-half) * -.5)) rotateY(180deg) rotateX(31deg);
+  background: linear-gradient(145deg,#bba7ff,#9176e9);
+}
+body.page-limas #limasView .limas-triangle-right {
+  transform: translateX(calc(var(--limas-half) * .5)) translateY(var(--limas-lift)) rotateY(90deg) rotateX(31deg);
+  background: linear-gradient(145deg,#8bdcff,#4eb8ee);
+}
+body.page-limas #limasView .limas-triangle-left {
+  transform: translateX(calc(var(--limas-half) * -.5)) translateY(var(--limas-lift)) rotateY(-90deg) rotateX(31deg);
+  background: linear-gradient(145deg,#9ce9ce,#59cba9);
+}
+
+/* Tahap bongkar: setiap sisi menjauh ke arah normal bidangnya. */
+body.page-limas #limasView .limas-build-stage[data-build-state="explode"] .limas-base {
+  transform: rotateX(-90deg) translateZ(calc(var(--limas-half) * 2.05));
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="explode"] .limas-triangle-front {
+  transform: translateY(8px) translateZ(calc(var(--limas-half) * 1.5)) rotateX(31deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="explode"] .limas-triangle-back {
+  transform: translateY(-8px) translateZ(calc(var(--limas-half) * -1.5)) rotateY(180deg) rotateX(31deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="explode"] .limas-triangle-right {
+  transform: translateX(calc(var(--limas-half) * 1.5)) translateY(3px) rotateY(90deg) rotateX(31deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="explode"] .limas-triangle-left {
+  transform: translateX(calc(var(--limas-half) * -1.5)) translateY(-3px) rotateY(-90deg) rotateX(31deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="explode"] .limas-build-face {
+  filter: drop-shadow(0 10px 9px rgba(66,74,130,.2));
+}
+
+/* Jaring-jaring: satu persegi di tengah, empat segitiga mengelilinginya. */
+body.page-limas #limasView .limas-build-stage[data-build-state="net"] .limas-build-rotator {
+  transform: rotateX(0deg) rotateY(0deg) scale(.68) translateY(0);
+  animation: none;
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="net"] .limas-base {
+  transform: translate3d(0,0,0) rotateX(0deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="net"] .limas-triangle-front {
+  transform: translate3d(0,calc(var(--limas-half) * 1.95),0) rotateZ(180deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="net"] .limas-triangle-back {
+  transform: translate3d(0,calc(var(--limas-half) * -1.95),0) rotateZ(0deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="net"] .limas-triangle-right {
+  transform: translate3d(calc(var(--limas-half) * 1.95),0,0) rotateZ(90deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-state="net"] .limas-triangle-left {
+  transform: translate3d(calc(var(--limas-half) * -1.95),0,0) rotateZ(-90deg);
+}
+body.page-limas #limasView .limas-build-stage[data-build-action="rebuild"] .limas-build-rotator {
+  animation: limasRebuildPulse .9s ease both;
+}
+@keyframes limasBuildFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@keyframes limasRebuildPulse {
+  0% { scale: .94; }
+  65% { scale: 1.045; }
+  100% { scale: 1; }
+}
+@media (max-width: 640px) {
+  body.page-limas #limasView .limas-build-object { --limas-base: min(46vw,174px); }
+  body.page-limas #limasView .limas-build-stage { min-height: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-limas #limasView .limas-build-rotator,
+  body.page-limas #limasView .limas-build-face { animation: none !important; transition-duration: .01ms !important; }
+}
+
+
+/* Penyelarasan khusus tampilan Amati Bentuk Limas dengan halaman Balok.
+   Semua aturan dibatasi pada #limasView agar halaman lain tidak berubah. */
+body.page-limas #limasView .kubus-model-heading .kubus-ribbon-title img {
+  width: clamp(42px, 3.5vw, 54px);
+  height: clamp(42px, 3.5vw, 54px);
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+body.page-limas #limasView .kubus-info-ribbon img {
+  width: clamp(38px, 3.1vw, 48px);
+  height: clamp(38px, 3.1vw, 48px);
+  object-fit: contain;
+}
+body.page-limas #limasView .kubus-model-card,
+body.page-limas #limasView .kubus-explore-card {
+  min-width: 0;
+}
+body.page-limas #limasView .kubus-model-heading h1,
+body.page-limas #limasView .kubus-info-ribbon h2 {
+  font-family: Nunito, Arial, sans-serif;
+  font-weight: 1000;
+}
+
+
+/* ============================================================
+   FIX POSISI TENGAH MODEL LIMAS
+   Objek 3D memakai rotator 1x1 yang titik asalnya tepat di tengah scene.
+   Setiap bidang sudah diposisikan dengan left/top -50%; karena itu
+   translate(-50%,-50%) pada pembungkus objek membuat offset ganda.
+   ============================================================ */
+body.page-limas #limasView .limas-build-scene {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+body.page-limas #limasView .limas-build-rotator {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  transform-origin: 0 0;
+  --limas-rotate-x: -22deg;
+  --limas-rotate-y: -34deg;
+  transform: rotateX(var(--limas-rotate-x)) rotateY(var(--limas-rotate-y));
+}
+body.page-limas #limasView .limas-build-object {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  transform: none !important;
+}
+
+/* Rotasi manual tidak boleh menimpa transform skala/orientasi tahap jaring-jaring. */
+body.page-limas #limasView .limas-build-stage[data-build-state="net"] .limas-build-rotator {
+  transform: rotateX(0deg) rotateY(0deg) scale(.70);
+  animation: none;
+}
+@media (max-width: 640px) {
+  body.page-limas #limasView .limas-build-stage[data-build-state="net"] .limas-build-rotator {
+    transform: rotateX(0deg) rotateY(0deg) scale(.60);
+  }
+}
+
+
+/* Putaran otomatis stabil: tidak ada gerakan naik-turun yang membuat model goyang. */
+body.page-limas #limasView .limas-build-rotator {
+  animation: none !important;
+  transition: transform .18s linear;
+  will-change: transform;
+}
+body.page-limas #limasView .limas-build-scene.is-dragging .limas-build-rotator {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-limas #limasView .limas-build-rotator {
+    transition: none !important;
+  }
+}
