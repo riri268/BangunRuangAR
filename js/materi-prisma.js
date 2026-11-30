@@ -147,7 +147,7 @@
    if(!lastRotateTime) lastRotateTime=now;
    const dt=Math.min(40,now-lastRotateTime);
    lastRotateTime=now;
-   if(!dragging && (activeBuild==='whole' || activeBuild==='explode')){
+   if(!dragging && (activeBuild==='whole' || activeBuild==='explode' || activeBuild==='net')){
      yaw += dt * 0.00022;
      renderFaces(currentFaces);
    }

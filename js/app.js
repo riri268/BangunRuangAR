@@ -31,7 +31,10 @@ const pageElements = {
 const materiDetailView = document.getElementById("kubusView");
 const balokDetailView = document.getElementById("balokView");
 const prismaDetailView = document.getElementById("prismaView");
+const tabungDetailView = document.getElementById("tabungView");
 const limasDetailView = document.getElementById("limasView");
+const kerucutDetailView = document.getElementById("kerucutView");
+const bolaDetailView = document.getElementById("bolaView");
 
 // Menu Games dan Progres Belajar belum memiliki section khusus di HTML.
 // Buat halaman informasi ringan agar tombol tetap memberikan respons.
@@ -90,13 +93,17 @@ const allPageViews = [
   ...Object.values(pageElements),
   materiDetailView,
   balokDetailView,
+  bolaDetailView,
   prismaDetailView,
+  tabungDetailView,
   limasDetailView,
+  kerucutDetailView,
 ].filter(Boolean);
 const bodyPageClasses = [
   "page-materi", "page-kubus", "page-kuis", "page-explore",
   "page-explorasi3d", "page-video", "page-latihan",
-  "page-latihan-soal", "page-games", "page-progress", "page-balok", "page-prisma", "page-limas",
+  "page-latihan-soal", "page-games", "page-progress",
+  "page-kubus", "page-balok", "page-prisma", "page-tabung", "page-limas", "page-kerucut", "page-bola",
 ];
 
 function navigateToPage(pageName) {
@@ -117,7 +124,15 @@ function navigateToPage(pageName) {
   // Saat siswa menekan Materi dari subhalaman Kubus, tampilkan kembali
   // daftar seluruh bangun ruang, bukan halaman Kubus yang tertinggal.
   if (pageName === "Materi") {
-    [materiDetailView, balokDetailView, prismaDetailView, limasDetailView].filter(Boolean).forEach((view) => {
+    [
+      materiDetailView,
+      balokDetailView,
+      prismaDetailView,
+      tabungDetailView,
+      limasDetailView,
+      kerucutDetailView,
+      bolaDetailView,
+    ].filter(Boolean).forEach((view) => {
       view.classList.add("app-page-hidden");
       view.setAttribute("aria-hidden", "true");
     });
@@ -189,11 +204,6 @@ window.openMaterialDetail = function (viewId, bodyClass) {
 };
 window.navigateToPage = navigateToPage;
 
-// Tombol kembali dari materi Limas mengembalikan daftar materi melalui router utama.
-document.getElementById("limasBack")?.addEventListener("click", () => {
-  navigateToPage("Materi");
-});
-
 // Delegasi event: berlaku untuk sidebar, logo, tombol pintasan,
 // tombol kembali, serta tombol yang dibuat secara dinamis.
 document.addEventListener("click", (event) => {
@@ -213,11 +223,28 @@ Object.values(pageElements).forEach((view) => {
 });
 navigateToPage("Beranda");
 
-// Pilihan kartu materi.
+// Pilihan kartu materi pada Beranda.
 document.querySelectorAll("[data-material]").forEach((card) => {
-  card.addEventListener("click", () =>
-    showToast(`Materi ${card.dataset.material} dipilih. Selamat belajar!`),
-  );
+  card.addEventListener("click", () => {
+    const topic = card.dataset.material;
+    if (topic === "Kerucut") {
+      if (typeof window.openKerucutMaterial === "function") {
+        window.openKerucutMaterial();
+      } else {
+        showToast("Halaman Kerucut belum siap. Muat ulang halaman, ya!");
+      }
+      return;
+    }
+    if (topic === "Bola") {
+      if (typeof window.openBolaMaterial === "function") {
+        window.openBolaMaterial();
+      } else {
+        showToast("Halaman Bola belum siap. Muat ulang halaman, ya!");
+      }
+      return;
+    }
+    showToast(`Materi ${topic} dipilih. Selamat belajar!`);
+  });
 });
 
 // Pencarian kartu materi pada halaman Beranda.

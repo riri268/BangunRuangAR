@@ -15,8 +15,11 @@
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/materi.css" rel="stylesheet" />
     <link href="css/materi-kubus.css" rel="stylesheet" />
+    <link href="css/materi-bola.css" rel="stylesheet" />
+    <link href="css/materi-tabung.css" rel="stylesheet" />
     <link href="css/materi-prisma.css" rel="stylesheet" />
     <link href="css/materi-balok.css" rel="stylesheet" />
+    <link href="css/materi-kerucut.css" rel="stylesheet" />
     <link href="css/eksplorasi3d.css" rel="stylesheet" />
     <link href="css/video.css" rel="stylesheet" />
     <link href="css/latihan-soal.css" rel="stylesheet" />
@@ -523,15 +526,15 @@
                 class="kubus-part-tabs"
                 role="group"
               >
-                <button class="is-active" data-kubus-part="face" type="button">
+                <button aria-pressed="true" class="is-active" data-kubus-part="face" type="button">
                   <span class="kubus-part-icon face-icon">▦</span
                   ><span>Sisi</span><small>5 sisi</small>
                 </button>
-                <button data-kubus-part="edge" type="button">
+                <button aria-pressed="false" data-kubus-part="edge" type="button">
                   <span class="kubus-part-icon edge-icon">━</span
                   ><span>Rusuk</span><small>9 rusuk</small>
                 </button>
-                <button data-kubus-part="vertex" type="button">
+                <button aria-pressed="false" data-kubus-part="vertex" type="button">
                   <span class="kubus-part-icon vertex-icon">●</span
                   ><span>Titik Sudut</span><small>6 titik</small>
                 </button>
@@ -945,6 +948,780 @@
           </button>
         </div>
       </section>
+
+
+      <!-- MODUL BARU: MATERI BOLA -->
+      <section aria-label="Materi Bola" class="bola-view app-page-hidden" id="bolaView" aria-hidden="true">
+        <div class="bola-page-shell">
+          <nav class="bola-step-nav" aria-label="Tahapan belajar Bola">
+            <button class="bola-step is-active" data-bola-step="observe" type="button">
+              <img alt="" src="assets/images/materi/icons/01_target.png" />
+              <span>Ayo Mengamati!</span>
+            </button>
+            <button class="bola-step" data-bola-step="shape" type="button">
+              <span class="bola-step-icon bola-special-icon" aria-hidden="true">🔮</span>
+              <span>Amati Bentuknya!</span>
+            </button>
+            <button class="bola-step" data-bola-step="build" type="button">
+              <img alt="" src="assets/images/materi/icons/04_plus.png" />
+              <span>Bongkar &amp; Bentuk!</span>
+            </button>
+            <button class="bola-step" data-bola-step="formula" type="button">
+              <span aria-hidden="true" class="bola-sigma">∑</span>
+              <span>Pahami Rumus!</span>
+            </button>
+          </nav>
+
+          <section class="bola-panel bola-observe" data-bola-panel="observe">
+            <div class="bola-column">
+              <article class="bola-card bola-welcome">
+                <div class="bola-ribbon"><span>🎮</span><h1>Ayo Mengamati!</h1></div>
+                <div class="bola-welcome-content">
+                  <img src="assets/images/siswi.png" alt="Ilustrasi siswi belajar" onerror="this.hidden=true">
+                  <div class="bola-speech">Pernahkah kamu melihat benda-benda di sekitarmu yang memiliki bentuk seperti bola?</div>
+                </div>
+              </article>
+              <article class="bola-card bola-objective">
+                <div class="bola-ribbon"><span>📋</span><h2>Tujuan Pembelajaran</h2></div>
+                <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+                <ul>
+                  <li>Mengidentifikasi benda-benda berbentuk bola dalam kehidupan sehari-hari.</li>
+                  <li>Menjelaskan unsur-unsur bola, yaitu titik pusat, jari-jari, diameter, dan permukaan.</li>
+                  <li>Memahami karakteristik permukaan dan penampang bola.</li>
+                  <li>Menentukan luas permukaan dan volume bola.</li>
+                  <li>Menyelesaikan masalah sederhana yang berkaitan dengan bola.</li>
+                </ul>
+              </article>
+            </div>
+            <div class="bola-column">
+              <article class="bola-card bola-observe-card">
+                <div class="bola-ribbon"><span>💡</span><h2>Ayo Amati!</h2></div>
+                <p class="bola-lead">Perhatikan beberapa benda di bawah ini!</p>
+                <div class="bola-objects">
+                  <figure><img src="assets/images/materi/bola/01_bola_sepak.png" alt="Bola sepak"><figcaption>Bola Sepak</figcaption></figure>
+                  <figure><img src="assets/images/materi/bola/02_bola_tenis.png" alt="Bola tenis"><figcaption>Bola Tenis</figcaption></figure>
+                  <figure><img src="assets/images/materi/bola/03_kelereng.png" alt="Kelereng"><figcaption>Kelereng</figcaption></figure>
+                </div>
+                <div class="bola-question"><span>?</span><strong>Apa persamaan bentuk dari benda-benda tersebut?</strong></div>
+                <p class="bola-hint">Ketiganya memiliki bentuk bulat seperti bola. Yuk, kita pelajari ciri-cirinya!</p>
+              </article>
+              <button class="bola-video-button" id="bolaVideoButton" type="button">🎬 &nbsp; Tonton Video Pengantar</button>
+            </div>
+          </section>
+
+          <section class="bola-panel bola-shape" data-bola-panel="shape" hidden>
+            <div class="bola-card bola-model-card">
+              <div class="bola-ribbon"><span>🔮</span><h1>Ayo Amati Bentuk Bola!</h1></div>
+              <p>Pilih unsur bola atau sentuh model 3D untuk mengeksplorasinya.</p>
+              <div class="bola-model-stage">
+                <model-viewer id="bolaInteractiveModel" src="assets/models/materi/bola/bola_materi.glb" alt="Model tiga dimensi bola" camera-controls auto-rotate shadow-intensity="0.7" exposure="1" interaction-prompt="none" environment-image="neutral"></model-viewer>
+                <div class="bola-model-caption">↻ Seret untuk memutar · Scroll atau cubit untuk zoom</div>
+              </div>
+              <div class="bola-model-controls"><button type="button" data-bola-camera="reset">↻ Reset</button><button type="button" data-bola-camera="zoom-in">＋ Perbesar</button><button type="button" data-bola-camera="zoom-out">－ Perkecil</button></div>
+            </div>
+            <aside class="bola-card bola-explore-card">
+              <div class="bola-ribbon"><span>💡</span><h2>Jelajahi Bagian Bola</h2></div>
+              <p>Pilih salah satu unsur berikut untuk melihat penjelasannya.</p>
+              <div class="bola-part-grid">
+                <button type="button" data-bola-part="center" class="is-active"><b>●</b><span>Titik Pusat</span></button>
+                <button type="button" data-bola-part="radius"><b>↗</b><span>Jari-jari</span></button>
+                <button type="button" data-bola-part="diameter"><b>↔</b><span>Diameter</span></button>
+                <button type="button" data-bola-part="surface"><b>◉</b><span>Permukaan</span></button>
+              </div>
+              <article class="bola-info-box" aria-live="polite"><span class="bola-info-kicker" id="bolaInfoKicker">UNSUR BOLA</span><h3 id="bolaInfoTitle">Titik Pusat</h3><p id="bolaInfoText">Titik pusat adalah titik yang berada di tengah bola dan berjarak sama ke seluruh titik pada permukaan bola.</p></article>
+              <div class="bola-note">💡 Bola mempunyai satu permukaan lengkung, tidak memiliki rusuk, dan tidak memiliki titik sudut.</div>
+            </aside>
+          </section>
+
+          <section class="bola-panel bola-build" data-bola-panel="build" hidden>
+            <div class="bola-card bola-build-main">
+              <div class="bola-ribbon"><span>✚</span><h1>Bongkar &amp; Bentuk Bola!</h1></div>
+              <p>Amati apa yang terjadi ketika bola dipotong melalui bidang yang melewati titik pusat.</p>
+              <div class="bola-build-stage">
+                <model-viewer id="bolaBuildModel" src="assets/models/materi/bola/bola_materi_penampang.glb" alt="Visualisasi penampang bola" camera-controls auto-rotate shadow-intensity="0.65" interaction-prompt="none" environment-image="neutral"></model-viewer>
+                <div class="bola-build-label" id="bolaBuildLabel">Penampang melalui pusat</div>
+              </div>
+              <div class="bola-build-actions">
+                <button class="is-active" data-bola-build="whole" type="button">🔮 Bola Utuh</button>
+                <button data-bola-build="section" type="button">✂️ Potong Bola</button>
+                <button data-bola-build="halves" type="button">◐ Belah Dua</button>
+                <button data-bola-build="join" type="button">↔ Gabungkan</button>
+              </div>
+              <div class="bola-sequence"><div><span>🔮</span><b>Bola utuh</b></div><i>➜</i><div><span>⭕</span><b>Penampang lingkaran</b></div><i>➜</i><div><span>◐</span><b>Dua belahan bola</b></div></div>
+            </div>
+            <aside class="bola-card bola-build-aside"><div class="bola-ribbon"><span>💡</span><h2>Apa yang Terjadi?</h2></div><h3 id="bolaBuildTitle">Bola Utuh</h3><p id="bolaBuildText">Bola merupakan bangun ruang yang seluruh permukaannya melengkung.</p><div class="bola-note">Jika bola dipotong oleh bidang yang melalui titik pusatnya, penampang yang terbentuk berupa lingkaran.</div></aside>
+          </section>
+
+          <section class="bola-panel bola-formula" data-bola-panel="formula" hidden>
+            <div class="bola-formula-left">
+              <article class="bola-card bola-formula-intro"><div class="bola-ribbon"><span>📋</span><h1>Yuk, Pahami Rumus Bola!</h1></div><p>Gunakan model 3D dan ubah jari-jari untuk melihat pengaruhnya terhadap volume dan luas permukaan bola.</p></article>
+              <article class="bola-card bola-formula-model"><div class="bola-model-stage"><model-viewer id="bolaFormulaModel" src="assets/models/materi/bola/bola_materi.glb" alt="Model bola untuk perhitungan" camera-controls auto-rotate shadow-intensity="0.65" interaction-prompt="none" environment-image="neutral"></model-viewer><span class="bola-radius-tag" id="bolaRadiusTag">r = 4 cm</span></div><p>Jari-jari bola ditunjukkan dari titik pusat menuju permukaan.</p></article>
+            </div>
+            <div class="bola-formula-right">
+              <article class="bola-card bola-calculator"><div class="bola-ribbon"><span>💡</span><h2>Pilih yang ingin dihitung</h2></div><div class="bola-formula-tabs"><button type="button" class="is-active" data-bola-formula="volume">Volume</button><button type="button" data-bola-formula="area">Luas Permukaan</button></div><div class="bola-equations"><div><small>Rumus Volume Bola</small><strong>V = ⁴⁄₃ πr³</strong></div><div><small>Rumus Luas Permukaan Bola</small><strong>L = 4πr²</strong></div></div><label class="bola-range-label" for="bolaRadiusRange"><span>Atur jari-jari bola</span><strong id="bolaRadiusValue">4 cm</strong></label><input id="bolaRadiusRange" type="range" min="1" max="15" step="0.5" value="4"><div class="bola-number-wrap"><label for="bolaRadiusInput">Jari-jari (cm)</label><input id="bolaRadiusInput" type="number" min="1" max="15" step="0.5" value="4"></div><div class="bola-results"><div><small>Volume (V)</small><strong id="bolaVolumeResult">268,1 cm³</strong></div><div><small>Luas Permukaan (L)</small><strong id="bolaAreaResult">201,1 cm²</strong></div></div><p class="bola-calc-note" id="bolaCalculationNote">Hasil dihitung menggunakan π ≈ 3,14.</p></article>
+              <article class="bola-card bola-example"><div class="bola-ribbon"><span>🏀</span><h2>Contoh dalam Kehidupan</h2></div><p>Bayangkan sebuah bola basket dengan jari-jari 4 cm. Kamu dapat mengubah jari-jari di atas untuk melihat bagaimana hasil perhitungannya berubah.</p></article>
+            </div>
+          </section>
+
+          <div class="bola-bottom-nav"><div class="bola-progress" aria-label="Tahap 1 dari 4"><span class="is-active"></span><span></span><span></span><span></span></div><button id="bolaNext" type="button" aria-label="Tahap berikutnya">➜</button></div>
+          <button class="bola-back" id="bolaBack" type="button">‹ Kembali ke Materi</button>
+        </div>
+      </section>
+      <!-- AKHIR MODUL MATERI BOLA -->
+
+      <section
+        aria-label="Materi Tabung"
+        class="tabung-view app-page-hidden"
+        id="tabungView"
+        aria-hidden="true"
+      >
+        <div class="tabung-page-shell">
+          <nav aria-label="Tahapan belajar Tabung" class="tabung-step-nav">
+            <button
+              class="tabung-step is-active"
+              data-tabung-step="observe"
+              type="button"
+            >
+              <img alt="" src="assets/images/materi/icons/01_target.png" /><span
+                >Ayo Mengamati!</span
+              >
+            </button>
+            <button class="tabung-step" data-tabung-step="shape" type="button">
+              <img
+                alt=""
+                src="assets/images/materi/tabung/02_tabung_3d.png"
+              /><span>Amati Bentuknya!</span>
+            </button>
+            <button class="tabung-step" data-tabung-step="build" type="button">
+              <img alt="" src="assets/images/materi/icons/04_plus.png" /><span
+                >Bongkar &amp; Bentuk!</span
+              >
+            </button>
+            <button
+              class="tabung-step"
+              data-tabung-step="formula"
+              type="button"
+            >
+              <span class="tabung-sigma" aria-hidden="true">∑</span
+              ><span>Pahami Rumus!</span>
+            </button>
+          </nav>
+
+          <main class="tabung-observe-layout" data-tabung-panel="observe">
+            <section class="tabung-left-column">
+              <article class="tabung-welcome-panel">
+                <div class="tabung-ribbon-title">
+                  <img alt="" src="assets/images/materi/icons/05_gamepad.png" />
+                  <h1>Ayo Mengamati!</h1>
+                </div>
+                <div class="tabung-welcome-content">
+                  <img
+                    alt="Siswi mengajak mengamati"
+                    class="tabung-student"
+                    src="assets/images/siswi.png"
+                  />
+                  <div class="tabung-speech">
+                    Pernahkah kamu melihat benda-benda di sekitarmu yang
+                    memiliki bentuk seperti tabung?
+                  </div>
+                </div>
+              </article>
+              <article class="tabung-goal-panel">
+                <div class="tabung-ribbon-title tabung-goal-ribbon">
+                  <img
+                    alt=""
+                    src="assets/images/materi/icons/07_clipboard.png"
+                  />
+                  <h2>Tujuan Pembelajaran</h2>
+                </div>
+                <p class="tabung-goal-lead">
+                  Setelah mempelajari materi ini, kamu diharapkan mampu:
+                </p>
+                <ul class="tabung-goal-list">
+                  <li>
+                    <span class="tabung-check">✓</span
+                    ><span
+                      >Mengidentifikasi benda-benda di sekitar yang berbentuk
+                      tabung.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tabung-check">✓</span
+                    ><span
+                      >Mengenali unsur-unsur tabung, yaitu alas, tutup, selimut,
+                      dan rusuk lengkung.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tabung-check">✓</span
+                    ><span>Menjelaskan sifat-sifat tabung.</span>
+                  </li>
+                  <li>
+                    <span class="tabung-check">✓</span
+                    ><span
+                      >Mengidentifikasi jaring-jaring tabung serta bagian-bagian
+                      penyusunnya.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tabung-check">✓</span
+                    ><span
+                      >Menentukan luas permukaan dan volume tabung dalam masalah
+                      sehari-hari.</span
+                    >
+                  </li>
+                </ul>
+              </article>
+            </section>
+            <section class="tabung-right-column">
+              <article class="tabung-observation-panel">
+                <header class="tabung-observation-heading">
+                  <div class="tabung-ribbon-title tabung-small-ribbon">
+                    <img
+                      alt=""
+                      src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                    />
+                    <h2>Ayo Amati!</h2>
+                  </div>
+                  <p>Perhatikan beberapa benda di bawah ini!</p>
+                </header>
+                <div class="tabung-objects-stage">
+                  <img
+                    alt="Contoh benda berbentuk tabung seperti kaleng, tempat pensil, dan wadah"
+                    src="assets/images/materi/tabung/09_objek_pengamatan_tabung.png"
+                  />
+                  <div class="tabung-object-labels">
+                    <span>Kaleng</span><span>Tempat Pensil</span
+                    ><span>Wadah</span>
+                  </div>
+                  <div class="tabung-question">
+                    <span class="tabung-question-icon">?</span
+                    ><strong
+                      >Apa kesamaan bentuk dari benda-benda tersebut?</strong
+                    >
+                  </div>
+                </div>
+              </article>
+              <button
+                class="tabung-video-button"
+                type="button"
+                data-tabung-next="shape"
+              >
+                <img
+                  alt=""
+                  src="assets/images/materi/icons/08_video.png"
+                /><span>Mulai Mengenal Tabung</span>
+              </button>
+            </section>
+          </main>
+
+          <main class="tabung-panel" data-tabung-panel="shape" hidden>
+            <div class="tabung-model-layout">
+              <section class="tabung-model-card">
+                <header class="tabung-model-heading">
+                  <div class="tabung-ribbon-title">
+                    <img
+                      alt=""
+                      src="assets/images/materi/tabung/02_tabung_3d.png"
+                    />
+                    <h1>Ayo Amati Bentuk Tabung!</h1>
+                  </div>
+                  <p>Pilih bagian tabung atau sentuh langsung model 3D-nya.</p>
+                </header>
+                <div class="tabung-interactive-stage">
+                  <model-viewer
+                    id="tabungInteractiveModel"
+                    src="assets/models/materi/tabung/tabung_materi_alas_tutup.glb"
+                    alt="Model 3D tabung dengan warna pastel dan sorotan alas serta tutup"
+                    ar=""
+                    ar-modes="webxr scene-viewer quick-look"
+                    ar-scale="auto"
+                    camera-controls=""
+                    auto-rotate=""
+                    auto-rotate-delay="0"
+                    rotation-per-second="16deg"
+                    shadow-intensity="0.8"
+                    environment-image="neutral"
+                    exposure="1.1"
+                    camera-orbit="35deg 72deg 3.4m"
+                    field-of-view="32deg"
+                    min-camera-orbit="auto 20deg 2.2m"
+                    max-camera-orbit="auto 110deg 6m"
+                    interaction-prompt="none"
+                    touch-action="pan-y"
+                  >
+                    <button
+                      class="tabung-ar-button"
+                      slot="ar-button"
+                      type="button"
+                    >
+                      <span aria-hidden="true">⌖</span> Lihat dalam AR
+                    </button>
+                  </model-viewer>
+                  <div class="tabung-model-hint">
+                    ↻ Seret untuk memutar · Scroll atau cubit untuk zoom · Pilih
+                    unsur di sebelah kanan
+                  </div>
+                </div>
+                <div
+                  class="tabung-model-controls"
+                  aria-label="Kontrol model 3D"
+                >
+                  <button type="button" data-tabung-zoom="in">
+                    ＋ Perbesar
+                  </button>
+                  <button type="button" data-tabung-zoom="out">
+                    － Perkecil
+                  </button>
+                  <button type="button" data-tabung-zoom="reset">
+                    ↺ Reset
+                  </button>
+                </div>
+                <p class="tabung-ar-note">
+                  Mode AR memerlukan perangkat dan browser yang mendukung. Jika
+                  tidak tersedia, kamu tetap dapat mengeksplorasi model 3D di
+                  atas.
+                </p>
+              </section>
+              <aside class="tabung-parts-card">
+                <div class="tabung-ribbon-title tabung-info-ribbon">
+                  <img
+                    alt=""
+                    src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                  />
+                  <h2>Jelajahi Bagian Tabung</h2>
+                </div>
+                <p class="tabung-explore-intro">
+                  Pilih salah satu tombol berikut, lalu amati bagian tabung yang
+                  disorot pada model 3D.
+                </p>
+                <div
+                  class="tabung-part-buttons"
+                  role="group"
+                  aria-label="Pilih unsur tabung"
+                >
+                  <button
+                    class="is-active"
+                    type="button"
+                    data-tabung-part="bases"
+                    aria-pressed="true"
+                  >
+                    <span class="tabung-part-icon bases-icon">◉</span
+                    ><span>Alas &amp; Tutup</span><small>2 sisi</small>
+                  </button>
+                  <button
+                    type="button"
+                    data-tabung-part="side"
+                    aria-pressed="false"
+                  >
+                    <span class="tabung-part-icon side-icon">▤</span
+                    ><span>Selimut</span><small>1 sisi</small>
+                  </button>
+                  <button
+                    type="button"
+                    data-tabung-part="edge"
+                    aria-pressed="false"
+                  >
+                    <span class="tabung-part-icon edge-icon">━</span
+                    ><span>Rusuk Lengkung</span><small>2 rusuk</small>
+                  </button>
+                </div>
+                <article class="tabung-selected-info" aria-live="polite">
+                  <div class="tabung-selected-kicker" id="tabungPartKicker">
+                    SOROTAN MERAH MUDA
+                  </div>
+                  <h2 id="tabungPartTitle">Alas dan Tutup</h2>
+                  <p id="tabungPartDescription">
+                    Tabung memiliki dua sisi datar berbentuk lingkaran yang sama
+                    besar dan sejajar, yaitu alas dan tutup.
+                  </p>
+                  <span class="tabung-fact" id="tabungPartFact"
+                    >2 sisi datar berbentuk lingkaran</span
+                  >
+                </article>
+                <div class="tabung-learning-tip">
+                  <span aria-hidden="true">💡</span>
+                  <p>
+                    Pilih unsur yang berbeda. Perhatikan bahwa bagian terpilih
+                    berubah warna, sedangkan bagian lainnya tetap berwarna
+                    pastel.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </main>
+
+          <main class="tabung-panel" data-tabung-panel="build" hidden>
+            <div class="tabung-build-layout tabung-build-layout-v2">
+              <section class="tabung-build-model-card">
+                <header class="tabung-build-heading">
+                  <div class="tabung-build-ribbon">
+                    <img src="assets/images/materi/icons/04_plus.png" alt="" />
+                    <h1>Bongkar &amp; Bentuk Tabung!</h1>
+                  </div>
+                  <p>
+                    Putar tabung, bongkar bagian-bagiannya, lalu amati bagaimana
+                    jaring-jaring tabung terbentuk.
+                  </p>
+                </header>
+                <div
+                  class="tabung-build-stage-v2"
+                  id="tabungBuildStage"
+                  data-build-state="whole"
+                >
+                  <div class="tabung-build-glow" aria-hidden="true"></div>
+                  <div
+                    class="tabung-build-scene"
+                    id="tabungBuildScene"
+                    role="group"
+                    aria-label="Model tabung tiga dimensi yang dapat diputar, dibongkar, dan dibentangkan"
+                  >
+                    <div
+                      class="tabung-cylinder-object"
+                      id="tabungCylinderObject"
+                    >
+                      <div class="tabung-cylinder-shell">
+                        <span class="tabung-shell-label">SELIMUT</span>
+                      </div>
+                      <div class="tabung-cylinder-cap tabung-cap-top">
+                        <span>TUTUP</span>
+                      </div>
+                      <div class="tabung-cylinder-cap tabung-cap-bottom">
+                        <span>ALAS</span>
+                      </div>
+                    </div>
+                    <div
+                      class="tabung-net-object"
+                      id="tabungNetObject"
+                      aria-hidden="true"
+                    >
+                      <div class="tabung-net-rectangle">
+                        <span>SELIMUT</span>
+                      </div>
+                      <div class="tabung-net-circle tabung-net-top">
+                        <span>TUTUP</span>
+                      </div>
+                      <div class="tabung-net-circle tabung-net-bottom">
+                        <span>ALAS</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tabung-build-caption" id="tabungBuildCaption">
+                    Tabung utuh — dua lingkaran dan satu selimut membentuk
+                    bangun ruang.
+                  </div>
+                </div>
+                <div
+                  class="tabung-build-actions-v2"
+                  role="group"
+                  aria-label="Kontrol pembongkaran tabung"
+                >
+                  <button
+                    class="build-action-pink is-active"
+                    data-tabung-build="solid"
+                    type="button"
+                    aria-pressed="true"
+                  >
+                    <span class="build-action-icon">🛢️</span><b>Tabung Utuh</b>
+                  </button>
+                  <button
+                    class="build-action-blue"
+                    data-tabung-build="explode"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    <span class="build-action-icon">✨</span
+                    ><b>Bongkar Tabung</b>
+                  </button>
+                  <button
+                    class="build-action-yellow"
+                    data-tabung-build="net"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    <span class="build-action-icon">▦</span><b>Jaring-jaring</b>
+                  </button>
+                  <button
+                    class="build-action-green"
+                    data-tabung-build="rebuild"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    <span class="build-action-icon">🔄</span
+                    ><b>Susun Kembali</b>
+                  </button>
+                </div>
+                <div class="tabung-build-hint">
+                  ↻ Seret model untuk memutar. Pilih tombol untuk melihat proses
+                  pembongkaran.
+                </div>
+              </section>
+              <aside class="tabung-build-info-card">
+                <div class="tabung-build-info-ribbon">
+                  <img
+                    src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                    alt=""
+                  />
+                  <h2>Bagaimana Tabung Tersusun?</h2>
+                </div>
+                <p class="tabung-build-info-intro">
+                  Pilih tombol animasi untuk mengamati perubahan bentuk tabung.
+                </p>
+                <article class="tabung-build-explain" aria-live="polite">
+                  <span class="tabung-build-kicker" id="tabungBuildKicker"
+                    >BENTUK AWAL</span
+                  >
+                  <h2 id="tabungBuildTitle">Tabung Utuh</h2>
+                  <p id="tabungBuildText">
+                    Tabung tersusun dari dua sisi datar berbentuk lingkaran,
+                    yaitu alas dan tutup, serta satu sisi lengkung yang disebut
+                    selimut.
+                  </p>
+                  <strong id="tabungBuildFact"
+                    >2 sisi lingkaran • 1 sisi lengkung</strong
+                  >
+                </article>
+                <div class="tabung-build-legend">
+                  <span><i class="legend-base"></i>Alas dan tutup</span>
+                  <span><i class="legend-side"></i>Selimut tabung</span>
+                  <span><i class="legend-edge"></i>Rusuk lengkung</span>
+                </div>
+                <div class="tabung-build-tip">
+                  <span>💡</span>
+                  <p>
+                    Ingat! Jika selimut dibuka dan direntangkan, bentuknya
+                    menjadi persegi panjang. Dua lingkaran menjadi alas dan
+                    tutup.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </main>
+
+          <main
+            class="tabung-panel tabung-formula-view"
+            data-tabung-panel="formula"
+            hidden
+          >
+            <div class="tabung-formula-page">
+              <section class="formula-learning-column">
+                <header class="formula-page-heading">
+                  <div
+                    class="kubus-ribbon-title formula-ribbon tabung-formula-ribbon"
+                  >
+                    <img
+                      alt=""
+                      src="assets/images/materi/icons/07_clipboard.png"
+                    />
+                    <h1>Yuk, Pahami Rumus Tabung!</h1>
+                  </div>
+                </header>
+                <div class="formula-instruction-card" role="note">
+                  <img
+                    alt="Ilustrasi siswa yang mengajak belajar"
+                    class="formula-student-boy"
+                    src="assets/images/siswa.png"
+                  />
+                  <div class="formula-instruction-bubble">
+                    <p>
+                      Amati bentuk tabung, atur jari-jari dan tingginya, lalu
+                      temukan cara menghitung volume dan luas permukaannya.
+                    </p>
+                  </div>
+                </div>
+                <div class="formula-model-card tabung-formula-model-card">
+                  <div class="formula-card-topline">
+                    <span class="formula-chip"
+                      ><img
+                        alt=""
+                        src="assets/images/materi/icons/02_cube.png"
+                      />
+                      LABORATORIUM RUMUS</span
+                    >
+                    <span class="formula-hint"
+                      >↻ Seret model untuk memutar</span
+                    >
+                  </div>
+                  <model-viewer
+                    id="tabungFormulaModel"
+                    src="assets/models/materi/tabung/tabung_materi_lavender.glb"
+                    alt="Model 3D tabung berwarna pastel"
+                    auto-rotate
+                    auto-rotate-delay="0"
+                    rotation-per-second="12deg"
+                    camera-controls
+                    camera-orbit="35deg 72deg 3.4m"
+                    field-of-view="32deg"
+                    environment-image="neutral"
+                    exposure="1.05"
+                    shadow-intensity="0.7"
+                    interaction-prompt="none"
+                  ></model-viewer>
+                  <div class="formula-model-caption">
+                    <span class="formula-dot pink"></span
+                    ><span class="formula-dot blue"></span
+                    ><span class="formula-dot yellow"></span
+                    ><strong
+                      >Tabung memiliki dua lingkaran dan satu sisi
+                      lengkung.</strong
+                    >
+                  </div>
+                </div>
+                <div class="formula-side-control tabung-formula-controls">
+                  <div class="formula-control-heading">
+                    <img
+                      alt=""
+                      src="assets/images/materi/icons/03_jelajahi_unsur.png"
+                    />
+                    <div>
+                      <h2>Atur Ukuran Tabung</h2>
+                      <p>Geser pengatur untuk mengubah ukuran tabung.</p>
+                    </div>
+                  </div>
+                  <div class="formula-slider-row tabung-formula-slider">
+                    <div class="tabung-slider-field">
+                      <label for="tabungRadius"
+                        >Jari-jari (r)
+                        <strong id="tabungRadiusValue">7 cm</strong></label
+                      ><input
+                        id="tabungRadius"
+                        type="range"
+                        min="1"
+                        max="20"
+                        value="7"
+                      />
+                    </div>
+                    <div class="tabung-slider-field">
+                      <label for="tabungHeight"
+                        >Tinggi (t)
+                        <strong id="tabungHeightValue">10 cm</strong></label
+                      ><input
+                        id="tabungHeight"
+                        type="range"
+                        min="1"
+                        max="30"
+                        value="10"
+                      />
+                    </div>
+                  </div>
+                  <div class="tabung-formula-scale">
+                    <span>Jari-jari: 1–20 cm</span><span>Tinggi: 1–30 cm</span>
+                  </div>
+                </div>
+              </section>
+              <aside class="formula-result-column tabung-formula-results">
+                <div class="formula-choice-card">
+                  <div class="formula-card-title">
+                    <img
+                      alt=""
+                      src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                    />
+                    <div>
+                      <h2>Pilih yang ingin dihitung</h2>
+                      <p>Ketuk salah satu kartu rumus.</p>
+                    </div>
+                  </div>
+                  <div
+                    class="formula-choice-buttons"
+                    role="group"
+                    aria-label="Pilih jenis perhitungan"
+                  >
+                    <button
+                      aria-pressed="true"
+                      class="formula-choice is-active"
+                      data-tabung-calc="volume"
+                      type="button"
+                    >
+                      <span class="formula-choice-icon volume-icon">▦</span
+                      ><strong>Volume</strong><small>Isi ruang tabung</small>
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      class="formula-choice"
+                      data-tabung-calc="surface"
+                      type="button"
+                    >
+                      <span class="formula-choice-icon area-icon">▧</span
+                      ><strong>Luas Permukaan</strong
+                      ><small>Luas seluruh sisi</small>
+                    </button>
+                  </div>
+                  <div class="formula-equation-card" aria-live="polite">
+                    <span
+                      class="formula-equation-kicker"
+                      id="tabungEquationKicker"
+                      >RUMUS VOLUME</span
+                    >
+                    <div class="formula-equation" id="tabungEquation">
+                      V = π × r² × t
+                    </div>
+                    <p id="tabungEquationHelp">
+                      Volume adalah banyaknya ruang yang dapat diisi di dalam
+                      tabung.
+                    </p>
+                    <div class="formula-calculation" id="tabungCalculation">
+                      V = 22/7 × 7² × 10
+                    </div>
+                    <div class="formula-answer">
+                      <span id="tabungAnswerLabel">Volume tabung</span
+                      ><strong id="tabungAnswer">1.540 cm³</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="formula-example-card">
+                  <div class="formula-card-title">
+                    <img
+                      alt=""
+                      src="assets/images/materi/icons/07_clipboard.png"
+                    />
+                    <div>
+                      <h2>Contoh dalam kehidupan</h2>
+                      <p>Bayangkan sebuah wadah berbentuk tabung.</p>
+                    </div>
+                  </div>
+                  <div
+                    class="formula-example-visual tabung-formula-example-visual"
+                  >
+                    <img
+                      src="assets/images/materi/tabung/01_contoh_benda_tabung.png"
+                      alt="Contoh benda berbentuk tabung"
+                    />
+                    <div>
+                      <strong>Wadah berbentuk tabung</strong
+                      ><small
+                        >Jari-jari <b id="tabungExampleRadius">7 cm</b> · Tinggi
+                        <b id="tabungExampleHeight">10 cm</b></small
+                      >
+                    </div>
+                  </div>
+                  <p id="tabungExampleText">
+                    Dengan jari-jari 7 cm dan tinggi 10 cm, volume tabung adalah
+                    1.540 cm³.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </main>
+          <div class="tabung-bottom-navigation">
+            <div class="tabung-progress-dots" aria-label="Tahap 1 dari 4">
+              <span class="active"></span><span></span><span></span
+              ><span></span>
+            </div>
+            <button
+              id="tabungNext"
+              class="tabung-next-arrow"
+              type="button"
+              aria-label="Lanjut ke tahap berikutnya"
+            >
+              ➜
+            </button>
+          </div>
+          <button class="tabung-back-button" id="tabungBack" type="button">
+            ‹ Kembali ke Materi
+          </button>
+        </div>
+      </section>
+
       <section aria-label="Materi Prisma" class="prisma-view" id="prismaView">
         <div class="prisma-page-shell">
           <div class="prisma-banner-wrap">
@@ -2252,6 +3029,519 @@
             </button>
           </div>
           <button class="kubus-back-button" id="balokBack" type="button">
+            ‹ Kembali ke Materi
+          </button>
+        </div>
+      </section>
+      <section aria-label="Materi Kerucut" class="kerucut-view" id="kerucutView">
+        <div class="kubus-page-shell">
+          <nav aria-label="Tahapan belajar Kerucut" class="kubus-step-nav">
+            <button
+              class="kubus-step is-active"
+              data-kubus-step="observe"
+              type="button"
+            >
+              <img alt="" src="assets/images/materi/icons/01_target.png" /><span
+                >Ayo Mengamati!</span
+              >
+            </button>
+            <button class="kubus-step" data-kubus-step="shape" type="button">
+              <img
+                alt=""
+                src="assets/images/materi/kerucut/04_kerucut_3d.png"
+              /><span>Amati Bentuknya!</span>
+            </button>
+            <button class="kubus-step" data-kubus-step="build" type="button">
+              <img alt="" src="assets/images/materi/icons/04_plus.png" /><span
+                >Bongkar &amp; Bentuk!</span
+              >
+            </button>
+            <button class="kubus-step" data-kubus-step="formula" type="button">
+              <span aria-hidden="true" class="kubus-sigma">∑</span
+              ><span>Pahami Rumus!</span>
+            </button>
+          </nav>
+          <main class="kubus-observe-layout">
+            <section class="kubus-left-column">
+              <article class="kubus-welcome-panel">
+                <div class="kubus-ribbon-title">
+                  <img alt="" src="assets/images/materi/icons/05_gamepad.png" />
+                  <h1>Ayo Mengamati!</h1>
+                </div>
+                <div class="kubus-welcome-content">
+                  <img
+                    alt="Siswi mengajak mengamati"
+                    class="kubus-student"
+                    src="assets/images/siswa.png"
+                  />
+                  <div class="kubus-speech">
+                    Pernahkah kamu melihat benda-benda di sekitarmu yang
+                    berbentuk seperti kerucut?
+                  </div>
+                </div>
+              </article>
+              <article class="kubus-goal-panel">
+                <div class="kubus-ribbon-title kubus-goal-ribbon">
+                  <img
+                    alt=""
+                    src="assets/images/materi/icons/07_clipboard.png"
+                  />
+                  <h2>Tujuan Pembelajaran</h2>
+                </div>
+                <p class="kubus-goal-lead">
+                  Setelah mempelajari materi ini, kamu diharapkan mampu:
+                </p>
+                <ul class="kubus-goal-list">
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span
+                      >Mengidentifikasi kerucut dan benda-benda di sekitar yang
+                      berbentuk kerucut.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span
+                      >Menentukan unsur-unsur kerucut (alas, selimut, rusuk lengkung, dan titik puncak).</span
+                    >
+                  </li>
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span>Menjelaskan sifat-sifat kerucut.</span>
+                  </li>
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span
+                      >Mengidentifikasi jaring-jaring kerucut yang terdiri atas lingkaran dan juring lingkaran.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="kubus-check">✓</span
+                    ><span
+                      >Menentukan luas permukaan dan volume kerucut serta
+                      menyelesaikan masalah sederhana dalam kehidupan
+                      sehari-hari.</span
+                    >
+                  </li>
+                </ul>
+              </article>
+            </section>
+            <section class="kubus-right-column">
+              <article class="kubus-observation-panel">
+                <header class="kubus-observation-heading">
+                  <div class="kubus-ribbon-title kubus-small-ribbon">
+                    <img
+                      alt=""
+                      src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                    />
+                    <h2>Ayo Amati!</h2>
+                  </div>
+                  <p>Perhatikan beberapa benda yang memiliki bentuk menyerupai kerucut!</p>
+                </header>
+                <div class="kubus-objects-stage">
+                  <div class="kerucut-object-gallery">
+                    <figure class="kerucut-object-card">
+                      <img
+                        alt="Ilustrasi kotak sepatu berbentuk kerucut"
+                        src="assets/images/materi/kerucut/01_es_krim.png"
+                      />
+                      <figcaption>Es Krim</figcaption>
+                    </figure>
+                    <figure class="kerucut-object-card">
+                      <img
+                        alt="Ilustrasi kardus berbentuk kerucut"
+                        src="assets/images/materi/kerucut/02_topi_ulang_tahun.png"
+                      />
+                      <figcaption>Topi Ulang Tahun</figcaption>
+                    </figure>
+                    <figure class="kerucut-object-card">
+                      <img
+                        alt="Ilustrasi lemari berbentuk kerucut"
+                        src="assets/images/materi/kerucut/03_kerucut_lalu_lintas.png"
+                      />
+                      <figcaption>Kerucut Lalu Lintas</figcaption>
+                    </figure>
+                  </div>
+                  <div class="kubus-question">
+                    <span class="kubus-question-icon">?</span
+                    ><strong
+                      >Apa persamaan bentuk dari benda-benda tersebut?</strong
+                    >
+                  </div>
+                </div>
+              </article>
+              <button
+                class="kubus-video-button"
+                id="kerucutWatchVideo"
+                type="button"
+              >
+                <img
+                  alt=""
+                  src="assets/images/materi/icons/08_video.png"
+                /><span>Tonton Video Pengantar</span>
+              </button>
+            </section>
+          </main>
+          <main class="kubus-shape-layout" hidden="" id="kerucutShapeView">
+            <section class="kubus-model-card">
+              <header class="kubus-model-heading">
+                <div class="kubus-ribbon-title">
+                  <img
+                    alt=""
+                    src="assets/images/materi/kerucut/04_kerucut_3d.png"
+                  />
+                  <h1>Ayo Amati Bentuk Kerucut!</h1>
+                </div>
+                <p>Pilih unsur kerucut atau sentuh langsung model 3D-nya.</p>
+              </header>
+              <div class="kubus-interactive-stage">
+                <model-viewer
+                  alt="Model kerucut interaktif dengan alas, selimut, rusuk lengkung, dan titik puncak"
+                  ar=""
+                  ar-modes="webxr scene-viewer quick-look"
+                  ar-scale="auto"
+                  auto-rotate=""
+                  auto-rotate-delay="0"
+                  camera-controls=""
+                  camera-orbit="35deg 72deg 3.4m"
+                  environment-image="neutral"
+                  exposure="1.1"
+                  field-of-view="32deg"
+                  id="kerucutInteractiveModel"
+                  interaction-prompt="none"
+                  max-camera-orbit="auto 110deg 6m"
+                  min-camera-orbit="auto 20deg 2.2m"
+                  rotation-per-second="16deg"
+                  shadow-intensity="0.8"
+                  src="assets/models/materi/kerucut/01_kerucut_utuh_pastel.glb"
+                  touch-action="pan-y"
+                >
+                  <button
+                    class="kubus-ar-button"
+                    slot="ar-button"
+                    type="button"
+                  >
+                    <span aria-hidden="true">⌖</span> Lihat dalam AR
+                  </button>
+                </model-viewer>
+                <div class="kubus-model-hint">
+                  ↻ Seret untuk memutar · Scroll atau cubit untuk zoom · Sentuh
+                  bagian kerucut untuk memilih
+                </div>
+                <p class="kubus-ar-note">
+                  Mode AR memerlukan perangkat dan browser yang mendukung. Jika
+                  tidak tersedia, kamu tetap dapat mengeksplorasi model 3D di
+                  atas.
+                </p>
+              </div>
+              <div class="kubus-model-controls">
+                <button data-kubus-zoom="in" type="button">＋ Perbesar</button>
+                <button data-kubus-zoom="out" type="button">－ Perkecil</button>
+                <button data-kubus-zoom="reset" type="button">↺ Reset</button>
+              </div>
+            </section>
+            <aside class="kubus-explore-card">
+              <div class="kubus-ribbon-title kubus-info-ribbon">
+                <img
+                  alt=""
+                  src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                />
+                <h2>Jelajahi Bagian Kerucut</h2>
+              </div>
+              <p class="kubus-explore-intro">
+                Pilih salah satu tombol berikut, lalu sentuh bagian yang ingin
+                kamu pelajari.
+              </p>
+              <div
+                aria-label="Pilih unsur kerucut"
+                class="kubus-part-tabs"
+                role="group"
+              >
+                <button class="is-active" data-kubus-part="face" type="button">
+                  <span class="kubus-part-icon face-icon">◒</span
+                  ><span>Sisi</span><small>2 bagian</small>
+                </button>
+                <button data-kubus-part="edge" type="button">
+                  <span class="kubus-part-icon edge-icon">━</span
+                  ><span>Rusuk</span><small>1 bagian</small>
+                </button>
+                <button data-kubus-part="vertex" type="button">
+                  <span class="kubus-part-icon vertex-icon">●</span
+                  ><span>Titik Puncak</span><small>1 bagian</small>
+                </button>
+              </div>
+              <article aria-live="polite" class="kubus-selected-info">
+                <div class="kubus-selected-kicker" id="kerucutSelectedKicker">
+                  BAGIAN YANG DIPILIH
+                </div>
+                <h2 id="kerucutSelectedTitle">Alas dan Selimut</h2>
+                <p id="kerucutSelectedText">
+                  Kerucut memiliki dua sisi, yaitu alas berbentuk lingkaran dan selimut berbentuk bidang lengkung.
+                </p>
+                <div class="kubus-count-pill" id="kerucutSelectedCount">
+                  2 sisi · 1 alas lingkaran + 1 selimut lengkung
+                </div>
+              </article>
+              <div class="kubus-learning-tip">
+                <span>💡</span>
+                <p>
+                  Coba pilih bagian yang berbeda. Perhatikan warna sorotan pada
+                  model 3D dan amati perbedaannya!
+                </p>
+              </div>
+            </aside>
+          </main>
+          <main class="kubus-build-layout kerucut-build-layout" hidden="" id="kerucutBuildView">
+            <section class="kubus-build-model-card">
+              <header class="kubus-model-heading">
+                <div class="kubus-ribbon-title kubus-build-ribbon">
+                  <img alt="" src="assets/images/materi/icons/04_plus.png" />
+                  <h1>Bongkar &amp; Bentuk Kerucut!</h1>
+                </div>
+                <p>Amati bagaimana selimut dan alas kerucut terpisah, kemudian terbuka menjadi jaring-jaring dan disusun kembali.</p>
+              </header>
+              <div class="kubus-build-stage kerucut-build-stage" data-build-state="whole" id="kerucutBuildStage">
+                <div aria-hidden="true" class="kubus-build-glow"></div>
+                <div class="kerucut-build-scene" id="kerucutBuildScene">
+                  <model-viewer
+                    id="kerucutBuildModel"
+                    class="kerucut-build-model"
+                    alt="Model 3D kerucut yang dapat diamati dari berbagai sudut"
+                    src="assets/models/materi/kerucut/01_kerucut_utuh_pastel.glb"
+                    camera-controls
+                    auto-rotate
+                    auto-rotate-delay="0"
+                    rotation-per-second="10deg"
+                    camera-orbit="0deg 68deg 5.2m"
+                    field-of-view="34deg"
+                    environment-image="neutral"
+                    exposure="1.15"
+                    shadow-intensity="1.05"
+                    interaction-prompt="none"
+                    touch-action="pan-y"
+                    loading="eager"
+                  ></model-viewer>
+                </div>
+                <div class="kubus-build-caption" id="kerucutBuildCaption">Kerucut utuh — terdiri atas alas lingkaran dan selimut lengkung.</div>
+              </div>
+              <div aria-label="Kontrol model kerucut" class="kubus-build-actions" role="group">
+                <button aria-pressed="true" class="build-action-pink is-active" data-build-action="whole" type="button"><span aria-hidden="true" class="build-action-icon">🔺</span><span>Kerucut Utuh</span></button>
+                <button aria-pressed="false" class="build-action-blue" data-build-action="explode" type="button"><span aria-hidden="true" class="build-action-icon">✨</span><span>Bongkar Kerucut</span></button>
+                <button aria-pressed="false" class="build-action-yellow" data-build-action="net" type="button"><span aria-hidden="true" class="build-action-icon">◒</span><span>Jaring-jaring</span></button>
+                <button aria-pressed="false" class="build-action-green" data-build-action="rebuild" type="button"><span aria-hidden="true" class="build-action-icon">🔄</span><span>Susun Kembali</span></button>
+              </div>
+              <p class="kubus-build-hint"><span>💡</span> Tekan tombol untuk mengamati perubahan bentuk kerucut dari bangun ruang menjadi bangun datar.</p>
+            </section>
+            <aside class="kubus-build-info-card">
+              <div class="kubus-ribbon-title kubus-info-ribbon">
+                <img alt="" src="assets/images/materi/icons/06_lampu_petunjuk.png" />
+                <h2>Bagaimana Kerucut Tersusun?</h2>
+              </div>
+              <p class="kubus-build-intro">Coba tombol animasi untuk melihat hubungan antara kerucut dan jaring-jaringnya.</p>
+              <article aria-live="polite" class="kubus-build-detail">
+                <span class="kubus-build-kicker" id="kerucutBuildKicker">BENTUK AWAL</span>
+                <h2 id="kerucutBuildTitle">Kerucut Utuh</h2>
+                <p id="kerucutBuildText">Kerucut tersusun atas satu alas berbentuk lingkaran dan satu selimut berbentuk bidang lengkung.</p>
+                <div class="kubus-build-fact" id="kerucutBuildFact">2 sisi • 1 rusuk lengkung • 1 titik puncak</div>
+              </article>
+              <div class="kubus-build-mini-legend kerucut-build-legend">
+                <div><i class="legend-pink"></i><span>Selimut kerucut</span></div>
+                <div><i class="legend-blue"></i><span>Alas lingkaran</span></div>
+              </div>
+              <div class="kubus-learning-tip"><span>🌟</span><p>Ingat! Jaring-jaring kerucut terdiri atas satu juring lingkaran dan satu lingkaran sebagai alas.</p></div>
+            </aside>
+          </main>
+          <main class="kubus-formula-layout" hidden="" id="kerucutFormulaView">
+            <section class="formula-learning-column">
+              <header class="formula-page-heading">
+                <div class="kubus-ribbon-title formula-ribbon">
+                  <img
+                    alt=""
+                    src="assets/images/materi/icons/07_clipboard.png"
+                  />
+                  <h1>Yuk, Pahami Rumus Kerucut!</h1>
+                </div>
+              </header>
+              <div
+                aria-label="Petunjuk memahami rumus prisma"
+                class="formula-instruction-card"
+                role="note"
+              >
+                <img
+                  alt="Ilustrasi siswa laki-laki yang mengajak belajar"
+                  class="formula-student-boy"
+                  src="assets/images/siswa.png"
+                />
+                <div class="formula-instruction-bubble">
+                  <p>
+                    Amati bentuk kerucut, ubah jari-jari dan tingginya, lalu temukan cara menghitung volume serta luas permukaannya.
+                  </p>
+                </div>
+              </div>
+              <div class="formula-model-card">
+                <div class="formula-card-topline">
+                  <span class="formula-chip"
+                    ><img
+                      alt=""
+                      src="assets/images/materi/kerucut/04_kerucut_3d.png"
+                    />
+                    LABORATORIUM RUMUS</span
+                  >
+                  <span class="formula-hint">↻ Seret model untuk memutar</span>
+                </div>
+                <model-viewer
+                  alt="Model 3D kerucut untuk mempelajari rumus"
+                  auto-rotate=""
+                  auto-rotate-delay="0"
+                  camera-controls=""
+                  camera-orbit="35deg 72deg 3.4m"
+                  environment-image="neutral"
+                  exposure="1.05"
+                  field-of-view="32deg"
+                  id="kerucutFormulaModel"
+                  interaction-prompt="none"
+                  rotation-per-second="12deg"
+                  shadow-intensity="0.7"
+                  src="assets/models/materi/kerucut/01_kerucut_utuh_pastel.glb"
+                >
+                </model-viewer>
+                <div class="formula-model-caption">
+                  <span class="formula-dot pink"></span
+                  ><span class="formula-dot blue"></span
+                  ><span class="formula-dot yellow"></span>
+                  <strong
+                    >Kerucut memiliki jari-jari alas, tinggi, dan garis pelukis.</strong
+                  >
+                </div>
+              </div>
+              <div class="formula-side-control kerucut-dimension-control">
+                <div class="formula-control-heading">
+                  <img
+                    alt=""
+                    src="assets/images/materi/kerucut/08_ukuran_kerucut.png"
+                  />
+                  <div>
+                    <h2>Atur Ukuran Kerucut</h2>
+                    <p>Geser pengatur atau masukkan ukuran sendiri.</p>
+                  </div>
+                </div>
+                <div class="kerucut-dimension-row">
+                  <label for="kerucutRadiusRange">Jari-jari (r)</label>
+                  <input id="kerucutRadiusRange" max="20" min="1" type="range" value="7" />
+                  <input aria-label="Jari-jari kerucut dalam cm" id="kerucutRadiusInput" max="20" min="1" type="number" value="7" />
+                  <span>cm</span>
+                </div>
+                <div class="kerucut-dimension-row">
+                  <label for="kerucutHeightRange">Tinggi (t)</label>
+                  <input id="kerucutHeightRange" max="20" min="1" type="range" value="12" />
+                  <input aria-label="Tinggi kerucut dalam cm" id="kerucutHeightInput" max="20" min="1" type="number" value="12" />
+                  <span>cm</span>
+                </div>
+                <div class="kerucut-slant-readout" aria-live="polite">Garis pelukis (s): <strong id="kerucutSlantValue">13 cm</strong></div>
+              </div>
+            </section>
+            <aside class="formula-result-column">
+              <div class="formula-choice-card">
+                <div class="formula-card-title">
+                  <img
+                    alt=""
+                    src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                  />
+                  <div>
+                    <h2>Pilih yang ingin dihitung</h2>
+                    <p>Ketuk salah satu kartu rumus.</p>
+                  </div>
+                </div>
+                <div
+                  aria-label="Pilih jenis perhitungan"
+                  class="formula-choice-buttons"
+                  role="group"
+                >
+                  <button
+                    aria-pressed="true"
+                    class="formula-choice is-active"
+                    data-formula-mode="volume"
+                    type="button"
+                  >
+                    <span class="formula-choice-icon volume-icon">▦</span
+                    ><strong>Volume</strong><small>Isi ruang kerucut</small>
+                  </button>
+                  <button
+                    aria-pressed="false"
+                    class="formula-choice"
+                    data-formula-mode="area"
+                    type="button"
+                  >
+                    <span class="formula-choice-icon area-icon">▧</span
+                    ><strong>Luas Permukaan</strong
+                    ><small>Luas alas + selimut</small>
+                  </button>
+                </div>
+                <div aria-live="polite" class="formula-equation-card">
+                  <span class="formula-equation-kicker" id="kerucutFormulaKicker"
+                    >RUMUS VOLUME</span
+                  >
+                  <div class="formula-equation" id="kerucutFormulaEquation">
+                    V = ⅓πr²t
+                  </div>
+                  <p id="kerucutFormulaExplanation">
+                    Sepertiga dari luas alas dikalikan tinggi kerucut.
+                  </p>
+                  <div class="formula-calculation" id="kerucutFormulaCalculation">
+                    V = ⅓ × π × 7² × 12
+                  </div>
+                  <div class="formula-answer">
+                    <span id="kerucutFormulaAnswerLabel">Volume kerucut</span
+                    ><strong id="kerucutFormulaAnswer">615,75 cm³</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="formula-example-card">
+                <div class="formula-card-title">
+                  <img
+                    alt=""
+                    src="assets/images/materi/icons/07_clipboard.png"
+                  />
+                  <div>
+                    <h2>Contoh dalam kehidupan</h2>
+                    <p>Bayangkan sebuah topi ulang tahun berbentuk kerucut.</p>
+                  </div>
+                </div>
+                <div class="formula-example-visual">
+                  <img
+                    alt="Topi Ulang Tahun berbentuk kerucut"
+                    class="kerucut-example-image"
+                    src="assets/images/materi/kerucut/02_topi_ulang_tahun.png"
+                  />
+                  <div>
+                    <strong>Topi ulang tahun</strong
+                    ><small
+                      >Jari-jari × tinggi
+                      <b id="kerucutExampleSide">7 × 12 cm</b></small
+                    >
+                  </div>
+                </div>
+                <p id="kerucutExampleText">
+                  Gunakan jari-jari alas dan tinggi untuk menghitung volume kerucut.
+                </p>
+              </div>
+            </aside>
+          </main>
+          <div class="kubus-bottom-navigation">
+            <div aria-label="Tahap 1 dari 4" class="kubus-progress-dots">
+              <span class="active"></span><span></span><span></span
+              ><span></span>
+            </div>
+            <button
+              aria-label="Lanjut ke Amati Bentuknya"
+              class="kubus-next-arrow"
+              id="kerucutContinue"
+              type="button"
+            >
+              ➜
+            </button>
+          </div>
+          <button class="kubus-back-button" id="kerucutBack" type="button">
             ‹ Kembali ke Materi
           </button>
         </div>
@@ -4085,12 +5375,16 @@
     <script src="js/app.js"></script>
     <script src="js/materi.js"></script>
     <script src="js/materi-kubus.js"></script>
+    <script src="js/materi-bola.js"></script>
+    <script src="js/materi-tabung.js"></script>
     <script src="js/materi-prisma.js"></script>
     <script src="js/materi-balok.js"></script>
+    <script src="js/materi-kerucut.js"></script>
     <script src="js/materi-limas.js"></script>
     <script src="js/eksplorasi3d.js"></script>
     <script src="js/video.js"></script>
     <script src="js/latihan-soal.js"></script>
     <script src="js/kuis.js"></script>
+    <script type="module" src="js/tabung-build-3d-v17.js"></script>
   </body>
 </html>
