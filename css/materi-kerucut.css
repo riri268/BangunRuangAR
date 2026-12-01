@@ -1076,3 +1076,79 @@ body.page-kerucut #kerucutView .kubus-build-info-card > .kubus-info-ribbon img {
     transform: translateX(-3px);
   }
 }
+
+
+/* Revisi pembelajaran Kerucut — warna unsur dibuat konsisten dan mudah dibedakan.
+   Semua selector dibatasi pada #kerucutView; halaman materi lain tidak tersentuh. */
+body.page-kerucut #kerucutView .kubus-part-tabs button {
+  min-height: 96px;
+  gap: 5px;
+  border: 1px solid #e5e6f8;
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+body.page-kerucut #kerucutView .kubus-part-tabs button[data-kubus-part="face"] .kubus-part-icon {
+  color: #df4f9c;
+  background: #ffe8f4;
+  box-shadow: inset 0 0 0 1px #f7c6df;
+}
+body.page-kerucut #kerucutView .kubus-part-tabs button[data-kubus-part="edge"] .kubus-part-icon {
+  color: #258ed2;
+  background: #e5f5ff;
+  box-shadow: inset 0 0 0 1px #b9e4fb;
+}
+body.page-kerucut #kerucutView .kubus-part-tabs button[data-kubus-part="vertex"] .kubus-part-icon {
+  color: #d88a16;
+  background: #fff3d7;
+  box-shadow: inset 0 0 0 1px #f5d99a;
+}
+body.page-kerucut #kerucutView .kubus-part-tabs button[data-kubus-part="face"].is-active {
+  border: 2px solid #ed83bb !important;
+  background: #fff2f8 !important;
+  box-shadow: 0 5px 14px rgba(223,79,156,.13) !important;
+}
+body.page-kerucut #kerucutView .kubus-part-tabs button[data-kubus-part="edge"].is-active {
+  border: 2px solid #72c5ef !important;
+  background: #eff9ff !important;
+  box-shadow: 0 5px 14px rgba(37,142,210,.13) !important;
+  color: #075c9a !important;
+}
+body.page-kerucut #kerucutView .kubus-part-tabs button[data-kubus-part="vertex"].is-active {
+  border: 2px solid #f2c05d !important;
+  background: #fff8e8 !important;
+  box-shadow: 0 5px 14px rgba(216,138,22,.13) !important;
+  color: #8a5100 !important;
+}
+body.page-kerucut #kerucutView .kubus-part-tabs button small {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #7480a5;
+  white-space: normal;
+}
+body.page-kerucut #kerucutView .kubus-selected-info {
+  border-color: #e6ddfb;
+  background: linear-gradient(145deg, #fff 0%, #faf5ff 55%, #f0f8ff 100%);
+}
+body.page-kerucut #kerucutView [data-active-part="face"] .kubus-selected-info,
+body.page-kerucut #kerucutView [data-active-part="face"] .kubus-selected-info .kubus-count-pill {
+  --cone-active: #df4f9c;
+}
+body.page-kerucut #kerucutView [data-active-part="edge"] .kubus-selected-info {
+  border-color: #b9e4fb;
+}
+body.page-kerucut #kerucutView [data-active-part="edge"] #kerucutSelectedKicker { color: #258ed2; }
+body.page-kerucut #kerucutView [data-active-part="vertex"] .kubus-selected-info {
+  border-color: #f5d99a;
+}
+body.page-kerucut #kerucutView [data-active-part="vertex"] #kerucutSelectedKicker { color: #d88a16; }
+body.page-kerucut #kerucutView .kerucut-build-stage {
+  isolation: isolate;
+}
+body.page-kerucut #kerucutView .kerucut-dimension-control .kerucut-slant-readout {
+  line-height: 1.55;
+}
+@media (max-width: 560px) {
+  body.page-kerucut #kerucutView .kubus-part-tabs button { min-height: 88px; }
+}

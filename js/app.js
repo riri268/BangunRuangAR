@@ -57,7 +57,7 @@ function createInfoPage(id, title, description, icon) {
   return page;
 }
 
-pageElements.Games = createInfoPage(
+pageElements.Games = document.getElementById("gamesView") || createInfoPage(
   "gamesComingSoon",
   "Games BangunRuang",
   "Bagian permainan edukatif sedang disiapkan. Yuk, lanjutkan belajar materi bangun ruang terlebih dahulu!",
@@ -171,7 +171,7 @@ function navigateToPage(pageName) {
     Video: "Pilih video pembelajaran yang ingin kamu tonton.",
     "Latihan Soal": "Yuk, asah pemahamanmu melalui latihan soal!",
     Kuis: "Selamat mengerjakan kuis!",
-    Games: "Bagian Games sedang disiapkan.",
+    Games: "Selamat datang di BangunRuang Adventure! Pilih pulau dan mulai misi.",
     "Progres Belajar": "Bagian Progres Belajar sedang disiapkan.",
   };
   showToast(messages[pageName] || `Halaman ${pageName} dibuka.`);

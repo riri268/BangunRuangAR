@@ -1,4 +1,4 @@
-/* V17 — refined 3D cylinder assembly scene for BangunRuangAR.
+/* V18 — clean cylinder edges: decorative lid/base rings removed for BangunRuangAR.
    Three.js is loaded as an ES module from jsDelivr; the project already uses
    a CDN-hosted model-viewer component. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -58,7 +58,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
   const radius = 1.0;
   const height = 2.25;
-  const thickness = 0.13;
+  // Tutup dan alas dibuat sedikit lebih tebal serta sedikit lebih lebar
+  // agar menumpuk tipis dengan selimut dan tidak menampakkan celah saat berputar.
+  const thickness = 0.18;
+  const capRadius = radius * 1.012;
   const radialSegments = 96;
   const verticalSegments = 24;
   const pink = new THREE.MeshPhysicalMaterial({ color: 0xed8bc7, roughness: 0.31, metalness: 0.015, clearcoat: 0.28, clearcoatRoughness: 0.34, side: THREE.DoubleSide });
@@ -98,18 +101,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   // Tidak ada pita pantulan vertikal pada selimut. Permukaan pink dibuat utuh
   // agar tidak terlihat seperti memiliki sambungan putih saat model berputar.
 
-  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, thickness, radialSegments, 1), yellow);
-  const bottomCap = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, thickness, radialSegments, 1), mint);
+  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(capRadius, capRadius, thickness, radialSegments, 1), yellow);
+  const bottomCap = new THREE.Mesh(new THREE.CylinderGeometry(capRadius, capRadius, thickness, radialSegments, 1), mint);
   topCap.castShadow = bottomCap.castShadow = true;
   topCap.receiveShadow = bottomCap.receiveShadow = true;
   model.add(topCap, bottomCap);
 
-  const topRim = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.995, 0.022, 10, radialSegments), blue);
-  const bottomRim = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.995, 0.022, 10, radialSegments), blue);
-  topRim.rotation.x = bottomRim.rotation.x = Math.PI / 2;
-  topRim.position.y = height / 2;
-  bottomRim.position.y = -height / 2;
-  model.add(topRim, bottomRim);
+  // Garis/cincin dekoratif pada tepi tutup dan alas dihilangkan.
+  // Batas komponen tetap terlihat melalui perbedaan warna dan bentuk geometri.
 
   // Jaring-jaring ditampilkan tanpa cincin/garis diameter tambahan.
   // Batas komponen sudah terbaca dari siluet geometri dan warna pastel masing-masing.
@@ -141,9 +140,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   }
 
   function capTargets(mode) {
-    if (mode === 'explode') return { topY: height / 2 + 1.02, bottomY: -height / 2 - 1.02, capRot: 0, curve: 1, rimOpacity: 1 };
-    if (mode === 'net') return { topY: height / 2 + radius + 0.24, bottomY: -height / 2 - radius - 0.24, capRot: Math.PI / 2, curve: 0, rimOpacity: 0 };
-    return { topY: height / 2, bottomY: -height / 2, capRot: 0, curve: 1, rimOpacity: 1 };
+    if (mode === 'explode') return { topY: height / 2 + 1.02, bottomY: -height / 2 - 1.02, capRot: 0, curve: 1 };
+    if (mode === 'net') return { topY: height / 2 + radius + 0.24, bottomY: -height / 2 - radius - 0.24, capRot: Math.PI / 2, curve: 0 };
+    return { topY: height / 2, bottomY: -height / 2, capRot: 0, curve: 1 };
   }
 
   let currentMode = 'solid';
@@ -164,7 +163,6 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     topCap.rotation.x = values.capRot;
     bottomCap.rotation.x = values.capRot;
     updateMantle(values.curve);
-    topRim.visible = bottomRim.visible = values.rimOpacity > 0.5;
   }
   applyState(capTargets('solid'));
 
@@ -268,7 +266,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     // Perpindahan kamera ikut di-ease agar pergantian mode terasa halus.
     camera.position.lerp(cameraGoal, 1 - Math.exp(-delta * 5.5));
     camera.lookAt(0, 0, 0);
-    if (visible && autoRotate && !dragging && currentMode === 'solid') yaw += delta * THREE.MathUtils.degToRad(16);
+    // Rotasi otomatis diperlambat agar siswa dapat mengamati bentuk tabung
+    // dengan nyaman tanpa mengurangi kemampuan memutar model secara manual.
+    if (visible && autoRotate && !dragging && currentMode === 'solid') yaw += delta * THREE.MathUtils.degToRad(7);
     if (transition) {
       const raw = Math.min(1, (time - transition.startTime) / transition.duration);
       const t = ease(raw);
@@ -278,7 +278,6 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
         bottomY: THREE.MathUtils.lerp(s.bottomY, d.bottomY, t),
         capRot: THREE.MathUtils.lerp(s.capRot, d.capRot, t),
         curve: THREE.MathUtils.lerp(s.curve, d.curve, t),
-        rimOpacity: d.rimOpacity,
       });
       if (raw >= 1) { applyState(d); transition = null; }
     }

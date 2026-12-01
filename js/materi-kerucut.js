@@ -23,20 +23,20 @@
     face: {
       label: "Sisi",
       count: 2,
-      color: "pink dan biru pastel",
-      description: "Kerucut memiliki dua sisi: alas berbentuk lingkaran dan selimut berbentuk bidang lengkung.",
+      color: "pink",
+      description: "Kerucut memiliki dua sisi yang berbeda: alas berbentuk lingkaran dan selimut berbentuk bidang lengkung. Keduanya tidak datar pada bagian yang sama.",
     },
     edge: {
       label: "Rusuk Lengkung",
       count: 1,
       color: "biru",
-      description: "Kerucut memiliki satu rusuk lengkung, yaitu garis melingkar yang membatasi alas dan selimut.",
+      description: "Kerucut memiliki satu rusuk lengkung. Rusuk ini berupa garis melingkar yang menjadi batas antara alas dan selimut.",
     },
     vertex: {
       label: "Titik Puncak",
       count: 1,
       color: "oranye",
-      description: "Kerucut memiliki satu titik puncak, yaitu titik pertemuan sisi-sisi selimut kerucut.",
+      description: "Kerucut memiliki satu titik puncak, yaitu titik tempat selimut kerucut bertemu dan membentuk ujung kerucut.",
     },
   };
   let activeMode = "face";
@@ -99,6 +99,7 @@
     const progress = view.querySelector(".kerucut-progress-dots");
     if (progress) progress.setAttribute("aria-label", `Tahap ${activeIndex + 1} dari 4`);
     if (isShape && model) {
+      updateSelection(activeMode === "face" ? "Alas dan Selimut" : modes[activeMode].label);
       requestAnimationFrame(() => {
         model.setAttribute("auto-rotate", "");
         model.setAttribute("auto-rotate-delay", "0");
@@ -121,7 +122,7 @@
     if (title) title.textContent = part || info.label;
     if (text) text.textContent = info.description;
     if (count) count.textContent = activeMode === "face"
-      ? "2 sisi: 1 alas lingkaran + 1 selimut lengkung"
+      ? "2 sisi: alas lingkaran + selimut lengkung"
       : activeMode === "edge"
         ? "1 rusuk lengkung pada batas alas dan selimut"
         : "1 titik puncak pada kerucut";
@@ -137,6 +138,7 @@
     });
     if (shapeView) shapeView.dataset.activePart = mode;
     if (model) {
+      model.setAttribute("alt", `Model kerucut dengan sorotan ${modes[mode].label.toLowerCase()}`);
       model.setAttribute("src", modelPaths[mode]);
       model.setAttribute("camera-controls", "");
       model.setAttribute("auto-rotate", "");
@@ -257,7 +259,6 @@
   function setBuildState(state) {
     if (!buildStage || !buildCopy[state]) return;
     buildStage.dataset.buildState = state;
-    buildStage.dataset.buildAction = state;
     if (buildModel) {
       const nextSrc = buildModelPaths[state];
       if (nextSrc && buildModel.getAttribute("src") !== nextSrc) {
@@ -270,7 +271,7 @@
         // Jaring-jaring dipertahankan pada bidang aslinya (horizontal).
         // Rotasi otomatis tetap aktif agar model dapat diamati dari berbagai sisi.
         buildModel.setAttribute("orientation", "0deg 0deg 0deg");
-        buildModel.setAttribute("camera-orbit", state === "net" ? "0deg 68deg 8.6m" : "0deg 68deg 6.2m");
+        buildModel.setAttribute("camera-orbit", state === "net" ? "0deg 68deg 8.6m" : state === "explode" ? "0deg 68deg 7.2m" : "0deg 68deg 5.8m");
       }
     }
     buildStage.setAttribute("aria-label", `Visualisasi kerucut: ${buildCopy[state].title}. ${buildCopy[state].text}`);

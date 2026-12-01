@@ -59,6 +59,12 @@
     if(titleEl)titleEl.textContent=title;if(textEl)textEl.textContent=description;if(kicker)kicker.textContent=`EKSPLORASI ${title.toUpperCase()}`;
     const model=view.querySelector('#bolaInteractiveModel');
     const paths={center:'assets/models/materi/bola/bola_materi_pusat.glb',radius:'assets/models/materi/bola/bola_materi_jari_jari.glb',diameter:'assets/models/materi/bola/bola_materi_diameter.glb',surface:'assets/models/materi/bola/bola_materi_permukaan.glb'};
+    const stage=view.querySelector('.bola-model-stage');
+    const explore=view.querySelector('.bola-explore-card');
+    ['center','radius','diameter','surface'].forEach(name=>{
+      stage?.classList.toggle(`part-${name}`,name===part);
+      explore?.classList.toggle(`part-${name}`,name===part);
+    });
     if(model && model.getAttribute('src')!==paths[part]) model.setAttribute('src',paths[part]);
     model?.setAttribute('auto-rotate','');
   }

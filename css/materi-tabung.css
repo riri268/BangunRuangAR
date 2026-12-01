@@ -1974,3 +1974,310 @@ body.page-tabung .tabung-formula-page .formula-choice[aria-pressed="true"] { bor
   body.page-tabung .tabung-formula-example-visual img { width:56px; height:56px; flex-basis:56px; }
   body.page-tabung .tabung-formula-scale { font-size:9px; }
 }
+
+/* =========================================================
+   REVISI NAVIGASI BAWAH TABUNG
+   Hanya mengatur indikator tahap, tombol panah, dan tombol kembali.
+   Tidak mengubah struktur HTML maupun tampilan materi lainnya.
+   ========================================================= */
+body.page-tabung .tabung-bottom-navigation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  margin: 18px 0 12px;
+  padding: 0 72px;
+  gap: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.page-tabung .tabung-progress-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+body.page-tabung .tabung-progress-dots span {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: #c9c4f2;
+  transition: width .22s ease, background .22s ease, transform .22s ease;
+}
+
+body.page-tabung .tabung-progress-dots span.active {
+  width: 28px;
+  border-radius: 999px;
+  background: #7138ed;
+  transform: none;
+}
+
+body.page-tabung .tabung-next-arrow {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #a45af4 0%, #7136e9 100%);
+  box-shadow: 0 4px 0 rgba(183,151,255,.42), 0 7px 15px rgba(105,65,205,.22);
+  font-family: Arial, sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+body.page-tabung .tabung-next-arrow:hover {
+  transform: translateY(calc(-50% - 2px));
+  box-shadow: 0 5px 0 rgba(183,151,255,.42), 0 10px 18px rgba(105,65,205,.25);
+}
+
+body.page-tabung .tabung-next-arrow:active {
+  transform: translateY(-50%) scale(.96);
+}
+
+body.page-tabung .tabung-back-button {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0 auto 18px;
+  padding: 10px 19px;
+  border: 1px solid #e8ddff;
+  border-radius: 999px;
+  color: #6542b4;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 3px 10px rgba(92,76,157,.07);
+  font: 900 13px Nunito, Arial, sans-serif;
+  cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+body.page-tabung .tabung-back-button:hover {
+  transform: translateY(-1px);
+  border-color: #cbb8ff;
+  box-shadow: 0 5px 13px rgba(92,76,157,.11);
+}
+
+@media (max-width: 560px) {
+  body.page-tabung .tabung-bottom-navigation {
+    min-height: 54px;
+    margin: 15px 0 10px;
+    padding: 0 56px;
+  }
+  body.page-tabung .tabung-progress-dots { gap: 7px; }
+  body.page-tabung .tabung-progress-dots span { width: 10px; height: 10px; }
+  body.page-tabung .tabung-progress-dots span.active { width: 22px; }
+  body.page-tabung .tabung-next-arrow {
+    width: 49px;
+    height: 49px;
+    font-size: 25px;
+  }
+  body.page-tabung .tabung-back-button {
+    min-height: 40px;
+    margin-bottom: 14px;
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+}
+
+
+/* REVISI KHUSUS: hilangkan kotak kuning di belakang ikon sigma pada navigasi Pahami Rumus. */
+.tabung-step .tabung-sigma {
+  background: transparent;
+}
+
+
+/* =========================================================
+   REVISI WARNA NAVIGASI 4 TAHAP TABUNG
+   Hanya mengubah warna empat tombol .tabung-step.
+   Ukuran, posisi, ikon, teks, dan responsivitas dipertahankan.
+   ========================================================= */
+body.page-tabung .tabung-step-nav .tabung-step {
+  border-color: rgba(255, 255, 255, .98);
+  box-shadow: 0 4px 12px rgba(66, 76, 145, .09), inset 0 1px 0 #fff;
+}
+
+/* Ayo Mengamati — biru pastel */
+body.page-tabung .tabung-step-nav .tabung-step:nth-child(1) {
+  background: linear-gradient(135deg, #e8f4ff 0%, #d9ebff 100%);
+  color: #245b9e;
+}
+body.page-tabung .tabung-step-nav .tabung-step:nth-child(1).is-active {
+  border-color: #3986e9;
+  background: linear-gradient(105deg, #398fe9 0%, #3574df 100%);
+  color: #fff;
+  box-shadow: 0 5px 13px rgba(55, 117, 220, .25);
+}
+
+/* Amati Bentuknya — hijau mint */
+body.page-tabung .tabung-step-nav .tabung-step:nth-child(2) {
+  background: linear-gradient(135deg, #e8fbf2 0%, #d8f6e9 100%);
+  color: #247b68;
+}
+body.page-tabung .tabung-step-nav .tabung-step:nth-child(2).is-active {
+  border-color: #20b58c;
+  background: linear-gradient(105deg, #24bd91 0%, #159c91 100%);
+  color: #fff;
+  box-shadow: 0 5px 13px rgba(28, 174, 143, .23);
+}
+
+/* Bongkar & Bentuk — kuning pastel */
+body.page-tabung .tabung-step-nav .tabung-step:nth-child(3) {
+  background: linear-gradient(135deg, #fff8e6 0%, #fff0cf 100%);
+  color: #91651b;
+}
+body.page-tabung .tabung-step-nav .tabung-step:nth-child(3).is-active {
+  border-color: #f0bd4f;
+  background: linear-gradient(105deg, #f6c85e 0%, #e9a936 100%);
+  color: #fff;
+  box-shadow: 0 5px 13px rgba(224, 169, 54, .24);
+}
+
+/* Pahami Rumus — pink pastel */
+body.page-tabung .tabung-step-nav .tabung-step:nth-child(4) {
+  background: linear-gradient(135deg, #fff0f8 0%, #fce2f1 100%);
+  color: #a74483;
+}
+body.page-tabung .tabung-step-nav .tabung-step:nth-child(4).is-active {
+  border-color: #e66bb5;
+  background: linear-gradient(105deg, #e96bb9 0%, #bd68d9 100%);
+  color: #fff;
+  box-shadow: 0 5px 13px rgba(205, 91, 174, .23);
+}
+
+body.page-tabung .tabung-step-nav .tabung-step:hover:not(.is-active) {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 1);
+  filter: saturate(1.08);
+  box-shadow: 0 7px 16px rgba(90, 72, 160, .13);
+}
+
+body.page-tabung .tabung-step-nav .tabung-step.is-active .tabung-sigma {
+  color: #fff;
+}
+
+
+/* =========================================================
+   REVISI KHUSUS: KARTU GAMBAR PENGAMATAN TABUNG
+   Tiga PNG dipisahkan agar tiap objek memiliki ukuran visual
+   dan label masing-masing. Bagian lain tidak diubah.
+   ========================================================= */
+.tabung-objects-stage {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.tabung-object-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.tabung-object-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 9px 9px;
+  border: 1px solid rgba(221, 224, 248, .9);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .76);
+  box-shadow: 0 4px 12px rgba(91, 91, 151, .07);
+}
+
+.tabung-object-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 5px 6px rgba(74, 70, 113, .10));
+}
+
+.tabung-object-card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 34px;
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  color: #25366f;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(74, 78, 140, .09);
+  font-size: clamp(11px, .9vw, 14px);
+  font-weight: 1000;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (max-width: 850px) {
+  .tabung-objects-stage {
+    min-height: 300px;
+  }
+
+  .tabung-object-grid {
+    gap: 8px;
+  }
+
+  .tabung-object-card {
+    padding: 8px 6px;
+    border-radius: 15px;
+  }
+
+  .tabung-object-card img {
+    height: 165px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tabung-objects-stage {
+    min-height: 0;
+    padding: 10px 8px;
+    gap: 10px;
+  }
+
+  .tabung-object-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .tabung-object-card {
+    padding: 7px 4px;
+    border-radius: 13px;
+  }
+
+  .tabung-object-card img {
+    height: 112px;
+  }
+
+  .tabung-object-card figcaption {
+    min-height: 30px;
+    padding: 5px 3px;
+    font-size: 10px;
+    white-space: normal;
+  }
+}
