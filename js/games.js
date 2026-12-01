@@ -58,11 +58,21 @@
     }
   };
 
+  // Setiap soal pada prototipe ditampilkan dalam format empat opsi A–D.
+  // Opsi D menjadi distraktor umum; bank soal bertingkat akan menggantinya
+  // dengan distraktor konseptual yang lebih spesifik pada tahap berikutnya.
+  Object.values(shapes).forEach(shape => {
+    ["spatial", "constructor", "net", "architect"].forEach(mode => {
+      const task = shape[mode];
+      if (task && task.options.length === 3) task.options.push("Tidak ada jawaban yang tepat.");
+    });
+  });
+
   const modeMeta = {
-    spatial: { name: "Spatial Explorer", label: "TANTANGAN VISUAL", intro: "Amati dan putar model 3D dari berbagai sudut." },
+    spatial: { name: "Explore", label: "MISI 01 · EXPLORE", intro: "Amati dan putar model 3D dari berbagai sudut. Temukan ciri bangun ruang sebelum menjawab." },
     constructor: { name: "Shape Constructor", label: "TANTANGAN KONSTRUKSI", intro: "Bayangkan unsur-unsur bangun ruang yang perlu disusun." },
-    net: { name: "Net Detective", label: "TANTANGAN TRANSFORMASI", intro: "Prediksi hubungan jaring-jaring 2D dan bangun ruang 3D." },
-    architect: { name: "Geometry Architect", label: "TANTANGAN DESAIN", intro: "Pilih bangun ruang yang sesuai dengan kebutuhan desain." }
+    net: { name: "Challenge", label: "MISI 02 · CHALLENGE", intro: "Uji pemahamanmu melalui tantangan unsur dan jaring-jaring bangun ruang." },
+    architect: { name: "Create", label: "MISI 03 · CREATE", intro: "Terapkan konsep geometri untuk merancang dan menyelesaikan masalah nyata." }
   };
 
   const constructTargets = {
@@ -120,9 +130,29 @@
     const first = totalStars() >= 1;
     const star = totalStars() >= 10;
     const master = completedIslands() === 7;
-    $(`[data-badge="first"]`)?.classList.toggle("is-earned", first);
-    $(`[data-badge="star"]`)?.classList.toggle("is-earned", star);
-    $(`[data-badge="master"]`)?.classList.toggle("is-earned", master);
+    const badgeStates = { first, star, master };
+    Object.entries(badgeStates).forEach(([badgeId, earned]) => {
+      const badge = $(`[data-badge="${badgeId}"]`);
+      if (!badge) return;
+      const image = $("img", badge);
+      const status = $(".games-badge-status", badge);
+      badge.classList.toggle("is-earned", earned);
+      badge.classList.toggle("is-locked", !earned);
+      if (image) {
+        image.src = earned ? image.dataset.openSrc : image.dataset.lockedSrc;
+      }
+      if (status) status.textContent = earned ? "Terbuka" : "Terkunci";
+      const label = badge.querySelector("small")?.textContent || "Lencana";
+      badge.setAttribute("aria-label", `Lencana ${label}, ${earned ? "terbuka" : "terkunci"}`);
+    });
+
+    const badgeHint = $("#gamesBadgeHint");
+    if (badgeHint) {
+      const earnedCount = Number(first) + Number(star) + Number(master);
+      badgeHint.textContent = earnedCount === 3
+        ? "Hebat! Semua medali berhasil kamu kumpulkan."
+        : `${earnedCount} dari 3 medali terbuka. Lanjutkan misi untuk melengkapi koleksi!`;
+    }
   }
 
   function syncGoals() {
@@ -219,7 +249,13 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "games-task-option";
-      button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+      const choiceBadge = document.createElement("span");
+      choiceBadge.className = "games-choice-letter";
+      choiceBadge.textContent = String.fromCharCode(65 + index);
+      const choiceText = document.createElement("span");
+      choiceText.className = "games-choice-text";
+      choiceText.textContent = option;
+      button.append(choiceBadge, choiceText);
       button.addEventListener("click", () => chooseAnswer(button, index, task));
       options.appendChild(button);
     });

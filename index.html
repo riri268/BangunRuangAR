@@ -5876,7 +5876,7 @@
 
           <aside class="games-side-column">
             <section class="games-side-card games-goal-card">
-              <h2><span>🎯</span> Tujuan Belajarku</h2>
+              <h2><img class="games-side-heading-icon" src="assets/images/games/tujuanbelajar.png" alt="" /> <span class="games-side-heading-title">Tujuan Belajarku</span></h2>
               <p class="games-side-intro">Tentukan target sebelum memulai petualangan.</p>
               <label class="games-check-row"><input type="checkbox" value="mission" data-game-goal /> <span>Menyelesaikan satu misi games</span></label>
               <label class="games-check-row"><input type="checkbox" value="independent" data-game-goal /> <span>Mencoba tanpa petunjuk dahulu</span></label>
@@ -5885,51 +5885,72 @@
               <p class="games-inline-status" id="gamesGoalStatus" aria-live="polite"></p>
             </section>
             <section class="games-side-card games-journey-card">
-              <h2><span>🗺️</span> Perjalanan Petualangan</h2>
+              <h2><img class="games-side-heading-icon" src="assets/images/games/perjalanan.png" alt="" /> <span class="games-side-heading-title">Perjalanan Petualangan</span></h2>
               <div class="games-journey-count"><strong id="gamesIslandCount">0</strong><span>dari 7 Pulau</span></div>
               <div class="games-progress-track"><span id="gamesProgressFill"></span></div>
               <div class="games-progress-foot"><span id="gamesProgressPercent">0%</span><small id="gamesProgressText">Mulai dari pulau pilihanmu!</small></div>
             </section>
             <section class="games-side-card games-badge-card">
-              <h2><span>🏆</span> Lencanaku</h2>
-              <div class="games-badges">
-                <div class="games-badge" data-badge="first"><img src="assets/images/games/badges/badge-kubus.svg" alt="Lencana Penjelajah" /><small>Penjelajah</small></div>
-                <div class="games-badge" data-badge="star"><img src="assets/images/games/badges/badge-bintang.svg" alt="Lencana Pengumpul Bintang" /><small>Pengumpul</small></div>
-                <div class="games-badge" data-badge="master"><img src="assets/images/games/badges/badge-master.svg" alt="Lencana Master" /><small>Master</small></div>
+              <h2><img class="games-side-heading-icon" src="assets/images/games/lencana.png" alt="" /> <span class="games-side-heading-title">Lencanaku</span></h2>
+              <div class="games-badges" aria-label="Koleksi tiga lencana petualangan">
+                <div class="games-badge is-locked" data-badge="first" aria-label="Lencana Penjelajah, terkunci">
+                  <img src="assets/images/games/04-medali-penjelajah-terkunci.png"
+                       data-locked-src="assets/images/games/04-medali-penjelajah-terkunci.png"
+                       data-open-src="assets/images/games/01-medali-penjelajah-terbuka.png"
+                       alt="Medali Penjelajah" />
+                  <small>Penjelajah</small>
+                  <span class="games-badge-status">Terkunci</span>
+                </div>
+                <div class="games-badge is-locked" data-badge="star" aria-label="Lencana Pengumpul Bintang, terkunci">
+                  <img src="assets/images/games/05-medali-pengamat-terkunci.png"
+                       data-locked-src="assets/images/games/05-medali-pengamat-terkunci.png"
+                       data-open-src="assets/images/games/02-medali-pengamat-terbuka.png"
+                       alt="Medali Pengumpul Bintang" />
+                  <small>Pengumpul</small>
+                  <span class="games-badge-status">Terkunci</span>
+                </div>
+                <div class="games-badge is-locked" data-badge="master" aria-label="Lencana Master Bangun Ruang, terkunci">
+                  <img src="assets/images/games/06-medali-ahli-geometri-terkunci.png"
+                       data-locked-src="assets/images/games/06-medali-ahli-geometri-terkunci.png"
+                       data-open-src="assets/images/games/03-medali-ahli-geometri-terbuka.png"
+                       alt="Medali Master Bangun Ruang" />
+                  <small>Master</small>
+                  <span class="games-badge-status">Terkunci</span>
+                </div>
               </div>
-              <p>Selesaikan misi untuk mengumpulkan lencana.</p>
+              <p id="gamesBadgeHint">Selesaikan misi untuk membuka medali dan melengkapi koleksimu.</p>
             </section>
           </aside>
         </div>
 
         <section class="games-modes-panel">
           <div class="games-section-heading games-mode-heading">
-            <div><span class="games-section-kicker">PILIH CARA BERMAIN</span><h2>Mode Permainan</h2><p>Asah kemampuan visual-spasial melalui pengalaman bermain yang berbeda.</p></div>
+            <div><span class="games-section-kicker">TIGA TAHAP PETUALANGAN</span><h2>Jelajahi, Tantang, dan Ciptakan!</h2><p>Selesaikan tiga misi secara bertahap pada setiap pulau untuk mengumpulkan bintang dan membuka lencana.</p></div>
           </div>
-          <div class="games-mode-grid">
-            <article class="games-mode-card mode-spatial">
+          <div class="games-mode-grid games-mission-grid">
+            <article class="games-mode-card games-mission-card mode-spatial">
+              <span class="games-mission-step">MISI 01</span>
               <img src="assets/images/games/modes/spatial-explorer.svg" alt="" />
-              <h3>Spatial Explorer</h3><p>Jelajahi dan putar bangun ruang dari berbagai sudut pandang.</p>
-              <small>Visualisasi · Orientasi spasial</small>
-              <button type="button" data-mode="spatial">Mainkan <span>›</span></button>
+              <h3>Explore</h3>
+              <p>Amati model 3D, kenali unsur bangun ruang, dan temukan cirinya dari berbagai sudut pandang.</p>
+              <small>Amati · Kenali · Temukan</small>
+              <button type="button" data-mode="spatial">Mulai Explore <span>›</span></button>
             </article>
-            <article class="games-mode-card mode-constructor">
-              <img src="assets/images/games/modes/shape-constructor.svg" alt="" />
-              <h3>Shape Constructor</h3><p>Susun objek dan bangun bentuk sesuai tantangan.</p>
-              <small>Relasi spasial · Konstruksi</small>
-              <button type="button" data-mode="constructor">Mainkan <span>›</span></button>
-            </article>
-            <article class="games-mode-card mode-net">
+            <article class="games-mode-card games-mission-card mode-net">
+              <span class="games-mission-step">MISI 02</span>
               <img src="assets/images/games/modes/net-detective.svg" alt="" />
-              <h3>Net Detective</h3><p>Prediksi dan amati perubahan jaring-jaring menjadi bangun ruang.</p>
-              <small>Transformasi 2D–3D</small>
-              <button type="button" data-mode="net">Mainkan <span>›</span></button>
+              <h3>Challenge</h3>
+              <p>Uji pemahaman melalui tantangan unsur, jaring-jaring, dan hubungan bentuk 2D–3D.</p>
+              <small>Analisis · Pecahkan · Buktikan</small>
+              <button type="button" data-mode="net">Mulai Challenge <span>›</span></button>
             </article>
-            <article class="games-mode-card mode-architect">
+            <article class="games-mode-card games-mission-card mode-architect">
+              <span class="games-mission-step">MISI 03</span>
               <img src="assets/images/games/modes/geometry-architect.svg" alt="" />
-              <h3>Geometry Architect</h3><p>Rancang objek menggunakan bangun ruang yang kamu pelajari.</p>
-              <small>Perencanaan · Kreativitas</small>
-              <button type="button" data-mode="architect">Mainkan <span>›</span></button>
+              <h3>Create</h3>
+              <p>Terapkan konsep geometri untuk merancang benda dan menyelesaikan masalah nyata.</p>
+              <small>Rancang · Terapkan · Refleksikan</small>
+              <button type="button" data-mode="architect">Mulai Create <span>›</span></button>
             </article>
           </div>
         </section>
