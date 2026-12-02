@@ -1,32 +1,34 @@
 /* Progres Belajar BangunRuangAR
-   Membaca status Games dari penyimpanan lokal yang sama.
-   Dashboard ini adalah tampilan siswa lokal; sinkronisasi akun/cloud
-   dan laporan email memerlukan backend terautentikasi.
+   Sinkron dengan penyimpanan Games lokal bangunruangAdventure.v1.
+   Kode pemantauan di halaman ini hanya pratinjau lokal; akses lintas perangkat
+   dan email mingguan tetap memerlukan backend serta autentikasi.
 */
 (() => {
   "use strict";
   const STORAGE_KEY = "bangunruangAdventure.v1";
+  const PREVIEW_CODE_KEY = "bangunruangProgress.previewCode";
   const $ = (selector, root = document) => root.querySelector(selector);
 
+  const asset = (name) => `assets/images/progresbelajar/${name}`;
   const islands = [
-    { id:"kubus", name:"Kubus", image:"assets/images/progresbelajar/01_Kubus.png", color:"#a987df" },
-    { id:"balok", name:"Balok", image:"assets/images/progresbelajar/02_Balok.png", color:"#55b5df" },
-    { id:"prisma", name:"Prisma", image:"assets/images/progresbelajar/03_Prisma.png", color:"#efb64e" },
-    { id:"limas", name:"Limas", image:"assets/images/progresbelajar/04_Limas.png", color:"#75c78a" },
-    { id:"tabung", name:"Tabung", image:"assets/images/progresbelajar/05_Tabung.png", color:"#e58bb8" },
-    { id:"kerucut", name:"Kerucut", image:"assets/images/progresbelajar/06_Kerucut.png", color:"#a78be1" },
-    { id:"bola", name:"Bola", image:"assets/images/progresbelajar/07_Bola.png", color:"#f1ad48" }
+    { id:"kubus", name:"Kubus", image:asset("01_Kubus.png"), color:"#a987df" },
+    { id:"balok", name:"Balok", image:asset("02_Balok.png"), color:"#55b5df" },
+    { id:"prisma", name:"Prisma", image:asset("03_Prisma.png"), color:"#efb64e" },
+    { id:"limas", name:"Limas", image:asset("04_Limas.png"), color:"#75c78a" },
+    { id:"tabung", name:"Tabung", image:asset("05_Tabung.png"), color:"#e58bb8" },
+    { id:"kerucut", name:"Kerucut", image:asset("06_Kerucut.png"), color:"#a78be1" },
+    { id:"bola", name:"Bola", image:asset("07_Bola.png"), color:"#f1ad48" }
   ];
   const modes = [
-    { id:"spatial", name:"Spatial Explorer", desc:"Amati dan putar model 3D dari berbagai sudut.", icon:"assets/images/progresbelajar/02-spatial-explorer.png", emoji:"🔎" },
-    { id:"constructor", name:"Shape Constructor", desc:"Susun unsur untuk membentuk bangun ruang.", icon:"assets/images/progresbelajar/icon_kuiscampuran.png", emoji:"🧩" },
-    { id:"net", name:"Net Detective", desc:"Bongkar dan temukan pola jaring-jaring.", icon:"assets/images/progresbelajar/03-net-detective.png", emoji:"🧠" },
-    { id:"architect", name:"Geometry Architect", desc:"Rancang benda dengan ide geometrimu.", icon:"assets/images/progresbelajar/04-geometry-architect.png", emoji:"🏗️" }
+    { id:"spatial", name:"Spatial Explorer", desc:"Amati dan putar bangun ruang dari berbagai sudut.", icon:asset("02-spatial-explorer.png"), emoji:"🔎" },
+    { id:"constructor", name:"Shape Constructor", desc:"Susun unsur untuk membentuk bangun ruang.", icon:asset("icon_kuiscampuran.png"), emoji:"🧩" },
+    { id:"net", name:"Net Detective", desc:"Bongkar dan temukan pola jaring-jaring.", icon:asset("03-net-detective.png"), emoji:"🧠" },
+    { id:"architect", name:"Geometry Architect", desc:"Rancang benda dengan ide geometrimu.", icon:asset("04-geometry-architect.png"), emoji:"🏗️" }
   ];
   const medals = [
-    { id:"first", name:"Penjelajah", open:"assets/images/progresbelajar/01-medali-penjelajah-terbuka.png", locked:"assets/images/progresbelajar/04-medali-penjelajah-terkunci.png", earned:s=>totalStars(s)>=1, requirement:"Kumpulkan bintang pertamamu." },
-    { id:"star", name:"Pengamat", open:"assets/images/progresbelajar/02-medali-pengamat-terbuka.png", locked:"assets/images/progresbelajar/05-medali-pengamat-terkunci.png", earned:s=>totalStars(s)>=10, requirement:"Kumpulkan 10 bintang." },
-    { id:"master", name:"Ahli Geometri", open:"assets/images/progresbelajar/03-medali-ahli-geometri-terbuka.png", locked:"assets/images/progresbelajar/06-medali-ahli-geometri-terkunci.png", earned:s=>completedIslands(s)===7, requirement:"Selesaikan tujuh pulau." }
+    { id:"first", name:"Penjelajah", open:asset("01-medali-penjelajah-terbuka.png"), locked:asset("04-medali-penjelajah-terkunci.png"), earned:s=>totalStars(s)>=1, requirement:"Kumpulkan bintang pertamamu." },
+    { id:"star", name:"Pengamat", open:asset("02-medali-pengamat-terbuka.png"), locked:asset("05-medali-pengamat-terkunci.png"), earned:s=>totalStars(s)>=10, requirement:"Kumpulkan 10 bintang." },
+    { id:"master", name:"Ahli Geometri", open:asset("03-medali-ahli-geometri-terbuka.png"), locked:asset("06-medali-ahli-geometri-terkunci.png"), earned:s=>completedIslands(s)===7, requirement:"Selesaikan tujuh pulau." }
   ];
 
   function readState() {
@@ -57,10 +59,40 @@
   function modeName(id) { return modes.find(mode=>mode.id===id)?.name || id; }
   function islandName(id) { return islands.find(island=>island.id===id)?.name || id; }
   function formatDate(value) {
-    if (!value) return "Riwayat lama · tanggal tidak tersedia";
+    if (!value) return "Waktu belum tercatat";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "Waktu tidak tersedia";
-    return new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(date);
+    return new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}).format(date);
+  }
+  function ensurePreviewCode() {
+    try {
+      let code = localStorage.getItem(PREVIEW_CODE_KEY);
+      if (!code) {
+        const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const bytes = new Uint8Array(5);
+        if (window.crypto?.getRandomValues) window.crypto.getRandomValues(bytes);
+        else bytes.forEach((_,i)=>bytes[i]=Math.floor(Math.random()*alphabet.length));
+        code = "BR-" + [...bytes].map(byte=>alphabet[byte % alphabet.length]).join("");
+        localStorage.setItem(PREVIEW_CODE_KEY,code);
+      }
+      return code;
+    } catch (_) { return "BR-DEMO"; }
+  }
+
+  function setHeadingAssets() {
+    const stickers = document.querySelectorAll("#progressView .progress-heading-sticker");
+    if (stickers[0]) stickers[0].innerHTML = `<img src="${asset("ic_peta.png")}" alt="Ikon peta perjalanan">`;
+    if (stickers[1]) stickers[1].innerHTML = `<img src="${asset("mode.png")}" alt="Ikon mode permainan">`;
+    const overviewKicker = $("#progressView .progress-overview-main .progress-section-kicker");
+    if (overviewKicker) overviewKicker.textContent = "RINGKASAN PENCAPAIAN";
+    const mapTitle = $("#progressView .progress-islands-panel .progress-panel-heading h2");
+    const mapDescription = $("#progressView .progress-islands-panel .progress-panel-heading p");
+    const modeTitle = $("#progressView .progress-modes-panel .progress-panel-heading h2");
+    const modeDescription = $("#progressView .progress-modes-panel .progress-panel-heading p");
+    if (mapTitle) mapTitle.textContent = "Peta Perjalanan 7 Pulau";
+    if (mapDescription) mapDescription.textContent = "Jelajahi setiap pulau dan selesaikan semua tantangannya!";
+    if (modeTitle) modeTitle.textContent = "Mode Permainan";
+    if (modeDescription) modeDescription.textContent = "Empat cara seru untuk belajar, bereksplorasi, menyusun, membongkar, dan merancang bangun ruang!";
   }
 
   function renderOverview(state) {
@@ -70,62 +102,85 @@
     const islandsDone = completedIslands(state);
     const medalsDone = medals.filter(medal=>medal.earned(state)).length;
     const uniqueModes = modes.filter(mode=>islands.some(island=>completedFor(state,island.id).includes(mode.id))).length;
-
+    const setText = (selector,value) => {
+      const node = $(selector);
+      if (node) node.textContent = value;
+    };
+    const setWidth = (selector,value) => {
+      const node = $(selector);
+      if (node) node.style.width = value;
+    };
     const statIcons = [
-      [".stat-star", "assets/images/progresbelajar/ic_bintang.png", "Bintang"],
-      [".stat-island", "assets/images/progresbelajar/ic_peta.png", "Pulau"],
-      [".stat-mode", "assets/images/progresbelajar/mode.png", "Aktivitas"],
-      [".stat-medal", "assets/images/progresbelajar/01-medali-pencapaian.png", "Medali"]
+      [".stat-star",asset("ic_bintang.png"),"Bintang"],
+      [".stat-island",asset("ic_peta.png"),"Pulau"],
+      [".stat-mode",asset("mode.png"),"Aktivitas"],
+      [".stat-medal",asset("01-medali-pencapaian.png"),"Medali"]
     ];
-    statIcons.forEach(([cardSelector, src, label]) => {
-      const icon = $(`${cardSelector} .progress-stat-icon`);
+    statIcons.forEach(([cardSelector,src,label])=>{
+      const icon = $(`${cardSelector} .progress-stat-icon`,$("#progressView"));
       if (icon) icon.innerHTML = `<img src="${src}" alt="${label}" loading="lazy">`;
     });
-    const supportImage = $(".progress-support-art img");
+    const supportImage = $(".progress-support-art img",$("#progressView"));
     if (supportImage) {
-      supportImage.src = "assets/images/progresbelajar/05-guru-orang-tua.png";
-      supportImage.alt = "Guru dan orang tua mendampingi siswa";
+      supportImage.src = asset("05-guru-orang-tua.png");
+      supportImage.alt = "Ilustrasi guru dan orang tua mendampingi siswa";
     }
-
-    $("#progressOverallPercent").textContent = `${activityPercent}%`;
-    $("#progressOverallRing").style.setProperty("--progress-angle",`${activityPercent*3.6}deg`);
-    $("#progressOverallRing").setAttribute("aria-label",`Progres keseluruhan ${activityPercent} persen`);
-    $("#progressOverallFill").style.width = `${activityPercent}%`;
-    $("#progressActivityCount").textContent = `${activities} dari 28 aktivitas selesai`;
-    $("#progressGreeting").textContent = activities ? "Lihat, kamu terus berkembang!" : "Ayo mulai petualanganmu!";
-    $("#progressOverallText").textContent = activities
+    setText("#progressOverallPercent",`${activityPercent}%`);
+    const ring = $("#progressOverallRing");
+    if (ring) {
+      ring.style.setProperty("--progress-angle",`${activityPercent*3.6}deg`);
+      ring.setAttribute("aria-label",`Progres keseluruhan ${activityPercent} persen`);
+    }
+    setWidth("#progressOverallFill",`${activityPercent}%`);
+    setText("#progressActivityCount",`${activities} dari 28 aktivitas selesai`);
+    setText("#progressGreeting",activities ? "Lihat, kamu terus berkembang!" : "Ayo mulai petualanganmu!");
+    setText("#progressOverallText",activities
       ? `Kamu sudah menyelesaikan ${activities} aktivitas. Terus jelajahi pulau dan coba semua mode permainan!`
-      : "Selesaikan aktivitas di tujuh pulau untuk mengumpulkan bintang dan membuka medali.";
-    $("#progressStarCount").textContent = stars;
-    $("#progressIslandCount").textContent = `${islandsDone}/7`;
-    $("#progressModeCount").textContent = `${uniqueModes}/4`;
-    $("#progressMedalCount").textContent = `${medalsDone}/3`;
+      : "Selesaikan aktivitas di tujuh pulau untuk mengumpulkan bintang dan membuka medali.");
+    setText("#progressStarCount",stars);
+    setText("#progressIslandCount",`${islandsDone}/7`);
+    setText("#progressModeCount",`${uniqueModes}/4`);
+    setText("#progressMedalCount",`${medalsDone}/3`);
   }
 
   function renderIslands(state) {
     const host = $("#progressIslandGrid");
-    host.innerHTML = islands.map(island=>{
+    if (!host) return;
+    host.innerHTML = islands.map((island,index)=>{
       const done = completedFor(state,island.id);
       const count = done.length;
       const stars = starsFor(state,island.id);
-      const pct = percent(count,4);
-      return `<article class="progress-island-card ${count ? "has-progress" : "not-started"}">
-        <div class="progress-island-top"><strong>${island.name}</strong><small>${count}/4 mode</small></div>
+      const previousIsland = islands[index - 1];
+      const unlocked = index === 0 || (previousIsland && starsFor(state, previousIsland.id) >= 3);
+      const isSelected = state.selectedIsland === island.id;
+      const marker = stars >= 3
+        ? `<span class="progress-island-marker is-complete" aria-label="Pulau selesai">✓</span>`
+        : !unlocked
+          ? `<span class="progress-island-marker is-locked" aria-label="Pulau belum terbuka">🔒</span>`
+          : (count > 0 || isSelected)
+            ? `<span class="progress-island-marker is-current" aria-label="Pulau sedang dijelajahi">📍</span>`
+            : "";
+      const statusText = stars >= 3 ? "Selesai" : !unlocked ? "Terkunci" : (count > 0 || isSelected) ? "Dalam perjalanan" : "Belum dimulai";
+      const starMarkup = [1,2,3].map(n=>`<span class="${n<=stars?"earned":""}">★</span>`).join("");
+      return `<article class="progress-island-card ${count?"has-progress":"not-started"}" style="--island-left:${(((index + 0.5) / 7) * 100).toFixed(4)}%">
+        ${marker}
         <div class="progress-island-art"><img src="${island.image}" alt="Bangun ruang ${island.name}" loading="lazy"></div>
-        <div class="progress-island-status">${count===4?"Petualangan selesai":count===0?"Siap dijelajahi":"Sedang dijelajahi"}</div>
-        <div class="progress-island-stars" aria-label="${stars} dari 3 bintang">${[1,2,3].map(n=>`<span class="${n<=stars?"earned":""}">★</span>`).join("")}</div>
-        <div class="progress-island-track"><span style="width:${pct}%;background:${island.color}"></span></div>
+        <div class="progress-island-top"><strong>${island.name}</strong><small>${count}/4 mode</small></div>
+        <div class="progress-island-status">${statusText}</div>
+        <div class="progress-island-stars" aria-label="${stars} dari 3 bintang">${starMarkup}</div>
+        <div class="progress-island-track"><span style="width:${percent(count,4)}%;background:${island.color}"></span></div>
       </article>`;
     }).join("");
   }
 
   function renderModes(state) {
     const host = $("#progressModeGrid");
+    if (!host) return;
     host.innerHTML = modes.map(mode=>{
       const count = islands.filter(island=>completedFor(state,island.id).includes(mode.id)).length;
       const modePercent = percent(count,7);
       return `<article class="progress-mode-card">
-        <div class="progress-mode-icon"><img src="${mode.icon}" alt="" loading="lazy"></div>
+        <div class="progress-mode-icon"><img src="${mode.icon}" alt="Ilustrasi ${mode.name}" loading="lazy"></div>
         <div class="progress-mode-copy"><h3>${mode.name}</h3>
         <p>${mode.desc}</p>
         <div class="progress-mode-track"><span style="width:${modePercent}%"></span></div>
@@ -136,6 +191,7 @@
 
   function renderMedals(state) {
     const host = $("#progressMedalGrid");
+    if (!host) return;
     let earnedCount = 0;
     host.innerHTML = medals.map(medal=>{
       const earned = medal.earned(state);
@@ -146,18 +202,25 @@
         <small>${earned?"Terbuka":"Terkunci"}</small>
       </article>`;
     }).join("");
-    $("#progressMedalNote").textContent = earnedCount===3
+    const note = $("#progressMedalNote");
+    if (note) note.textContent = earnedCount===3
       ? "Hebat! Semua medali berhasil kamu kumpulkan."
       : `${earnedCount} dari 3 medali terbuka. ${medals.find(m=>!m.earned(state))?.requirement || "Lanjutkan petualanganmu!"}`;
   }
 
+  function insightItem(iconName,title,description) {
+    return `<div class="progress-insight-item"><span><img src="${asset(iconName)}" alt=""></span><div><strong>${title}</strong><p>${description}</p></div></div>`;
+  }
   function renderInsight(state) {
     const host = $("#progressInsightContent");
+    if (!host) return;
     const activities = activityCount(state);
     if (!activities) {
-      host.innerHTML = `
-        <div class="progress-insight-item"><span>🌟</span><div><strong>Mulai dari rasa ingin tahu</strong><p>Pilih satu pulau dan coba Spatial Explorer untuk mengamati bangun ruang dari berbagai arah.</p></div></div>
-        <div class="progress-insight-item"><span>🧩</span><div><strong>Jelajahi empat pengalaman</strong><p>Setelah mencoba satu mode, lanjutkan dengan menyusun, membuka jaring-jaring, dan merancang benda.</p></div></div>`;
+      host.innerHTML = [
+        insightItem("ic_juara.png","Mulai petualanganmu","Pilih satu pulau dan coba Spatial Explorer untuk mengamati bangun ruang dari berbagai arah."),
+        insightItem("icon_target.png","Coba empat pengalaman","Lanjutkan dengan menyusun, membongkar jaring-jaring, dan merancang benda."),
+        insightItem("ic_peta.png","Jelajahi tujuh pulau","Setiap pulau memberi pengalaman berbeda untuk memahami bangun ruang.")
+      ].join("");
       return;
     }
     const counts = modes.map(mode=>({
@@ -168,58 +231,88 @@
     const best = [...counts].sort((a,b)=>b.count-a.count)[0];
     const unfinished = islands.filter(island=>completedFor(state,island.id).length<4).length;
     const allModes = counts.every(mode=>mode.count>0);
-    host.innerHTML = `
-      <div class="progress-insight-item"><span>🏅</span><div><strong>Aktivitas yang paling sering kamu selesaikan</strong><p>${best.name} sudah kamu selesaikan di ${best.count} dari 7 pulau. Pertahankan rasa ingin tahumu!</p></div></div>
-      <div class="progress-insight-item"><span>💡</span><div><strong>${allModes?"Kamu sudah mencoba semua mode!":"Ide petualangan berikutnya"}</strong><p>${allModes?"Lanjutkan memperdalam pemahaman dengan mencoba mode pada bangun ruang yang berbeda.":`Coba ${least.name} berikutnya. Saat ini mode tersebut baru selesai di ${least.count} pulau.`}</p></div></div>
-      <div class="progress-insight-item"><span>🗺️</span><div><strong>${unfinished} pulau masih bisa dieksplorasi</strong><p>Lengkapi empat mode di setiap pulau. Bintang dihitung mengikuti aturan pencapaian pada Games.</p></div></div>`;
+    host.innerHTML = [
+      insightItem("ic_juara.png","Kekuatanmu",`${best.name} sudah kamu selesaikan di ${best.count} dari 7 pulau. Pertahankan rasa ingin tahumu!`),
+      insightItem("icon_target.png",allModes?"Semua mode sudah dicoba":"Perlu ditingkatkan",allModes?"Lanjutkan memperdalam pemahaman dengan mencoba bangun ruang yang berbeda.":`Coba ${least.name} berikutnya. Saat ini mode tersebut baru selesai di ${least.count} pulau.`),
+      insightItem("ic_peta.png","Rekomendasi berikutnya",`${unfinished} pulau masih dapat kamu lengkapi. Teruskan petualanganmu!`)
+    ].join("");
   }
 
   function renderHistory(state) {
     const host = $("#progressHistoryList");
-    const records = [...state.history].filter(item=>item && item.island && item.mode)
-      .sort((a,b)=>new Date(b.completedAt||0)-new Date(a.completedAt||0)).slice(0,5);
-    if (records.length) {
-      host.innerHTML = records.map(item=>{
-        const mode = modes.find(entry=>entry.id===item.mode);
-        return `<div class="progress-history-item">
-          <span class="progress-history-icon">${mode?.emoji||"✨"}</span>
-          <div class="progress-history-copy"><strong>${escapeHtml(modeName(item.mode))} · ${escapeHtml(islandName(item.island))}</strong><small>${escapeHtml(formatDate(item.completedAt))}</small></div>
-          <span class="progress-history-status">Selesai</span>
-        </div>`;
-      }).join("");
+    if (!host) return;
+    const records = [...state.history]
+      .filter(item=>item && item.island && item.mode)
+      .sort((a,b)=>new Date(b.completedAt||0)-new Date(a.completedAt||0))
+      .slice(0,3);
+    const rows = records.length ? records : islands.flatMap(island=>completedFor(state,island.id).map(mode=>({island:island.id,mode,completedAt:null}))).slice(0,3);
+    if (!rows.length) {
+      host.innerHTML = `<div class="progress-history-empty">Belum ada aktivitas yang tercatat. Yuk, mulai misi pertamamu! 🌈</div>`;
       return;
     }
-    const fallback = islands.flatMap(island=>completedFor(state,island.id).map(mode=>({island:island.id,mode}))).slice(0,5);
-    if (fallback.length) {
-      host.innerHTML = fallback.map(item=>`<div class="progress-history-item">
-        <span class="progress-history-icon">✨</span>
-        <div class="progress-history-copy"><strong>${escapeHtml(modeName(item.mode))} · ${escapeHtml(islandName(item.island))}</strong><small>Aktivitas dari progres tersimpan sebelumnya</small></div>
+    host.innerHTML = rows.map(item=>{
+      const island = islands.find(entry=>entry.id===item.island);
+      const image = island?.image || asset("aktivitas.png");
+      return `<div class="progress-history-item">
+        <span class="progress-history-icon"><img src="${image}" alt="" loading="lazy"></span>
+        <div class="progress-history-copy"><strong>${escapeHtml(modeName(item.mode))} · ${escapeHtml(islandName(item.island))}</strong><small>${escapeHtml(formatDate(item.completedAt))}</small></div>
         <span class="progress-history-status">Selesai</span>
-      </div>`).join("");
-    } else {
-      host.innerHTML = `<div class="progress-history-empty">Belum ada aktivitas yang tercatat. Yuk, pilih pulau dan mulai misi pertamamu! 🌈</div>`;
+      </div>`;
+    }).join("");
+  }
+
+  function renderSupport() {
+    const panel = $("#progressView .progress-support-panel");
+    if (!panel) return;
+    let codeBox = $(".progress-monitor-box",panel);
+    if (!codeBox) {
+      codeBox = document.createElement("div");
+      codeBox.className = "progress-monitor-box";
+      panel.appendChild(codeBox);
     }
+    const code = ensurePreviewCode();
+    codeBox.innerHTML = `
+      <div class="progress-monitor-title"><span>🔗</span> Kode Pemantauan</div>
+      <div class="progress-monitor-code-row">
+        <strong class="progress-monitor-code">${escapeHtml(code)}</strong>
+        <button class="progress-monitor-copy" type="button" data-copy-monitor-code="${escapeHtml(code)}" aria-label="Salin kode pratinjau">▢</button>
+      </div>
+      <small class="progress-monitor-note">Kode pratinjau lokal. Belum dapat digunakan untuk akses dari perangkat lain.</small>
+      <div class="progress-email-note">✉️ Laporan email mingguan: menunggu backend.</div>`;
   }
 
   function refresh() {
     const page = $("#progressView");
     if (!page) return;
     const state = readState();
+    setHeadingAssets();
     renderOverview(state);
     renderIslands(state);
     renderModes(state);
     renderInsight(state);
     renderMedals(state);
     renderHistory(state);
+    renderSupport();
   }
 
+  document.addEventListener("click",async event=>{
+    const copyButton = event.target.closest?.("[data-copy-monitor-code]");
+    if (copyButton) {
+      const code = copyButton.dataset.copyMonitorCode || "";
+      try {
+        await navigator.clipboard.writeText(code);
+        copyButton.textContent = "✓";
+      } catch (_) {
+        copyButton.textContent = "!";
+      }
+      return;
+    }
+    const pageButton = event.target.closest?.('[data-page="Progres Belajar"]');
+    if (pageButton) setTimeout(refresh,0);
+  });
   window.refreshProgressDashboard = refresh;
   window.addEventListener("br:progress-updated",refresh);
   window.addEventListener("storage",event=>{ if (event.key===STORAGE_KEY) refresh(); });
-  document.addEventListener("click",event=>{
-    const button = event.target.closest?.('[data-page="Progres Belajar"]');
-    if (button) setTimeout(refresh,0);
-  });
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",refresh);
   else refresh();
 })();
