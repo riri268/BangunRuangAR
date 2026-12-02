@@ -69,10 +69,10 @@
   });
 
   const modeMeta = {
-    spatial: { name: "Explore", label: "MISI 01 · EXPLORE", intro: "Amati dan putar model 3D dari berbagai sudut. Temukan ciri bangun ruang sebelum menjawab." },
-    constructor: { name: "Shape Constructor", label: "TANTANGAN KONSTRUKSI", intro: "Bayangkan unsur-unsur bangun ruang yang perlu disusun." },
-    net: { name: "Challenge", label: "MISI 02 · CHALLENGE", intro: "Uji pemahamanmu melalui tantangan unsur dan jaring-jaring bangun ruang." },
-    architect: { name: "Create", label: "MISI 03 · CREATE", intro: "Terapkan konsep geometri untuk merancang dan menyelesaikan masalah nyata." }
+    spatial: { name: "Spatial Explorer", label: "MODE 01 · AMATI", intro: "Jelajahi model 3D dari berbagai sudut. Putar bangun ruang dan kenali unsur-unsurnya sebelum menjawab tantangan." },
+    constructor: { name: "Shape Constructor", label: "MODE 02 · SUSUN", intro: "Susun dan hubungkan komponen untuk memahami bagaimana unsur-unsur membentuk bangun ruang." },
+    net: { name: "Net Detective", label: "MODE 03 · TEMUKAN", intro: "Buka pola jaring-jaring, amati bangun datarnya, dan buktikan bagaimana pola tersebut membentuk bangun ruang." },
+    architect: { name: "Geometry Architect", label: "MODE 04 · RANCANG", intro: "Terapkan konsep geometri untuk merancang benda dan menyelesaikan tantangan kehidupan sehari-hari." }
   };
 
   const constructTargets = {
@@ -91,7 +91,7 @@
     bola: ["Tidak memiliki jaring-jaring datar sederhana", "Permukaan bola tidak dapat dibentangkan menjadi bidang datar tanpa distorsi."]
   };
 
-  const defaultState = { goals: [], completed: {}, reflections: {}, selectedIsland: "kubus" };
+  const defaultState = { goals: [], completed: {}, reflections: {}, history: [], selectedIsland: "kubus" };
   let state = loadState();
   let activeIsland = "kubus";
   let activeMode = "spatial";
@@ -115,6 +115,14 @@
     const total = Object.keys(shapes).length;
     const totalEl = $("#gamesTotalStars");
     if (totalEl) totalEl.textContent = `${stars} / 21`;
+    const selectedName = shapes[state.selectedIsland]?.name || "Kubus";
+    const selectedLabel = $("#gamesSelectedIsland");
+    if (selectedLabel) selectedLabel.textContent = `Pulau terpilih: ${selectedName}`;
+    $$("[data-island]").forEach(button => {
+      const selected = button.dataset.island === state.selectedIsland;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
     Object.keys(shapes).forEach(id => {
       const el = $(`[data-island-stars="${id}"]`);
       if (el) el.textContent = `⭐ ${starsFor(id)}/3`;
@@ -159,6 +167,17 @@
     $$("[data-game-goal]").forEach(input => { input.checked = state.goals.includes(input.value); });
   }
 
+  function selectIsland(islandId, shouldScroll = false) {
+    if (!shapes[islandId]) return;
+    activeIsland = islandId;
+    state.selectedIsland = islandId;
+    saveState();
+    updateDashboard();
+    if (shouldScroll) {
+      $("#gamesModesPanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
   function openMission(islandId, modeId) {
     activeIsland = shapes[islandId] ? islandId : "kubus";
     activeMode = modeMeta[modeId] ? modeId : "spatial";
@@ -169,7 +188,7 @@
     const task = shape[activeMode];
     const modal = $("#gamesModal");
     $("#gamesModalKicker").textContent = `${shape.name.toUpperCase()} · ${modeMeta[activeMode].name.toUpperCase()}`;
-    $("#gamesModalTitle").textContent = `Misi ${shape.name}`;
+    $("#gamesModalTitle").textContent = `${modeMeta[activeMode].name} · ${shape.name}`;
     $("#gamesModalDescription").textContent = modeMeta[activeMode].intro;
     $("#gamesTaskLabel").textContent = modeMeta[activeMode].label;
     $("#gamesTaskTitle").textContent = task.title;
@@ -315,12 +334,23 @@
     done.add(activeMode);
     state.completed[activeIsland] = [...done].slice(0, 4);
     state.reflections[`${activeIsland}-${activeMode}`] = reflection;
+    // Simpan riwayat penyelesaian agar halaman Progres Belajar dapat
+    // menampilkan aktivitas terbaru tanpa mengubah struktur misi lama.
+    state.history = Array.isArray(state.history) ? state.history : [];
+    state.history.unshift({
+      island: activeIsland,
+      mode: activeMode,
+      completedAt: new Date().toISOString(),
+      reflection
+    });
+    state.history = state.history.slice(0, 50);
     saveState();
+    window.dispatchEvent(new CustomEvent("br:progress-updated"));
     updateDashboard();
     closeModal();
     const toast = $("#toast");
     if (toast) {
-      toast.textContent = `Misi ${shapes[activeIsland].name} selesai! Bintangmu bertambah.`;
+      toast.textContent = `Tantangan ${shapes[activeIsland].name} selesai! Progres pulaumu bertambah.`;
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2400);
     }
@@ -336,7 +366,7 @@
     page.addEventListener("click", event => {
       const islandButton = event.target.closest("[data-island]");
       if (islandButton) {
-        openMission(islandButton.dataset.island, "spatial");
+        selectIsland(islandButton.dataset.island, true);
         return;
       }
       const modeButton = event.target.closest("[data-mode]");
@@ -363,5 +393,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-  window.BangunRuangGames = { openMission, updateDashboard };
+  window.BangunRuangGames = { openMission, selectIsland, updateDashboard };
 })();

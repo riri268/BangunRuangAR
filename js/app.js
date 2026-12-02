@@ -63,10 +63,10 @@ pageElements.Games = document.getElementById("gamesView") || createInfoPage(
   "Bagian permainan edukatif sedang disiapkan. Yuk, lanjutkan belajar materi bangun ruang terlebih dahulu!",
   "🎮",
 );
-pageElements["Progres Belajar"] = createInfoPage(
+pageElements["Progres Belajar"] = document.getElementById("progressView") || createInfoPage(
   "progressComingSoon",
   "Progres Belajar",
-  "Ringkasan perkembangan belajar akan ditampilkan di bagian ini setelah fitur progres diaktifkan.",
+  "Ringkasan perkembangan belajar belum dapat dimuat.",
   "🏆",
 );
 
@@ -120,6 +120,9 @@ function navigateToPage(pageName) {
   });
   target.classList.remove("app-page-hidden");
   target.removeAttribute("aria-hidden");
+  if (pageName === "Progres Belajar") {
+    window.refreshProgressDashboard?.();
+  }
 
   // Saat siswa menekan Materi dari subhalaman Kubus, tampilkan kembali
   // daftar seluruh bangun ruang, bukan halaman Kubus yang tertinggal.
@@ -172,7 +175,7 @@ function navigateToPage(pageName) {
     "Latihan Soal": "Yuk, asah pemahamanmu melalui latihan soal!",
     Kuis: "Selamat mengerjakan kuis!",
     Games: "Selamat datang di BangunRuang Adventure! Pilih pulau dan mulai misi.",
-    "Progres Belajar": "Bagian Progres Belajar sedang disiapkan.",
+    "Progres Belajar": "Yuk, lihat perkembangan petualangan geometrimu!",
   };
   showToast(messages[pageName] || `Halaman ${pageName} dibuka.`);
 }

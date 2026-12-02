@@ -2000,3 +2000,129 @@
   .games-page .games-mission-card button,
   #gamesModal .games-task-option { transition: none; }
 }
+
+
+/* =========================================================
+   REVISION: EMPAT MODE PERMAINAN — selaras dengan desain utama
+   Semua aturan tetap dibatasi pada halaman Games.
+   ========================================================= */
+.games-page .games-modes-panel {
+  background:
+    radial-gradient(circle at 2% 5%, rgba(255,220,237,.66), transparent 24%),
+    radial-gradient(circle at 98% 95%, rgba(201,244,229,.72), transparent 26%),
+    linear-gradient(135deg,#fff8ed 0%,#eff8ff 48%,#fbf0ff 100%);
+}
+.games-page .games-mode-heading {
+  align-items:flex-start;
+  margin-bottom:15px;
+}
+.games-page .games-mode-heading h2 {
+  margin:4px 0 5px;
+  color:#24447f;
+  font-size:clamp(20px,2vw,27px);
+  font-weight:1000;
+}
+.games-page .games-mode-heading p {
+  max-width:760px;
+  margin:0 0 9px;
+  color:#657795;
+  font-size:12px;
+  line-height:1.55;
+  font-weight:750;
+}
+.games-page .games-selected-island {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border:1px solid rgba(255,255,255,.98);
+  border-radius:20px;
+  background:linear-gradient(100deg,#e1f7ff,#f2eaff);
+  color:#39759d;
+  font-size:10px;
+  font-weight:1000;
+  box-shadow:0 3px 8px rgba(70,112,158,.08);
+}
+.games-page .games-mode-grid.games-mission-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:13px;
+}
+.games-page .games-mission-card {
+  min-height:294px;
+  padding:15px 12px 14px;
+  border-radius:24px;
+}
+.games-page .games-mission-card > img {
+  width:clamp(76px,7.2vw,100px);
+  height:clamp(72px,6.8vw,94px);
+  margin:7px auto 7px;
+}
+.games-page .games-mission-card h3 {
+  font-size:clamp(15px,1.25vw,19px);
+  line-height:1.2;
+}
+.games-page .games-mission-card p {
+  min-height:74px;
+  font-size:10.5px;
+  line-height:1.5;
+}
+.games-page .mode-constructor.games-mission-card {
+  background:linear-gradient(145deg,#ffeaf4 0%,#f8dff1 54%,#e9e5ff 100%);
+}
+.games-page .mode-constructor.games-mission-card button {
+  background:linear-gradient(100deg,#f06cab,#c65ed2);
+}
+.games-page .mode-spatial.games-mission-card button {
+  background:linear-gradient(100deg,#39b8e5,#438be0);
+}
+.games-page .mode-net.games-mission-card button {
+  background:linear-gradient(100deg,#f4bd55,#ee8e9d);
+}
+.games-page .mode-architect.games-mission-card button {
+  background:linear-gradient(100deg,#55c7a7,#58a9dc);
+}
+.games-page .games-mission-card button {
+  width:min(100%,170px);
+  min-height:40px;
+  margin-top:11px;
+  border-radius:22px;
+  font-size:11px;
+}
+.games-page .games-island.is-selected {
+  z-index:4;
+  filter:drop-shadow(0 6px 8px rgba(61,111,173,.28));
+}
+.games-page .games-island.is-selected .island-name {
+  border-color:#fff;
+  background:linear-gradient(180deg,#fff3c5,#ffd978);
+  box-shadow:0 0 0 3px rgba(255,255,255,.72),0 5px 12px rgba(105,82,35,.2);
+}
+.games-page .games-island.is-selected .island-stars {
+  background:#fff;
+  color:#9b6b0a;
+  box-shadow:0 2px 7px rgba(57,86,130,.12);
+}
+.games-page .games-island[aria-pressed="true"] img {
+  filter:drop-shadow(0 7px 5px rgba(50,100,168,.27));
+}
+@media (max-width:1100px) {
+  .games-page .games-mode-grid.games-mission-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .games-page .games-mission-card { min-height:270px; }
+  .games-page .games-mission-card p { min-height:54px; }
+}
+@media (max-width:680px) {
+  .games-page .games-mode-grid.games-mission-grid {
+    grid-template-columns:1fr;
+    gap:11px;
+  }
+  .games-page .games-mission-card {
+    min-height:0;
+    padding:13px;
+  }
+  .games-page .games-mission-card p { min-height:0; }
+  .games-page .games-mode-heading h2 { font-size:20px; }
+  .games-page .games-mode-heading p { font-size:11px; }
+}

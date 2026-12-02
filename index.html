@@ -26,6 +26,7 @@
     <link href="css/kuis.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/games.css" rel="stylesheet" />
+    <link href="css/progress.css" rel="stylesheet" />
     <link href="css/materi-limas.css" rel="stylesheet" />
     <script
       src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
@@ -5824,6 +5825,149 @@
         </section>
       </section>
 
+
+      <!-- HALAMAN PROGRES BELAJAR: Pusat Perkembangan BangunRuangAR -->
+      <section aria-label="Progres Belajar" class="progress-page app-page-hidden" id="progressView" aria-hidden="true">
+        <header class="progress-hero">
+          <div class="progress-hero-copy">
+            <span class="progress-eyebrow">PUSAT PERKEMBANGAN BELAJAR</span>
+            <h1>Petualanganmu Terus Bertumbuh! <span>✨</span></h1>
+            <p>Setiap eksplorasi, susunan, dan kreasi membawamu selangkah lebih dekat menjadi Penjelajah Geometri.</p>
+            <div class="progress-hero-note"><span>🌱</span> Terus mencoba, terus menemukan hal baru!</div>
+          </div>
+          <div class="progress-hero-art">
+            <img src="assets/images/ic_robot.png" alt="Maskot robot BangunRuangAR" />
+            <span class="progress-spark progress-spark-one">✦</span>
+            <span class="progress-spark progress-spark-two">★</span>
+          </div>
+          <div class="progress-hero-cloud cloud-one"></div>
+          <div class="progress-hero-cloud cloud-two"></div>
+        </header>
+
+        <section class="progress-overview" aria-label="Ringkasan progres">
+          <div class="progress-overview-main">
+            <div class="progress-section-kicker">RINGKASAN PERJALANAN</div>
+            <div class="progress-overview-row">
+              <div class="progress-ring-wrap">
+                <div class="progress-ring-large" id="progressOverallRing" role="img" aria-label="Progres keseluruhan 0 persen">
+                  <div><strong id="progressOverallPercent">0%</strong><small>progres</small></div>
+                </div>
+              </div>
+              <div class="progress-overview-copy">
+                <h2 id="progressGreeting">Ayo mulai petualanganmu!</h2>
+                <p id="progressOverallText">Selesaikan aktivitas di tujuh pulau untuk mengumpulkan bintang dan membuka medali.</p>
+                <div class="progress-mini-track"><span id="progressOverallFill"></span></div>
+                <small id="progressActivityCount">0 dari 28 aktivitas selesai</small>
+              </div>
+            </div>
+          </div>
+          <div class="progress-stat-grid">
+            <article class="progress-stat-card stat-star">
+              <span class="progress-stat-icon">⭐</span>
+              <strong id="progressStarCount">0</strong>
+              <span>Bintang terkumpul</span>
+              <small>dari 21 bintang</small>
+            </article>
+            <article class="progress-stat-card stat-island">
+              <span class="progress-stat-icon">🏝️</span>
+              <strong id="progressIslandCount">0/7</strong>
+              <span>Pulau selesai</span>
+              <small>petualangan geometri</small>
+            </article>
+            <article class="progress-stat-card stat-mode">
+              <span class="progress-stat-icon">🎮</span>
+              <strong id="progressModeCount">0/4</strong>
+              <span>Mode dicoba</span>
+              <small>empat cara bermain</small>
+            </article>
+            <article class="progress-stat-card stat-medal">
+              <span class="progress-stat-icon">🏅</span>
+              <strong id="progressMedalCount">0/3</strong>
+              <span>Medali terbuka</span>
+              <small>koleksi pencapaian</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="progress-panel progress-islands-panel">
+          <div class="progress-panel-heading">
+            <div>
+              <span class="progress-section-kicker">PETA PERKEMBANGAN</span>
+              <h2>Jejak Petualangan 7 Pulau</h2>
+              <p>Lihat aktivitas yang sudah kamu selesaikan di setiap bangun ruang.</p>
+            </div>
+            <span class="progress-heading-sticker">🧭</span>
+          </div>
+          <div class="progress-island-grid" id="progressIslandGrid">
+            <div class="progress-loading">Menyiapkan peta petualangan...</div>
+          </div>
+        </section>
+
+        <section class="progress-panel progress-modes-panel">
+          <div class="progress-panel-heading">
+            <div>
+              <span class="progress-section-kicker">CARA KAMU BELAJAR</span>
+              <h2>Empat Mode, Empat Pengalaman!</h2>
+              <p>Perkembanganmu dilihat dari berbagai aktivitas, bukan hanya menjawab soal.</p>
+            </div>
+            <span class="progress-heading-sticker">🎨</span>
+          </div>
+          <div class="progress-mode-grid" id="progressModeGrid"></div>
+        </section>
+
+        <section class="progress-lower-grid">
+          <article class="progress-panel progress-insight-panel">
+            <div class="progress-panel-heading compact">
+              <div>
+                <span class="progress-section-kicker">TEMAN BELAJARMU</span>
+                <h2>Learning Insight <span>💡</span></h2>
+              </div>
+              <span class="progress-insight-spark">✦</span>
+            </div>
+            <div class="progress-insight-content" id="progressInsightContent" aria-live="polite"></div>
+          </article>
+
+          <article class="progress-panel progress-badges-panel">
+            <div class="progress-panel-heading compact">
+              <div>
+                <span class="progress-section-kicker">KOLEKSI PENCAPAIAN</span>
+                <h2>Medali Petualang</h2>
+              </div>
+              <span class="progress-heading-sticker">🏆</span>
+            </div>
+            <div class="progress-medal-grid" id="progressMedalGrid"></div>
+            <p class="progress-medal-note" id="progressMedalNote">Selesaikan misi untuk membuka medali pertamamu!</p>
+          </article>
+        </section>
+
+        <section class="progress-panel progress-history-panel">
+          <div class="progress-panel-heading">
+            <div>
+              <span class="progress-section-kicker">LANGKAH TERAKHIR</span>
+              <h2>Aktivitas Terbaru</h2>
+              <p>Catatan misi yang sudah kamu selesaikan.</p>
+            </div>
+            <span class="progress-heading-sticker">📚</span>
+          </div>
+          <div class="progress-history-list" id="progressHistoryList"></div>
+        </section>
+
+        <section class="progress-support-panel">
+          <div class="progress-support-art"><img src="assets/images/siswi.png" alt="" /></div>
+          <div class="progress-support-copy">
+            <span class="progress-section-kicker">BELAJAR BERSAMA</span>
+            <h2>Guru dan orang tua ikut mendukungmu! 💗</h2>
+            <p>Untuk saat ini, progres tersimpan di browser/perangkat ini. Kode penghubung, pemantauan guru/orang tua, dan laporan email mingguan memerlukan sistem akun serta backend.</p>
+          </div>
+          <div class="progress-support-status">
+            <span class="progress-status-dot"></span>
+            <strong>Persiapan sistem akun</strong>
+            <small>Pemantauan belum diaktifkan</small>
+          </div>
+        </section>
+      </section>
+      <!-- AKHIR HALAMAN PROGRES BELAJAR -->
+
       <!-- HALAMAN GAMES: BangunRuang Adventure -->
       <section aria-label="Games BangunRuang Adventure" class="games-page app-page-hidden" id="gamesView" aria-hidden="true">
         <header class="games-hero" aria-label="Games BangunRuang Adventure">
@@ -5923,34 +6067,47 @@
           </aside>
         </div>
 
-        <section class="games-modes-panel">
+        <section class="games-modes-panel" id="gamesModesPanel">
           <div class="games-section-heading games-mode-heading">
-            <div><span class="games-section-kicker">TIGA TAHAP PETUALANGAN</span><h2>Jelajahi, Tantang, dan Ciptakan!</h2><p>Selesaikan tiga misi secara bertahap pada setiap pulau untuk mengumpulkan bintang dan membuka lencana.</p></div>
+            <div>
+              <span class="games-section-kicker">PILIH MODE PERMAINAN</span>
+              <h2>Jelajahi, Susun, Temukan, dan Rancang!</h2>
+              <p>Pilih cara bermain yang kamu sukai. Setiap mode menghadirkan pengalaman berbeda untuk memahami bangun ruang.</p>
+              <span class="games-selected-island" id="gamesSelectedIsland" aria-live="polite">Pulau terpilih: Kubus</span>
+            </div>
           </div>
           <div class="games-mode-grid games-mission-grid">
             <article class="games-mode-card games-mission-card mode-spatial">
-              <span class="games-mission-step">MISI 01</span>
+              <span class="games-mission-step">MODE 01 · AMATI</span>
               <img src="assets/images/games/modes/spatial-explorer.svg" alt="" />
-              <h3>Explore</h3>
-              <p>Amati model 3D, kenali unsur bangun ruang, dan temukan cirinya dari berbagai sudut pandang.</p>
-              <small>Amati · Kenali · Temukan</small>
-              <button type="button" data-mode="spatial">Mulai Explore <span>›</span></button>
+              <h3>Spatial Explorer</h3>
+              <p>Putar dan amati model 3D. Kenali sisi, rusuk, titik sudut, serta bentuk bangun dari berbagai arah.</p>
+              <small>Amati · Putar · Temukan</small>
+              <button type="button" data-mode="spatial">Mainkan <span>›</span></button>
+            </article>
+            <article class="games-mode-card games-mission-card mode-constructor">
+              <span class="games-mission-step">MODE 02 · SUSUN</span>
+              <img src="assets/images/games/modes/shape-constructor.svg" alt="" />
+              <h3>Shape Constructor</h3>
+              <p>Bangun bentuk geometri dengan menyusun komponen dan memahami hubungan antarunsurnya.</p>
+              <small>Susun · Hubungkan · Bentuk</small>
+              <button type="button" data-mode="constructor">Mainkan <span>›</span></button>
             </article>
             <article class="games-mode-card games-mission-card mode-net">
-              <span class="games-mission-step">MISI 02</span>
+              <span class="games-mission-step">MODE 03 · TEMUKAN</span>
               <img src="assets/images/games/modes/net-detective.svg" alt="" />
-              <h3>Challenge</h3>
-              <p>Uji pemahaman melalui tantangan unsur, jaring-jaring, dan hubungan bentuk 2D–3D.</p>
-              <small>Analisis · Pecahkan · Buktikan</small>
-              <button type="button" data-mode="net">Mulai Challenge <span>›</span></button>
+              <h3>Net Detective</h3>
+              <p>Buka dan amati jaring-jaring, lalu temukan susunan bangun datar yang dapat membentuk bangun ruang.</p>
+              <small>Buka · Lipat · Buktikan</small>
+              <button type="button" data-mode="net">Mainkan <span>›</span></button>
             </article>
             <article class="games-mode-card games-mission-card mode-architect">
-              <span class="games-mission-step">MISI 03</span>
+              <span class="games-mission-step">MODE 04 · RANCANG</span>
               <img src="assets/images/games/modes/geometry-architect.svg" alt="" />
-              <h3>Create</h3>
-              <p>Terapkan konsep geometri untuk merancang benda dan menyelesaikan masalah nyata.</p>
-              <small>Rancang · Terapkan · Refleksikan</small>
-              <button type="button" data-mode="architect">Mulai Create <span>›</span></button>
+              <h3>Geometry Architect</h3>
+              <p>Rancang benda dan bangunan dari gabungan bangun ruang. Gunakan kreativitas untuk memecahkan tantangan.</p>
+              <small>Rancang · Gabungkan · Ciptakan</small>
+              <button type="button" data-mode="architect">Mainkan <span>›</span></button>
             </article>
           </div>
         </section>
@@ -5986,6 +6143,7 @@
     <div aria-live="polite" class="toast" id="toast" role="status"></div>
     <script src="js/app.js"></script>
     <script src="js/games.js"></script>
+    <script src="js/progress.js"></script>
     <script src="js/materi.js"></script>
     <script src="js/materi-kubus.js"></script>
     <script src="js/materi-bola.js"></script>
