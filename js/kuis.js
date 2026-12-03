@@ -8,7 +8,52 @@
     setup = $("kuisSetup"),
     play = $("kuisPlay"),
     result = $("kuisResult");
+
   const topicSelect = $("kuisTopic");
+
+  // Gunakan kembali aset robot yang sudah tersedia di folder tampilankuis.
+  const quizMascotAssets = {
+    motivation: "assets/images/kuis/tampilankuis/robot_motivasi.png",
+    result: "assets/images/kuis/tampilankuis/robothasil.png",
+    star: "assets/images/kuis/tampilankuis/star_badge.png",
+  };
+
+  function applyQuizMascots() {
+    // Tampilkan aset robot motivasi saja; hapus teks HTML lama di sampingnya.
+    const mascotTip = view.querySelector(".quiz-mascot-tip");
+    if (mascotTip) {
+      let mascot = mascotTip.querySelector("img");
+      if (!mascot) mascot = document.createElement("img");
+      mascot.src = quizMascotAssets.motivation;
+      mascot.alt = "Robot BangunRuang memberi arahan mengerjakan kuis";
+      mascot.loading = "eager";
+      mascotTip.classList.add("quiz-mascot-only");
+      mascotTip.replaceChildren(mascot);
+    }
+
+    // Pastikan halaman hasil menggunakan robot hasil dari folder aset.
+    const resultVisual = result?.querySelector(".kuis-result-visual");
+    if (resultVisual) {
+      let resultRobot = resultVisual.querySelector("img.kuis-result-robot");
+      if (!resultRobot) {
+        resultRobot = resultVisual.querySelector("img:not(.kuis-result-star)");
+      }
+      if (!resultRobot) {
+        resultRobot = document.createElement("img");
+        resultVisual.prepend(resultRobot);
+      }
+      resultRobot.classList.add("kuis-result-robot");
+      resultRobot.src = quizMascotAssets.result;
+      resultRobot.alt = "Robot BangunRuang merayakan hasil kuis";
+
+      const star = resultVisual.querySelector("img.kuis-result-star");
+      if (star) {
+        star.src = quizMascotAssets.star;
+        star.alt = "Lencana bintang";
+      }
+    }
+  }
+
   const shapeAssetInfo = {
     Kubus: { file: "kubus.glb", icon: "01_Kubus.png" },
     Balok: { file: "balok.glb", icon: "02_Balok.png" },
@@ -434,6 +479,7 @@
       topicSelect.disabled = selectedType !== "materi";
       topicSelect.value = "Kubus";
       updateSetupShape(topicSelect.value);
+  applyQuizMascots();
       showOnly(setup);
     }),
   );
@@ -479,6 +525,7 @@
     $("kuisPause").textContent = "Ⅱ";
     $("kuisPauseScreen").hidden = true;
     showOnly(play);
+    applyQuizMascots();
     renderQuestion();
     startTimer();
   }
@@ -580,6 +627,7 @@
     $("kuisPauseScreen").hidden = true;
     $("kuisTimer").classList.remove("timer-warning", "timer-critical");
     showOnly(result);
+    applyQuizMascots();
     const maxScore = questions.length * 20;
     const percent = Math.round((score / maxScore) * 100);
     $("kuisScore").textContent = score;

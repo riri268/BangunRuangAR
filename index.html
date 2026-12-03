@@ -5497,19 +5497,39 @@
           id="kuisResult"
           role="dialog"
         >
-          <div class="kuis-result-trophy">
-            <img alt="" src="assets/images/kuis/icontantangan.png" />
-          </div>
-          <span class="kuis-eyebrow">KUIS SELESAI</span>
-          <h2 id="kuisResultTitle">Hebat! Kamu sudah menyelesaikan kuis.</h2>
-          <div class="kuis-score" id="kuisScore">0</div>
-          <p id="kuisResultSummary">Terus belajar dan tingkatkan hasilmu.</p>
-          <div class="kuis-result-actions">
-            <button id="kuisReview" type="button">Lihat Pembahasan</button
-            ><button id="kuisRetry" type="button">Ulangi Kuis</button
-            ><button id="kuisHomeButton" type="button">
-              Kembali ke Menu Kuis
-            </button>
+          <div class="kuis-result-card">
+            <div class="kuis-result-visual" aria-hidden="true">
+              <span class="kuis-result-spark kuis-result-spark-one">✦</span>
+              <span class="kuis-result-spark kuis-result-spark-two">✧</span>
+              <img
+                class="kuis-result-robot"
+                src="assets/images/kuis/tampilankuis/robothasil.png"
+                alt=""
+              />
+              <img
+                class="kuis-result-star"
+                src="assets/images/kuis/tampilankuis/star_badge.png"
+                alt=""
+              />
+              <span class="kuis-result-ribbon">KUIS SELESAI</span>
+            </div>
+            <div class="kuis-result-content">
+              <span class="kuis-eyebrow">HASIL PERMAINANMU</span>
+              <h2 id="kuisResultTitle">Hebat! Kamu sudah menyelesaikan kuis.</h2>
+              <div class="kuis-result-scoreline">
+                <div class="kuis-score" id="kuisScore">0</div>
+                <div class="kuis-result-scorecopy">
+                  <strong>POIN YANG KAMU RAIH</strong>
+                  <span>Kumpulkan lebih banyak poin dengan terus berlatih!</span>
+                </div>
+              </div>
+              <p id="kuisResultSummary">Terus belajar dan tingkatkan hasilmu.</p>
+              <div class="kuis-result-actions">
+                <button id="kuisReview" type="button">Lihat Pembahasan</button>
+                <button id="kuisRetry" type="button">Ulangi Kuis</button>
+                <button id="kuisHomeButton" type="button">Kembali ke Menu Kuis</button>
+              </div>
+            </div>
           </div>
           <div class="kuis-review-list" hidden="" id="kuisReviewList"></div>
         </section>

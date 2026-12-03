@@ -162,7 +162,7 @@
             : "";
       const statusText = stars >= 3 ? "Selesai" : !unlocked ? "Terkunci" : (count > 0 || isSelected) ? "Dalam perjalanan" : "Belum dimulai";
       const starMarkup = [1,2,3].map(n=>`<span class="${n<=stars?"earned":""}">★</span>`).join("");
-      return `<article class="progress-island-card ${count?"has-progress":"not-started"}" style="--island-left:${(((index + 0.5) / 7) * 100).toFixed(4)}%">
+      return `<article class="progress-island-card ${count?"has-progress":"not-started"}" style="--island-left:${[9,23,37,51,65,79,93][index]}%">
         ${marker}
         <div class="progress-island-art"><img src="${island.image}" alt="Bangun ruang ${island.name}" loading="lazy"></div>
         <div class="progress-island-top"><strong>${island.name}</strong><small>${count}/4 mode</small></div>

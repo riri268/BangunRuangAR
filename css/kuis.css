@@ -1003,3 +1003,987 @@ body.page-kuis .page-bg::after{display:none}
   .kuis-info-chip strong { font-size: 10px !important; }
   .kuis-info-chip small { font-size: 7.5px !important; }
 }
+
+
+/* =========================================================
+   FINAL POLISH — tiga informasi pada panel Persiapan Kuis
+   Mengganti tampilan chip yang terlalu rapat/tumpang tindih.
+   ========================================================= */
+#kuisSetup .kuis-info-chips {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: clamp(7px, .8vw, 11px) !important;
+  width: 100% !important;
+  margin: 15px 0 20px !important;
+}
+
+#kuisSetup .kuis-info-chip {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 76px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 9px !important;
+  padding: 10px 11px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(146, 184, 224, .42) !important;
+  border-radius: 17px !important;
+  box-shadow: 0 3px 9px rgba(48, 91, 145, .08),
+              inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+
+#kuisSetup .kuis-info-chip:nth-child(1) {
+  background: linear-gradient(145deg, #fff8fd, #ffedf7) !important;
+  border-color: #f6d5e9 !important;
+}
+#kuisSetup .kuis-info-chip:nth-child(2) {
+  background: linear-gradient(145deg, #f5fcff, #e8f6ff) !important;
+  border-color: #d1e9f8 !important;
+}
+#kuisSetup .kuis-info-chip:nth-child(3) {
+  background: linear-gradient(145deg, #fffdf4, #fff5d9) !important;
+  border-color: #f2e2b7 !important;
+}
+
+#kuisSetup .kuis-info-chip img {
+  width: 31px !important;
+  height: 31px !important;
+  flex: 0 0 31px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 2px 3px rgba(41, 75, 120, .10));
+}
+
+#kuisSetup .kuis-info-chip span {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  overflow: visible !important;
+}
+
+#kuisSetup .kuis-info-chip strong {
+  display: block !important;
+  margin: 0 !important;
+  color: #18366f !important;
+  font-size: clamp(12px, .95vw, 15px) !important;
+  font-weight: 1000 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.2px !important;
+  white-space: nowrap !important;
+}
+
+#kuisSetup .kuis-info-chip small {
+  display: block !important;
+  max-width: 100% !important;
+  margin-top: 4px !important;
+  color: #607493 !important;
+  font-size: clamp(9px, .68vw, 10.5px) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .05px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+@media (max-width: 1050px) and (min-width: 761px) {
+  #kuisSetup .kuis-info-chip {
+    min-height: 78px !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 7px 5px !important;
+    text-align: center !important;
+  }
+  #kuisSetup .kuis-info-chip img {
+    width: 27px !important;
+    height: 27px !important;
+    flex-basis: 27px !important;
+  }
+  #kuisSetup .kuis-info-chip span {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  #kuisSetup .kuis-info-chip small {
+    margin-top: 2px !important;
+    font-size: 8.5px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #kuisSetup .kuis-info-chips {
+    gap: 5px !important;
+    margin: 10px 0 13px !important;
+  }
+  #kuisSetup .kuis-info-chip {
+    min-height: 67px !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 6px 4px !important;
+    border-radius: 13px !important;
+    text-align: center !important;
+  }
+  #kuisSetup .kuis-info-chip img {
+    width: 23px !important;
+    height: 23px !important;
+    flex-basis: 23px !important;
+  }
+  #kuisSetup .kuis-info-chip span {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  #kuisSetup .kuis-info-chip strong {
+    font-size: 10px !important;
+  }
+  #kuisSetup .kuis-info-chip small {
+    margin-top: 1px !important;
+    font-size: 7.5px !important;
+    line-height: 1.15 !important;
+  }
+}
+
+/* REVISI: hilangkan latar biru bawaan pada area teks tiga info persiapan kuis.
+   Warna pastel kartu tetap dipertahankan; hanya background span teks yang dihapus. */
+#kuisSetup .kuis-info-chip span {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+
+/* =========================================================
+   HASIL KUIS — desain kartu ceria dan proporsional
+   Scope khusus #kuisResult; tampilan halaman lain tetap.
+   ========================================================= */
+.kuis-view > #kuisResult {
+  box-sizing: border-box;
+  inset: 68px 16px 16px calc(var(--sidebar, 258px) + 16px);
+  width: auto;
+  max-width: none;
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 26px);
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255,255,255,.25) 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 78%, rgba(255,255,255,.22) 0 4px, transparent 5px),
+    linear-gradient(135deg, rgba(16,65,123,.76), rgba(47,103,157,.78));
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.kuis-view > #kuisResult[hidden] {
+  display: none !important;
+}
+#kuisResult .kuis-result-card {
+  box-sizing: border-box;
+  width: min(100%, 1040px);
+  min-height: 390px;
+  display: grid;
+  grid-template-columns: minmax(230px, .78fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+  padding: clamp(22px, 3vw, 38px);
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,.96);
+  border-radius: 30px;
+  background: linear-gradient(125deg, #f1fbff 0%, #fff8fd 54%, #fff9e9 100%);
+  box-shadow: 0 22px 58px rgba(10,35,83,.28), inset 0 1px 0 #fff;
+}
+#kuisResult .kuis-result-visual {
+  position: relative;
+  min-width: 0;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 50% 58%, #fff 0%, #e4f7ff 58%, rgba(216,241,255,.2) 78%, transparent 100%);
+}
+#kuisResult .kuis-result-robot {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(100%, 255px);
+  height: 285px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 12px rgba(44,91,147,.18));
+}
+#kuisResult .kuis-result-star {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  right: 4px;
+  width: clamp(58px, 6vw, 82px);
+  height: clamp(58px, 6vw, 82px);
+  object-fit: contain;
+  filter: drop-shadow(0 5px 7px rgba(180,112,0,.2));
+  transform: rotate(9deg);
+}
+#kuisResult .kuis-result-spark {
+  position: absolute;
+  z-index: 1;
+  color: #ffbd35;
+  line-height: 1;
+  text-shadow: 0 2px 5px rgba(255,176,30,.2);
+}
+#kuisResult .kuis-result-spark-one {
+  top: 28px;
+  left: 18px;
+  font-size: 34px;
+}
+#kuisResult .kuis-result-spark-two {
+  right: 20px;
+  bottom: 48px;
+  color: #ed8bc4;
+  font-size: 28px;
+}
+#kuisResult .kuis-result-ribbon {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(100deg, #20bce8, #3978ed);
+  box-shadow: 0 5px 12px rgba(37,111,193,.22);
+  font-size: 11px;
+  font-weight: 1000;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+#kuisResult .kuis-result-content {
+  min-width: 0;
+  text-align: left;
+}
+#kuisResult .kuis-eyebrow {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #1599bd;
+  font-size: 11px;
+  font-weight: 1000;
+  letter-spacing: 1.7px;
+}
+#kuisResult #kuisResultTitle {
+  max-width: 620px;
+  margin: 3px 0 15px;
+  color: #16336e;
+  font-size: clamp(23px, 2.25vw, 34px);
+  font-weight: 1000;
+  line-height: 1.18;
+  letter-spacing: -.7px;
+}
+#kuisResult .kuis-result-scoreline {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: 0 0 12px;
+  padding: 12px 17px;
+  border: 1px solid #c7efdc;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #e9fff3, #f5fff9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95);
+}
+#kuisResult .kuis-score {
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  border: 7px solid #b8edcf;
+  border-radius: 50%;
+  color: #078e55;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(24,160,98,.12);
+  font-size: 30px;
+  font-weight: 1000;
+  font-variant-numeric: tabular-nums;
+}
+#kuisResult .kuis-result-scorecopy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+#kuisResult .kuis-result-scorecopy strong {
+  color: #168c5a;
+  font-size: 13px;
+  font-weight: 1000;
+  letter-spacing: .45px;
+}
+#kuisResult .kuis-result-scorecopy span {
+  color: #55758a;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+#kuisResult #kuisResultSummary {
+  margin: 0;
+  color: #526b8d;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+#kuisResult .kuis-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 9px;
+  margin: 19px 0 0;
+}
+#kuisResult .kuis-result-actions button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 18px;
+  color: #fff;
+  font: 900 12px Nunito, sans-serif;
+  box-shadow: 0 5px 11px rgba(45,91,151,.16);
+  transition: transform .18s ease, filter .18s ease;
+}
+#kuisResult .kuis-result-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+#kuisResult .kuis-result-actions button:nth-child(1) {
+  background: linear-gradient(100deg, #28bce8, #1874e8);
+}
+#kuisResult .kuis-result-actions button:nth-child(2) {
+  background: linear-gradient(100deg, #ff91c5, #e94a9a);
+}
+#kuisResult .kuis-result-actions button:nth-child(3) {
+  background: linear-gradient(100deg, #ffc84c, #f49a20);
+}
+#kuisResult > .kuis-review-list {
+  box-sizing: border-box;
+  width: min(100%, 1040px);
+  max-width: 1040px;
+  max-height: min(24vh, 210px);
+  margin: 0;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 18px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 10px 25px rgba(10,35,83,.18);
+}
+#kuisResult > .kuis-review-list[hidden] {
+  display: none !important;
+}
+#kuisResult .kuis-review-item {
+  border-color: #d7eafa;
+  border-radius: 13px;
+  background: #f8fcff;
+}
+#kuisResult .kuis-review-item strong {
+  color: #183b78;
+  line-height: 1.4;
+}
+#kuisResult .kuis-review-item p {
+  color: #526b8d;
+  line-height: 1.55;
+}
+
+@media (max-width: 1050px) {
+  .kuis-view > #kuisResult {
+    inset: 68px 12px 12px 12px;
+    padding: 14px;
+  }
+  #kuisResult .kuis-result-card {
+    width: min(100%, 820px);
+    min-height: 340px;
+    grid-template-columns: minmax(175px, .7fr) minmax(0, 1.3fr);
+    gap: 18px;
+    padding: 22px;
+  }
+  #kuisResult .kuis-result-visual { min-height: 260px; }
+  #kuisResult .kuis-result-robot { height: 245px; }
+  #kuisResult .kuis-result-actions { gap: 7px; }
+  #kuisResult .kuis-result-actions button { padding-inline: 12px; }
+}
+@media (max-width: 700px) {
+  .kuis-view > #kuisResult {
+    inset: 60px 7px 8px 7px;
+    justify-content: flex-start;
+    padding: 12px;
+  }
+  #kuisResult .kuis-result-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-height: 0;
+    padding: 15px;
+    border-radius: 23px;
+  }
+  #kuisResult .kuis-result-visual {
+    min-height: 175px;
+    max-height: 185px;
+  }
+  #kuisResult .kuis-result-robot {
+    width: 170px;
+    height: 180px;
+  }
+  #kuisResult .kuis-result-star {
+    top: 0;
+    right: calc(50% - 100px);
+    width: 54px;
+    height: 54px;
+  }
+  #kuisResult .kuis-result-spark-one { top: 15px; left: calc(50% - 105px); }
+  #kuisResult .kuis-result-spark-two { right: calc(50% - 105px); bottom: 35px; }
+  #kuisResult .kuis-result-ribbon { bottom: 0; padding: 6px 14px; font-size: 9px; }
+  #kuisResult .kuis-result-content { text-align: center; }
+  #kuisResult #kuisResultTitle { margin: 3px 0 10px; font-size: 23px; }
+  #kuisResult .kuis-result-scoreline { justify-content: center; gap: 12px; padding: 9px; }
+  #kuisResult .kuis-score { flex-basis: 76px; width: 76px; height: 76px; font-size: 25px; }
+  #kuisResult .kuis-result-scorecopy { text-align: left; }
+  #kuisResult .kuis-result-actions { justify-content: center; margin-top: 13px; }
+  #kuisResult .kuis-result-actions button { flex: 1 1 135px; }
+  #kuisResult > .kuis-review-list { max-height: 30vh; }
+}
+
+
+
+/* =========================================================
+   FINAL FIX HASIL KUIS
+   Dialog dipusatkan pada area konten Kuis.
+   Latar overlay dibuat transparan (tanpa panel gelap).
+   ========================================================= */
+#kuisView #kuisResult {
+  position: fixed !important;
+  z-index: 15000 !important;
+
+  /* #kuisView menjadi area acuan, jadi dialog benar-benar di tengah */
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+
+  margin: 0 !important;
+  padding: clamp(14px, 2.2vw, 28px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  /* Hilangkan bidang biru gelap/hitam di belakang kartu */
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+#kuisView #kuisResult[hidden] {
+  display: none !important;
+}
+
+/* Kartu hasil utama */
+#kuisView #kuisResult .kuis-result-card {
+  position: relative !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(210px, .78fr) minmax(0, 1.25fr) !important;
+  align-items: center !important;
+  gap: clamp(18px, 2.6vw, 34px) !important;
+
+  width: min(100%, 980px) !important;
+  max-width: 980px !important;
+  min-height: 350px !important;
+  height: auto !important;
+
+  margin: auto !important;
+  padding: clamp(20px, 2.6vw, 32px) !important;
+  overflow: hidden !important;
+
+  border: 2px solid rgba(255,255,255,.98) !important;
+  border-radius: 30px !important;
+  background: linear-gradient(130deg, #f1fbff 0%, #fff8fd 58%, #fff9e9 100%) !important;
+  box-shadow: 0 18px 42px rgba(43,91,151,.18), inset 0 1px 0 #fff !important;
+}
+
+#kuisView #kuisResult .kuis-result-visual {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 270px !important;
+  height: 270px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border-radius: 22px !important;
+  background: radial-gradient(ellipse at center, #fff 0%, #e4f6ff 66%, rgba(228,246,255,0) 100%) !important;
+}
+
+#kuisView #kuisResult img.kuis-result-robot {
+  position: relative !important;
+  display: block !important;
+  width: min(100%, 220px) !important;
+  min-width: 0 !important;
+  max-width: 220px !important;
+  height: 250px !important;
+  max-height: 250px !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  filter: drop-shadow(0 8px 9px rgba(42,86,145,.14)) !important;
+}
+
+#kuisView #kuisResult img.kuis-result-star {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  display: block !important;
+  width: 62px !important;
+  min-width: 62px !important;
+  max-width: 62px !important;
+  height: 62px !important;
+  max-height: 62px !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  transform: rotate(8deg) !important;
+  filter: drop-shadow(0 4px 7px rgba(180,112,0,.16)) !important;
+}
+
+#kuisView #kuisResult .kuis-result-spark {
+  position: absolute !important;
+  z-index: 2 !important;
+  font-size: 27px !important;
+  line-height: 1 !important;
+  color: #ffbf38 !important;
+}
+#kuisView #kuisResult .kuis-result-spark-one { left: 14px !important; top: 24px !important; }
+#kuisView #kuisResult .kuis-result-spark-two { right: 20px !important; bottom: 42px !important; color: #ee8bc5 !important; }
+
+#kuisView #kuisResult .kuis-result-ribbon {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 4px !important;
+  z-index: 3 !important;
+  transform: translateX(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  max-width: 90% !important;
+  padding: 7px 16px !important;
+  border: 2px solid #fff !important;
+  border-radius: 22px !important;
+  background: linear-gradient(100deg, #22bce9, #4772ed) !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  font-weight: 1000 !important;
+  letter-spacing: 1px !important;
+  white-space: nowrap !important;
+  box-shadow: 0 5px 12px rgba(45,104,188,.16) !important;
+}
+
+#kuisView #kuisResult .kuis-result-content {
+  display: block !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  text-align: left !important;
+}
+#kuisView #kuisResult .kuis-eyebrow {
+  display: inline-block !important;
+  margin: 0 0 5px !important;
+  color: #1599bd !important;
+  font-size: 11px !important;
+  font-weight: 1000 !important;
+  letter-spacing: 1.5px !important;
+}
+#kuisView #kuisResult h2#kuisResultTitle {
+  width: auto !important;
+  max-width: none !important;
+  margin: 3px 0 13px !important;
+  color: #17366f !important;
+  font-size: clamp(22px, 2vw, 30px) !important;
+  line-height: 1.2 !important;
+  font-weight: 1000 !important;
+  text-align: left !important;
+}
+#kuisView #kuisResult .kuis-result-scoreline {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  width: auto !important;
+  margin: 0 0 11px !important;
+  padding: 11px 14px !important;
+  border: 1px solid #c8efd9 !important;
+  border-radius: 20px !important;
+  background: linear-gradient(110deg, #eafff2, #f6fffa) !important;
+}
+#kuisView #kuisResult .kuis-score {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 78px !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  height: 78px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 6px solid #b9ebcf !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: #078f58 !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  font-weight: 1000 !important;
+}
+#kuisView #kuisResult .kuis-result-scorecopy {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+}
+#kuisView #kuisResult .kuis-result-scorecopy strong {
+  color: #168b59 !important;
+  font-size: 12px !important;
+  font-weight: 1000 !important;
+}
+#kuisView #kuisResult .kuis-result-scorecopy span {
+  color: #59748b !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  line-height: 1.45 !important;
+}
+#kuisView #kuisResult p#kuisResultSummary {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  color: #526b8c !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+}
+#kuisView #kuisResult .kuis-result-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: 9px !important;
+  width: auto !important;
+  margin: 16px 0 0 !important;
+}
+#kuisView #kuisResult .kuis-result-actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 41px !important;
+  padding: 9px 14px !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  color: #fff !important;
+  font: 900 12px Nunito, sans-serif !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 10px rgba(42,91,151,.14) !important;
+}
+#kuisView #kuisResult .kuis-result-actions button:nth-child(1) { background: linear-gradient(100deg,#28bce8,#1874e8) !important; }
+#kuisView #kuisResult .kuis-result-actions button:nth-child(2) { background: linear-gradient(100deg,#ff91c5,#e94a9a) !important; }
+#kuisView #kuisResult .kuis-result-actions button:nth-child(3) { background: linear-gradient(100deg,#ffc84c,#f49a20) !important; }
+
+#kuisView #kuisResult > .kuis-review-list {
+  box-sizing: border-box !important;
+  width: min(100%, 980px) !important;
+  max-width: 980px !important;
+  max-height: 22vh !important;
+  margin: 0 auto !important;
+  padding: 12px !important;
+  overflow: auto !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+}
+#kuisView #kuisResult > .kuis-review-list[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+  #kuisView #kuisResult {
+    inset: 0 !important;
+    padding: 14px !important;
+  }
+  #kuisView #kuisResult .kuis-result-card {
+    width: min(100%, 760px) !important;
+    grid-template-columns: minmax(165px,.7fr) minmax(0,1.3fr) !important;
+    min-height: 315px !important;
+    gap: 14px !important;
+    padding: 17px !important;
+  }
+  #kuisView #kuisResult .kuis-result-visual {
+    min-height: 225px !important;
+    height: 225px !important;
+  }
+  #kuisView #kuisResult img.kuis-result-robot {
+    width: 170px !important;
+    max-width: 170px !important;
+    height: 210px !important;
+  }
+}
+
+@media (max-width: 620px) {
+  #kuisView #kuisResult {
+    inset: 0 !important;
+    justify-content: center !important;
+    padding: 10px !important;
+  }
+  #kuisView #kuisResult .kuis-result-card {
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+    min-height: 0 !important;
+    padding: 12px !important;
+    border-radius: 21px !important;
+  }
+  #kuisView #kuisResult .kuis-result-visual {
+    min-height: 145px !important;
+    height: 145px !important;
+  }
+  #kuisView #kuisResult img.kuis-result-robot {
+    width: 135px !important;
+    max-width: 135px !important;
+    height: 145px !important;
+  }
+  #kuisView #kuisResult img.kuis-result-star {
+    top: 0 !important;
+    right: calc(50% - 88px) !important;
+    width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+  }
+  #kuisView #kuisResult .kuis-result-ribbon {
+    bottom: 0 !important;
+    font-size: 9px !important;
+  }
+  #kuisView #kuisResult .kuis-result-content { text-align: center !important; }
+  #kuisView #kuisResult h2#kuisResultTitle {
+    text-align: center !important;
+    font-size: 21px !important;
+  }
+  #kuisView #kuisResult .kuis-result-scoreline { justify-content: center !important; }
+  #kuisView #kuisResult p#kuisResultSummary { text-align: center !important; }
+  #kuisView #kuisResult .kuis-result-actions { justify-content: center !important; }
+  #kuisView #kuisResult .kuis-result-actions button { flex: 1 1 125px !important; }
+}
+
+
+/* =========================================================
+   PENYESUAIAN MASCOT & POSISI DIALOG KUIS
+   Hanya berlaku untuk dialog pengerjaan dan hasil kuis.
+   ========================================================= */
+
+/* Dialog pengerjaan: tanpa bidang gelap, terpusat pada area konten */
+#kuisView #kuisPlay {
+  position: fixed !important;
+  z-index: 14990 !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: 100dvh !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 76px 26px 22px calc(var(--sidebar, 258px) + 34px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+#kuisView #kuisPlay[hidden] {
+  display: none !important;
+}
+
+/* Pastikan elemen kuis tetap berada di tengah dan tidak melebar */
+#kuisView #kuisPlay > .quiz-stage-header,
+#kuisView #kuisPlay > .quiz-stage-progress,
+#kuisView #kuisPlay > .kuis-question-card {
+  width: min(100%, 1180px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Robot motivasi: tampilkan aset asli tanpa kotak dan tanpa teks HTML lama */
+#kuisView .quiz-mascot-tip.quiz-mascot-only {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  max-width: min(270px, 38vw) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  line-height: 0 !important;
+}
+
+#kuisView .quiz-mascot-tip.quiz-mascot-only img {
+  display: block !important;
+  width: min(100%, 250px) !important;
+  max-width: 250px !important;
+  height: auto !important;
+  max-height: 100px !important;
+  flex: 0 1 auto !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  filter: drop-shadow(0 4px 7px rgba(44,91,147,.12)) !important;
+}
+
+/* Tombol aksi tetap di sisi kanan robot */
+#kuisView #kuisPlay .quiz-stage-footer {
+  width: min(100%, 1180px) !important;
+  margin: 12px auto 0 !important;
+  align-items: center !important;
+}
+
+/* Hasil: pastikan aset robot hasil yang benar digunakan dan tidak terpotong */
+#kuisView #kuisResult .kuis-result-visual {
+  overflow: visible !important;
+}
+
+#kuisView #kuisResult img.kuis-result-robot {
+  object-fit: contain !important;
+  object-position: center center !important;
+  max-height: 250px !important;
+}
+
+@media (max-width: 1050px) {
+  #kuisView #kuisPlay {
+    padding: 76px 18px 18px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #kuisView #kuisPlay {
+    padding: 66px 10px 12px !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+  }
+
+  #kuisView #kuisPlay > .quiz-stage-header,
+  #kuisView #kuisPlay > .quiz-stage-progress,
+  #kuisView #kuisPlay > .kuis-question-card {
+    width: 100% !important;
+  }
+
+  #kuisView #kuisPlay .quiz-stage-footer {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  #kuisView .quiz-mascot-tip.quiz-mascot-only {
+    max-width: 46vw !important;
+  }
+
+  #kuisView .quiz-mascot-tip.quiz-mascot-only img {
+    max-width: 190px !important;
+    max-height: 76px !important;
+  }
+}
+
+/* =========================================================
+   FINAL FIX — posisi stage kuis tepat di tengah area konten
+   Sidebar tidak dihitung dua kali sebagai padding kiri.
+   ========================================================= */
+@media (min-width: 1051px) {
+  #kuisView #kuisPlay {
+    left: var(--sidebar, 258px) !important;
+    right: 0 !important;
+    padding: 76px 26px 22px !important;
+  }
+}
+
+@media (max-width: 1050px) {
+  #kuisView #kuisPlay {
+    left: 0 !important;
+    right: 0 !important;
+    padding: 76px 18px 18px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #kuisView #kuisPlay {
+    left: 0 !important;
+    right: 0 !important;
+    padding: 66px 10px 12px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL CENTERING FIX — geser stage ke kiri agar tepat
+   di tengah area kerja setelah sidebar.
+   Koreksi hanya untuk desktop; tablet/ponsel tetap responsif.
+   ========================================================= */
+@media (min-width: 1051px) {
+  #kuisView #kuisPlay {
+    left: var(--sidebar, 258px) !important;
+    right: 0 !important;
+    padding: 76px 26px 22px !important;
+    transform: translateX(-110px) !important;
+  }
+}
+
+@media (max-width: 1050px) {
+  #kuisView #kuisPlay {
+    left: 0 !important;
+    right: 0 !important;
+    padding: 76px 18px 18px !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #kuisView #kuisPlay {
+    padding: 66px 10px 12px !important;
+    transform: none !important;
+  }
+}

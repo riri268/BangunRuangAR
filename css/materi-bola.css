@@ -440,3 +440,343 @@ body.page-bola .bola-video-button img {
   .bola-ribbon > img { width: 48px; height: 48px; flex-basis: 48px; }
   .bola-ribbon h1, .bola-ribbon h2 { font-size: clamp(15px,4vw,20px); }
 }
+
+
+/* ==========================================================
+   FINAL POLISH — materi Bola
+   1) Jarak judul Tujuan Pembelajaran dengan isi diperlonggar.
+   2) Seluruh tombol dibuat lebih cerah, segar, dan konsisten.
+   Hanya berlaku pada halaman Bola.
+   ========================================================== */
+
+/* Beri ruang yang cukup antara ribbon judul dan kalimat tujuan */
+body.page-bola .bola-objective .bola-ribbon {
+  margin-bottom: 22px !important;
+}
+body.page-bola .bola-objective > p {
+  margin: 15px 0 11px 4px !important;
+  line-height: 1.65 !important;
+}
+
+/* Navigasi empat tahap: warna lebih hidup tetapi tetap pastel */
+body.page-bola .bola-step {
+  border-color: rgba(255,255,255,.98) !important;
+  box-shadow: 0 4px 10px rgba(72,83,155,.13), inset 0 1px 0 #fff !important;
+}
+body.page-bola .bola-step:nth-child(1) {
+  --step-accent: #168ff2;
+  --step-soft: #d9f1ff;
+}
+body.page-bola .bola-step:nth-child(2) {
+  --step-accent: #12bd79;
+  --step-soft: #d9ffed;
+}
+body.page-bola .bola-step:nth-child(3) {
+  --step-accent: #f5a900;
+  --step-soft: #fff0c4;
+}
+body.page-bola .bola-step:nth-child(4) {
+  --step-accent: #ed55a5;
+  --step-soft: #ffe0f0;
+}
+body.page-bola .bola-step:not(.is-active) {
+  background: linear-gradient(145deg, #fff 0%, var(--step-soft) 100%) !important;
+}
+body.page-bola .bola-step.is-active {
+  background: linear-gradient(110deg, var(--step-accent), color-mix(in srgb, var(--step-accent) 78%, #7045ed)) !important;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--step-accent) 28%, white),
+              0 8px 16px color-mix(in srgb, var(--step-accent) 32%, transparent) !important;
+}
+
+/* Tombol video pengantar */
+body.page-bola .bola-video-button {
+  background: linear-gradient(100deg, #bd4dff 0%, #713cf4 55%, #397ff2 100%) !important;
+  box-shadow: 0 5px 0 rgba(174,146,255,.62),
+              0 9px 19px rgba(88,49,196,.25) !important;
+}
+body.page-bola .bola-video-button:hover {
+  filter: brightness(1.06) saturate(1.08);
+}
+
+/* Tombol unsur bola: pusat, jari-jari, diameter, dan permukaan */
+body.page-bola .bola-part-grid button[data-bola-part="center"] {
+  background: linear-gradient(145deg, #fff1f8, #ffd9ed) !important;
+  border-color: #f39bc8 !important;
+}
+body.page-bola .bola-part-grid button[data-bola-part="center"] b {
+  background: linear-gradient(145deg, #ffb9dc, #f477b8) !important;
+  color: #a91d70 !important;
+}
+body.page-bola .bola-part-grid button[data-bola-part="radius"] {
+  background: linear-gradient(145deg, #effaff, #d4efff) !important;
+  border-color: #8ed2f7 !important;
+}
+body.page-bola .bola-part-grid button[data-bola-part="radius"] b {
+  background: linear-gradient(145deg, #a9e5ff, #59bdf2) !important;
+  color: #126da7 !important;
+}
+body.page-bola .bola-part-grid button[data-bola-part="diameter"] {
+  background: linear-gradient(145deg, #fff9e8, #ffebba) !important;
+  border-color: #f2ca69 !important;
+}
+body.page-bola .bola-part-grid button[data-bola-part="diameter"] b {
+  background: linear-gradient(145deg, #ffe49b, #ffc34c) !important;
+  color: #9a6100 !important;
+}
+body.page-bola .bola-part-grid button[data-bola-part="surface"] {
+  background: linear-gradient(145deg, #effff8, #d4f7e8) !important;
+  border-color: #8ddfbe !important;
+}
+body.page-bola .bola-part-grid button[data-bola-part="surface"] b {
+  background: linear-gradient(145deg, #a9f0d3, #5bd1a8) !important;
+  color: #087b59 !important;
+}
+
+/* Tombol bongkar & bentuk */
+body.page-bola .bola-build-actions .bola-build-action-pink {
+  background: linear-gradient(145deg, #fff0f8, #ffd9ed) !important;
+  border-color: #f39bc8 !important;
+}
+body.page-bola .bola-build-actions .bola-build-action-pink .bola-build-action-icon {
+  background: linear-gradient(145deg, #ffb9dc, #f477b8) !important;
+}
+body.page-bola .bola-build-actions .bola-build-action-blue {
+  background: linear-gradient(145deg, #effaff, #d4efff) !important;
+  border-color: #8ed2f7 !important;
+}
+body.page-bola .bola-build-actions .bola-build-action-blue .bola-build-action-icon {
+  background: linear-gradient(145deg, #a9e5ff, #59bdf2) !important;
+}
+body.page-bola .bola-build-actions .bola-build-action-yellow {
+  background: linear-gradient(145deg, #fff9e8, #ffebba) !important;
+  border-color: #f2ca69 !important;
+}
+body.page-bola .bola-build-actions .bola-build-action-yellow .bola-build-action-icon {
+  background: linear-gradient(145deg, #ffe49b, #ffc34c) !important;
+}
+body.page-bola .bola-build-actions .bola-build-action-green {
+  background: linear-gradient(145deg, #effff8, #d4f7e8) !important;
+  border-color: #8ddfbe !important;
+}
+body.page-bola .bola-build-actions .bola-build-action-green .bola-build-action-icon {
+  background: linear-gradient(145deg, #a9f0d3, #5bd1a8) !important;
+}
+
+/* Tab rumus dan tombol kalkulator */
+body.page-bola .bola-formula-tabs button {
+  background: linear-gradient(145deg, #fff, #f0eaff) !important;
+  border-color: #cbb5ff !important;
+  color: #5730b8 !important;
+}
+body.page-bola .bola-formula-tabs button.is-active {
+  background: linear-gradient(110deg, #c17aff, #8050f2) !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+/* Tombol navigasi halaman berikutnya dan kembali */
+body.page-bola #bolaNext {
+  background: linear-gradient(145deg, #ff75c8, #a34dff 55%, #557cf5) !important;
+  box-shadow: 0 4px 0 rgba(190,157,255,.7),
+              0 7px 15px rgba(106,67,210,.24) !important;
+}
+body.page-bola .bola-back {
+  border-color: #c9b5ff !important;
+  background: linear-gradient(145deg, #fff, #f1eaff) !important;
+  color: #6038bd !important;
+  box-shadow: 0 3px 9px rgba(93,67,160,.10) !important;
+}
+
+/* Hover/focus: respons lebih jelas dan tetap nyaman dilihat */
+body.page-bola .bola-step:focus-visible,
+body.page-bola .bola-video-button:focus-visible,
+body.page-bola .bola-part-grid button:focus-visible,
+body.page-bola .bola-build-actions button:focus-visible,
+body.page-bola .bola-formula-tabs button:focus-visible,
+body.page-bola #bolaNext:focus-visible,
+body.page-bola .bola-back:focus-visible {
+  outline: 3px solid rgba(119,83,239,.48) !important;
+  outline-offset: 3px !important;
+}
+
+
+/* ==========================================================
+   PENYELARASAN HALAMAN PENGANTAR BOLA DENGAN PATOKAN KUBUS
+   Fokus: komposisi panel, proporsi kolom, ribbon, dan warna.
+   Tidak mengubah isi materi maupun fungsi interaksi.
+   ========================================================== */
+
+/* Panel utama menjadi satu bidang besar seperti halaman Kubus */
+body.page-bola .bola-panel:not([hidden]) {
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr) !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+  padding: clamp(12px, 1.35vw, 20px) !important;
+  border: 2px solid rgba(255,255,255,.98) !important;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.96) 0%,
+    rgba(247,241,255,.96) 52%,
+    rgba(255,247,235,.94) 100%) !important;
+  box-shadow: 0 8px 24px rgba(83,75,150,.11),
+              inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+
+/* Kolom tetap rapi dan mengikuti tinggi panel utama */
+body.page-bola .bola-panel .bola-column {
+  min-width: 0;
+  gap: 12px !important;
+}
+
+/* Kartu kiri: pengantar dan tujuan, seperti susunan halaman Kubus */
+body.page-bola .bola-welcome {
+  background: linear-gradient(135deg,
+    #fff0f8 0%,
+    #fff8f1 100%) !important;
+}
+body.page-bola .bola-objective {
+  background: linear-gradient(135deg,
+    #f0f1ff 0%,
+    #fff0f8 100%) !important;
+}
+body.page-bola .bola-card {
+  border: 2px solid rgba(255,255,255,.99) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 5px 16px rgba(103,75,178,.08),
+              inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+
+/* Judul kartu memakai gradasi pink-biru seperti patokan Kubus */
+body.page-bola .bola-ribbon {
+  min-height: 47px !important;
+  padding: 5px 20px 5px 9px !important;
+  border: 2px solid #fff !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  background: linear-gradient(105deg, #ed55b5 0%, #a34ff0 52%, #4c8df4 100%) !important;
+  box-shadow: 0 4px 0 rgba(190,174,255,.55),
+              0 6px 13px rgba(97,75,190,.18) !important;
+}
+body.page-bola .bola-ribbon h1,
+body.page-bola .bola-ribbon h2 {
+  color: #fff !important;
+  line-height: 1.15 !important;
+}
+
+/* Tujuan: jarak judul, kalimat pengantar, dan daftar dibuat lega */
+body.page-bola .bola-objective .bola-ribbon {
+  margin-bottom: 17px !important;
+}
+body.page-bola .bola-objective > p {
+  margin: 2px 0 11px 4px !important;
+  line-height: 1.6 !important;
+}
+body.page-bola .bola-objective ul {
+  gap: 8px !important;
+}
+body.page-bola .bola-objective li {
+  line-height: 1.48 !important;
+}
+
+/* Kartu pengamatan kanan: satu panel lembut seperti Kubus */
+body.page-bola .bola-observe-card {
+  height: 100% !important;
+  background: linear-gradient(135deg,
+    #f4f0ff 0%,
+    #fff8ed 100%) !important;
+}
+body.page-bola .bola-observe-card .bola-lead {
+  margin: 0 0 8px !important;
+  color: #26366f !important;
+}
+body.page-bola .bola-objects {
+  gap: 10px !important;
+  padding: 10px 2px 14px !important;
+}
+body.page-bola .bola-objects img {
+  filter: drop-shadow(0 7px 7px rgba(75,72,130,.16)) !important;
+}
+body.page-bola .bola-objects figcaption {
+  border: 1px solid #e9e2ff !important;
+  background: #fff !important;
+  color: #20336f !important;
+}
+
+/* Pertanyaan pengamatan memakai aksen pink seperti kartu Kubus */
+body.page-bola .bola-question {
+  border: 2px dashed #f18ac6 !important;
+  background: rgba(255,255,255,.92) !important;
+  box-shadow: 0 3px 0 rgba(246,190,222,.35) !important;
+}
+body.page-bola .bola-question span {
+  background: linear-gradient(145deg, #ff9acb, #e94da5) !important;
+}
+
+/* Tombol video ditempatkan rapi di tengah kolom kanan */
+body.page-bola .bola-column > .bola-video-button {
+  align-self: center !important;
+  margin: 0 auto !important;
+}
+
+/* Navigasi tahapan kembali ke kode warna cerah ala Kubus */
+body.page-bola .bola-step-nav {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.page-bola .bola-step:nth-child(1) {
+  --step-accent: #258fe9 !important;
+  --step-soft: #e2f4ff !important;
+}
+body.page-bola .bola-step:nth-child(2) {
+  --step-accent: #19b978 !important;
+  --step-soft: #e2fff1 !important;
+}
+body.page-bola .bola-step:nth-child(3) {
+  --step-accent: #f0a51c !important;
+  --step-soft: #fff4d9 !important;
+}
+body.page-bola .bola-step:nth-child(4) {
+  --step-accent: #e85ba9 !important;
+  --step-soft: #ffe7f4 !important;
+}
+body.page-bola .bola-step:not(.is-active) {
+  border: 2px solid rgba(255,255,255,.98) !important;
+  background: linear-gradient(145deg, #fff, var(--step-soft)) !important;
+  color: #20336f !important;
+}
+body.page-bola .bola-step.is-active {
+  border: 2px solid #fff !important;
+  color: #fff !important;
+  background: linear-gradient(110deg, var(--step-accent),
+    color-mix(in srgb, var(--step-accent) 72%, #8055f5)) !important;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--step-accent) 25%, white),
+              0 7px 14px color-mix(in srgb, var(--step-accent) 26%, transparent) !important;
+}
+
+/* Tata letak responsif tetap satu kolom di layar kecil */
+@media (max-width: 900px) {
+  body.page-bola .bola-panel:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 12px !important;
+  }
+}
+@media (max-width: 600px) {
+  body.page-bola .bola-panel:not([hidden]) {
+    gap: 10px !important;
+    padding: 8px !important;
+    border-radius: 20px !important;
+  }
+  body.page-bola .bola-card {
+    border-radius: 19px !important;
+  }
+  body.page-bola .bola-step-nav {
+    gap: 5px !important;
+  }
+}

@@ -165,6 +165,8 @@ function navigateToPage(pageName) {
 
   document.getElementById("sidebar")?.classList.remove("open");
   document.body.classList.remove("sidebar-open");
+  document.getElementById("mobileMenu")?.setAttribute("aria-expanded", "false");
+  document.getElementById("mobileMenu")?.setAttribute("aria-label", "Buka menu navigasi");
   window.scrollTo({ top: 0, behavior: "smooth" });
 
   const messages = {
@@ -203,6 +205,8 @@ window.openMaterialDetail = function (viewId, bodyClass) {
   });
   document.getElementById("sidebar")?.classList.remove("open");
   document.body.classList.remove("sidebar-open");
+  document.getElementById("mobileMenu")?.setAttribute("aria-expanded", "false");
+  document.getElementById("mobileMenu")?.setAttribute("aria-label", "Buka menu navigasi");
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 window.navigateToPage = navigateToPage;
@@ -280,10 +284,34 @@ themeToggle?.addEventListener("click", () => {
 const sidebar = document.getElementById("sidebar");
 const mobileMenu = document.getElementById("mobileMenu");
 
-mobileMenu?.addEventListener("click", () => {
+// Gunakan ikon hamburger tiga garis yang konsisten di tablet dan HP.
+if (mobileMenu) {
+  mobileMenu.innerHTML = `
+    <span class="menu-lines" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>`;
+  mobileMenu.setAttribute("type", "button");
+  mobileMenu.setAttribute("aria-label", "Buka menu navigasi");
+  mobileMenu.setAttribute("aria-controls", "sidebar");
+  mobileMenu.setAttribute("aria-expanded", "false");
+}
+
+function closeSidebar() {
+  sidebar?.classList.remove("open");
+  document.body.classList.remove("sidebar-open");
+  mobileMenu?.setAttribute("aria-expanded", "false");
+  mobileMenu?.setAttribute("aria-label", "Buka menu navigasi");
+}
+
+mobileMenu?.addEventListener("click", (event) => {
+  event.stopPropagation();
   const isOpen = sidebar?.classList.toggle("open") ?? false;
   document.body.classList.toggle("sidebar-open", isOpen);
   mobileMenu.setAttribute("aria-expanded", String(isOpen));
+  mobileMenu.setAttribute(
+    "aria-label",
+    isOpen ? "Tutup menu navigasi" : "Buka menu navigasi",
+  );
 });
 
 // Tutup drawer saat area di luar sidebar disentuh.
@@ -291,9 +319,7 @@ document.addEventListener("click", (event) => {
   if (!sidebar?.classList.contains("open")) return;
   const target = event.target instanceof Element ? event.target : event.target.parentElement;
   if (target?.closest("#sidebar, #mobileMenu")) return;
-  sidebar.classList.remove("open");
-  document.body.classList.remove("sidebar-open");
-  mobileMenu?.setAttribute("aria-expanded", "false");
+  closeSidebar();
 });
 
 document.getElementById("profileButton")?.addEventListener("click", () =>
@@ -309,8 +335,6 @@ document.addEventListener("keydown", (event) => {
     searchInput?.focus();
   }
   if (event.key === "Escape") {
-    sidebar?.classList.remove("open");
-    document.body.classList.remove("sidebar-open");
-    mobileMenu?.setAttribute("aria-expanded", "false");
+    closeSidebar();
   }
 });

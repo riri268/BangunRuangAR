@@ -374,3 +374,62 @@ body.page-explorasi3d .topbar { margin-bottom: 10px; }
   }
 }
 
+
+/* =========================================================
+   PERBAIKAN BANNER EKSPLORASI 3D
+   Menampilkan seluruh gambar tanpa crop/distorsi pada desktop,
+   tablet, dan ponsel. Rasio gambar mengikuti file PNG asli.
+   ========================================================= */
+body.page-explorasi3d .explore-banner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  margin: 0 0 clamp(12px, 1.2vw, 18px);
+  border-radius: 0;
+}
+
+body.page-explorasi3d .explore-banner img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto !important;
+  max-height: none;
+  object-fit: contain !important;
+  object-position: center center;
+  background: transparent;
+}
+
+@media (max-width: 980px) {
+  body.page-explorasi3d .explore-banner {
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+    margin: 0 0 10px;
+    overflow: visible;
+  }
+
+  body.page-explorasi3d .explore-banner img {
+    width: 100%;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: center center;
+  }
+}
+
+@media (max-width: 640px) {
+  body.page-explorasi3d .explore-banner {
+    height: auto !important;
+    margin: 0 0 10px;
+    overflow: visible;
+  }
+
+  body.page-explorasi3d .explore-banner img {
+    width: 100%;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}

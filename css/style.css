@@ -2954,3 +2954,140 @@ body.dark .search-box input {
     margin-bottom: 7px !important;
   }
 }
+
+
+/* =========================================================
+   NAVIGASI RESPONSIF — SIDEBAR MENJADI DRAWER
+   Desktop lebar: sidebar tetap terlihat.
+   Jendela <= 980px: sidebar disembunyikan dan dibuka lewat
+   tombol hamburger tiga garis di pojok kiri atas.
+   ========================================================= */
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .mobile-menu {
+    display: grid !important;
+    place-items: center;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1003;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .98);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .96);
+    color: #17265f;
+    box-shadow: 0 7px 20px rgba(55, 82, 135, .17);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Tiga garis ikon hamburger */
+  .mobile-menu .menu-lines {
+    display: flex;
+    width: 21px;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .mobile-menu .menu-lines span {
+    display: block;
+    width: 21px;
+    height: 2.5px;
+    border-radius: 99px;
+    background: currentColor;
+    transition: transform .22s ease, opacity .18s ease;
+  }
+
+  .mobile-menu[aria-expanded="true"] .menu-lines span:first-child {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+
+  .mobile-menu[aria-expanded="true"] .menu-lines span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu[aria-expanded="true"] .menu-lines span:last-child {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+
+  /* Sidebar menjadi panel geser, bukan kolom permanen. */
+  .sidebar {
+    position: fixed !important;
+    z-index: 1001 !important;
+    left: 12px !important;
+    top: 68px !important;
+    bottom: 12px !important;
+    width: min(270px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    transform: translateX(calc(-100% - 24px)) !important;
+    transition: transform .26s ease !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  /* Lapisan redup saat menu terbuka; klik di luar menutup drawer. */
+  body.sidebar-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(20, 32, 75, .28);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  .main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .main-content > .topbar {
+    margin-left: 58px !important;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .mobile-menu {
+    top: 10px;
+    left: 10px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .sidebar {
+    left: 10px !important;
+    top: 62px !important;
+    bottom: 10px !important;
+    width: min(260px, calc(100vw - 20px)) !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+
+  .main-content {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .main-content > .topbar {
+    margin-left: 54px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu .menu-lines span,
+  .sidebar {
+    transition: none !important;
+  }
+}

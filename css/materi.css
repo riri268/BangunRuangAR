@@ -275,3 +275,179 @@ body.page-materi .main-content > .topbar::after {
     backdrop-filter: none !important;
   }
 }
+
+
+/* =========================================================
+   REVISI RESPONSIF HALAMAN MATERI
+   - Banner melebar sampai tepi area konten utama.
+   - Baris pertama selalu 3 kartu: Kubus, Balok, Prisma.
+   - Baris kedua selalu 4 kartu: Limas, Tabung, Kerucut, Bola.
+   - Rasio gambar asli dipertahankan; tidak ada peregangan.
+   ========================================================= */
+
+/* Banner: full-bleed terhadap area konten, bukan menutupi sidebar. */
+body.page-materi .materi-banner-wrap {
+  box-sizing: border-box;
+  width: calc(100% + 40px);
+  margin-left: -20px;
+  margin-right: -20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  padding: 0 !important;
+  margin-top: 0 !important;
+}
+
+body.page-materi .materi-banner {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Susunan 3 kartu pada baris pertama dan 4 kartu pada baris kedua.
+   Tetap sama di desktop, tablet, dan HP. */
+body.page-materi .materi-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  align-items: start;
+  width: 100%;
+  column-gap: clamp(5px, 1vw, 14px);
+  row-gap: clamp(9px, 1.5vw, 20px);
+  padding: 0 clamp(2px, .5vw, 8px);
+  box-sizing: border-box;
+}
+
+body.page-materi .materi-grid > .materi-topic:nth-child(-n + 3) {
+  grid-column: span 4 !important;
+}
+
+body.page-materi .materi-grid > .materi-topic:nth-child(n + 4) {
+  grid-column: span 3 !important;
+}
+
+body.page-materi .materi-topic {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  align-self: start;
+}
+
+body.page-materi .materi-topic img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Tablet: kompensasi padding konten, tetapi susunan 3 + 4 tetap. */
+@media (min-width: 561px) and (max-width: 820px) {
+  body.page-materi .materi-banner-wrap {
+    width: calc(100% + 28px);
+    margin-left: -14px;
+    margin-right: -14px;
+  }
+
+  body.page-materi .materi-grid {
+    column-gap: 7px;
+    row-gap: 10px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+
+/* HP: banner memenuhi lebar area konten dan seluruh 7 kartu
+   tetap dalam dua baris (3 kartu + 4 kartu). */
+@media (max-width: 560px) {
+  body.page-materi .main-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  body.page-materi .materi-banner-wrap {
+    width: calc(100% + 24px);
+    margin-left: -12px;
+    margin-right: -12px;
+    margin-bottom: 9px;
+  }
+
+  body.page-materi .materi-banner {
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  body.page-materi .materi-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    column-gap: 5px;
+    row-gap: 8px;
+    padding: 0;
+  }
+
+  body.page-materi .materi-grid > .materi-topic:nth-child(-n + 3) {
+    grid-column: span 4 !important;
+  }
+
+  body.page-materi .materi-grid > .materi-topic:nth-child(n + 4) {
+    grid-column: span 3 !important;
+  }
+
+  body.page-materi .materi-topic img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  body.page-materi .materi-grid {
+    column-gap: 4px;
+    row-gap: 7px;
+  }
+}
+
+
+/* =========================================================
+   PENYESUAIAN JARAK BANNER MATERI
+   Banner tidak lagi menempel pada tepi area konten.
+   Susunan tombol 3 + 4 dari revisi sebelumnya tetap utuh.
+   ========================================================= */
+body.page-materi .materi-banner-wrap {
+  width: calc(100% - clamp(20px, 2.4vw, 40px));
+  max-width: none;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+body.page-materi .materi-banner {
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Tablet: beri ruang tepi sedikit lebih rapat daripada desktop. */
+@media (min-width: 561px) and (max-width: 820px) {
+  body.page-materi .materi-banner-wrap {
+    width: calc(100% - 22px);
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* HP: sisakan gutter kecil agar banner tidak menyentuh sisi layar. */
+@media (max-width: 560px) {
+  body.page-materi .materi-banner-wrap {
+    width: calc(100% - 12px);
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 9px;
+  }
+}
