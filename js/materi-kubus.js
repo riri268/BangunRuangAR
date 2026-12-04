@@ -507,7 +507,7 @@
   // Interaksi Pahami Rumus: perubahan sisi langsung memperbarui substitusi dan hasil.
   const sideRange = document.getElementById("kubusSideRange");
   const sideInput = document.getElementById("kubusSideInput");
-  const formulaButtons = [...document.querySelectorAll("[data-formula-mode]")];
+  const formulaButtons = [...view.querySelectorAll("[data-formula-mode]")];
   let formulaMode = "volume";
   function updateFormula(rawValue) {
     const side = Math.min(20, Math.max(1, Number(rawValue) || 1));

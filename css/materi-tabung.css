@@ -2281,3 +2281,116 @@ body.page-tabung .tabung-step-nav .tabung-step.is-active .tabung-sigma {
     white-space: normal;
   }
 }
+
+
+
+/* =========================================================
+   PENYAMAAN NAVIGASI ATAS TABUNG DENGAN KUBUS
+   Hanya mengatur bingkai navigasi dan empat tombol tahap.
+   Warna pastel khas Tabung tetap dipertahankan.
+   ========================================================= */
+body.page-tabung .tabung-step-nav {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  padding: 9px 11px !important;
+  margin: 0 0 14px !important;
+  border: 2px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 28px !important;
+  background: rgba(245, 242, 255, 0.88) !important;
+  box-shadow:
+    0 7px 20px rgba(75, 83, 160, 0.16),
+    inset 0 2px 5px rgba(255, 255, 255, 0.95) !important;
+}
+
+body.page-tabung .tabung-step-nav .tabung-step {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 49px !important;
+  padding: 6px 9px !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 999px !important;
+  font: 900 clamp(10px, 0.95vw, 14px) Nunito, Arial, sans-serif !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  box-shadow: 0 3px 8px rgba(83, 83, 160, 0.08) !important;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease !important;
+}
+
+body.page-tabung .tabung-step-nav .tabung-step img {
+  width: 34px !important;
+  height: 34px !important;
+  flex: 0 0 34px !important;
+  object-fit: contain !important;
+}
+
+body.page-tabung .tabung-step-nav .tabung-step:hover {
+  transform: translateY(-2px) !important;
+}
+
+body.page-tabung .tabung-step-nav .tabung-step.is-active {
+  transform: none !important;
+}
+
+body.page-tabung .tabung-step-nav .tabung-sigma {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 1 !important;
+}
+
+/* Sama seperti Kubus: navigasi menjadi 3 kolom pada layar menengah. */
+@media (max-width: 1100px) {
+  body.page-tabung .tabung-step-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  body.page-tabung .tabung-step-nav .tabung-step {
+    min-height: 45px !important;
+  }
+}
+
+/* Pada HP, empat tombol tersusun 2 x 2 seperti halaman Kubus. */
+@media (max-width: 560px) {
+  body.page-tabung .tabung-step-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 7px !important;
+    border-radius: 20px !important;
+    margin-bottom: 10px !important;
+  }
+
+  body.page-tabung .tabung-step-nav .tabung-step {
+    justify-content: flex-start !important;
+    min-height: 43px !important;
+    padding: 5px 8px !important;
+    gap: 6px !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+    text-align: left !important;
+  }
+
+  body.page-tabung .tabung-step-nav .tabung-step img {
+    width: 30px !important;
+    height: 30px !important;
+    flex-basis: 30px !important;
+  }
+
+  body.page-tabung .tabung-step-nav .tabung-sigma {
+    flex-basis: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 25px !important;
+  }
+}

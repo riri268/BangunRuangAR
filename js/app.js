@@ -234,6 +234,14 @@ navigateToPage("Beranda");
 document.querySelectorAll("[data-material]").forEach((card) => {
   card.addEventListener("click", () => {
     const topic = card.dataset.material;
+    if (topic === "Prisma") {
+      if (typeof window.openPrismaMaterial === "function") {
+        window.openPrismaMaterial();
+      } else {
+        showToast("Halaman Prisma belum siap. Muat ulang halaman, ya!");
+      }
+      return;
+    }
     if (topic === "Kerucut") {
       if (typeof window.openKerucutMaterial === "function") {
         window.openKerucutMaterial();

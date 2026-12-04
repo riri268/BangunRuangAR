@@ -81,11 +81,11 @@
     const r=Math.max(1,Math.min(15,Number(value)||1));
     const range=view.querySelector('#bolaRadiusRange'),input=view.querySelector('#bolaRadiusInput');
     if(range)range.value=String(r);if(input)input.value=String(r);
-    const v=(4/3)*3.14*Math.pow(r,3),a=4*3.14*Math.pow(r,2);
+    const v=(4/3)*Math.PI*Math.pow(r,3),a=4*Math.PI*Math.pow(r,2);
     const rv=view.querySelector('#bolaRadiusValue'),tag=view.querySelector('#bolaRadiusTag'),vol=view.querySelector('#bolaVolumeResult'),area=view.querySelector('#bolaAreaResult');
     if(rv)rv.textContent=`${format(r, r%1?1:0)} cm`;if(tag)tag.textContent=`r = ${format(r,r%1?1:0)} cm`;
     if(vol)vol.textContent=`${format(v,1)} cm³`;if(area)area.textContent=`${format(a,1)} cm²`;
-    const note=view.querySelector('#bolaCalculationNote');if(note)note.textContent=`Dengan r = ${format(r,r%1?1:0)} cm dan π ≈ 3,14. ${activeFormula==='volume'?'Nilai volume':'Nilai luas permukaan'} ditampilkan dari jari-jari tersebut.`;
+    const note=view.querySelector('#bolaCalculationNote');if(note)note.textContent=`Dengan r = ${format(r,r%1?1:0)} cm dan π ≈ 3,14159. ${activeFormula==='volume'?'Nilai volume':'Nilai luas permukaan'} ditampilkan dari jari-jari tersebut.`;
   }
   stepButtons.forEach(b=>b.addEventListener('click',()=>showStage(b.dataset.bolaStep)));
   view.querySelectorAll('[data-bola-part]').forEach(b=>b.addEventListener('click',()=>activatePart(b.dataset.bolaPart)));

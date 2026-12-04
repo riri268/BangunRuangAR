@@ -3091,3 +3091,17 @@ body.dark .search-box input {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   FIX POSISI KARTU PROGRES — HP
+   Kartu progres dipusatkan secara horizontal tanpa mengubah
+   ukuran, susunan, atau tampilan komponen Beranda lainnya.
+   ========================================================= */
+@media (max-width: 720px) {
+  .dashboard-view .hero-stage > .hero-progress {
+    align-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+}

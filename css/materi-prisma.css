@@ -2739,7 +2739,7 @@ body.page-prisma .prisma-part-tabs button[data-prisma-part="face"]:hover {
 /* Identitas warna Prisma: emas dan oranye; struktur dan jarak mengikuti Kubus. */
 body.page-prisma .prisma-step.is-active { background: linear-gradient(105deg,#ffbd45,#f28a27); border-color:#e98a24; box-shadow:0 5px 12px rgba(226,142,39,.25); }
 body.page-prisma .prisma-ribbon-title { }
-body.page-prisma .prisma-check { color:#e9942e; }
+body.page-prisma .prisma-check { color:#ffffff; }
 body.page-prisma .prisma-view { --prisma-accent:#f2a12d; }
 body.page-prisma .prisma-selected-kicker { color:#d88920; }
 body.page-prisma .prisma-count-pill { background:#fff1d7; color:#9b5b12; }
