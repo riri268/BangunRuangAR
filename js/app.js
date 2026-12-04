@@ -230,34 +230,31 @@ Object.values(pageElements).forEach((view) => {
 });
 navigateToPage("Beranda");
 
-// Pilihan kartu materi pada Beranda.
+// Kartu materi pada Beranda.
+// Kubus, Balok, Limas, Kerucut, dan Bola ditangani modul masing-masing.
+// Router utama menangani Prisma dan Tabung agar tidak membuka halaman dua kali.
 document.querySelectorAll("[data-material]").forEach((card) => {
   card.addEventListener("click", () => {
     const topic = card.dataset.material;
-    if (topic === "Prisma") {
-      if (typeof window.openPrismaMaterial === "function") {
-        window.openPrismaMaterial();
+    const openers = {
+      Prisma: "openPrismaMaterial",
+      Tabung: "openTabungMaterial",
+    };
+    const openerName = openers[topic];
+
+    if (openerName) {
+      const opener = window[openerName];
+      if (typeof opener === "function") {
+        opener();
       } else {
-        showToast("Halaman Prisma belum siap. Muat ulang halaman, ya!");
+        showToast(`Halaman ${topic} belum siap. Muat ulang halaman, ya!`);
       }
       return;
     }
-    if (topic === "Kerucut") {
-      if (typeof window.openKerucutMaterial === "function") {
-        window.openKerucutMaterial();
-      } else {
-        showToast("Halaman Kerucut belum siap. Muat ulang halaman, ya!");
-      }
-      return;
-    }
-    if (topic === "Bola") {
-      if (typeof window.openBolaMaterial === "function") {
-        window.openBolaMaterial();
-      } else {
-        showToast("Halaman Bola belum siap. Muat ulang halaman, ya!");
-      }
-      return;
-    }
+
+    // Modul materi lain memasang event pembukanya sendiri.
+    if (["Kubus", "Balok", "Limas", "Kerucut", "Bola"].includes(topic)) return;
+
     showToast(`Materi ${topic} dipilih. Selamat belajar!`);
   });
 });

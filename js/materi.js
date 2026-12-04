@@ -26,48 +26,24 @@
   cards.forEach((card) => {
     card.addEventListener("click", () => {
       const topic = card.dataset.materiTopic;
+      const openers = {
+        Prisma: "openPrismaMaterial",
+        Tabung: "openTabungMaterial",
+      };
+      const openerName = openers[topic];
 
-      // Kerucut dibuka melalui halaman belajar interaktif khusus.
-      // Fungsi tersedia setelah js/materi-kerucut.js dimuat.
-      if (topic === "Kerucut") {
-        if (typeof window.openKerucutMaterial === "function") {
-          window.openKerucutMaterial();
+      if (openerName) {
+        const opener = window[openerName];
+        if (typeof opener === "function") {
+          opener();
         } else if (typeof window.showToast === "function") {
-          window.showToast("Halaman Kerucut belum siap. Muat ulang halaman, ya!");
+          window.showToast(`Halaman ${topic} belum siap. Muat ulang halaman, ya!`);
         }
         return;
       }
 
-      if (topic === "Prisma") {
-        if (typeof window.openPrismaMaterial === "function") {
-          window.openPrismaMaterial();
-        } else if (typeof window.showToast === "function") {
-          window.showToast("Halaman Prisma belum siap. Muat ulang halaman, ya!");
-        }
-        return;
-      }
-
-      if (topic === "Tabung") {
-        if (typeof window.openTabungMaterial === "function") {
-          window.openTabungMaterial();
-        } else if (typeof window.showToast === "function") {
-          window.showToast("Halaman Tabung belum siap. Muat ulang halaman, ya!");
-        }
-        return;
-      }
-
-      if (topic === "Bola") {
-        if (typeof window.openBolaMaterial === "function") {
-          window.openBolaMaterial();
-        } else if (typeof window.showToast === "function") {
-          window.showToast("Halaman Bola belum siap. Muat ulang halaman, ya!");
-        }
-        return;
-      }
-
-      if (typeof window.showToast === "function") {
-        window.showToast(`Materi ${topic} dipilih. Selamat belajar!`);
-      }
+      // Kubus, Balok, Limas, Kerucut, dan Bola telah ditangani
+      // oleh modul masing-masing. Jangan pasang pembuka kedua di sini.
     });
   });
 
