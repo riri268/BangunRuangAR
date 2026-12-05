@@ -1,0 +1,278 @@
+/* Aktivitas visual interaktif BangunRuang — tambahan khusus halaman Games */
+.games-build-activity,.games-net-activity{display:grid;gap:12px;min-width:0}
+.games-build-instruction{display:grid;gap:4px;padding:12px 14px;border:1px solid #cdeafa;border-radius:16px;background:linear-gradient(110deg,#effaff,#fff5fb)}
+.games-build-instruction strong,.games-net-step-copy strong{color:#173b73;font-size:14px;font-weight:1000}
+.games-build-instruction span,.games-net-step-copy>span{color:#637895;font-size:12px;font-weight:750;line-height:1.5}
+.cube-assembly-stage{display:grid;justify-items:center;gap:8px;padding:18px 12px 12px;border:1px solid #cce8f7;border-radius:18px;background:radial-gradient(circle at 50% 38%,#fff 0,#f1faff 60%,#eaf2ff 100%);perspective:650px;min-height:190px}
+.cube-assembly{position:relative;width:104px;height:104px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-35deg);transition:transform .45s ease}
+.cube-assembly-face{position:absolute;inset:0;display:block;border:2px solid rgba(255,255,255,.95);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.35));opacity:.08;box-shadow:inset 0 0 0 1px rgba(78,144,195,.15);transition:opacity .3s,filter .3s,background .3s}
+.cube-assembly-face.is-placed{opacity:1;filter:drop-shadow(0 4px 6px rgba(55,113,166,.18))}
+.cube-assembly-face.front{transform:translateZ(52px);background:linear-gradient(145deg,#ffb9d8,#ff8fbd)}
+.cube-assembly-face.back{transform:rotateY(180deg) translateZ(52px);background:linear-gradient(145deg,#b9e7ff,#83cbf4)}
+.cube-assembly-face.right{transform:rotateY(90deg) translateZ(52px);background:linear-gradient(145deg,#a9e9dc,#6bd3bd)}
+.cube-assembly-face.left{transform:rotateY(-90deg) translateZ(52px);background:linear-gradient(145deg,#d7c8ff,#b8a1f4)}
+.cube-assembly-face.top{transform:rotateX(90deg) translateZ(52px);background:linear-gradient(145deg,#fff0b4,#ffdb76)}
+.cube-assembly-face.bottom{transform:rotateX(-90deg) translateZ(52px);background:linear-gradient(145deg,#c7e9ff,#9ccdf4)}
+.cube-assembly-stage small{color:#7385a1;font-size:11px;font-weight:750;text-align:center}
+.games-build-board{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:12px;border:1px dashed #a9cde8;border-radius:15px;background:#f6fbff;color:#68809e;font-size:11px;font-weight:900}
+.games-build-placed-chip{padding:7px 10px;border-radius:10px;background:#e3f5ff;color:#28638e;font-size:11px;font-weight:900}
+.games-build-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.games-build-part{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 10px;border:1px solid #d4e4f3;border-radius:13px;background:linear-gradient(110deg,#fff,#f4faff);color:#355579;text-align:left;font:850 12px Nunito,sans-serif;cursor:pointer;transition:.18s ease}
+.games-build-part:hover{border-color:#79c7ec;transform:translateY(-1px)}
+.games-build-part.is-selected{border-color:#55c99d;background:#eafff4;color:#176d50}
+.games-build-part-number{flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:#e4f4ff;color:#2c83b5;font-size:11px}
+.games-build-part-check{margin-left:auto;font-size:17px;font-weight:1000;color:#27a875}
+.games-build-progress{display:grid;gap:6px;color:#55718f;font-size:11px;font-weight:900}
+.games-build-track,.games-net-step-track{height:8px;overflow:hidden;border-radius:20px;background:#e4edf7}
+.games-build-track i,.games-net-step-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#42bce9,#45d19a);transition:width .35s ease}
+.games-build-check:disabled{opacity:.48;cursor:not-allowed}
+.cube-fold-activity{padding:12px;border:1px solid #cce6f4;border-radius:19px;background:linear-gradient(145deg,#f7fdff,#fff8fc)}
+.cube-fold-stage{display:grid;place-items:center;min-height:235px;overflow:hidden;border:1px solid #d8edf8;border-radius:16px;background:radial-gradient(circle at 50% 45%,#fff 0,#f0faff 65%,#eaf0ff 100%);perspective:850px}
+.cube-fold-scene{position:relative;width:270px;height:220px;transform-style:preserve-3d;transform:rotateX(52deg) rotateZ(-28deg) scale(.82);transition:transform .7s ease}
+.cube-net-face{position:absolute;width:66px;height:66px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.98);border-radius:9px;color:#315779;font-size:9px;font-weight:1000;letter-spacing:.3px;box-shadow:0 5px 10px rgba(69,127,173,.13);backface-visibility:visible;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.72,.25,1),filter .5s,opacity .5s}
+.cube-net-face.base{left:102px;top:77px;background:linear-gradient(145deg,#ffe8a8,#ffd477);z-index:2}
+.cube-net-face.flap-top{left:102px;top:11px;transform-origin:50% 100%;background:linear-gradient(145deg,#ffbad8,#ff91be)}
+.cube-net-face.flap-bottom{left:102px;top:143px;transform-origin:50% 0%;background:linear-gradient(145deg,#b9e8ff,#83cff5)}
+.cube-net-face.flap-left{left:36px;top:77px;transform-origin:100% 50%;background:linear-gradient(145deg,#c9baff,#a994f2)}
+.cube-net-face.flap-right{left:168px;top:77px;transform-origin:0 50%;background:linear-gradient(145deg,#a9eadc,#6bd4bd)}
+.cube-net-face.flap-back{left:102px;top:-55px;transform-origin:50% 100%;background:linear-gradient(145deg,#d9edff,#a9d3f7)}
+.cube-fold-stage[data-cube-fold-stage="1"] .flap-top{transform:rotateX(-90deg)}
+.cube-fold-stage[data-cube-fold-stage="1"] .flap-bottom{transform:rotateX(90deg)}
+.cube-fold-stage[data-cube-fold-stage="1"] .flap-left{transform:rotateY(90deg)}
+.cube-fold-stage[data-cube-fold-stage="1"] .flap-right{transform:rotateY(-90deg)}
+.cube-fold-stage[data-cube-fold-stage="2"] .flap-top{transform:rotateX(-90deg)}
+.cube-fold-stage[data-cube-fold-stage="2"] .flap-bottom{transform:rotateX(90deg)}
+.cube-fold-stage[data-cube-fold-stage="2"] .flap-left{transform:rotateY(90deg)}
+.cube-fold-stage[data-cube-fold-stage="2"] .flap-right{transform:rotateY(-90deg)}
+.cube-fold-stage[data-cube-fold-stage="2"] .flap-back{transform:rotateX(90deg)}
+.cube-fold-stage[data-cube-fold-stage="3"] .flap-top{transform:rotateX(-90deg)}
+.cube-fold-stage[data-cube-fold-stage="3"] .flap-bottom{transform:rotateX(90deg)}
+.cube-fold-stage[data-cube-fold-stage="3"] .flap-left{transform:rotateY(90deg)}
+.cube-fold-stage[data-cube-fold-stage="3"] .flap-right{transform:rotateY(-90deg)}
+.cube-fold-stage[data-cube-fold-stage="3"] .flap-back{transform:rotateX(180deg)}
+.cube-fold-stage[data-cube-fold-stage="3"] .cube-fold-scene{transform:rotateX(58deg) rotateZ(-28deg) scale(.92)}
+.games-net-step-copy{display:grid;gap:6px;padding:12px 13px;border-radius:14px;background:linear-gradient(110deg,#eafaff,#f4edff)}
+.cube-fold-step,.games-net-step-copy>span:first-child{color:#1689b7;font-size:10px;font-weight:1000;letter-spacing:1px}
+.games-net-pattern-summary{display:grid;gap:3px;padding:10px 12px;border:1px solid #d8e9f4;border-radius:13px;background:#fff}
+.games-net-pattern-summary b{color:#326087;font-size:12px}.games-net-pattern-summary span{color:#71839b;font-size:11px;line-height:1.45;font-weight:750}
+.games-net-step-actions{display:flex;gap:8px}.games-net-step-actions button{flex:1;min-height:38px}
+.games-net-step-actions button:disabled{opacity:.45;cursor:not-allowed}
+.cube-fold-note{color:#7888a0;font-size:10px;line-height:1.45;font-weight:750}
+@media(max-width:650px){.games-build-parts{grid-template-columns:1fr}.cube-fold-stage{min-height:210px}.cube-fold-scene{transform:rotateX(52deg) rotateZ(-28deg) scale(.68)}.cube-fold-stage[data-cube-fold-stage="3"] .cube-fold-scene{transform:rotateX(58deg) rotateZ(-28deg) scale(.76)}.games-net-step-actions{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.cube-net-face,.cube-fold-scene,.cube-assembly-face,.games-build-part{transition:none!important}}
+
+
+/* Revisi visual utama: animasi lipatan kubus dan objek kotak hadiah */
+#gamesModelWrap.is-cube-net-focus,
+#gamesModelWrap.is-gift-box-focus{
+  display:grid!important;place-items:center;position:relative;overflow:hidden;
+  min-height:520px;background:radial-gradient(circle at 50% 38%,#fff 0,#effaff 58%,#e8efff 100%);
+}
+#gamesModelWrap.is-cube-net-focus #gamesModelViewer,
+#gamesModelWrap.is-cube-net-focus .games-model-tip{display:none!important}
+
+/* Mode Geometry Architect Kubus: tampilkan GLB hadiah, bukan menyembunyikan viewer. */
+#gamesModelWrap.is-gift-box-focus #gamesModelViewer{
+  display:block!important;
+  width:min(92%,560px);
+  height:440px;
+  min-height:360px;
+  background:transparent;
+}
+#gamesModelWrap.is-gift-box-focus .games-model-tip{
+  display:block!important;
+  position:absolute;
+  bottom:14px;
+  left:12px;
+  right:12px;
+  text-align:center;
+}
+@media(max-width:760px){
+  #gamesModelWrap.is-gift-box-focus #gamesModelViewer{height:320px;min-height:300px;width:100%;}
+}
+#gamesModelWrap.is-cube-net-focus .cube-fold-stage{
+  width:min(94%,560px);height:470px;min-height:470px;margin:0;padding:0;
+  border:0;border-radius:24px;background:radial-gradient(ellipse at 50% 55%,#fff 0,#f1faff 68%,#e8f0ff 100%);
+  perspective:1250px;overflow:visible;
+}
+#gamesModelWrap.is-cube-net-focus .cube-fold-scene{
+  width:420px;height:360px;transform:rotateX(52deg) rotateZ(-28deg) scale(1.12);
+}
+#gamesModelWrap.is-cube-net-focus .cube-net-face{
+  width:112px;height:112px;border-width:3px;border-radius:13px;font-size:12px;
+  box-shadow:0 8px 18px rgba(69,127,173,.16);
+}
+#gamesModelWrap.is-cube-net-focus .cube-net-face.base{left:154px;top:124px}
+#gamesModelWrap.is-cube-net-focus .cube-net-face.flap-top{left:154px;top:12px}
+#gamesModelWrap.is-cube-net-focus .cube-net-face.flap-bottom{left:154px;top:236px}
+#gamesModelWrap.is-cube-net-focus .cube-net-face.flap-left{left:42px;top:124px}
+#gamesModelWrap.is-cube-net-focus .cube-net-face.flap-right{left:266px;top:124px}
+#gamesModelWrap.is-cube-net-focus .cube-net-face.flap-back{left:154px;top:-100px}
+#gamesModelWrap.is-cube-net-focus .cube-fold-stage[data-cube-fold-stage="3"] .cube-fold-scene{transform:rotateX(58deg) rotateZ(-28deg) scale(1.2)}
+#gamesModelWrap.is-gift-box-focus{touch-action:pan-y}
+.games-gift-box-visual{width:100%;height:100%;min-height:520px;display:grid;place-items:center;position:relative;perspective:1100px;overflow:hidden}
+.gift-box-shadow{position:absolute;width:250px;height:65px;left:50%;top:67%;transform:translateX(-50%);border-radius:50%;background:rgba(80,111,151,.18);filter:blur(17px)}
+.gift-box-3d{--gift-size:168px;--gift-depth:138px;position:relative;width:var(--gift-size);height:var(--gift-size);transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(-34deg);cursor:grab;touch-action:none;transition:filter .25s}
+.gift-box-3d:active{cursor:grabbing}
+.gift-face{position:absolute;display:block;width:var(--gift-size);height:var(--gift-size);border:3px solid rgba(255,255,255,.9);box-shadow:inset 0 0 22px rgba(255,255,255,.15),0 8px 16px rgba(67,111,153,.1);backface-visibility:visible}
+.gift-front{transform:translateZ(calc(var(--gift-depth)/2));background:linear-gradient(145deg,#8fd0f4,#65b6e9);display:grid;place-items:center;color:#fff;font-weight:1000;letter-spacing:2px}
+.gift-right{transform:rotateY(90deg) translateZ(calc(var(--gift-depth)/2));background:linear-gradient(145deg,#bba8f4,#9a83e7)}
+.gift-left{transform:rotateY(-90deg) translateZ(calc(var(--gift-depth)/2));background:#f5a9cc}
+.gift-top{transform:rotateX(90deg) translateZ(calc(var(--gift-depth)/2));background:linear-gradient(145deg,#b9f1dc,#8de2c3);display:grid;place-items:center}
+.gift-ribbon-v{position:absolute;left:43%;top:0;width:15%;height:100%;background:linear-gradient(90deg,#ffe6a1,#ffd16c,#ffe8ad);box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.gift-ribbon-h{position:absolute;left:0;top:42%;width:100%;height:16%;background:linear-gradient(180deg,#ffe9ac,#ffd16c,#ffedbd)}
+.gift-top .gift-ribbon-v{left:43%;width:15%;height:100%}
+.gift-top .gift-ribbon-h{top:42%;height:16%}
+.gift-front b{position:relative;z-index:2;padding:7px 12px;border-radius:9px;background:rgba(255,255,255,.2);font-size:14px;text-shadow:0 2px 4px rgba(44,89,133,.2)}
+.gift-bow{position:absolute;z-index:3;top:-19px;font-size:39px;filter:drop-shadow(0 3px 2px rgba(70,90,120,.15))}
+.gift-lid{position:absolute;left:-8px;top:-9px;width:calc(var(--gift-size) + 16px);height:calc(var(--gift-size) + 16px);transform:translateZ(calc(var(--gift-depth)/2 + 7px));border:3px solid rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,227,154,.22),rgba(255,198,112,.1));pointer-events:none}
+.gift-rotate-hint{position:absolute;bottom:22px;left:12px;right:12px;text-align:center;color:#617b98;font-size:12px;font-weight:850;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.82)}
+@media(max-width:760px){
+ #gamesModelWrap.is-cube-net-focus,#gamesModelWrap.is-gift-box-focus{min-height:340px}
+ #gamesModelWrap.is-cube-net-focus .cube-fold-stage{height:320px;min-height:320px}
+ #gamesModelWrap.is-cube-net-focus .cube-fold-scene{transform:rotateX(52deg) rotateZ(-28deg) scale(.78)}
+ #gamesModelWrap.is-cube-net-focus .cube-fold-stage[data-cube-fold-stage="3"] .cube-fold-scene{transform:rotateX(58deg) rotateZ(-28deg) scale(.84)}
+ #gamesModelWrap.is-cube-net-focus .cube-net-face{width:88px;height:88px;font-size:10px}
+ #gamesModelWrap.is-cube-net-focus .cube-net-face.base{left:166px;top:116px}
+ #gamesModelWrap.is-cube-net-focus .cube-net-face.flap-top{left:166px;top:28px}
+ #gamesModelWrap.is-cube-net-focus .cube-net-face.flap-bottom{left:166px;top:204px}
+ #gamesModelWrap.is-cube-net-focus .cube-net-face.flap-left{left:78px;top:116px}
+ #gamesModelWrap.is-cube-net-focus .cube-net-face.flap-right{left:254px;top:116px}
+ #gamesModelWrap.is-cube-net-focus .cube-net-face.flap-back{left:166px;top:-60px}
+ .games-gift-box-visual{min-height:340px}
+ .gift-box-3d{--gift-size:132px;--gift-depth:108px}
+}
+
+
+/* Penyelarasan tombol Net Detective: Ulangi dan Lihat kubus utuh */
+.games-net-step-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.games-net-step-actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 24px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 1000;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+/* Tombol sekunder dibuat senada, tetapi tetap dibedakan dari aksi utama. */
+.games-net-step-actions .games-secondary-button {
+  border: 1px solid #b9d9ec;
+  background: linear-gradient(100deg, #f4fbff, #e5f3ff);
+  color: #3479a7;
+  box-shadow: 0 4px 10px rgba(66, 135, 180, .12);
+}
+
+.games-net-step-actions .games-secondary-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+  box-shadow: 0 6px 12px rgba(66, 135, 180, .17);
+}
+
+.games-net-step-actions .games-primary-button {
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(100deg, #21a9e6, #0879d8);
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(23, 134, 215, .2);
+}
+
+.games-net-step-actions button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 650px) {
+  .games-net-step-actions {
+    flex-direction: column;
+  }
+
+  .games-net-step-actions button {
+    width: 100%;
+  }
+}
+
+
+/* Net Detective Kubus: bidang penutup harus menjadi anak dari sisi engselnya.
+   Dengan struktur bersarang, bidang BELAKANG ikut bergerak bersama sisi ATAS. */
+#gamesModelWrap.is-cube-net-focus .cube-fold-scene{
+  transform-style:preserve-3d;
+}
+#gamesModelWrap.is-cube-net-focus .cube-net-face.flap-top{
+  position:absolute;
+  overflow:visible;
+  transform-style:preserve-3d;
+  z-index:3;
+}
+#gamesModelWrap.is-cube-net-focus .cube-net-face.flap-back{
+  left:0 !important;
+  top:-100% !important;
+  width:100% !important;
+  height:100% !important;
+  transform-origin:50% 100%;
+  transform:rotateX(0deg);
+  z-index:4;
+}
+#gamesModelWrap.is-cube-net-focus .cube-fold-stage[data-cube-fold-stage="2"] .cube-net-face.flap-back,
+#gamesModelWrap.is-cube-net-focus .cube-fold-stage[data-cube-fold-stage="3"] .cube-net-face.flap-back{
+  transform:rotateX(90deg);
+}
+#gamesModelWrap.is-cube-net-focus .cube-fold-stage[data-cube-fold-stage="3"] .cube-fold-scene{
+  transform:rotateX(58deg) rotateZ(-28deg) scale(1.12);
+}
+@media(max-width:760px){
+  #gamesModelWrap.is-cube-net-focus .cube-net-face.flap-back{
+    top:-100% !important;
+  }
+}
+
+
+/* V4: tutup bidang BELAKANG ke arah dalam agar menutup bukaan kubus.
+   Tahap 2 tetap memperlihatkan bidang sedang terangkat; tahap akhir
+   membalik arah lipatan sehingga panel jatuh ke atas kubus, bukan ke luar. */
+#gamesModelWrap.is-cube-net-focus .cube-fold-stage[data-cube-fold-stage="3"] .cube-net-face.flap-back{
+  /* Tahap 3: balik titik engsel agar panel bergerak ke arah dalam
+     dan menutup bidang atas. Aturan tahap 1–2 tidak diubah. */
+  transform-origin:50% 0%;
+  transform:rotateX(90deg) !important;
+}
+
+
+/* FIX TAHAP 3 NET DETECTIVE KUBUS
+   foldStep=2 adalah Tahap 3 (indeks dimulai dari 0).
+   Panel BELAKANG menjadi penutup dan dilipat ke arah dalam melalui
+   engsel bawahnya setelah dinding kubus terangkat. */
+#gamesModelWrap.is-cube-net-focus .cube-fold-stage[data-cube-fold-stage="2"] .cube-net-face.flap-top{
+  transform:rotateX(-90deg);
+  transform-origin:50% 100%;
+}
+#gamesModelWrap.is-cube-net-focus .cube-fold-stage[data-cube-fold-stage="2"] .cube-net-face.flap-back{
+  left:0 !important;
+  top:-100% !important;
+  width:100% !important;
+  height:100% !important;
+  /* Panel adalah anak dari flap-top yang sudah berputar -90deg.
+     Rotasi relatif 180deg membalik panel ke arah dalam kubus. */
+  transform-origin:50% 100% !important;
+  transform:rotateX(180deg) !important;
+  backface-visibility:visible;
+}

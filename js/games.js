@@ -8,49 +8,49 @@
 
   const shapes = {
     kubus: {
-      name: "Kubus", model: "assets/models/materi/kubus/kubus_materi_lavender.glb",
+      name: "Kubus", model: "assets/models/materi/kubus/kubus_materi_lavender.glb", netModel: "assets/models/latihansoal/jaring-kubus.glb",
       spatial: { title: "Kenali kubus dari sudut pandang berbeda", prompt: "Putar model 3D. Jika kamu melihat sisi atas dan sisi depan, bagaimana bentuk kedua sisi tersebut?", options: ["Keduanya berbentuk persegi dan sama besar", "Satu lingkaran dan satu persegi", "Keduanya berbentuk segitiga"], answer: 0, explain: "Setiap sisi kubus berbentuk persegi yang kongruen." },
       constructor: { title: "Bangun kubus dari unsur-unsurnya", prompt: "Pilih jumlah rusuk yang harus kamu siapkan untuk membentuk satu kubus.", options: ["8 rusuk", "12 rusuk", "6 rusuk"], answer: 1, explain: "Kubus memiliki 12 rusuk, 6 sisi, dan 8 titik sudut." },
       net: { title: "Detektif jaring-jaring kubus", prompt: "Jaring-jaring kubus harus tersusun dari berapa persegi yang sama besar?", options: ["4 persegi", "5 persegi", "6 persegi"], answer: 2, explain: "Enam persegi yang tersusun tepat dapat dilipat menjadi kubus." },
       architect: { title: "Rancang benda berbentuk kubus", prompt: "Kamu diminta merancang kotak hadiah dengan semua rusuk sama panjang. Bangun ruang apa yang paling sesuai?", options: ["Kubus", "Balok", "Tabung"], answer: 0, explain: "Kubus cocok karena seluruh rusuknya sama panjang dan semua sisinya persegi." }
     },
     balok: {
-      name: "Balok", model: "assets/models/materi/balok/01_balok_utuh_pastel.glb",
+      name: "Balok", model: "assets/models/materi/balok/01_balok_utuh_pastel.glb", netModel: "assets/models/materi/balok/05_jaring_jaring_balok_pastel.glb",
       spatial: { title: "Amati pasangan sisi balok", prompt: "Putar model. Sisi depan dan sisi belakang balok yang berhadapan memiliki sifat ...", options: ["Sama bentuk dan sama ukuran", "Selalu berbentuk lingkaran", "Tidak memiliki ukuran yang sama"], answer: 0, explain: "Pada balok, tiga pasang sisi yang berhadapan kongruen." },
       constructor: { title: "Susun kerangka balok", prompt: "Berapa banyak titik sudut yang perlu kamu hubungkan untuk membentuk kerangka balok?", options: ["6 titik sudut", "8 titik sudut", "10 titik sudut"], answer: 1, explain: "Balok memiliki 8 titik sudut dan 12 rusuk." },
       net: { title: "Temukan jaring-jaring balok", prompt: "Jaring-jaring balok tersusun atas ...", options: ["6 persegi panjang (pasangan sisi berhadapan sama ukuran)", "2 lingkaran dan 1 persegi panjang", "1 persegi dan 4 segitiga"], answer: 0, explain: "Balok memiliki enam sisi berbentuk persegi panjang; sisi berhadapan sama ukuran." },
       architect: { title: "Rancang kotak penyimpanan", prompt: "Kamu merancang kotak sepatu yang memiliki panjang, lebar, dan tinggi berbeda. Pilih bentuk yang tepat.", options: ["Bola", "Balok", "Kerucut"], answer: 1, explain: "Kotak sepatu umumnya berbentuk balok." }
     },
     prisma: {
-      name: "Prisma", model: "assets/models/materi/prisma/01_prisma_utuh_pastel.glb",
+      name: "Prisma", model: "assets/models/materi/prisma/01_prisma_utuh_pastel.glb", netModel: "assets/models/materi/prisma/05_jaring_jaring_prisma_pastel.glb",
       spatial: { title: "Temukan dua alas prisma", prompt: "Amati model prisma segitiga. Bagaimana hubungan dua sisi alasnya?", options: ["Dua segitiga kongruen dan sejajar", "Dua lingkaran yang berpotongan", "Satu segitiga dan satu persegi"], answer: 0, explain: "Prisma segitiga mempunyai dua alas segitiga yang kongruen dan sejajar." },
       constructor: { title: "Bangun kerangka prisma segitiga", prompt: "Berapa titik sudut yang dimiliki prisma segitiga?", options: ["5 titik sudut", "6 titik sudut", "8 titik sudut"], answer: 1, explain: "Dua segitiga memiliki total enam titik sudut." },
       net: { title: "Bongkar jaring-jaring prisma", prompt: "Jaring-jaring prisma segitiga terdiri atas ...", options: ["2 segitiga dan 3 persegi panjang", "2 lingkaran dan 1 persegi panjang", "1 persegi dan 4 segitiga"], answer: 0, explain: "Dua alas segitiga dihubungkan oleh tiga sisi tegak berbentuk persegi panjang." },
       architect: { title: "Rancang atap kanopi", prompt: "Untuk membuat bentuk tenda dengan dua bidang ujung segitiga yang sejajar, bangun ruang yang dapat digunakan adalah ...", options: ["Prisma segitiga", "Bola", "Tabung"], answer: 0, explain: "Prisma segitiga memiliki dua alas segitiga kongruen dan sisi tegak persegi panjang." }
     },
     limas: {
-      name: "Limas", model: "assets/models/materi/limas/01_limas_segiempat_utuh_pastel.glb",
+      name: "Limas", model: "assets/models/materi/limas/01_limas_segiempat_utuh_pastel.glb", netModel: "assets/models/materi/limas/05_jaring_jaring_limas_segiempat_pastel.glb",
       spatial: { title: "Amati pertemuan sisi limas", prompt: "Perhatikan puncak limas segiempat. Ke arah mana sisi-sisi tegaknya bertemu?", options: ["Pada satu titik puncak", "Membentuk dua alas lingkaran", "Pada dua garis sejajar"], answer: 0, explain: "Empat sisi tegak berbentuk segitiga bertemu di satu titik puncak." },
       constructor: { title: "Rancang kerangka limas", prompt: "Limas segiempat memiliki berapa titik sudut?", options: ["4 titik sudut", "5 titik sudut", "8 titik sudut"], answer: 1, explain: "Limas segiempat memiliki empat titik sudut pada alas dan satu titik puncak." },
       net: { title: "Susun jaring-jaring limas", prompt: "Jaring-jaring limas segiempat tersusun dari ...", options: ["1 persegi dan 4 segitiga", "2 persegi dan 4 persegi panjang", "1 lingkaran dan 1 juring"], answer: 0, explain: "Satu persegi menjadi alas dan empat segitiga menjadi sisi tegak." },
       architect: { title: "Rancang atap menara", prompt: "Kamu ingin membuat atap menara dengan alas persegi dan empat sisi segitiga yang bertemu di puncak. Pilih bentuknya.", options: ["Limas segiempat", "Balok", "Tabung"], answer: 0, explain: "Limas segiempat memiliki alas persegi dan empat sisi tegak segitiga." }
     },
     tabung: {
-      name: "Tabung", model: "assets/models/materi/tabung/tabung_materi_lavender.glb",
+      name: "Tabung", model: "assets/models/materi/tabung/tabung_materi_lavender.glb", netModel: "assets/models/materi/tabung/tabung_net_lengkap.glb",
       spatial: { title: "Amati permukaan tabung", prompt: "Putar model tabung. Selain dua sisi datar berbentuk lingkaran, tabung memiliki ...", options: ["Satu sisi lengkung", "Empat sisi segitiga", "Satu titik puncak"], answer: 0, explain: "Tabung memiliki dua sisi datar berbentuk lingkaran dan satu sisi lengkung." },
       constructor: { title: "Susun bagian tabung", prompt: "Bagian alas dan tutup tabung berbentuk ...", options: ["Persegi", "Lingkaran", "Segitiga"], answer: 1, explain: "Alas dan tutup tabung berupa dua lingkaran yang kongruen dan sejajar." },
       net: { title: "Detektif jaring-jaring tabung", prompt: "Jika selimut tabung dibuka, bentuknya menjadi ...", options: ["Persegi panjang", "Segitiga", "Lingkaran"], answer: 0, explain: "Selimut tabung jika dibentangkan berbentuk persegi panjang." },
       architect: { title: "Rancang wadah minum", prompt: "Kamu merancang wadah dengan alas dan tutup lingkaran serta sisi melengkung. Bangun ruang yang tepat adalah ...", options: ["Tabung", "Limas", "Kubus"], answer: 0, explain: "Tabung sesuai untuk wadah berbentuk silinder." }
     },
     kerucut: {
-      name: "Kerucut", model: "assets/models/materi/kerucut/01_kerucut_utuh_pastel.glb",
+      name: "Kerucut", model: "assets/models/materi/kerucut/01_kerucut_utuh_pastel.glb", netModel: "assets/models/materi/kerucut/07_jaring_jaring_kerucut_3d.glb",
       spatial: { title: "Amati bentuk kerucut", prompt: "Lihat model dari samping. Apa yang terjadi pada sisi lengkung kerucut?", options: ["Mengerucut menuju satu titik puncak", "Membentuk dua alas persegi", "Memiliki dua titik puncak"], answer: 0, explain: "Selimut kerucut melengkung dan bertemu pada satu titik puncak." },
       constructor: { title: "Kenali unsur kerucut", prompt: "Berapa titik puncak yang dimiliki kerucut?", options: ["Tidak ada", "Satu", "Dua"], answer: 1, explain: "Kerucut memiliki satu titik puncak dan satu alas berbentuk lingkaran." },
       net: { title: "Buka selimut kerucut", prompt: "Jika selimut kerucut dibuka menjadi bangun datar, bentuknya adalah ...", options: ["Juring lingkaran", "Persegi panjang", "Persegi"], answer: 0, explain: "Selimut kerucut jika dibentangkan membentuk juring lingkaran." },
       architect: { title: "Rancang topi pesta", prompt: "Untuk membuat topi pesta berbentuk runcing dengan alas lingkaran, pilih bangun ruang ...", options: ["Kerucut", "Balok", "Bola"], answer: 0, explain: "Topi pesta berbentuk kerucut." }
     },
     bola: {
-      name: "Bola", model: "assets/models/materi/bola/bola_materi.glb",
+      name: "Bola", model: "assets/models/materi/bola/bola_materi.glb", netModel: null,
       spatial: { title: "Amati bola dari segala arah", prompt: "Putar model bola. Apakah bentuk tampak luarnya berubah ketika dilihat dari arah berbeda?", options: ["Tetap tampak bulat", "Berubah menjadi persegi", "Memiliki sisi datar"], answer: 0, explain: "Bola memiliki permukaan lengkung yang sama dari berbagai arah pandang." },
       constructor: { title: "Kenali unsur bola", prompt: "Apakah bola memiliki titik sudut?", options: ["Memiliki 1 titik sudut", "Memiliki 2 titik sudut", "Tidak memiliki titik sudut"], answer: 2, explain: "Bola hanya memiliki satu sisi lengkung dan tidak memiliki rusuk maupun titik sudut." },
       net: { title: "Detektif jaring-jaring bola", prompt: "Apakah permukaan bola dapat dibentangkan menjadi satu jaring-jaring datar tanpa distorsi?", options: ["Ya, menjadi satu persegi", "Tidak, bola tidak memiliki jaring-jaring datar sederhana", "Ya, menjadi enam persegi"], answer: 1, explain: "Permukaan bola tidak dapat dibentangkan menjadi jaring-jaring datar sederhana tanpa perubahan bentuk." },
@@ -186,6 +186,19 @@
     hasAnsweredCorrectly = false;
     const shape = shapes[activeIsland];
     const task = shape[activeMode];
+    if (activeMode === "constructor") {
+      const buildPrompts = {
+        kubus: ["Rakit enam sisi kubus", "Pilih keenam sisi persegi yang diperlukan untuk membentuk kubus."],
+        balok: ["Rakit enam sisi balok", "Pilih enam sisi balok: tiga pasang persegi panjang yang berhadapan."],
+        prisma: ["Rakit prisma segitiga", "Pilih dua alas segitiga dan tiga sisi tegak untuk membentuk prisma segitiga."],
+        limas: ["Rakit limas segiempat", "Pilih satu alas persegi dan empat sisi tegak berbentuk segitiga."],
+        tabung: ["Rakit tabung", "Pilih alas, selimut lengkung, dan tutup tabung."],
+        kerucut: ["Rakit kerucut", "Pilih alas lingkaran dan selimut kerucut."],
+        bola: ["Jelajahi unsur bola", "Pilih pusat, jari-jari, diameter, dan permukaan lengkung bola."]
+      };
+      task.title = buildPrompts[activeIsland][0];
+      task.prompt = buildPrompts[activeIsland][1];
+    }
     const modal = $("#gamesModal");
     $("#gamesModalKicker").textContent = `${shape.name.toUpperCase()} · ${modeMeta[activeMode].name.toUpperCase()}`;
     $("#gamesModalTitle").textContent = `${modeMeta[activeMode].name} · ${shape.name}`;
@@ -198,6 +211,11 @@
     $("#gamesReflection").hidden = true;
     $("#gamesReflectionText").value = "";
     const viewer = $("#gamesModelViewer");
+    const viewerWrap = $("#gamesModelWrap");
+    viewerWrap?.classList.remove("is-cube-net-focus", "is-gift-box-focus");
+    viewerWrap?.querySelector(".games-gift-box-visual")?.remove();
+    viewerWrap?.querySelector(".cube-fold-stage")?.remove();
+    viewer.style.display = "";
     viewer.setAttribute("src", shape.model);
     viewer.setAttribute("alt", `Model 3D ${shape.name}`);
     viewer.setAttribute("camera-orbit", "35deg 70deg 3.2m");
@@ -208,60 +226,182 @@
     options.hidden = activeMode === "constructor";
 
     if (activeMode === "constructor") {
-      const target = constructTargets[activeIsland];
-      let built = 0;
-      tools.innerHTML = `
-        <div class="games-build-tool">
-          <div class="games-build-copy"><strong>Rakit kerangka ${shape.name}</strong><span>Tambahkan bagian satu per satu hingga jumlahnya tepat.</span></div>
-          <div class="games-build-counter"><button type="button" data-build-minus aria-label="Kurangi satu bagian">−</button><strong data-build-count>0</strong><small>/ ${target.count} ${target.unit}</small><button type="button" data-build-plus aria-label="Tambah satu bagian">+</button></div>
-          <div class="games-build-track"><span data-build-fill></span></div>
-          <button type="button" class="games-primary-button games-build-check" data-build-check>Periksa susunanku</button>
-        </div>`;
-      const countEl = $("[data-build-count]", tools);
-      const fillEl = $("[data-build-fill]", tools);
-      const updateBuild = () => {
-        countEl.textContent = built;
-        fillEl.style.width = `${target.count ? Math.min(100, built / target.count * 100) : 100}%`;
+      const buildParts = {
+        kubus: ["Sisi depan", "Sisi belakang", "Sisi kanan", "Sisi kiri", "Sisi atas", "Sisi bawah"],
+        balok: ["Sisi depan", "Sisi belakang", "Sisi kanan", "Sisi kiri", "Sisi atas", "Sisi bawah"],
+        prisma: ["Alas segitiga", "Tutup segitiga", "Sisi tegak 1", "Sisi tegak 2", "Sisi tegak 3"],
+        limas: ["Alas persegi", "Sisi segitiga 1", "Sisi segitiga 2", "Sisi segitiga 3", "Sisi segitiga 4"],
+        tabung: ["Alas lingkaran", "Selimut lengkung", "Tutup lingkaran"],
+        kerucut: ["Alas lingkaran", "Selimut kerucut"],
+        bola: ["Titik pusat", "Jari-jari", "Diameter", "Permukaan lengkung"]
       };
-      $("[data-build-minus]", tools).addEventListener("click", () => { built = Math.max(0, built - 1); updateBuild(); });
-      $("[data-build-plus]", tools).addEventListener("click", () => { built = Math.min(target.count + 3, built + 1); updateBuild(); });
-      $("[data-build-check]", tools).addEventListener("click", () => {
-        if (built === target.count) {
-          markCorrect(`Tepat! Kamu berhasil menyusun ${target.count} ${target.unit} untuk ${shape.name}.`);
+      const parts = buildParts[activeIsland];
+      let selected = new Set();
+      const isSphere = activeIsland === "bola";
+      const isCube = activeIsland === "kubus";
+      tools.innerHTML = `
+        <section class="games-build-activity ${isCube ? "is-cube-build" : ""}">
+          <div class="games-build-instruction">
+            <strong>${isSphere ? "Jelajahi unsur bola" : `Rakit bagian ${shape.name}`}</strong>
+            <span>${isCube ? "Pilih keenam bidang. Setiap pilihan akan menampilkan satu sisi pada model kubus 3D." : isSphere ? "Pilih setiap unsur untuk mengenali bagian penting bola." : "Pilih komponen satu per satu dan amati daftar komponen yang sudah terkumpul."}</span>
+          </div>
+          ${isCube ? `<div class="cube-assembly-stage"><div class="cube-assembly" data-cube-assembly aria-label="Kubus 3D yang dirakit"><i class="cube-assembly-face front" data-cube-face="0"></i><i class="cube-assembly-face back" data-cube-face="1"></i><i class="cube-assembly-face right" data-cube-face="2"></i><i class="cube-assembly-face left" data-cube-face="3"></i><i class="cube-assembly-face top" data-cube-face="4"></i><i class="cube-assembly-face bottom" data-cube-face="5"></i></div><small>Model kubus 3D akan terisi sesuai bidang yang kamu pilih.</small></div>` : `<div class="games-build-board ${isSphere ? "is-sphere" : ""}" data-build-board aria-live="polite"><div class="games-build-placed" data-build-assembled>${isSphere ? "MODEL BOLA" : "KOMPONEN TERPILIH"}</div></div>`}
+          <div class="games-build-parts" role="group" aria-label="Pilih komponen ${shape.name}">
+            ${parts.map((part, i) => `<button type="button" class="games-build-part" data-build-part="${i}" aria-pressed="false"><span class="games-build-part-number">${i+1}</span><span>${part}</span><span class="games-build-part-check">＋</span></button>`).join("")}
+          </div>
+          <div class="games-build-progress"><span data-build-count>0/${parts.length} bagian dipilih</span><div class="games-build-track"><i data-build-fill></i></div></div>
+          <button type="button" class="games-primary-button games-build-check" data-build-check disabled>${isSphere ? "Selesai mengamati" : "Periksa hasil rakitanku"}</button>
+        </section>`;
+      const countEl = $(`[data-build-count]`, tools);
+      const fillEl = $(`[data-build-fill]`, tools);
+      const checkBtn = $(`[data-build-check]`, tools);
+      const updateBuild = () => {
+        countEl.textContent = `${selected.size}/${parts.length} bagian dipilih`;
+        fillEl.style.width = `${selected.size / parts.length * 100}%`;
+        checkBtn.disabled = selected.size !== parts.length;
+        if (isCube) {
+          $$(`[data-cube-face]`, tools).forEach(face => face.classList.toggle("is-placed", selected.has(Number(face.dataset.cubeFace))));
         } else {
-          const feedback = $("#gamesTaskFeedback");
-          feedback.textContent = `Belum tepat. Periksa lagi jumlah bagian yang dibutuhkan. Saat ini ${built}, targetnya ${target.count}.`;
-          feedback.className = "games-task-feedback retry";
+          const board = $(`[data-build-assembled]`, tools);
+          board.innerHTML = parts.filter((_, i) => selected.has(i)).map(part => `<span class="games-build-placed-chip">${part}</span>`).join("") || (isSphere ? "PILIH UNSUR BOLA" : "PILIH KOMPONEN");
+          board.classList.toggle("is-complete", selected.size === parts.length);
         }
+      };
+      $$(`[data-build-part]`, tools).forEach(button => {
+        button.addEventListener("click", () => {
+          const index = Number(button.dataset.buildPart);
+          if (selected.has(index)) selected.delete(index); else selected.add(index);
+          button.classList.toggle("is-selected", selected.has(index));
+          button.setAttribute("aria-pressed", String(selected.has(index)));
+          $(".games-build-part-check", button).textContent = selected.has(index) ? "✓" : "＋";
+          updateBuild();
+        });
+      });
+      checkBtn.addEventListener("click", () => {
+        if (selected.size === parts.length) markCorrect(isSphere
+          ? "Hebat! Kamu sudah mengamati pusat, jari-jari, diameter, dan permukaan lengkung bola."
+          : isCube ? "Hebat! Keenam bidang sudah membentuk seluruh sisi kubus. Perhatikan model 3D yang kini lengkap."
+          : `Hebat! Kamu sudah mengidentifikasi seluruh ${parts.length} komponen penyusun ${shape.name}.`);
       });
       updateBuild();
     } else if (activeMode === "net") {
       const pattern = netPatternLabels[activeIsland];
-      const diagramType = activeIsland;
-      tools.innerHTML = `
-        <div class="games-net-tool">
-          <button type="button" class="games-net-toggle" data-net-toggle aria-expanded="false">👁️ Lihat pola jaring-jaring</button>
-          <div class="games-net-reveal" data-net-reveal hidden>
-            <div class="games-net-diagram net-${diagramType}" aria-label="Ilustrasi pola jaring-jaring ${shape.name}"></div>
-            <strong>${pattern[0]}</strong><span>${pattern[1]}</span>
+      const isSphere = activeIsland === "bola";
+      if (isSphere) {
+        tools.innerHTML = `<section class="games-net-activity is-no-net"><div class="games-net-step-copy"><strong>Bola tidak memiliki jaring-jaring datar sederhana</strong><span>Putar model bola. Amati permukaan lengkungnya dari berbagai arah.</span></div><div class="games-net-step-actions"><button type="button" class="games-primary-button" data-net-observed>Saya sudah mengamati bola</button></div></section>`;
+        $(`[data-net-observed]`, tools).addEventListener("click", () => markCorrect("Benar! Permukaan bola tidak dapat dibentangkan menjadi jaring-jaring datar sederhana tanpa distorsi."));
+      } else if (activeIsland === "kubus") {
+        let foldStep = 0;
+        const stages = [
+          { title: "Tahap 1 · Amati pola datar", copy: "Enam persegi tersusun sebagai jaring-jaring. Putar tampilan untuk melihat susunannya.", action: "Mulai lipat sisi →" },
+          { title: "Tahap 2 · Lipat sisi tegak", copy: "Perhatikan empat bidang di sekeliling alas yang terangkat membentuk dinding kubus.", action: "Lipat bidang penutup →" },
+          { title: "Tahap 3 · Tutup kubus", copy: "Bidang terakhir bergerak menutup bagian atas kubus.", action: "Lihat kubus utuh →" },
+          { title: "Tahap 4 · Kubus utuh", copy: "Jaring-jaring kini membentuk kubus. Putar model untuk mengamati enam sisinya.", action: "Saya memahami prosesnya ✓" }
+        ];
+        tools.innerHTML = `<section class="games-net-activity cube-fold-activity">
+          <div class="cube-fold-stage" data-cube-fold-stage="0">
+            <div class="cube-fold-scene" aria-label="Animasi jaring-jaring kubus yang dapat dilipat">
+              <div class="cube-net-face base">ALAS</div>
+              <div class="cube-net-face flap-top">ATAS<div class="cube-net-face flap-back">BELAKANG</div></div>
+              <div class="cube-net-face flap-bottom">BAWAH</div><div class="cube-net-face flap-left">KIRI</div>
+              <div class="cube-net-face flap-right">KANAN</div>
+            </div>
           </div>
-        </div>`;
-      const netDiagram = $(".games-net-diagram", tools);
-      const faceCounts = { kubus: 6, balok: 6, prisma: 5, limas: 5, tabung: 3, kerucut: 2, bola: 0 };
-      for (let i = 0; i < faceCounts[activeIsland]; i++) {
-        const face = document.createElement("span");
-        face.className = "net-face";
-        netDiagram.appendChild(face);
+          <div class="games-net-step-copy"><span class="cube-fold-step" data-cube-fold-number>TAHAP 1 DARI 4</span><strong data-cube-fold-title>${stages[0].title}</strong><span data-cube-fold-copy>${stages[0].copy}</span><div class="games-net-step-track"><i data-cube-fold-progress></i></div></div>
+          <div class="games-net-pattern-summary"><b>${pattern[0]}</b><span>${pattern[1]}</span></div>
+          <div class="games-net-step-actions"><button type="button" class="games-secondary-button" data-cube-fold-reset disabled>Ulangi</button><button type="button" class="games-primary-button" data-cube-fold-next>${stages[0].action}</button></div>
+          <small class="cube-fold-note">Animasi ini merupakan visualisasi lipatan berbasis bidang 3D, bukan video atau pergantian model.</small>
+        </section>`;
+        const stageEl = $(`[data-cube-fold-stage]`, tools);
+        // Jadikan animasi lipatan sebagai visual utama agar siswa dapat melihat bidang dengan jelas.
+        if (viewerWrap && stageEl) {
+          viewerWrap.classList.add("is-cube-net-focus");
+          viewer.style.display = "none";
+          viewerWrap.querySelector(".games-model-tip")?.setAttribute("hidden", "");
+          viewerWrap.appendChild(stageEl);
+        }
+        const updateFold = () => {
+          const isComplete = foldStep === 3;
+
+          stageEl.dataset.cubeFoldStage = String(foldStep);
+          $(`[data-cube-fold-number]`, tools).textContent = `TAHAP ${foldStep + 1} DARI 4`;
+          $(`[data-cube-fold-title]`, tools).textContent = stages[foldStep].title;
+          $(`[data-cube-fold-copy]`, tools).textContent = stages[foldStep].copy;
+          $(`[data-cube-fold-progress]`, tools).style.width = `${(foldStep + 1) * 25}%`;
+          $(`[data-cube-fold-reset]`, tools).disabled = foldStep === 0;
+          $(`[data-cube-fold-next]`, tools).textContent = stages[foldStep].action;
+
+          if (isComplete) {
+            // Tahap 4 menampilkan model kubus utuh yang sudah digunakan
+            // pada materi Kubus, bukan membiarkan jaring-jaring tetap terbuka.
+            viewerWrap?.classList.remove("is-cube-net-focus");
+            stageEl.style.display = "none";
+            viewer.style.display = "block";
+            viewer.setAttribute("src", shape.model);
+            viewer.setAttribute("alt", "Model 3D kubus utuh hasil lipatan jaring-jaring");
+            viewer.setAttribute("camera-orbit", "35deg 70deg 3.2m");
+            viewer.setAttribute("camera-controls", "");
+            viewer.setAttribute("auto-rotate", "");
+          } else {
+            // Tahap 1–3 tetap memakai animasi jaring-jaring yang sama.
+            // Tombol Ulangi dari tahap 4 mengembalikan tampilan ke animasi awal.
+            viewerWrap?.classList.add("is-cube-net-focus");
+            viewer.style.display = "none";
+            stageEl.style.display = "grid";
+            viewer.removeAttribute("auto-rotate");
+          }
+        };
+        $(`[data-cube-fold-next]`, tools).addEventListener("click", () => {
+          if (foldStep < 3) { foldStep += 1; updateFold(); }
+          else markCorrect("Bagus! Kamu telah melihat proses perubahan enam persegi menjadi sebuah kubus.");
+        });
+        $(`[data-cube-fold-reset]`, tools).addEventListener("click", () => { foldStep = 0; updateFold(); });
+        updateFold();
+      } else {
+        // Untuk bangun ruang selain kubus, jangan menyebut tahap ini sebagai lipatan animasi
+        // sebelum tersedia model bidang terpisah yang dapat dianimasikan.
+        const stages = [
+          ["Tahap 1 · Amati pola", "Putar model jaring-jaring dan kenali setiap bidang penyusunnya."],
+          ["Tahap 2 · Identifikasi alas", "Tentukan bidang yang menjadi alas dan tutup bangun ruang."],
+          ["Tahap 3 · Amati sisi tegak", "Perhatikan bentuk serta jumlah bidang sisi tegaknya."],
+          ["Tahap 4 · Bandingkan model utuh", "Bandingkan pola jaring-jaring dengan bentuk bangun ruang utuh."]
+        ];
+        let step = 0;
+        tools.innerHTML = `<section class="games-net-activity"><div class="games-net-step-copy"><span data-net-step-number>TAHAP 1 DARI 4</span><strong data-net-step-title>${stages[0][0]}</strong><span data-net-step-copy>${stages[0][1]}</span><div class="games-net-step-track"><i data-net-step-progress></i></div></div><div class="games-net-pattern-summary"><b>${pattern[0]}</b><span>${pattern[1]}</span></div><div class="games-net-step-actions"><button type="button" class="games-secondary-button" data-net-step-reset disabled>Ulangi</button><button type="button" class="games-primary-button" data-net-step-next>Lanjutkan pengamatan →</button></div><small class="cube-fold-note">Mode ini masih berupa eksplorasi bertahap. Animasi lipat 3D untuk bangun ini belum tersedia.</small></section>`;
+        const update = () => {
+          const net = step < 3;
+          viewer.setAttribute("src", net ? shape.netModel : shape.model);
+          viewer.setAttribute("alt", net ? `Model jaring-jaring ${shape.name}` : `Model utuh ${shape.name}`);
+          $(`[data-net-step-number]`, tools).textContent = `TAHAP ${step + 1} DARI 4`;
+          $(`[data-net-step-title]`, tools).textContent = stages[step][0];
+          $(`[data-net-step-copy]`, tools).textContent = stages[step][1];
+          $(`[data-net-step-progress]`, tools).style.width = `${(step + 1) * 25}%`;
+          $(`[data-net-step-reset]`, tools).disabled = step === 0;
+          $(`[data-net-step-next]`, tools).textContent = step === 3 ? "Saya memahami bentuknya ✓" : "Lanjutkan pengamatan →";
+        };
+        $(`[data-net-step-next]`, tools).addEventListener("click", () => { if (step < 3) { step++; update(); } else markCorrect(`Bagus! Kamu telah membandingkan jaring-jaring dan bentuk utuh ${shape.name}.`); });
+        $(`[data-net-step-reset]`, tools).addEventListener("click", () => { step = 0; update(); });
+        update();
       }
-      $("[data-net-toggle]", tools).addEventListener("click", event => {
-        const reveal = $("[data-net-reveal]", tools);
-        const opening = reveal.hidden;
-        reveal.hidden = !opening;
-        event.currentTarget.setAttribute("aria-expanded", String(opening));
-        event.currentTarget.textContent = opening ? "🙈 Sembunyikan pola jaring-jaring" : "👁️ Lihat pola jaring-jaring";
-      });
     } else if (activeMode === "architect") {
-      tools.innerHTML = `<div class="games-architect-tip"><span>🏗️</span><div><strong>Meja desain mini</strong><small>Bayangkan objek yang akan kamu buat. Perhatikan alas, sisi tegak, dan bentuk keseluruhannya sebelum memilih.</small></div></div>`;
+      tools.innerHTML = `<div class="games-architect-tip"><span>🎁</span><div><strong>Meja desain mini</strong><small>Amati kotak hadiah dari berbagai arah. Perhatikan bahwa panjang, lebar, dan tingginya sama.</small></div></div>`;
+      if (activeIsland === "kubus" && viewerWrap) {
+        // Gunakan aset GLB khusus Games: kotak hadiah berbentuk kubus,
+        // bukan susunan bidang HTML/CSS yang mudah tampak terpisah.
+        viewerWrap.classList.add("is-gift-box-focus");
+        viewer.style.display = "block";
+        viewer.setAttribute("src", "assets/models/games/kubus_kotak_hadiah.glb");
+        viewer.setAttribute("alt", "Model 3D kotak hadiah berbentuk kubus dengan pita dan simpul");
+        // Model GLB telah dinormalisasi ke orientasi Y-up dan dipusatkan.
+        viewer.setAttribute("camera-orbit", "35deg 70deg 3.6m");
+        viewer.setAttribute("camera-target", "0m 0m 0m");
+        viewer.setAttribute("camera-controls", "");
+        viewer.removeAttribute("auto-rotate");
+        viewer.removeAttribute("auto-rotate-delay");
+        viewer.removeAttribute("rotation-per-second");
+        viewer.removeAttribute("loading");
+        viewerWrap.querySelector(".games-model-tip")?.removeAttribute("hidden");
+      }
     }
 
     task.options.forEach((option, index) => {

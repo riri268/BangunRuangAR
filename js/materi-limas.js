@@ -175,21 +175,121 @@
     if(!prefersReducedMotion) requestAnimationFrame(autoSpin);
   }
   // Kalkulator rumus limas segiempat beraturan.
+  // Tinggi tegak (t) berbeda dari tinggi sisi tegak/apotema (s).
   let formulaMode="volume";
   const sideInput=document.getElementById("limasSideInput"), heightInput=document.getElementById("limasHeightInput");
+  // Tinggi sisi tegak (s) disediakan sebagai ukuran yang dapat diketahui langsung.
+  // Ini membuat siswa kelas VII dapat menghitung luas tanpa harus lebih dahulu
+  // menggunakan Teorema Pythagoras.
+  const dimensionControl=view.querySelector(".limas-dimension-control");
+  let slantInput=document.getElementById("limasSlantInput");
+  let slantRange=document.getElementById("limasSlantRange");
+  if(dimensionControl && !slantInput){
+    const initialA=Number(sideInput?.value)||6;
+    const initialT=Number(heightInput?.value)||8;
+    const initialS=Math.sqrt(initialT*initialT+(initialA/2)**2);
+    const row=document.createElement("div");
+    row.className="limas-dimension-row limas-slant-row";
+    row.innerHTML=`
+      <label for="limasSlantRange">Tinggi sisi tegak (s)</label>
+      <input id="limasSlantRange" type="range" min="1" max="30" step="0.01" value="${initialS.toFixed(2)}" aria-label="Pengatur tinggi sisi tegak segitiga dalam cm">
+      <input id="limasSlantInput" type="number" min="1" max="30" step="0.01" value="${initialS.toFixed(2)}" aria-label="Tinggi sisi tegak segitiga dalam cm">
+      <span>cm</span>`;
+    dimensionControl.appendChild(row);
+    const instruction=dimensionControl.querySelector(".formula-control-heading p");
+    if(instruction) instruction.textContent="Atur sisi alas, tinggi tegak, dan tinggi sisi tegak sesuai ukuran yang diketahui.";
+    const note=document.createElement("p");
+    note.className="limas-dimension-help";
+    note.textContent="Gunakan t untuk volume dan s untuk luas sisi segitiga. Nilai s dapat diketahui dari soal atau diatur langsung di sini.";
+    dimensionControl.appendChild(note);
+    slantInput=row.querySelector("#limasSlantInput");
+    slantRange=row.querySelector("#limasSlantRange");
+  }
+  const formulaButtons=view.querySelector(".formula-choice-buttons[aria-label='Pilih jenis perhitungan']");
+  if(formulaButtons && !formulaButtons.querySelector('[data-formula-mode="lateral"]')){
+    const lateralButton=document.createElement("button");
+    lateralButton.type="button";
+    lateralButton.className="formula-choice";
+    lateralButton.dataset.formulaMode="lateral";
+    lateralButton.setAttribute("aria-pressed","false");
+    lateralButton.innerHTML='<span class="formula-choice-icon lateral-icon">▤</span><strong>Luas Selimut</strong><small>Luas empat sisi tegak</small>';
+    formulaButtons.appendChild(lateralButton);
+  }
+  const formulaEquationCard=document.querySelector("#limasFormulaView .formula-equation-card");
+  if(formulaEquationCard && !document.getElementById("limasFormulaGuide")){
+    const guide=document.createElement("section");
+    guide.className="limas-formula-guide";
+    guide.id="limasFormulaGuide";
+    guide.setAttribute("aria-label","Penjelasan bagian-bagian rumus limas");
+    guide.innerHTML=`
+      <div class="limas-guide-heading"><span aria-hidden="true">💡</span><strong>Pahami bagian-bagian rumus</strong></div>
+      <div class="limas-guide-grid">
+        <article class="limas-guide-item">
+          <strong>Luas alas persegi</strong>
+          <span class="limas-guide-formula">L alas = a × a</span>
+          <b id="limasGuideBase">36 cm²</b>
+        </article>
+        <article class="limas-guide-item">
+          <strong>Tinggi sisi tegak (s)</strong>
+          <span class="limas-guide-formula">Tinggi pada setiap segitiga</span>
+          <b id="limasGuideSlant">8,54 cm</b>
+        </article>
+        <article class="limas-guide-item">
+          <strong>Luas satu segitiga</strong>
+          <span class="limas-guide-formula"><span class="limas-frac"><span>1</span><span>2</span></span> × a × s</span>
+          <b id="limasGuideTriangle">25,63 cm²</b>
+        </article>
+      </div>
+      <div class="limas-guide-note" id="limasGuideNote">
+        Jangan tertukar: t adalah tinggi tegak limas, sedangkan s adalah tinggi sisi segitiga.
+      </div>`;
+    formulaEquationCard.appendChild(guide);
+  }
   function updateFormula(){
     const a=Math.max(1,Number(sideInput?.value)||1),t=Math.max(1,Number(heightInput?.value)||1);
-    const s=Math.sqrt(t*t+(a/2)**2),volume=a*a*t/3,area=a*a+2*a*s;
-    const isV=formulaMode==="volume";
+    const s=Math.max(1,Number(slantInput?.value)||Math.sqrt(t*t+(a/2)**2));
+    const baseArea=a*a,triangleArea=.5*a*s;
+    const lateralArea=4*triangleArea,volume=baseArea*t/3,totalArea=baseArea+lateralArea;
+    const format=n=>n.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});
+    const fraction=(top,bottom)=>`<span class="limas-frac" aria-label="${top} per ${bottom}"><span>${top}</span><span>${bottom}</span></span>`;
     const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
-    set("limasFormulaKicker",isV?"RUMUS VOLUME":"RUMUS LUAS PERMUKAAN");
-    set("limasFormulaEquation",isV?"V = ⅓ × a² × t":"L = a² + 2 × a × s");
-    set("limasFormulaExplanation",isV?"Sepertiga hasil kali luas alas dengan tinggi limas.":"Luas alas persegi ditambah luas empat sisi segitiga.");
-    set("limasFormulaCalculation",isV?`V = ⅓ × ${a}² × ${t} = ${volume.toFixed(2)}`:`s = ${s.toFixed(2)} cm; L = ${a}² + 2 × ${a} × ${s.toFixed(2)} = ${area.toFixed(2)}`);
-    set("limasFormulaAnswerLabel",isV?"Volume limas":"Luas permukaan limas");
-    set("limasFormulaAnswer",`${(isV?volume:area).toLocaleString("id-ID",{maximumFractionDigits:2})} cm${isV?"³":"²"}`);
+    const setHTML=(id,val)=>{const el=document.getElementById(id);if(el)el.innerHTML=val;};
+    const modes={
+      volume:{
+        kicker:"RUMUS VOLUME",
+        equation:`V = ${fraction("1","3")} × L<sub>alas</sub> × t`,
+        explanation:"Volume menunjukkan banyaknya ruang di dalam limas. Kalikan luas alas persegi dengan tinggi tegak limas (t), kemudian ambil sepertiganya. Jangan gunakan tinggi sisi segitiga untuk menghitung volume.",
+        calculation:`L<sub>alas</sub> = ${a} × ${a} = ${format(baseArea)} cm²<br>V = ${fraction("1","3")} × ${format(baseArea)} × ${t} = ${format(volume)} cm³`,
+        label:"Volume limas",answer:`${format(volume)} cm³`
+      },
+      lateral:{
+        kicker:"RUMUS LUAS SELIMUT",
+        equation:`L<sub>s</sub> = 4 × (${fraction("1","2")} × a × s) = 2as`,
+        explanation:"Luas selimut adalah jumlah luas empat sisi tegak berbentuk segitiga. Hitung luas satu segitiga dengan alas a dan tinggi sisi tegak s, kemudian kalikan empat. Nilai s dapat dibaca dari soal atau diatur pada bagian ukuran limas.",
+        calculation:`s = ${format(s)} cm<br>Luas satu segitiga = ${fraction("1","2")} × ${a} × ${format(s)} = ${format(triangleArea)} cm²<br>L<sub>s</sub> = 4 × ${format(triangleArea)} = ${format(lateralArea)} cm²`,
+        label:"Luas selimut limas",answer:`${format(lateralArea)} cm²`
+      },
+      area:{
+        kicker:"RUMUS LUAS PERMUKAAN",
+        equation:`LP = L<sub>alas</sub> + L<sub>s</sub> = a² + 2as`,
+        explanation:"Luas permukaan adalah jumlah luas semua sisi limas: satu alas persegi ditambah empat sisi tegak berbentuk segitiga. Jadi, jumlahkan luas alas dan luas selimutnya.",
+        calculation:`L<sub>alas</sub> = ${format(baseArea)} cm²<br>L<sub>s</sub> = 4 × (${fraction("1","2")} × ${a} × ${format(s)}) = ${format(lateralArea)} cm²<br>LP = ${format(baseArea)} + ${format(lateralArea)} = ${format(totalArea)} cm²`,
+        label:"Luas permukaan limas",answer:`${format(totalArea)} cm²`
+      }
+    };
+    const current=modes[formulaMode]||modes.volume;
+    set("limasFormulaKicker",current.kicker);
+    setHTML("limasFormulaEquation",current.equation);
+    set("limasFormulaExplanation",current.explanation);
+    setHTML("limasFormulaCalculation",current.calculation);
+    set("limasFormulaAnswerLabel",current.label);
+    set("limasFormulaAnswer",current.answer);
     set("limasExampleSide",`${a} cm × ${a} cm`);
-    set("limasExampleText",`Dengan sisi alas ${a} cm dan tinggi ${t} cm, tinggi sisi tegak ${s.toFixed(2)} cm.`);
+    set("limasExampleText",`Jika sisi alas ${a} cm, tinggi tegak ${t} cm, dan tinggi sisi tegak ${format(s)} cm, ukuran-ukuran tersebut dapat digunakan untuk menghitung volume dan luas limas.`);
+    set("limasGuideBase",`${format(baseArea)} cm²`);
+    set("limasGuideSlant",`${format(s)} cm`);
+    set("limasGuideTriangle",`${format(triangleArea)} cm²`);
+    set("limasGuideNote","Bedakan kedua tinggi: t adalah tinggi tegak dari puncak menuju alas dan digunakan untuk volume. s adalah tinggi pada sisi segitiga dan digunakan untuk luas selimut. Pengayaan: s dapat dicari dengan Teorema Pythagoras jika t dan setengah sisi alas diketahui.");
   }
   const sideRange=document.getElementById("limasSideRange"), heightRange=document.getElementById("limasHeightRange");
   function syncDimension(source, target) {
@@ -203,7 +303,9 @@
   syncDimension(sideInput, sideRange);
   syncDimension(heightRange, heightInput);
   syncDimension(heightInput, heightRange);
-  [sideInput,heightInput,sideRange,heightRange].forEach(el=>el?.addEventListener("change",updateFormula));
+  syncDimension(slantRange, slantInput);
+  syncDimension(slantInput, slantRange);
+  [sideInput,heightInput,sideRange,heightRange,slantInput,slantRange].forEach(el=>el?.addEventListener("change",updateFormula));
   view.querySelectorAll("[data-formula-mode]").forEach(b=>b.addEventListener("click",()=>{
     formulaMode=b.dataset.formulaMode;
     view.querySelectorAll("[data-formula-mode]").forEach(x=>{const active=x===b;x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",String(active));});

@@ -1152,3 +1152,195 @@ body.page-kerucut #kerucutView .kerucut-dimension-control .kerucut-slant-readout
 @media (max-width: 560px) {
   body.page-kerucut #kerucutView .kubus-part-tabs button { min-height: 88px; }
 }
+
+
+
+/* =========================================================
+   Pengemasan ulang Laboratorium Rumus Kerucut.
+   Empat pilihan perhitungan dan panel pemahaman komponen.
+   Selector dibatasi hanya pada halaman Kerucut.
+   ========================================================= */
+body.page-kerucut #kerucutFormulaView .formula-choice-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice {
+  min-width: 0;
+  min-height: 94px;
+  padding: 10px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #dfe4f4;
+  border-radius: 17px;
+  background: #fff;
+  color: #34436f;
+  box-shadow: 0 3px 9px rgba(79, 92, 151, .07);
+  transition: .18s ease;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice strong {
+  font-size: clamp(10px, .88vw, 13px);
+  line-height: 1.2;
+  text-align: center;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice small {
+  color: #69779b;
+  font-size: clamp(9px, .72vw, 11px);
+  line-height: 1.2;
+  text-align: center;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 19px;
+  color: white;
+  box-shadow: 0 4px 9px rgba(76, 86, 145, .15);
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="volume"] {
+  background: linear-gradient(145deg, #fff4fa, #ffe5f2);
+  border-color: #f3c4dd;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="volume"] .formula-choice-icon {
+  background: linear-gradient(145deg, #f27db9, #d94f9b);
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="base"] {
+  background: linear-gradient(145deg, #fff9e9, #fff0c9);
+  border-color: #f0d99d;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="base"] .formula-choice-icon {
+  background: linear-gradient(145deg, #f4c65d, #df9d27);
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="lateral"] {
+  background: linear-gradient(145deg, #edfbff, #dff4ff);
+  border-color: #b9e1f6;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="lateral"] .formula-choice-icon {
+  background: linear-gradient(145deg, #65c4eb, #329bd2);
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="area"] {
+  background: linear-gradient(145deg, #f3fff9, #dff8ed);
+  border-color: #bde9d5;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="area"] .formula-choice-icon {
+  background: linear-gradient(145deg, #56cba5, #269b82);
+}
+body.page-kerucut #kerucutFormulaView .formula-choice.is-active {
+  outline: 2px solid rgba(126, 88, 220, .72);
+  outline-offset: 2px;
+  box-shadow: 0 5px 13px rgba(84, 91, 157, .15);
+  transform: translateY(-1px);
+}
+body.page-kerucut #kerucutFormulaView .formula-equation-card {
+  background: linear-gradient(145deg, #fff 0%, #f5f0ff 54%, #eaf7ff 100%);
+}
+body.page-kerucut #kerucutFormulaView .formula-equation {
+  color: #5638a0;
+  line-height: 1.45;
+}
+body.page-kerucut #kerucutFormulaView .formula-calculation {
+  padding: 12px 14px;
+  border: 1px solid #dce5f5;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #fff, #f1f8ff);
+  color: #344675;
+  font-weight: 850;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+body.page-kerucut #kerucutFormulaView .cone-fraction {
+  display: inline-flex;
+  vertical-align: middle;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 .12em;
+  font-size: .72em;
+  line-height: 1.02;
+}
+body.page-kerucut #kerucutFormulaView .cone-fraction > span:first-child {
+  min-width: 1.05em;
+  padding: 0 .12em .08em;
+  border-bottom: 1.4px solid currentColor;
+  text-align: center;
+}
+body.page-kerucut #kerucutFormulaView .cone-fraction > span:last-child {
+  padding-top: .08em;
+  text-align: center;
+}
+body.page-kerucut #kerucutFormulaView .cone-formula-parts {
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #e1def5;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fffdfd, #f4f8ff);
+}
+body.page-kerucut #kerucutFormulaView .cone-formula-parts h3 {
+  margin: 0 0 11px;
+  color: #354675;
+  font-size: 13px;
+  font-weight: 900;
+}
+body.page-kerucut #kerucutFormulaView .cone-formula-part-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+body.page-kerucut #kerucutFormulaView .cone-formula-part {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+body.page-kerucut #kerucutFormulaView .cone-formula-part strong {
+  color: #43527b;
+  font-size: 10px;
+}
+body.page-kerucut #kerucutFormulaView .cone-formula-part span {
+  color: #5b6382;
+  font-weight: 750;
+}
+body.page-kerucut #kerucutFormulaView .cone-formula-part b {
+  color: #18856f;
+  font-size: 12px;
+}
+body.page-kerucut #kerucutFormulaView .part-pink {
+  border-color: #f0d1e1;
+  background: #fff2f8;
+}
+body.page-kerucut #kerucutFormulaView .part-blue {
+  border-color: #cce5f5;
+  background: #eff8ff;
+}
+body.page-kerucut #kerucutFormulaView .part-mint {
+  border-color: #c8ebdc;
+  background: #effbf5;
+}
+body.page-kerucut #kerucutFormulaView .cone-formula-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid #8c75d3;
+  border-radius: 0 10px 10px 0;
+  background: #f3f0ff;
+  color: #5b6382;
+  font-size: 11px;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  body.page-kerucut #kerucutFormulaView .formula-choice-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.page-kerucut #kerucutFormulaView .cone-formula-part-grid {
+    grid-template-columns: 1fr;
+  }
+}

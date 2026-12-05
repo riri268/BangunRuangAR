@@ -2394,3 +2394,273 @@ body.page-tabung .tabung-step-nav .tabung-sigma {
     font-size: 25px !important;
   }
 }
+
+
+/* =========================================================
+   REVISI BENTUK BUTTON TABUNG — mengikuti navigasi Materi Kubus
+   Hanya bentuk tombol dan bingkai navigasi yang disesuaikan.
+   Warna pastel, ikon, teks, serta perilaku aktif tetap dipertahankan.
+   ========================================================= */
+body.page-tabung .tabung-step-nav {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  gap: clamp(8px, 0.85vw, 13px) !important;
+  margin: 0 0 clamp(14px, 1.25vw, 19px) !important;
+}
+
+body.page-tabung .tabung-step-nav .tabung-step {
+  min-height: 54px !important;
+  padding: 7px clamp(8px, 0.9vw, 14px) !important;
+  gap: 9px !important;
+  border-radius: 999px !important;
+  white-space: normal !important;
+  line-height: 1.2 !important;
+  box-shadow:
+    0 4px 12px rgba(66, 76, 145, 0.09),
+    inset 0 1px 0 #fff !important;
+}
+
+@media (max-width: 1100px) {
+  body.page-tabung .tabung-step-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body.page-tabung .tabung-step-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    margin-bottom: 10px !important;
+  }
+
+  body.page-tabung .tabung-step-nav .tabung-step {
+    min-height: 43px !important;
+    padding: 5px 8px !important;
+    gap: 6px !important;
+    border-radius: 999px !important;
+    white-space: normal !important;
+  }
+}
+
+/* =========================================================
+   LABORATORIUM LIMA RUMUS TABUNG
+   Area ini khusus tahap Pahami Rumus Tabung.
+   Model 3D, pengatur ukuran, dan tahap lain tidak diubah.
+   ========================================================= */
+body.page-tabung .tabung-formula-options {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  align-items: stretch;
+}
+
+body.page-tabung .tabung-formula-options .formula-choice {
+  min-width: 0;
+  min-height: 91px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 7px;
+  border: 1px solid #dce5f5;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #f4f8ff);
+  color: #344574;
+  text-align: center;
+  box-shadow: 0 3px 9px rgba(68, 87, 145, .06);
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+body.page-tabung .tabung-formula-options .formula-choice:hover {
+  transform: translateY(-2px);
+  border-color: #b9c8ed;
+  box-shadow: 0 6px 13px rgba(68, 87, 145, .11);
+}
+
+body.page-tabung .tabung-formula-options .formula-choice.is-active {
+  border: 2px solid #8b70d5;
+  background: linear-gradient(145deg, #f2eaff, #eaf4ff);
+  color: #493b91;
+  box-shadow: 0 5px 13px rgba(126, 100, 205, .14);
+}
+
+body.page-tabung .tabung-formula-options .formula-choice-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 19px;
+  background: linear-gradient(145deg, #ed75bd, #d94f9d);
+  box-shadow: 0 3px 7px rgba(215, 79, 157, .2);
+}
+
+body.page-tabung .tabung-formula-options .area-icon { background: linear-gradient(145deg, #70b9ed, #438bd4); }
+body.page-tabung .tabung-formula-options .base-icon { background: linear-gradient(145deg, #f5c66d, #e8a53b); }
+body.page-tabung .tabung-formula-options .closed-icon { background: linear-gradient(145deg, #62c9b4, #269c8b); }
+body.page-tabung .tabung-formula-options .open-icon { background: linear-gradient(145deg, #a88ce8, #8065c9); }
+body.page-tabung .tabung-formula-options .formula-choice strong {
+  font-size: clamp(10px, .85vw, 12px);
+  line-height: 1.25;
+}
+body.page-tabung .tabung-formula-options .formula-choice small {
+  color: #7884a2;
+  font-size: 10px;
+  line-height: 1.3;
+}
+body.page-tabung .tabung-formula-results .formula-equation-card {
+  padding: clamp(13px, 1.15vw, 18px);
+  border: 1px solid #e1e5f2;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #fff, #f5f7ff);
+}
+body.page-tabung .tabung-formula-results .formula-equation {
+  color: #4e438f;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+body.page-tabung .tabung-formula-understanding {
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid #e3e7f3;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fffaf0, #f5f2ff 70%, #eef8ff);
+}
+body.page-tabung .tabung-formula-understanding h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 11px;
+  color: #465481;
+  font-size: 13px;
+  font-weight: 1000;
+}
+body.page-tabung .tabung-formula-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+body.page-tabung .tabung-formula-parts > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px;
+  border: 1px solid rgba(218, 224, 241, .9);
+  border-radius: 11px;
+  background: rgba(255,255,255,.88);
+}
+body.page-tabung .tabung-formula-parts strong {
+  color: #6d59ad;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+body.page-tabung .tabung-formula-parts span {
+  color: #6f7b99;
+  font-size: 10px;
+  line-height: 1.45;
+}
+body.page-tabung .tabung-formula-understanding > p {
+  margin: 10px 0 0;
+  padding: 10px 11px;
+  border-left: 3px solid #9a86d0;
+  border-radius: 0 10px 10px 0;
+  background: rgba(255,255,255,.72);
+  color: #65718f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+@media (max-width: 1100px) {
+  body.page-tabung .tabung-formula-options { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 560px) {
+  body.page-tabung .tabung-formula-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body.page-tabung .tabung-formula-options .formula-choice { min-height: 82px; }
+  body.page-tabung .tabung-formula-parts { grid-template-columns: 1fr; }
+}
+
+
+/* PENYEMPURNAAN TAHAP RUMUS TABUNG — posisi tombol dan tampilan pecahan */
+body.page-tabung .tabung-formula-options {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 10px;
+}
+body.page-tabung .tabung-formula-options .formula-choice {
+  flex: 0 1 calc((100% - 20px) / 3);
+  border: 1px solid #d4dff5;
+  background: linear-gradient(145deg, #fff8fd 0%, #f0f7ff 100%);
+  box-shadow: 0 4px 11px rgba(83, 91, 164, .10);
+}
+body.page-tabung .tabung-formula-options .formula-choice:nth-child(1) {
+  background: linear-gradient(145deg, #fff0f8, #ffe5f1);
+  border-color: #efc0dc;
+}
+body.page-tabung .tabung-formula-options .formula-choice:nth-child(2) {
+  background: linear-gradient(145deg, #edf7ff, #dff0ff);
+  border-color: #b8d9f4;
+}
+body.page-tabung .tabung-formula-options .formula-choice:nth-child(3) {
+  background: linear-gradient(145deg, #fff8e8, #ffefc9);
+  border-color: #f0d89d;
+}
+body.page-tabung .tabung-formula-options .formula-choice:nth-child(4) {
+  background: linear-gradient(145deg, #eafff8, #d9f7ed);
+  border-color: #b5e7d8;
+}
+body.page-tabung .tabung-formula-options .formula-choice:nth-child(5) {
+  background: linear-gradient(145deg, #f5efff, #e9e0ff);
+  border-color: #d1c1f1;
+}
+body.page-tabung .tabung-formula-options .formula-choice.is-active {
+  border: 2px solid #7654d6;
+  background: linear-gradient(145deg, #e9ddff, #dceeff);
+  color: #38277f;
+  box-shadow: 0 6px 16px rgba(112, 78, 204, .22);
+}
+body.page-tabung .tabung-formula-options .formula-choice strong {
+  color: #293b75;
+}
+body.page-tabung .tabung-math-fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 .12em;
+  color: inherit;
+  font-size: .88em;
+  line-height: 1;
+  text-align: center;
+}
+body.page-tabung .tabung-math-fraction > span:first-child {
+  min-width: 1.15em;
+  padding: 0 .12em .10em;
+  border-bottom: 1.5px solid currentColor;
+}
+body.page-tabung .tabung-math-fraction > span:last-child {
+  padding-top: .10em;
+}
+body.page-tabung #tabungCalculation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1.8;
+}
+@media (max-width: 560px) {
+  body.page-tabung .tabung-formula-options .formula-choice {
+    flex-basis: calc((100% - 10px) / 2);
+  }
+}

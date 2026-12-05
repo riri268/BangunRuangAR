@@ -62,36 +62,27 @@
     if (typeof window.showToast === "function") window.showToast(message);
   }
   function openBalok() {
-    // Tampilkan subhalaman Balok dan lepaskan status tersembunyi
-    // yang dipasang router utama saat berpindah halaman.
-    view.classList.remove("app-page-hidden");
-    view.removeAttribute("aria-hidden");
-    pageClasses.forEach((name) => body.classList.remove(name));
-    body.classList.add("page-balok");
-    document
-      .querySelectorAll(".nav-link")
-      .forEach((link) =>
-        link.classList.toggle("active", link.dataset.page === "Materi"),
-      );
-    document.getElementById("sidebar")?.classList.remove("open");
-    const main = document.querySelector(".main-content");
-    if (main) main.scrollTo({ top: 0, behavior: "smooth" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window.openMaterialDetail === "function") {
+      window.openMaterialDetail("balokView", "page-balok");
+    } else {
+      view.classList.remove("app-page-hidden");
+      view.removeAttribute("aria-hidden");
+      view.style.removeProperty("display");
+      body.classList.remove(...pageClasses);
+      body.classList.add("page-balok");
+    }
     showStage("observe");
   }
   function backToMateri() {
-    // Kembalikan daftar materi dan tandai detail Balok sebagai tersembunyi.
-    view.classList.add("app-page-hidden");
-    view.setAttribute("aria-hidden", "true");
-    body.classList.remove("page-balok");
-    body.classList.add("page-materi");
-    document
-      .querySelectorAll(".nav-link")
-      .forEach((link) =>
-        link.classList.toggle("active", link.dataset.page === "Materi"),
-      );
-    const main = document.querySelector(".main-content");
-    if (main) main.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window.navigateToPage === "function") {
+      window.navigateToPage("Materi");
+    } else {
+      view.classList.add("app-page-hidden");
+      view.setAttribute("aria-hidden", "true");
+      view.style.setProperty("display", "none", "important");
+      body.classList.remove("page-balok");
+      body.classList.add("page-materi");
+    }
   }
   function showStage(stage) {
     const isShape = stage === "shape";
@@ -512,6 +503,72 @@
     { key: "Height", symbol: "t", label: "Tinggi" },
   ];
   let formulaMode = "volume";
+
+  // Tambahkan pilihan Panjang Kerangka tanpa perlu mengubah struktur HTML lama.
+  const formulaChoiceGroup = view.querySelector(".formula-choice-buttons");
+  const formulaExampleCard = view.querySelector(".formula-example-card");
+  const formulaResultColumn = view.querySelector(".formula-result-column");
+
+  // Kartu pengingat satuan untuk membantu siswa membedakan panjang, luas, dan volume.
+  if (!view.querySelector("#balokUnitGuide")) {
+    const unitGuide = document.createElement("section");
+    unitGuide.id = "balokUnitGuide";
+    unitGuide.className = "balok-unit-guide";
+    unitGuide.setAttribute("aria-labelledby", "balokUnitGuideTitle");
+    unitGuide.innerHTML = `
+      <div class="balok-unit-guide-heading">
+        <span class="balok-unit-guide-icon" aria-hidden="true">💡</span>
+        <div>
+          <h3 id="balokUnitGuideTitle">Yuk, Jangan Tertukar Satuannya!</h3>
+          <p>Perhatikan apa yang sedang dihitung sebelum menuliskan satuan jawaban.</p>
+        </div>
+      </div>
+      <div class="balok-unit-guide-grid">
+        <article class="balok-unit-item balok-unit-length">
+          <strong class="balok-unit-symbol">cm</strong>
+          <b>Panjang</b>
+          <span>Mengukur satu arah, seperti panjang rusuk atau kerangka balok.</span>
+        </article>
+        <article class="balok-unit-item balok-unit-area">
+          <strong class="balok-unit-symbol">cm²</strong>
+          <b>Luas Permukaan</b>
+          <span>Mengukur seluruh permukaan balok. Ingat, satuannya berpangkat dua.</span>
+        </article>
+        <article class="balok-unit-item balok-unit-volume">
+          <strong class="balok-unit-symbol">cm³</strong>
+          <b>Volume</b>
+          <span>Mengukur isi ruang balok. Ingat, satuannya berpangkat tiga.</span>
+        </article>
+      </div>
+      <div class="balok-unit-tip">
+        <strong>Tips dari Kakak!</strong>
+        <p>Sebelum mengumpulkan jawaban, periksa kembali satuan dan pangkatnya:
+          panjang menggunakan <b>cm</b>, luas permukaan menggunakan <b>cm²</b>,
+          dan volume menggunakan <b>cm³</b>. Jangan sampai tertukar, ya!</p>
+      </div>
+    `;
+
+    if (formulaExampleCard?.parentElement) {
+      formulaExampleCard.insertAdjacentElement("afterend", unitGuide);
+    } else if (formulaResultColumn) {
+      formulaResultColumn.appendChild(unitGuide);
+    } else if (formulaView) {
+      formulaView.appendChild(unitGuide);
+    }
+  }
+
+  if (formulaChoiceGroup && !formulaChoiceGroup.querySelector('[data-formula-mode="frame"]')) {
+    const frameButton = document.createElement("button");
+    frameButton.type = "button";
+    frameButton.className = "formula-choice";
+    frameButton.dataset.formulaMode = "frame";
+    frameButton.setAttribute("aria-pressed", "false");
+    frameButton.innerHTML =
+      '<span class="formula-choice-icon frame-icon" aria-hidden="true">⌗</span>' +
+      "<strong>Panjang Kerangka</strong><small>Total panjang 12 rusuk</small>";
+    formulaChoiceGroup.appendChild(frameButton);
+  }
+
   function clampDimension(value) {
     return Math.min(20, Math.max(1, Number(value) || 1));
   }
@@ -527,8 +584,13 @@
     });
     const p = values.Length, l = values.Width, t = values.Height;
     const volume = p * l * t;
-    const area = 2 * (p*l + p*t + l*t);
+    const area = 2 * (p * l + p * t + l * t);
+    const frame = 4 * (p + l + t);
     const isVolume = formulaMode === "volume";
+    const isArea = formulaMode === "area";
+    const isFrame = formulaMode === "frame";
+    const resultValue = isVolume ? volume : isArea ? area : frame;
+    const resultUnit = isVolume ? "cm³" : isArea ? "cm²" : "cm";
     const kicker = document.getElementById("balokFormulaKicker");
     const equation = document.getElementById("balokFormulaEquation");
     const explanation = document.getElementById("balokFormulaExplanation");
@@ -537,22 +599,41 @@
     const answer = document.getElementById("balokFormulaAnswer");
     const exampleSide = document.getElementById("balokExampleSide");
     const exampleText = document.getElementById("balokExampleText");
-    if (kicker) kicker.textContent = isVolume ? "RUMUS VOLUME" : "RUMUS LUAS PERMUKAAN";
-    if (equation) equation.textContent = isVolume ? "V = p × l × t" : "L = 2(pl + pt + lt)";
+    if (kicker) kicker.textContent = isVolume
+      ? "RUMUS VOLUME"
+      : isArea
+        ? "RUMUS LUAS PERMUKAAN"
+        : "RUMUS PANJANG KERANGKA";
+    if (equation) {
+      equation.textContent = isVolume
+        ? "V = p × l × t"
+        : isArea
+          ? "L = 2 × ((p × l) + (p × t) + (l × t))"
+          : "K = 4 × (p + l + t)";
+      equation.classList.toggle("is-area-formula", isArea);
+    }
     if (explanation) explanation.textContent = isVolume
       ? "Kalikan panjang, lebar, dan tinggi untuk mengetahui isi ruang balok."
-      : "Jumlahkan luas tiga pasang sisi yang berhadapan, kemudian kalikan dua.";
+      : isArea
+        ? "Jumlahkan luas tiga pasang sisi yang berhadapan, kemudian kalikan dua."
+        : "Jumlahkan panjang, lebar, dan tinggi, kemudian kalikan empat untuk memperoleh total panjang seluruh 12 rusuk balok.";
     if (calculation) calculation.textContent = isVolume
       ? `V = ${p} × ${l} × ${t} = ${volume}`
-      : `L = 2((${p} × ${l}) + (${p} × ${t}) + (${l} × ${t})) = ${area}`;
-    if (answerLabel) answerLabel.textContent = isVolume ? "Volume balok" : "Luas permukaan balok";
-    if (answer) answer.textContent = isVolume
-      ? `${volume.toLocaleString("id-ID")} cm³`
-      : `${area.toLocaleString("id-ID")} cm²`;
+      : isArea
+        ? `L = 2 × ((${p} × ${l}) + (${p} × ${t}) + (${l} × ${t})) = ${area}`
+        : `K = 4 × (${p} + ${l} + ${t}) = ${frame}`;
+    if (answerLabel) answerLabel.textContent = isVolume
+      ? "Volume balok"
+      : isArea
+        ? "Luas permukaan balok"
+        : "Panjang kerangka balok";
+    if (answer) answer.textContent = `${resultValue.toLocaleString("id-ID")} ${resultUnit}`;
     if (exampleSide) exampleSide.textContent = `${p} × ${l} × ${t} cm`;
     if (exampleText) exampleText.textContent = isVolume
-      ? `Jika ukuran kardus ${p} cm × ${l} cm × ${t} cm, volumenya adalah ${volume.toLocaleString("id-ID")} cm³.`
-      : `Jika ukuran kardus ${p} cm × ${l} cm × ${t} cm, luas seluruh permukaannya adalah ${area.toLocaleString("id-ID")} cm².`;
+      ? `Jika ukuran balok ${p} cm × ${l} cm × ${t} cm, volumenya adalah ${volume.toLocaleString("id-ID")} cm³.`
+      : isArea
+        ? `Jika ukuran balok ${p} cm × ${l} cm × ${t} cm, luas seluruh permukaannya adalah ${area.toLocaleString("id-ID")} cm².`
+        : `Jika ukuran balok ${p} cm × ${l} cm × ${t} cm, total panjang seluruh rusuknya adalah ${frame.toLocaleString("id-ID")} cm.`;
   }
   dimensions.forEach(({key}) => {
     document.getElementById(`balok${key}Range`)?.addEventListener("input", (event) => updateBalokFormula(key, event.target.value));
@@ -573,10 +654,4 @@
   chooseMode("face");
 
   window.openBalokMaterial = openBalok;
-  document.querySelectorAll('[data-materi-topic="Balok"]').forEach((card) => {
-    card.addEventListener("click", (event) => {
-      event.preventDefault();
-      openBalok();
-    });
-  });
 })();

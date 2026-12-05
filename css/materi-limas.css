@@ -144,7 +144,7 @@ body.page-limas #limasView .build-bottom {
 }
 body.page-limas #limasView .build-top {
   transform: rotateX(90deg) translateZ(calc(var(--limas-h) / 2));
-  background: linear-gradient(145deg, #ffe99a, #ffd16b);
+  background: linear-gradient(145deg, #ffc6df, #f49ac8);
 }
 body.page-limas #limasView .build-bottom {
   transform: rotateX(-90deg) translateZ(calc(var(--limas-h) / 2));
@@ -572,9 +572,9 @@ body.page-limas #limasView .kubus-step-nav .kubus-step:nth-child(2) {
   --step-border: #c5f0dd;
 }
 body.page-limas #limasView .kubus-step-nav .kubus-step:nth-child(3) {
-  --step-bg: linear-gradient(110deg, #fffaf0, #fff0d2);
-  --step-active: linear-gradient(110deg, #ffbd42, #f39a18);
-  --step-border: #ffe2a8;
+  --step-bg: linear-gradient(110deg, #f4efff, #e8e0ff);
+  --step-active: linear-gradient(110deg, #a98af5, #8064df);
+  --step-border: #d9cdfb;
 }
 body.page-limas #limasView .kubus-step-nav .kubus-step:nth-child(4) {
   --step-bg: linear-gradient(110deg, #fff5fb, #ffe6f2);
@@ -751,7 +751,7 @@ body.page-limas .kubus-build-actions .build-action-yellow {
   color: #94610b;
 }
 body.page-limas .kubus-build-actions .build-action-yellow .build-action-icon {
-  background: linear-gradient(145deg, #ffe08c, #ffc34b);
+  background: linear-gradient(145deg, #ffc4df, #f18abd);
 }
 
 body.page-limas .kubus-build-actions .build-action-green {
@@ -892,7 +892,7 @@ body.page-limas #limasView .limas-triangle {
 }
 body.page-limas #limasView .limas-triangle-front {
   transform: translateY(var(--limas-lift)) translateZ(calc(var(--limas-half) * .5)) rotateX(31deg);
-  background: linear-gradient(145deg,#ffe99a,#ffc95d);
+  background: linear-gradient(145deg,#ffc6df,#f49ac8);
 }
 body.page-limas #limasView .limas-triangle-back {
   transform: translateY(var(--limas-lift)) translateZ(calc(var(--limas-half) * -.5)) rotateY(180deg) rotateX(31deg);
@@ -1050,4 +1050,484 @@ body.page-limas #limasView .limas-build-scene.is-dragging .limas-build-rotator {
   body.page-limas #limasView .limas-build-rotator {
     transition: none !important;
   }
+}
+
+
+
+/* ============================================================
+   LABORATORIUM RUMUS LIMAS — pengemasan konseptual
+   Memperjelas perbedaan tinggi tegak t dan tinggi sisi tegak s.
+   Hanya berlaku pada halaman Limas.
+   ============================================================ */
+body.page-limas #limasFormulaView .formula-choice-buttons {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"] .formula-choice-icon {
+  background: linear-gradient(145deg, #b9a6f7, #9279e9);
+  color: #80520c;
+}
+body.page-limas #limasFormulaView .formula-equation-card {
+  border: 1px solid #dedcf1;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 0 0, rgba(255,224,239,.34), transparent 42%),
+    linear-gradient(145deg, #fff 0%, #fbfaff 58%, #f1f8ff 100%);
+  box-shadow: 0 6px 17px rgba(82,88,150,.08);
+}
+body.page-limas #limasFormulaView .formula-equation-kicker {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #7652a8;
+  background: #f0eaff;
+  font-weight: 900;
+  letter-spacing: .06em;
+}
+body.page-limas #limasFormulaView .formula-equation { color: #51409a; font-weight: 1000; }
+body.page-limas #limasFormulaView .formula-calculation {
+  border: 1px solid #dce5f2;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #fff, #f1f7ff);
+  color: #3e527d;
+  line-height: 1.65;
+}
+body.page-limas #limasFormulaView .formula-answer {
+  border: 1px solid #d5eee5;
+  border-radius: 13px;
+  padding: 10px 12px;
+  background: linear-gradient(100deg, #effbf6, #f8fffb);
+}
+body.page-limas #limasFormulaView .formula-answer strong { color: #16856e; }
+body.page-limas #limasFormulaView .limas-formula-guide {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #e5e0f0;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #fffafd 58%, #f5faff);
+}
+body.page-limas #limasFormulaView .limas-guide-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 11px;
+  color: #46517f;
+  font-size: 14px;
+  font-weight: 900;
+}
+body.page-limas #limasFormulaView .limas-guide-heading span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9e2ff;
+}
+body.page-limas #limasFormulaView .limas-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+body.page-limas #limasFormulaView .limas-guide-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid #e5e4ef;
+  border-radius: 12px;
+  background: #fff;
+}
+body.page-limas #limasFormulaView .limas-guide-item:nth-child(1) { border-color: #efd5e5; background: linear-gradient(145deg,#fff8fc,#fff0f6); }
+body.page-limas #limasFormulaView .limas-guide-item:nth-child(2) { border-color: #d4e5f4; background: linear-gradient(145deg,#f8fcff,#edf6ff); }
+body.page-limas #limasFormulaView .limas-guide-item:nth-child(3) { border-color: #d5ecdf; background: linear-gradient(145deg,#f7fffb,#eaf9f2); }
+body.page-limas #limasFormulaView .limas-guide-item strong { color: #455276; font-size: 11px; line-height: 1.35; }
+body.page-limas #limasFormulaView .limas-guide-formula { color: #62578f; font-size: 11px; font-weight: 800; line-height: 1.4; }
+body.page-limas #limasFormulaView .limas-guide-item b { color: #16836f; font-size: 12px; }
+body.page-limas #limasFormulaView .limas-guide-note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 4px solid #8e80c8;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(100deg,#f4f0ff,#f0f7ff);
+  color: #586582;
+  font-size: 11px;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  body.page-limas #limasFormulaView .limas-guide-grid { grid-template-columns: 1fr; }
+  body.page-limas #limasFormulaView .formula-choice-buttons { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 390px) {
+  body.page-limas #limasFormulaView .formula-choice-buttons { grid-template-columns: 1fr; }
+}
+
+
+/* Pecahan bertingkat pada rumus Limas: pembilang di atas, penyebut di bawah. */
+body.page-limas #limasFormulaView .limas-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  min-width: .9em;
+  margin: 0 .12em;
+  color: inherit;
+  font-size: .72em;
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: center;
+}
+body.page-limas #limasFormulaView .limas-frac > span:first-child {
+  display: block;
+  width: 100%;
+  padding: 0 .12em .08em;
+  border-bottom: 1.5px solid currentColor;
+}
+body.page-limas #limasFormulaView .limas-frac > span:last-child {
+  display: block;
+  padding: .08em .12em 0;
+}
+body.page-limas #limasFormulaView .formula-equation .limas-frac {
+  font-size: .68em;
+}
+body.page-limas #limasFormulaView .formula-calculation .limas-frac {
+  font-size: .82em;
+}
+body.page-limas #limasFormulaView .limas-guide-formula .limas-frac {
+  font-size: .9em;
+}
+body.page-limas #limasFormulaView .formula-calculation {
+  display: block;
+  min-height: 58px;
+  padding: 11px 14px;
+  white-space: normal;
+}
+body.page-limas #limasFormulaView .limas-guide-note {
+  padding: 11px 13px;
+  border-left: 4px solid #8c78c9;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(100deg, #f3efff, #f1f8ff);
+  color: #586582;
+  font-size: 12px;
+  line-height: 1.65;
+}
+@media (max-width: 520px) {
+  body.page-limas #limasFormulaView .formula-equation {
+    font-size: clamp(22px, 6vw, 29px);
+  }
+  body.page-limas #limasFormulaView .formula-calculation {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
+
+/* Contoh kehidupan Limas: samakan susunan visual dengan kartu contoh Balok.
+   Gambar piramida ringkas di kiri, keterangan objek di kanan.
+   Selector dibatasi pada kartu contoh di halaman rumus Limas. */
+body.page-limas #limasFormulaView .formula-example-visual {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 82px;
+  margin: 12px 0 8px;
+  padding: 11px;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #eaf7ff, #f6efff 55%, #fff0f7);
+}
+
+body.page-limas #limasFormulaView .formula-example-visual .limas-example-image {
+  display: block;
+  width: 66px !important;
+  height: 66px !important;
+  min-width: 66px;
+  max-width: 66px;
+  flex: 0 0 66px;
+  object-fit: contain;
+  object-position: center;
+}
+
+body.page-limas #limasFormulaView .formula-example-visual > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: #4a4380;
+  font-size: 13px;
+}
+
+body.page-limas #limasFormulaView .formula-example-visual small {
+  color: #7881a3;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  body.page-limas #limasFormulaView .formula-example-visual .limas-example-image {
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px;
+    max-width: 60px;
+    flex-basis: 60px;
+  }
+}
+
+/* Pengemasan kalkulator Limas untuk kelas VII:
+   tinggi sisi tegak (s) dapat dimasukkan langsung, tanpa mewajibkan Pythagoras. */
+body.page-limas #limasView .limas-dimension-control {
+  gap: 10px;
+}
+body.page-limas #limasView .limas-dimension-row {
+  padding: 5px 0;
+}
+body.page-limas #limasView .limas-dimension-row label {
+  color: #394875;
+  font-weight: 850;
+}
+body.page-limas #limasView .limas-slant-row {
+  padding: 9px 10px;
+  border: 1px solid #d9d0f5;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #f1edff, #eaf6ff);
+}
+body.page-limas #limasView .limas-slant-row label {
+  color: #6550a6;
+}
+body.page-limas #limasView .limas-slant-row input[type="range"] {
+  accent-color: #9271e8;
+}
+body.page-limas #limasView .limas-slant-row input[type="number"] {
+  border-color: #cfc2f2;
+  background: #fffaff;
+}
+body.page-limas #limasView .limas-dimension-help {
+  margin: 0;
+  padding: 9px 11px;
+  border-left: 4px solid #8e79dc;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(100deg, #f1edff, #eef8ff);
+  color: #5d5a83;
+  font-size: 11px;
+  line-height: 1.55;
+}
+body.page-limas #limasFormulaView .limas-guide-item:nth-child(2) {
+  border-color: #cfe8dc;
+  background: linear-gradient(145deg, #f7fffb, #eaf8f2);
+}
+body.page-limas #limasFormulaView .limas-guide-note {
+  border-left-color: #8e79dc;
+  background: linear-gradient(100deg, #f0edff, #eef8ff);
+}
+@media (max-width: 760px) {
+  body.page-limas #limasView .limas-slant-row {
+    grid-template-columns: minmax(74px,.72fr) minmax(70px,1.5fr) minmax(58px,.55fr) auto;
+  }
+}
+@media (max-width: 390px) {
+  body.page-limas #limasView .limas-slant-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  body.page-limas #limasView .limas-slant-row label { grid-column: 1; }
+  body.page-limas #limasView .limas-slant-row input[type="range"] { grid-column: 2; }
+  body.page-limas #limasView .limas-slant-row input[type="number"] { grid-column: 1; }
+}
+
+
+/* ============================================================
+   PALET WARNA LIMAS — DISELARASKAN DENGAN TAMPILAN TABUNG
+   Referensi: biru langit, lavender, pink lembut, kuning hangat,
+   dan mint. Warna dibuat cerah tetapi tetap ringan dan bersih.
+   Hanya mengubah warna; tata letak, ukuran, rumus, model 3D,
+   animasi, serta interaksi tetap dipertahankan.
+   ============================================================ */
+
+/* Kartu model dan area eksplorasi: putih kebiruan seperti Tabung. */
+body.page-limas #limasView .kubus-model-card,
+body.page-limas #limasView .kubus-explore-card {
+  border-color: #d7e6ff;
+  background: linear-gradient(145deg, #ffffff 0%, #f2f8ff 58%, #f4efff 100%);
+  box-shadow: 0 7px 18px rgba(79, 100, 165, .10);
+}
+
+/* Panel instruksi: gradasi biru-lavender-pink yang lembut. */
+body.page-limas .formula-instruction-card {
+  border-color: #e1e7ff;
+  background: linear-gradient(110deg, #e4f5ff 0%, #f0ecff 52%, #fff0f7 100%);
+  box-shadow: 0 6px 16px rgba(86, 104, 166, .10);
+}
+body.page-limas .formula-instruction-bubble {
+  border-color: #a9caff;
+  background: linear-gradient(145deg, #ffffff, #f7fbff);
+  box-shadow: 0 4px 11px rgba(83, 129, 205, .09);
+}
+body.page-limas .formula-instruction-bubble::before {
+  border-left-color: #a9caff;
+  border-bottom-color: #a9caff;
+  background: #ffffff;
+}
+
+/* Panel laboratorium, pengaturan, pilihan, dan contoh. */
+body.page-limas .formula-model-card {
+  border-color: #d6e5ff;
+  background: linear-gradient(145deg, #ffffff 0%, #f1f8ff 62%, #f2efff 100%);
+}
+body.page-limas .formula-side-control {
+  border-color: #e8defb;
+  background: linear-gradient(145deg, #fffaff 0%, #f7f2ff 55%, #eef8ff 100%);
+}
+body.page-limas .formula-choice-card {
+  border-color: #dce3fa;
+  background: linear-gradient(145deg, #ffffff, #f5f4ff 60%, #eef8ff);
+}
+body.page-limas .formula-example-card {
+  border-color: #f4e2d0;
+  background: linear-gradient(145deg, #ffffff 0%, #fff9ed 58%, #fff1f7 100%);
+}
+
+/* Area model 3D: biru sangat muda seperti bidang model Tabung. */
+body.page-limas #limasFormulaModel {
+  background: radial-gradient(ellipse at 50% 55%, #ffffff 0%, #edf6ff 58%, #eeeaff 100%);
+}
+
+/* Tiga pilihan rumus memakai aksen berbeda seperti kartu Tabung. */
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="volume"] {
+  border-color: #c5e2fb;
+  background: linear-gradient(145deg, #eaf7ff, #dcefff);
+}
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="surface"] {
+  border-color: #d6cafa;
+  background: linear-gradient(145deg, #f0edff, #e4ddff);
+}
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"] {
+  border-color: #f4dfad;
+  background: linear-gradient(145deg, #fff8e8, #ffefc9);
+}
+
+/* Kartu rumus: dominan putih, dengan aksen lavender-biru tipis. */
+body.page-limas #limasFormulaView .formula-equation-card {
+  border-color: #e0def2;
+  background:
+    radial-gradient(ellipse at 0 0, rgba(226, 218, 255, .24), transparent 46%),
+    linear-gradient(145deg, #ffffff 0%, #fcfbff 58%, #f1f8ff 100%);
+  box-shadow: 0 6px 17px rgba(82, 88, 150, .08);
+}
+body.page-limas #limasFormulaView .formula-equation-kicker {
+  color: #7652a8;
+  background: #f0eaff;
+  box-shadow: none;
+}
+body.page-limas #limasFormulaView .formula-equation {
+  color: #51409a;
+}
+body.page-limas #limasFormulaView .formula-calculation {
+  border-color: #e0e8f4;
+  background: linear-gradient(100deg, #ffffff, #f3f8ff);
+  color: #3e527d;
+}
+body.page-limas #limasFormulaView .formula-answer {
+  border-color: #ccebdd;
+  background: linear-gradient(100deg, #effbf6, #e9f9f1);
+}
+body.page-limas #limasFormulaView .formula-answer strong {
+  color: #16856e;
+}
+
+/* Panduan rumus: panel lembut, tiga kartu putih dengan aksen pastel. */
+body.page-limas #limasFormulaView .limas-formula-guide {
+  border-color: #e5e0f0;
+  background: linear-gradient(145deg, #ffffff, #fffafd 58%, #f5faff);
+}
+body.page-limas #limasFormulaView .limas-guide-heading {
+  color: #46517f;
+}
+body.page-limas #limasFormulaView .limas-guide-heading span {
+  background: #e9e2ff;
+}
+body.page-limas #limasFormulaView .limas-guide-item:nth-child(1) {
+  border-color: #efd5e5;
+  background: linear-gradient(145deg, #fff8fc, #fff0f6);
+}
+body.page-limas #limasFormulaView .limas-guide-item:nth-child(2) {
+  border-color: #d4e5f4;
+  background: linear-gradient(145deg, #f8fcff, #edf6ff);
+}
+body.page-limas #limasFormulaView .limas-guide-item:nth-child(3) {
+  border-color: #d5ecdf;
+  background: linear-gradient(145deg, #f7fffb, #eaf9f2);
+}
+body.page-limas #limasFormulaView .limas-guide-item strong {
+  color: #455276;
+}
+body.page-limas #limasFormulaView .limas-guide-formula {
+  color: #62578f;
+}
+body.page-limas #limasFormulaView .limas-guide-item b {
+  color: #16836f;
+}
+body.page-limas #limasFormulaView .limas-guide-note {
+  border-left-color: #8e80c8;
+  background: linear-gradient(100deg, #f4f0ff, #f0f7ff);
+  color: #586582;
+}
+
+/* Contoh kehidupan: putih hangat dengan sentuhan peach-pink. */
+body.page-limas #limasFormulaView .formula-example-visual {
+  border-color: #f0ddec;
+  background: linear-gradient(110deg, #fff4f8 0%, #fff8ed 55%, #eef7ff 100%);
+}
+body.page-limas #limasFormulaView .formula-example-visual > div {
+  color: #4a4380;
+}
+body.page-limas #limasFormulaView .formula-example-visual small {
+  color: #7881a3;
+}
+
+/* Pengaturan tinggi sisi tegak: lavender-biru seperti aksen Tabung. */
+body.page-limas #limasView .limas-slant-row {
+  border-color: #d9d0f5;
+  background: linear-gradient(100deg, #f1edff, #eaf6ff);
+}
+body.page-limas #limasView .limas-slant-row label {
+  color: #6550a6;
+}
+body.page-limas #limasView .limas-slant-row input[type="range"] {
+  accent-color: #9271e8;
+}
+body.page-limas #limasView .limas-slant-row input[type="number"] {
+  border-color: #cfc2f2;
+  background: #fffaff;
+}
+body.page-limas #limasView .limas-dimension-help {
+  border-left-color: #8e79dc;
+  background: linear-gradient(100deg, #f1edff, #eef8ff);
+  color: #5d5a83;
+}
+
+/* Caption model tetap jelas terbaca di atas latar yang terang. */
+body.page-limas #limasView .formula-model-caption {
+  color: #43558d;
+}
+
+
+/* ============================================================
+   AKSEN KHUSUS TOMBOL LUAS SELIMUT — MINT / TEAL
+   Dipilih agar berbeda jelas dari Volume (pink) dan
+   Luas Permukaan (biru). Hanya warna tombol ini yang berubah.
+   ============================================================ */
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"],
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"]:hover,
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"].is-active {
+  border-color: #83d9c4 !important;
+  background: linear-gradient(145deg, #e8fff7 0%, #c9f5e8 100%) !important;
+  color: #176b60;
+  box-shadow: 0 4px 12px rgba(49, 164, 139, .17);
+}
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"] .formula-choice-icon {
+  background: linear-gradient(145deg, #52cdb0, #229f91) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 9px rgba(35, 151, 132, .24);
+}
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"] strong,
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"] span {
+  color: #176b60;
+}
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"].is-active {
+  border-color: #35b99f !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.96), 0 5px 13px rgba(35, 151, 132, .23);
 }

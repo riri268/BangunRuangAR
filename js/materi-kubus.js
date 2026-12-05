@@ -62,36 +62,27 @@
     if (typeof window.showToast === "function") window.showToast(message);
   }
   function openKubus() {
-    // Tampilkan subhalaman Kubus dan lepaskan status tersembunyi
-    // yang dipasang router utama saat berpindah halaman.
-    view.classList.remove("app-page-hidden");
-    view.removeAttribute("aria-hidden");
-    pageClasses.forEach((name) => body.classList.remove(name));
-    body.classList.add("page-kubus");
-    document
-      .querySelectorAll(".nav-link")
-      .forEach((link) =>
-        link.classList.toggle("active", link.dataset.page === "Materi"),
-      );
-    document.getElementById("sidebar")?.classList.remove("open");
-    const main = document.querySelector(".main-content");
-    if (main) main.scrollTo({ top: 0, behavior: "smooth" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window.openMaterialDetail === "function") {
+      window.openMaterialDetail("kubusView", "page-kubus");
+    } else {
+      view.classList.remove("app-page-hidden");
+      view.removeAttribute("aria-hidden");
+      view.style.removeProperty("display");
+      body.classList.remove(...pageClasses);
+      body.classList.add("page-kubus");
+    }
     showStage("observe");
   }
   function backToMateri() {
-    // Kembalikan daftar materi dan tandai detail Kubus sebagai tersembunyi.
-    view.classList.add("app-page-hidden");
-    view.setAttribute("aria-hidden", "true");
-    body.classList.remove("page-kubus");
-    body.classList.add("page-materi");
-    document
-      .querySelectorAll(".nav-link")
-      .forEach((link) =>
-        link.classList.toggle("active", link.dataset.page === "Materi"),
-      );
-    const main = document.querySelector(".main-content");
-    if (main) main.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window.navigateToPage === "function") {
+      window.navigateToPage("Materi");
+    } else {
+      view.classList.add("app-page-hidden");
+      view.setAttribute("aria-hidden", "true");
+      view.style.setProperty("display", "none", "important");
+      body.classList.remove("page-kubus");
+      body.classList.add("page-materi");
+    }
   }
   function showStage(stage) {
     const isShape = stage === "shape";
@@ -504,18 +495,26 @@
     buildScene.addEventListener("pointercancel", stopBuildDrag);
   }
 
-  // Interaksi Pahami Rumus: perubahan sisi langsung memperbarui substitusi dan hasil.
+  // Interaksi Pahami Rumus: volume, luas permukaan, dan panjang kerangka.
   const sideRange = document.getElementById("kubusSideRange");
   const sideInput = document.getElementById("kubusSideInput");
   const formulaButtons = [...view.querySelectorAll("[data-formula-mode]")];
   let formulaMode = "volume";
+
   function updateFormula(rawValue) {
     const side = Math.min(20, Math.max(1, Number(rawValue) || 1));
     if (sideRange) sideRange.value = String(side);
     if (sideInput) sideInput.value = String(side);
+
     const square = side * side;
     const volume = square * side;
+    const area = 6 * square;
+    const frame = 12 * side;
     const isVolume = formulaMode === "volume";
+    const isArea = formulaMode === "area";
+    const result = isVolume ? volume : isArea ? area : frame;
+    const unit = isVolume ? "cm³" : isArea ? "cm²" : "cm";
+
     const kicker = document.getElementById("kubusFormulaKicker");
     const equation = document.getElementById("kubusFormulaEquation");
     const explanation = document.getElementById("kubusFormulaExplanation");
@@ -524,21 +523,41 @@
     const answer = document.getElementById("kubusFormulaAnswer");
     const exampleSide = document.getElementById("kubusExampleSide");
     const exampleText = document.getElementById("kubusExampleText");
-    if (kicker) kicker.textContent = isVolume ? "RUMUS VOLUME" : "RUMUS LUAS PERMUKAAN";
-    if (equation) equation.textContent = isVolume ? "V = s × s × s" : "L = 6 × s × s";
+
+    if (kicker) kicker.textContent = isVolume
+      ? "RUMUS VOLUME"
+      : isArea
+        ? "RUMUS LUAS PERMUKAAN"
+        : "RUMUS PANJANG KERANGKA";
+    if (equation) equation.textContent = isVolume
+      ? "V = s × s × s = s³"
+      : isArea
+        ? "L = 6 × s × s = 6s²"
+        : "K = 12 × s";
     if (explanation) explanation.textContent = isVolume
-      ? "Kalikan panjang sisi sebanyak tiga kali untuk mengetahui isi ruang kubus."
-      : "Hitung luas satu persegi, kemudian kalikan enam karena kubus memiliki enam sisi.";
+      ? "Volume menunjukkan banyaknya ruang di dalam kubus. Kalikan panjang sisi sebanyak tiga kali."
+      : isArea
+        ? "Kubus memiliki 6 sisi berbentuk persegi yang sama luas. Hitung luas satu sisi, lalu kalikan 6."
+        : "Kerangka kubus tersusun dari 12 rusuk yang sama panjang. Kalikan panjang satu rusuk dengan 12.";
     if (calculation) calculation.textContent = isVolume
-      ? `V = ${side} × ${side} × ${side}`
-      : `L = 6 × ${side} × ${side}`;
-    if (answerLabel) answerLabel.textContent = isVolume ? "Volume kubus" : "Luas permukaan kubus";
-    if (answer) answer.textContent = isVolume ? `${volume.toLocaleString("id-ID")} cm³` : `${(6 * square).toLocaleString("id-ID")} cm²`;
+      ? `V = ${side} × ${side} × ${side} = ${volume.toLocaleString("id-ID")} cm³`
+      : isArea
+        ? `L = 6 × (${side} × ${side}) = ${area.toLocaleString("id-ID")} cm²`
+        : `K = 12 × ${side} = ${frame.toLocaleString("id-ID")} cm`;
+    if (answerLabel) answerLabel.textContent = isVolume
+      ? "Volume kubus"
+      : isArea
+        ? "Luas permukaan kubus"
+        : "Panjang kerangka kubus";
+    if (answer) answer.textContent = `${result.toLocaleString("id-ID")} ${unit}`;
     if (exampleSide) exampleSide.textContent = `${side} cm`;
     if (exampleText) exampleText.textContent = isVolume
-      ? `Jika setiap sisi kotak ${side} cm, ruang di dalam kotak adalah ${volume.toLocaleString("id-ID")} cm³.`
-      : `Jika setiap sisi kotak ${side} cm, luas seluruh permukaan kotak adalah ${(6 * square).toLocaleString("id-ID")} cm².`;
+      ? `Jika panjang setiap rusuk kotak ${side} cm, volume atau ruang di dalamnya adalah ${volume.toLocaleString("id-ID")} cm³.`
+      : isArea
+        ? `Satu sisi kotak memiliki luas ${side} × ${side} = ${square.toLocaleString("id-ID")} cm². Karena ada 6 sisi, luas seluruh permukaannya ${area.toLocaleString("id-ID")} cm².`
+        : `Kotak memiliki 12 rusuk yang sama panjang. Total panjang seluruh rusuknya adalah 12 × ${side} = ${frame.toLocaleString("id-ID")} cm.`;
   }
+
   sideRange?.addEventListener("input", () => updateFormula(sideRange.value));
   sideInput?.addEventListener("input", () => updateFormula(sideInput.value));
   formulaButtons.forEach((button) => button.addEventListener("click", () => {

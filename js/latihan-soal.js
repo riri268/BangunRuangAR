@@ -18,74 +18,74 @@
     "name": "Kubus",
     "qs": [
       {
-        "prompt": "Perhatikan kubus 3D. Jika kubus diputar, berapa banyak sisi persegi yang tetap dimiliki kubus?",
+        "prompt": "Kubus memiliki ... sisi berbentuk persegi yang sama besar.",
         "choices": [
-          "4 sisi",
-          "5 sisi",
-          "6 sisi",
-          "8 sisi"
+          "6",
+          "4",
+          "8",
+          "12"
         ],
-        "answer": 2,
-        "explanation": "Rotasi hanya mengubah orientasi tampilan. Kubus tetap memiliki 6 sisi persegi yang kongruen.",
+        "answer": 0,
+        "explanation": "Kubus mempunyai 6 sisi berbentuk persegi yang kongruen.",
         "level": "C1",
-        "indicator": "Mengenali bentuk dan unsur",
+        "indicator": "Mengenali jumlah dan bentuk sisi kubus",
         "visual": "cube"
       },
       {
-        "prompt": "Sebuah jaring-jaring berbentuk salib tersusun dari enam persegi sama besar. Bangun ruang yang dapat dibentuk adalah ...",
+        "prompt": "Jaring-jaring kubus yang benar tersusun atas ...",
         "choices": [
-          "Balok",
-          "Kubus",
-          "Prisma segitiga",
-          "Limas segiempat"
+          "6 persegi sama besar",
+          "4 persegi dan 2 lingkaran",
+          "2 persegi dan 4 segitiga",
+          "6 persegi panjang berbeda ukuran"
         ],
-        "answer": 1,
-        "explanation": "Enam persegi kongruen yang tersusun sebagai jaring-jaring dapat dilipat menjadi kubus.",
+        "answer": 0,
+        "explanation": "Jaring-jaring kubus terdiri atas enam persegi kongruen yang dapat dilipat menjadi kubus.",
         "level": "C2",
         "indicator": "Menghubungkan jaring-jaring dengan bangun ruang",
         "visual": "net"
       },
       {
-        "prompt": "Kubus memiliki rusuk 4 cm. Jika dilihat dari sudut berbeda, panjang rusuk yang tampak berubah atau tetap?",
+        "prompt": "Sebuah kubus memiliki panjang rusuk 4 cm. Volume kubus tersebut adalah ...",
         "choices": [
-          "Berubah menjadi 2 cm",
-          "Tetap 4 cm",
-          "Menjadi 8 cm",
-          "Tidak dapat ditentukan"
-        ],
-        "answer": 1,
-        "explanation": "Perubahan sudut pandang tidak mengubah ukuran sebenarnya. Setiap rusuk kubus tetap 4 cm.",
-        "level": "C3",
-        "indicator": "Memahami ukuran dalam perspektif",
-        "visual": "rotate"
-      },
-      {
-        "prompt": "Dari satu sudut pandang, tiga sisi kubus terlihat. Berapa banyak sisi kubus yang tidak terlihat dari sudut pandang tersebut?",
-        "choices": [
-          "1 sisi",
-          "2 sisi",
-          "3 sisi",
-          "4 sisi"
+          "16 cm³",
+          "48 cm³",
+          "64 cm³",
+          "96 cm³"
         ],
         "answer": 2,
-        "explanation": "Kubus memiliki 6 sisi. Jika 3 sisi terlihat dari satu sudut pandang, maka 3 sisi lainnya tidak terlihat.",
-        "level": "C4",
-        "indicator": "Menganalisis perspektif dan sisi tersembunyi",
-        "visual": "rotate"
+        "explanation": "V = s × s × s = 4 × 4 × 4 = 64 cm³.",
+        "level": "C3",
+        "indicator": "Menggunakan rumus volume kubus",
+        "visual": "cube"
       },
       {
-        "prompt": "Sebuah kubus tanpa label ditampilkan dari sudut pandang berbeda. Strategi paling tepat untuk memastikan bahwa dua gambar menunjukkan kubus yang sama adalah ...",
+        "prompt": "Kubus dengan panjang rusuk 5 cm akan dilapisi seluruh permukaannya. Luas bahan minimum yang diperlukan adalah ...",
         "choices": [
-          "Membandingkan warna latar",
-          "Melacak tiga sisi yang bertemu pada satu titik sudut",
-          "Menghitung jumlah warna",
-          "Membandingkan ukuran gambar di layar"
+          "25 cm²",
+          "100 cm²",
+          "125 cm²",
+          "150 cm²"
         ],
-        "answer": 1,
-        "explanation": "Tiga sisi yang bertemu pada satu titik sudut dapat dilacak saat rotasi untuk memeriksa kesetaraan orientasi bangun.",
+        "answer": 3,
+        "explanation": "Luas permukaan kubus = 6s² = 6 × 5² = 150 cm².",
+        "level": "C4",
+        "indicator": "Menganalisis luas seluruh sisi kubus",
+        "visual": "cube"
+      },
+      {
+        "prompt": "Raka menyatakan bahwa kerangka kubus dengan rusuk 3 cm membutuhkan kawat 9 cm karena kubus memiliki 3 arah rusuk. Penilaian yang tepat adalah ...",
+        "choices": [
+          "9 cm",
+          "18 cm",
+          "27 cm",
+          "36 cm"
+        ],
+        "answer": 3,
+        "explanation": "Pernyataan Raka tidak tepat. Kubus memiliki 12 rusuk, sehingga panjang kawat = 12 × 3 = 36 cm.",
         "level": "C5",
-        "indicator": "Menganalisis representasi dari sudut berbeda",
-        "visual": "rotate"
+        "indicator": "Menerapkan konsep panjang kerangka kubus",
+        "visual": "cube"
       }
     ]
   },
@@ -93,73 +93,73 @@
     "name": "Balok",
     "qs": [
       {
-        "prompt": "Balok memiliki berapa pasang sisi yang berhadapan dan sama bentuk serta ukurannya?",
+        "prompt": "Balok mempunyai berapa sisi, rusuk, dan titik sudut secara berurutan?",
         "choices": [
-          "1 pasang",
-          "2 pasang",
-          "3 pasang",
-          "4 pasang"
+          "6 sisi, 12 rusuk, 8 titik sudut",
+          "6 sisi, 8 rusuk, 12 titik sudut",
+          "4 sisi, 12 rusuk, 8 titik sudut",
+          "6 sisi, 12 rusuk, 6 titik sudut"
         ],
-        "answer": 2,
-        "explanation": "Balok memiliki tiga pasang sisi berhadapan yang kongruen.",
+        "answer": 0,
+        "explanation": "Balok mempunyai 6 sisi, 12 rusuk, dan 8 titik sudut.",
         "level": "C1",
-        "indicator": "Mengenali hubungan antarsisi",
+        "indicator": "Mengenali unsur-unsur balok",
         "visual": "cuboid"
       },
       {
-        "prompt": "Sebuah kotak berbentuk balok dibuka hingga menjadi bidang datar. Bentuk-bentuk penyusunnya berupa ...",
+        "prompt": "Jaring-jaring balok tersusun atas ...",
         "choices": [
-          "Enam lingkaran",
-          "Enam persegi panjang",
-          "Dua segitiga dan empat lingkaran",
-          "Satu persegi dan lima segitiga"
+          "6 persegi panjang, dengan sisi berhadapan berpasangan sama ukuran",
+          "6 lingkaran",
+          "2 segitiga dan 4 persegi",
+          "3 persegi dan 3 lingkaran"
         ],
-        "answer": 1,
-        "explanation": "Jaring-jaring balok tersusun atas enam persegi panjang; beberapa sisinya dapat berupa persegi.",
+        "answer": 0,
+        "explanation": "Jaring-jaring balok terdiri atas enam bidang persegi panjang. Tiga pasang sisi yang berhadapan memiliki ukuran sama.",
         "level": "C2",
-        "indicator": "Menghubungkan jaring-jaring dengan bangun ruang",
+        "indicator": "Menghubungkan jaring-jaring dengan sisi balok",
         "visual": "net"
       },
       {
-        "prompt": "Balok berukuran 8 cm × 4 cm × 3 cm. Jika sisi alasnya adalah 8 cm × 4 cm, tinggi balok adalah ...",
+        "prompt": "Sebuah balok memiliki panjang 8 cm, lebar 4 cm, dan tinggi 3 cm. Volumenya adalah ...",
         "choices": [
-          "3 cm",
-          "4 cm",
-          "8 cm",
-          "12 cm"
+          "15 cm³",
+          "48 cm³",
+          "96 cm³",
+          "128 cm³"
         ],
-        "answer": 0,
-        "explanation": "Tinggi merupakan ukuran tegak lurus terhadap alas, yaitu 3 cm.",
+        "answer": 2,
+        "explanation": "V = p × l × t = 8 × 4 × 3 = 96 cm³.",
         "level": "C3",
-        "indicator": "Menafsirkan dimensi bangun",
+        "indicator": "Menggunakan rumus volume balok",
         "visual": "cuboid"
       },
       {
-        "prompt": "Sebuah balok dilihat dari depan, samping, dan atas. Ukuran tampak depan 8 × 3, tampak samping 4 × 3, dan tampak atas 8 × 4. Ukuran balok adalah ...",
+        "prompt": "Balok berukuran 8 cm × 4 cm × 3 cm. Luas permukaannya adalah ...",
         "choices": [
-          "8 × 3 × 4",
-          "8 × 8 × 3",
-          "4 × 4 × 3",
-          "8 × 4 × 8"
+          "96 cm²",
+          "112 cm²",
+          "128 cm²",
+          "136 cm²"
         ],
-        "answer": 0,
-        "explanation": "Tiga tampak ortogonal memberikan panjang 8 cm, lebar 4 cm, dan tinggi 3 cm.",
+        "answer": 3,
+        "explanation": "L = 2(pl + pt + lt) = 2(32 + 24 + 12) = 136 cm².",
         "level": "C4",
-        "indicator": "Mengintegrasikan tampak 2D menjadi objek 3D",
-        "visual": "views"
+        "indicator": "Menganalisis luas tiga pasang sisi balok",
+        "visual": "cuboid"
       },
       {
-        "prompt": "Dua kotak balok memiliki volume sama. Kotak A berukuran 12 × 4 × 2 cm dan kotak B 8 × 3 × 4 cm. Kesimpulan yang tepat adalah ...",
+        "prompt": "Dina menghitung kerangka balok berukuran 8 cm × 4 cm × 3 cm dengan rumus p + l + t. Evaluasi yang benar adalah ...",
         "choices": [
-          "A lebih besar volumenya",
-          "B lebih besar volumenya",
-          "Keduanya memiliki volume 96 cm³",
-          "Keduanya memiliki luas permukaan sama"
+          "15 cm",
+          "30 cm",
+          "45 cm",
+          "60 cm"
         ],
-        "answer": 2,
-        "explanation": "Keduanya bervolume 96 cm³, walaupun bentuk proporsinya berbeda.",
+        "answer": 3,
+        "explanation": "Rumus Dina belum tepat karena setiap ukuran muncul pada empat rusuk. Panjang kerangka = 4(8 + 4 + 3) = 60 cm.",
         "level": "C5",
-        "indicator": "Menganalisis dan membandingkan bentuk 3D",
+        "indicator": "Menerapkan rumus panjang kerangka balok",
         "visual": "cuboid"
       }
     ]
@@ -168,74 +168,74 @@
     "name": "Prisma Segitiga",
     "qs": [
       {
-        "prompt": "Prisma segitiga memiliki dua bidang sejajar dan kongruen berbentuk ...",
+        "prompt": "Prisma segitiga memiliki ...",
         "choices": [
-          "Lingkaran",
-          "Persegi",
-          "Segitiga",
-          "Segilima"
+          "2 sisi segitiga dan 3 sisi tegak persegi panjang",
+          "1 sisi segitiga dan 4 sisi persegi",
+          "2 lingkaran dan 1 persegi panjang",
+          "3 sisi segitiga dan 2 sisi persegi panjang"
         ],
-        "answer": 2,
-        "explanation": "Dua bidang alas dan tutup prisma segitiga berbentuk segitiga yang kongruen.",
+        "answer": 0,
+        "explanation": "Prisma segitiga memiliki 5 sisi: dua segitiga kongruen sebagai alas dan tutup, serta tiga persegi panjang sebagai sisi tegak.",
         "level": "C1",
-        "indicator": "Mengenali bentuk alas dan tutup",
+        "indicator": "Mengenali unsur dan sisi prisma segitiga",
         "visual": "prism"
       },
       {
-        "prompt": "Jika prisma segitiga dipotong sejajar alasnya, bentuk penampang yang diperoleh adalah ...",
+        "prompt": "Jaring-jaring prisma segitiga yang tepat terdiri atas ...",
         "choices": [
-          "Lingkaran",
-          "Segitiga",
-          "Persegi panjang",
-          "Trapesium"
+          "2 segitiga kongruen dan 3 persegi panjang",
+          "1 segitiga dan 2 persegi panjang",
+          "3 segitiga dan 2 lingkaran",
+          "2 persegi dan 3 segitiga"
         ],
-        "answer": 1,
-        "explanation": "Potongan yang sejajar dengan alas prisma menghasilkan penampang yang sebangun dan kongruen dengan alas, yaitu segitiga.",
+        "answer": 0,
+        "explanation": "Jaring-jaring prisma segitiga memuat dua alas segitiga kongruen dan tiga sisi tegak berbentuk persegi panjang.",
         "level": "C2",
-        "indicator": "Memprediksi penampang bangun",
-        "visual": "prism"
+        "indicator": "Menghubungkan jaring-jaring dengan prisma segitiga",
+        "visual": "net"
       },
       {
-        "prompt": "Sebuah prisma segitiga memiliki luas alas 12 cm² dan tinggi prisma 7 cm. Volumenya adalah ...",
+        "prompt": "Sebuah prisma segitiga memiliki luas alas 12 cm² dan panjang prisma 7 cm. Volume prisma adalah ...",
         "choices": [
           "19 cm³",
           "42 cm³",
           "84 cm³",
-          "144 cm³"
+          "96 cm³"
         ],
         "answer": 2,
-        "explanation": "Volume prisma = luas alas × tinggi prisma = 12 × 7 = 84 cm³.",
+        "explanation": "V = luas alas × panjang prisma = 12 × 7 = 84 cm³.",
         "level": "C3",
-        "indicator": "Menghubungkan luas alas dan tinggi",
+        "indicator": "Menggunakan rumus volume prisma segitiga",
         "visual": "prism"
       },
       {
-        "prompt": "Sebuah jaring-jaring prisma segitiga terdiri atas dua segitiga dan hanya dua persegi panjang. Apa yang perlu diperbaiki agar dapat membentuk prisma tertutup?",
+        "prompt": "Alas prisma segitiga sama sisi memiliki panjang sisi 4 cm. Keliling alasnya 12 cm dan panjang prisma 8 cm. Luas selimut prisma adalah ...",
         "choices": [
-          "Menambahkan satu persegi panjang",
-          "Mengganti satu segitiga dengan lingkaran",
-          "Menghapus satu segitiga",
-          "Menambahkan satu lingkaran"
+          "24 cm²",
+          "48 cm²",
+          "72 cm²",
+          "96 cm²"
         ],
-        "answer": 0,
-        "explanation": "Prisma segitiga memiliki tiga sisi tegak berbentuk persegi panjang. Satu persegi panjang perlu ditambahkan agar semua sisi tegak tertutup.",
+        "answer": 3,
+        "explanation": "Luas selimut = keliling alas × panjang prisma = 12 × 8 = 96 cm².",
         "level": "C4",
-        "indicator": "Menganalisis kelengkapan jaring-jaring",
-        "visual": "net"
+        "indicator": "Menganalisis luas selimut prisma",
+        "visual": "prism"
       },
       {
-        "prompt": "Sebuah kemasan berbentuk prisma segitiga akan dibuat dari karton. Desain jaring-jaring yang benar harus memuat ...",
+        "prompt": "Seorang siswa menghitung luas permukaan prisma segitiga dengan 12 + (12 × 5), tanpa menghitung alas yang kedua. Penilaian yang tepat adalah ...",
         "choices": [
-          "1 segitiga dan 2 persegi panjang",
-          "2 segitiga kongruen dan 3 persegi panjang",
-          "3 segitiga dan 2 lingkaran",
-          "2 lingkaran dan 1 persegi panjang"
+          "36 cm²",
+          "60 cm²",
+          "84 cm²",
+          "96 cm²"
         ],
-        "answer": 1,
-        "explanation": "Prisma segitiga memerlukan dua alas segitiga kongruen dan tiga sisi tegak persegi panjang.",
+        "answer": 2,
+        "explanation": "Perhitungan itu belum tepat karena prisma memiliki dua alas segitiga. Luas permukaan = 2(12) + 12(5) = 84 cm².",
         "level": "C5",
-        "indicator": "Mengevaluasi rancangan jaring-jaring",
-        "visual": "net"
+        "indicator": "Mengevaluasi luas seluruh permukaan prisma",
+        "visual": "prism"
       }
     ]
   },
@@ -243,35 +243,35 @@
     "name": "Limas Segiempat",
     "qs": [
       {
-        "prompt": "Limas segiempat memiliki alas berbentuk ...",
+        "prompt": "Limas segiempat beraturan memiliki ...",
         "choices": [
-          "Lingkaran",
-          "Segitiga",
-          "Persegi",
-          "Segilima"
+          "1 alas persegi dan 4 sisi tegak segitiga",
+          "2 alas persegi dan 4 sisi tegak",
+          "1 alas lingkaran dan 1 selimut",
+          "4 alas segitiga dan 1 sisi persegi panjang"
         ],
-        "answer": 2,
-        "explanation": "Limas segiempat pada latihan ini memiliki alas berbentuk persegi.",
+        "answer": 0,
+        "explanation": "Limas segiempat memiliki satu alas persegi dan empat sisi tegak berbentuk segitiga.",
         "level": "C1",
-        "indicator": "Mengenali bentuk alas dan sisi tegak",
+        "indicator": "Mengenali sisi-sisi limas segiempat",
         "visual": "pyramid"
       },
       {
-        "prompt": "Jika limas segiempat dilihat dari atas, bentuk alas yang terlihat adalah ...",
+        "prompt": "Jaring-jaring limas segiempat tersusun atas ...",
         "choices": [
-          "Lingkaran",
-          "Persegi",
-          "Segitiga",
-          "Persegi panjang"
+          "1 persegi dan 4 segitiga",
+          "2 persegi dan 4 segitiga",
+          "1 persegi panjang dan 4 lingkaran",
+          "4 persegi panjang dan 1 segitiga"
         ],
-        "answer": 1,
-        "explanation": "Tampak atas limas segiempat memperlihatkan alas berbentuk persegi dan puncak berada di bagian tengah proyeksi.",
+        "answer": 0,
+        "explanation": "Jaring-jaring limas segiempat terdiri atas satu persegi sebagai alas dan empat segitiga sebagai sisi tegak.",
         "level": "C2",
-        "indicator": "Menafsirkan tampak atas",
-        "visual": "views"
+        "indicator": "Menghubungkan jaring-jaring dengan limas",
+        "visual": "net"
       },
       {
-        "prompt": "Luas alas limas 36 cm² dan tinggi tegak 9 cm. Volume limas adalah ...",
+        "prompt": "Luas alas limas 36 cm² dan tinggi tegaknya 9 cm. Volume limas adalah ...",
         "choices": [
           "108 cm³",
           "162 cm³",
@@ -279,38 +279,38 @@
           "324 cm³"
         ],
         "answer": 0,
-        "explanation": "Volume limas = ⅓ × luas alas × tinggi = ⅓ × 36 × 9 = 108 cm³.",
+        "explanation": "V = ⅓ × luas alas × t = ⅓ × 36 × 9 = 108 cm³. Tinggi yang digunakan adalah tinggi tegak limas.",
         "level": "C3",
-        "indicator": "Menggunakan hubungan ukuran ruang",
+        "indicator": "Menggunakan rumus volume limas",
         "visual": "pyramid"
       },
       {
-        "prompt": "Luas alas sebuah limas segiempat diperbesar menjadi 4 kali luas semula, sedangkan tingginya tetap. Volume limas menjadi ...",
+        "prompt": "Sebuah limas segiempat memiliki sisi alas a = 6 cm dan tinggi sisi tegak s = 5 cm. Luas selimutnya adalah ...",
         "choices": [
-          "Tetap sama",
-          "2 kali volume semula",
-          "4 kali volume semula",
-          "8 kali volume semula"
+          "30 cm²",
+          "60 cm²",
+          "90 cm²",
+          "120 cm²"
+        ],
+        "answer": 1,
+        "explanation": "Luas selimut = 4 × (½ × a × s) = 2as = 2 × 6 × 5 = 60 cm².",
+        "level": "C4",
+        "indicator": "Menganalisis luas empat sisi tegak limas",
+        "visual": "pyramid"
+      },
+      {
+        "prompt": "Limas segiempat memiliki luas alas 36 cm² dan luas selimut 60 cm². Luas permukaannya adalah ...",
+        "choices": [
+          "24 cm²",
+          "60 cm²",
+          "96 cm²",
+          "216 cm²"
         ],
         "answer": 2,
-        "explanation": "Volume limas = ⅓ × luas alas × tinggi. Jika luas alas menjadi 4 kali dan tinggi tetap, volumenya juga menjadi 4 kali.",
-        "level": "C4",
-        "indicator": "Menganalisis perubahan ukuran bangun",
-        "visual": "pyramid"
-      },
-      {
-        "prompt": "Seorang siswa menggambar jaring-jaring limas segiempat. Susunan yang paling tepat adalah ...",
-        "choices": [
-          "Satu persegi dengan empat segitiga di sekelilingnya",
-          "Dua persegi dan empat lingkaran",
-          "Empat persegi panjang dan satu segitiga",
-          "Satu lingkaran dengan satu sektor"
-        ],
-        "answer": 0,
-        "explanation": "Jaring-jaring limas segiempat terdiri atas satu alas persegi dan empat sisi tegak segitiga.",
+        "explanation": "Luas permukaan = luas alas + luas selimut = 36 + 60 = 96 cm².",
         "level": "C5",
-        "indicator": "Mengevaluasi jaring-jaring limas",
-        "visual": "net"
+        "indicator": "Menerapkan hubungan luas alas dan luas selimut limas",
+        "visual": "pyramid"
       }
     ]
   },
@@ -318,35 +318,35 @@
     "name": "Tabung",
     "qs": [
       {
-        "prompt": "Tabung mempunyai dua sisi datar yang berbentuk ...",
+        "prompt": "Tabung tertutup memiliki ...",
         "choices": [
-          "Persegi",
-          "Segitiga",
-          "Lingkaran",
-          "Trapesium"
+          "2 sisi datar berbentuk lingkaran dan 1 sisi lengkung",
+          "1 sisi datar dan 2 sisi segitiga",
+          "3 sisi datar berbentuk persegi",
+          "2 alas lingkaran dan 1 titik puncak"
         ],
-        "answer": 2,
-        "explanation": "Tabung memiliki alas dan tutup berbentuk lingkaran serta satu selimut lengkung.",
+        "answer": 0,
+        "explanation": "Tabung memiliki dua sisi datar berbentuk lingkaran (alas dan tutup) serta satu sisi lengkung (selimut).",
         "level": "C1",
-        "indicator": "Mengenali bentuk bidang pembatas",
+        "indicator": "Mengenali sisi-sisi tabung",
         "visual": "cylinder"
       },
       {
-        "prompt": "Jika selimut tabung dibuka dan dibentangkan, bentuk bidang datarnya adalah ...",
+        "prompt": "Jaring-jaring tabung tertutup terdiri atas ...",
         "choices": [
-          "Segitiga",
-          "Persegi panjang",
-          "Lingkaran",
-          "Trapesium"
+          "1 persegi panjang dan 2 lingkaran",
+          "2 persegi panjang dan 1 lingkaran",
+          "1 juring dan 1 lingkaran",
+          "3 lingkaran"
         ],
-        "answer": 1,
-        "explanation": "Selimut tabung jika dibentangkan menjadi persegi panjang.",
+        "answer": 0,
+        "explanation": "Selimut tabung dibentangkan menjadi persegi panjang, sedangkan alas dan tutupnya berupa dua lingkaran.",
         "level": "C2",
-        "indicator": "Menghubungkan bangun ruang dan jaring-jaring",
+        "indicator": "Menghubungkan jaring-jaring dengan tabung",
         "visual": "net"
       },
       {
-        "prompt": "Tabung berjari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, volumenya adalah ...",
+        "prompt": "Tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, volumenya adalah ...",
         "choices": [
           "440 cm³",
           "770 cm³",
@@ -354,37 +354,37 @@
           "3.080 cm³"
         ],
         "answer": 2,
-        "explanation": "V = πr²t = 22/7 × 7 × 7 × 10 = 1.540 cm³.",
+        "explanation": "V = πr²t = 22/7 × 7² × 10 = 1.540 cm³.",
         "level": "C3",
-        "indicator": "Menggunakan ukuran pada model 3D",
+        "indicator": "Menggunakan rumus volume tabung",
         "visual": "cylinder"
       },
       {
-        "prompt": "Sebuah tabung dipotong tegak melalui sumbu pusatnya. Bentuk penampang yang dihasilkan adalah ...",
+        "prompt": "Tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, luas selimutnya adalah ...",
         "choices": [
-          "Lingkaran",
-          "Persegi panjang",
-          "Segitiga",
-          "Trapesium"
+          "220 cm²",
+          "440 cm²",
+          "594 cm²",
+          "748 cm²"
         ],
         "answer": 1,
-        "explanation": "Bidang potong yang melalui sumbu tabung menghasilkan persegi panjang dengan ukuran tinggi tabung dan diameter alas.",
+        "explanation": "Luas selimut = 2πrt = 2 × 22/7 × 7 × 10 = 440 cm².",
         "level": "C4",
-        "indicator": "Menganalisis penampang tabung",
-        "visual": "section"
+        "indicator": "Menganalisis luas selimut tabung",
+        "visual": "cylinder"
       },
       {
-        "prompt": "Dua tabung memiliki tinggi sama. Tabung A berjari-jari 2 cm dan tabung B berjari-jari 4 cm. Perbandingan volume A terhadap B adalah ...",
+        "prompt": "Tabung berjari-jari 7 cm dan tinggi 10 cm dibuat dalam dua bentuk: tertutup dan tanpa tutup. Berapa selisih luas permukaan keduanya (π = 22/7)?",
         "choices": [
-          "1 : 2",
-          "1 : 4",
-          "1 : 8",
-          "2 : 1"
+          "440 cm²",
+          "594 cm²",
+          "748 cm²",
+          "902 cm²"
         ],
         "answer": 1,
-        "explanation": "Volume sebanding dengan kuadrat jari-jari. 2² : 4² = 4 : 16 = 1 : 4.",
+        "explanation": "Selisihnya adalah luas satu tutup lingkaran: πr² = 22/7 × 7² = 154 cm². Luas tertutup 748 cm² dan tanpa tutup 594 cm².",
         "level": "C5",
-        "indicator": "Menganalisis perubahan ukuran dan volume",
+        "indicator": "Memilih rumus luas permukaan tabung terbuka",
         "visual": "cylinder"
       }
     ]
@@ -393,35 +393,35 @@
     "name": "Kerucut",
     "qs": [
       {
-        "prompt": "Kerucut mempunyai alas berbentuk ...",
+        "prompt": "Kerucut memiliki ...",
         "choices": [
-          "Persegi",
-          "Segitiga",
-          "Lingkaran",
-          "Persegi panjang"
+          "1 alas lingkaran, 1 selimut lengkung, dan 1 titik puncak",
+          "2 alas lingkaran dan 1 tutup",
+          "6 sisi datar dan 8 titik sudut",
+          "1 alas persegi dan 4 sisi segitiga"
         ],
-        "answer": 2,
-        "explanation": "Kerucut memiliki satu alas berbentuk lingkaran dan satu titik puncak.",
+        "answer": 0,
+        "explanation": "Kerucut memiliki dua sisi (alas lingkaran dan selimut lengkung), satu rusuk lengkung, serta satu titik puncak.",
         "level": "C1",
-        "indicator": "Mengenali unsur kerucut",
+        "indicator": "Mengenali unsur-unsur kerucut",
         "visual": "cone"
       },
       {
-        "prompt": "Jika kerucut dipotong sejajar alasnya, penampang yang terbentuk adalah ...",
+        "prompt": "Jaring-jaring kerucut terdiri atas ...",
         "choices": [
-          "Lingkaran",
-          "Segitiga",
-          "Persegi",
-          "Trapesium"
+          "1 lingkaran dan 1 juring lingkaran",
+          "2 lingkaran dan 1 persegi panjang",
+          "1 persegi dan 4 segitiga",
+          "1 lingkaran dan 1 persegi panjang"
         ],
         "answer": 0,
-        "explanation": "Penampang yang sejajar alas kerucut berbentuk lingkaran.",
+        "explanation": "Ketika dibuka, alas kerucut berupa lingkaran dan selimutnya berupa juring lingkaran.",
         "level": "C2",
-        "indicator": "Memprediksi penampang bangun",
-        "visual": "section"
+        "indicator": "Menghubungkan jaring-jaring dengan kerucut",
+        "visual": "net"
       },
       {
-        "prompt": "Jari-jari kerucut 3 cm dan tinggi 4 cm. Volumenya (π = 3,14) adalah ...",
+        "prompt": "Kerucut memiliki jari-jari 3 cm dan tinggi 4 cm. Dengan π = 3,14, volumenya adalah ...",
         "choices": [
           "12,56 cm³",
           "28,26 cm³",
@@ -431,11 +431,11 @@
         "answer": 2,
         "explanation": "V = ⅓ × π × r² × t = ⅓ × 3,14 × 9 × 4 = 37,68 cm³.",
         "level": "C3",
-        "indicator": "Menghubungkan jari-jari dan tinggi",
+        "indicator": "Menggunakan rumus volume kerucut",
         "visual": "cone"
       },
       {
-        "prompt": "Kerucut memiliki jari-jari 5 cm dan tinggi 12 cm. Panjang garis pelukisnya adalah ...",
+        "prompt": "Kerucut memiliki jari-jari 5 cm dan tinggi tegak 12 cm. Panjang garis pelukisnya adalah ...",
         "choices": [
           "7 cm",
           "10 cm",
@@ -443,24 +443,24 @@
           "17 cm"
         ],
         "answer": 2,
-        "explanation": "Garis pelukis, jari-jari, dan tinggi membentuk segitiga siku-siku. s = √(5² + 12²) = 13 cm.",
+        "explanation": "Garis pelukis s = √(r² + t²) = √(5² + 12²) = √169 = 13 cm.",
         "level": "C4",
-        "indicator": "Menafsirkan hubungan unsur secara spasial",
+        "indicator": "Menganalisis hubungan jari-jari, tinggi, dan garis pelukis",
         "visual": "cone"
       },
       {
-        "prompt": "Sebuah kerucut dan tabung memiliki jari-jari serta tinggi yang sama. Hubungan volume keduanya adalah ...",
+        "prompt": "Bima menghitung luas selimut kerucut berjari-jari 7 cm dan garis pelukis 10 cm dengan rumus π × r × t. Evaluasi yang tepat adalah ...",
         "choices": [
-          "Volume kerucut sama dengan tabung",
-          "Volume kerucut dua kali tabung",
-          "Volume kerucut sepertiga tabung",
-          "Volume kerucut tiga kali tabung"
+          "154 cm²",
+          "220 cm²",
+          "374 cm²",
+          "440 cm²"
         ],
         "answer": 2,
-        "explanation": "Untuk alas dan tinggi yang sama, volume kerucut adalah sepertiga volume tabung.",
+        "explanation": "Rumus Bima tidak tepat karena luas selimut memakai garis pelukis (s), bukan tinggi tegak (t). Luas selimut = π × 7 × 10 = 220 cm².",
         "level": "C5",
-        "indicator": "Membandingkan dua bangun ruang",
-        "visual": "compare"
+        "indicator": "Menerapkan rumus luas permukaan kerucut",
+        "visual": "cone"
       }
     ]
   },
@@ -470,33 +470,33 @@
       {
         "prompt": "Bola memiliki ...",
         "choices": [
-          "6 sisi datar",
-          "2 sisi datar",
-          "1 permukaan lengkung",
-          "1 alas lingkaran"
+          "1 permukaan lengkung tanpa rusuk dan titik sudut",
+          "6 sisi datar dan 12 rusuk",
+          "2 sisi datar dan 1 titik puncak",
+          "1 alas lingkaran dan 1 selimut"
         ],
-        "answer": 2,
-        "explanation": "Bola dibatasi oleh satu permukaan lengkung dan tidak memiliki rusuk atau titik sudut.",
+        "answer": 0,
+        "explanation": "Bola dibatasi satu permukaan lengkung dan tidak memiliki rusuk maupun titik sudut.",
         "level": "C1",
-        "indicator": "Mengenali karakteristik permukaan",
+        "indicator": "Mengenali karakteristik permukaan bola",
         "visual": "sphere"
       },
       {
-        "prompt": "Jika sebuah bola dipotong melalui titik pusatnya, bentuk penampangnya adalah ...",
+        "prompt": "Jika bola dipotong oleh bidang yang melalui titik pusatnya, bentuk penampangnya adalah ...",
         "choices": [
           "Segitiga",
           "Lingkaran",
           "Persegi",
-          "Setengah lingkaran"
+          "Juring lingkaran"
         ],
         "answer": 1,
-        "explanation": "Penampang bola melalui pusat berbentuk lingkaran terbesar pada bola.",
+        "explanation": "Penampang bola oleh bidang yang melalui pusat berbentuk lingkaran. Potongan tersebut membagi bola menjadi dua belahan sama besar.",
         "level": "C2",
-        "indicator": "Memprediksi penampang bola",
+        "indicator": "Memahami penampang dan pembagian bola",
         "visual": "section"
       },
       {
-        "prompt": "Jari-jari bola 3 cm. Volumenya (π = 3,14) adalah ...",
+        "prompt": "Jari-jari sebuah bola 3 cm. Dengan π = 3,14, volumenya adalah ...",
         "choices": [
           "28,26 cm³",
           "56,52 cm³",
@@ -504,37 +504,37 @@
           "226,08 cm³"
         ],
         "answer": 2,
-        "explanation": "V = 4/3 × π × r³ = 4/3 × 3,14 × 27 = 113,04 cm³.",
+        "explanation": "V = ⁴⁄₃ × π × r³ = ⁴⁄₃ × 3,14 × 3³ = 113,04 cm³.",
         "level": "C3",
-        "indicator": "Menggunakan ukuran pada model bola",
+        "indicator": "Menggunakan rumus volume bola",
         "visual": "sphere"
       },
       {
-        "prompt": "Dua gambar bola menunjukkan diameter 8 cm dan 12 cm. Perbandingan jari-jari kedua bola adalah ...",
+        "prompt": "Diameter sebuah bola 14 cm. Dengan π = 22/7, luas permukaannya adalah ...",
         "choices": [
-          "2 : 3",
-          "3 : 2",
-          "4 : 12",
-          "8 : 12"
+          "154 cm²",
+          "308 cm²",
+          "616 cm²",
+          "1.232 cm²"
         ],
-        "answer": 0,
-        "explanation": "Jari-jari masing-masing 4 cm dan 6 cm, sehingga perbandingannya 2 : 3.",
+        "answer": 2,
+        "explanation": "Jari-jari = 14 ÷ 2 = 7 cm. Luas permukaan = 4πr² = 4 × 22/7 × 7² = 616 cm².",
         "level": "C4",
-        "indicator": "Membandingkan ukuran dari representasi",
+        "indicator": "Menghubungkan diameter dan jari-jari untuk luas permukaan",
         "visual": "sphere"
       },
       {
-        "prompt": "Sebuah bola padat dibagi menjadi dua bagian sama besar melalui bidang yang melewati pusat. Bentuk tiap bagian adalah ...",
+        "prompt": "Sebuah bola berjari-jari 3 cm dibelah tepat melalui titik pusatnya. Dengan π = 3,14, volume satu belahan bola adalah ...",
         "choices": [
-          "Kerucut",
-          "Setengah bola",
-          "Tabung",
-          "Limas"
+          "28,26 cm³",
+          "56,52 cm³",
+          "113,04 cm³",
+          "226,08 cm³"
         ],
         "answer": 1,
-        "explanation": "Bidang melalui pusat membagi bola menjadi dua bagian yang masing-masing berbentuk setengah bola.",
+        "explanation": "Volume setengah bola = ²⁄₃ × π × r³ = ²⁄₃ × 3,14 × 27 = 56,52 cm³.",
         "level": "C5",
-        "indicator": "Menganalisis hasil pembagian bangun 3D",
+        "indicator": "Menerapkan rumus volume setengah bola",
         "visual": "section"
       }
     ]
@@ -639,6 +639,41 @@
       drawing = `<g stroke="#174b9a" stroke-width="4" stroke-linejoin="round"><rect x="125" y="88" width="70" height="70" fill="#86efac"/><path d="M125 88 160 22 195 88Z" fill="#bbf7d0"/><path d="M195 88 261 123 195 158Z" fill="#4ade80"/><path d="M125 158 160 224 195 158Z" fill="#22c55e"/><path d="M125 88 59 123 125 158Z" fill="#a3e635"/></g>`;
     } else if (type === "net" && topic === "Tabung") {
       drawing = `<g stroke="#174b9a" stroke-width="4"><rect x="82" y="78" width="156" height="96" fill="#f9a8d4"/><ellipse cx="160" cy="78" rx="78" ry="24" fill="#fbcfe8"/><ellipse cx="160" cy="174" rx="78" ry="24" fill="#ec4899"/></g>`;
+    }
+    if (type === "net" && topic === "Balok") {
+      drawing = `<g stroke="#174b9a" stroke-width="4" stroke-linejoin="round">
+        <rect x="42" y="92" width="62" height="66" fill="#bfdbfe"/>
+        <rect x="104" y="92" width="88" height="66" fill="#93c5fd"/>
+        <rect x="192" y="92" width="62" height="66" fill="#60a5fa"/>
+        <rect x="254" y="92" width="24" height="66" fill="#bfdbfe"/>
+        <rect x="104" y="34" width="88" height="58" fill="#dbeafe"/>
+        <rect x="104" y="158" width="88" height="58" fill="#3b82f6"/>
+      </g>`;
+    } else if (type === "net" && topic === "Kerucut") {
+      drawing = `<g stroke="#6d28d9" stroke-width="4" stroke-linejoin="round">
+        <circle cx="78" cy="126" r="43" fill="#e9d5ff"/>
+        <path d="M185 125 L245 40 A105 105 0 0 1 245 210 Z" fill="#c4b5fd"/>
+        <path d="M185 125 L245 40" fill="none"/>
+        <path d="M185 125 L245 210" fill="none"/>
+      </g><text x="78" y="194" text-anchor="middle" fill="#4c1d95" font-size="14" font-weight="800">ALAS</text>
+        <text x="225" y="232" text-anchor="middle" fill="#4c1d95" font-size="14" font-weight="800">JURING</text>`;
+    }
+    if (type === "section" && topic === "Bola") {
+      drawing = `<circle cx="160" cy="115" r="82" fill="#fbbf24" stroke="#b45309" stroke-width="4"/>
+        <circle cx="160" cy="115" r="49" fill="#fde68a" stroke="#dc2626" stroke-width="5"/>
+        <path d="M160 33V197" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 6"/>`;
+    } else if (type === "section" && topic === "Tabung") {
+      drawing = `<g stroke="#174b9a" stroke-width="4" stroke-linejoin="round">
+        <path d="M78 54 Q160 25 242 54 L242 190 Q160 219 78 190 Z" fill="#f9a8d4"/>
+        <path d="M78 54V190 M242 54V190" fill="none"/>
+        <rect x="78" y="88" width="164" height="68" fill="#bfdbfe" stroke="#dc2626" stroke-width="4"/>
+      </g>`;
+    } else if (type === "section" && topic === "Kerucut") {
+      drawing = `<g stroke="#6d28d9" stroke-width="4" stroke-linejoin="round">
+        <path d="M160 28 L72 190 L248 190 Z" fill="#ddd6fe"/>
+        <path d="M112 112 Q160 130 208 112" fill="none" stroke="#dc2626" stroke-width="5"/>
+        <ellipse cx="160" cy="112" rx="48" ry="15" fill="#f5d0fe" stroke="#dc2626" stroke-width="4"/>
+      </g>`;
     }
     return `<svg viewBox="0 0 320 250" role="img" aria-label="Ilustrasi visual bangun ruang" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff8ff"/><stop offset="1" stop-color="#f4eaff"/></linearGradient></defs><rect x="5" y="5" width="310" height="240" rx="24" fill="url(#vbg)"/><circle cx="270" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="48" cy="205" r="5" fill="#93c5fd"/>${drawing}</svg>`;
   }

@@ -156,9 +156,86 @@
  rotateFrame=requestAnimationFrame(autoRotate);
 
  // Rumus interaktif: alas segitiga sama sisi (sisi a) dan panjang prisma (t).
- const range=view.querySelector('#prismaSideRange'), input=view.querySelector('#prismaSideInput');let formulaMode='volume';
- function calc(v){let a=Math.max(1,Math.min(20,Number(v)||4)),t=Math.max(1,Math.min(20,Number(view.querySelector('#prismaLengthInput')?.value)||8));if(range)range.value=a;if(input)input.value=a;const area=Math.sqrt(3)/4*a*a,per=3*a,vol=area*t,lp=2*area+per*t;const put=(id,val)=>{let e=view.querySelector(id);if(e)e.textContent=val};let isV=formulaMode==='volume';put('#prismaFormulaKicker',isV?'RUMUS VOLUME':'RUMUS LUAS PERMUKAAN');put('#prismaFormulaEquation',isV?'V = L alas × tinggi prisma':'LP = 2 × L alas + K alas × tinggi prisma');put('#prismaFormulaExplanation',isV?'Volume diperoleh dengan mengalikan luas alas segitiga dan panjang prisma.':'Luas permukaan merupakan jumlah dua alas segitiga dan tiga sisi tegak.');put('#prismaFormulaCalculation',isV?`V = (${area.toFixed(2)}) × ${t}`:`LP = 2 × (${area.toFixed(2)}) + (${per.toFixed(2)} × ${t})`);put('#prismaFormulaAnswerLabel',isV?'Volume prisma':'Luas permukaan prisma');put('#prismaFormulaAnswer',`${(isV?vol:lp).toFixed(2)} cm${isV?'³':'²'}`);put('#prismaExampleSide',`${a} cm`);put('#prismaExampleText',`Untuk sisi alas ${a} cm dan panjang prisma ${t} cm, ${isV?'volume':'luas permukaan'} prisma adalah ${(isV?vol:lp).toFixed(2)} cm${isV?'³':'²'}.`);}
- range?.addEventListener('input',()=>calc(range.value));input?.addEventListener('input',()=>calc(input.value));view.querySelectorAll('[data-formula-mode]').forEach(b=>b.addEventListener('click',()=>{formulaMode=b.dataset.formulaMode;view.querySelectorAll('[data-formula-mode]').forEach(x=>{x.classList.toggle('is-active',x===b);x.setAttribute('aria-pressed',String(x===b))});calc(input?.value||4)}));view.querySelector('#prismaLengthInput')?.addEventListener('input',()=>calc(input?.value||4));
+ const range=view.querySelector('#prismaSideRange'), input=view.querySelector('#prismaSideInput');
+ let formulaMode='volume';
+ const choiceGroup=view.querySelector('.formula-choice-buttons');
+ // Tambahkan pilihan Luas Selimut tanpa perlu mengubah struktur HTML utama.
+ if(choiceGroup && !choiceGroup.querySelector('[data-formula-mode="lateral"]')){
+   const lateral=document.createElement('button');
+   lateral.type='button'; lateral.className='formula-choice';
+   lateral.dataset.formulaMode='lateral'; lateral.setAttribute('aria-pressed','false');
+   lateral.innerHTML='<span class="formula-choice-icon lateral-icon">▤</span><strong>Luas Selimut</strong><small>Luas sisi tegak</small>';
+   choiceGroup.appendChild(lateral);
+ }
+ // Keterangan arti simbol dan urutan berpikir ditampilkan tepat di bawah substitusi.
+ const equationCard=view.querySelector('.formula-equation-card');
+ let guide=view.querySelector('#prismaFormulaGuide');
+ if(!guide && equationCard){
+   guide=document.createElement('div'); guide.id='prismaFormulaGuide'; guide.className='prisma-formula-guide';
+   equationCard.appendChild(guide);
+ }
+ // Samakan contoh kontekstual dengan ilustrasi prisma segitiga.
+ const exampleIcon=view.querySelector('.formula-gift-icon');
+ if(exampleIcon) exampleIcon.textContent='⛺';
+ const exampleTitle=view.querySelector('.formula-example-visual strong');
+ if(exampleTitle) exampleTitle.textContent='Tenda prisma segitiga';
+ function calc(v){
+   const a=Math.max(1,Math.min(20,Number(v)||4));
+   const t=Math.max(1,Math.min(20,Number(view.querySelector('#prismaLengthInput')?.value)||8));
+   if(range)range.value=a;if(input)input.value=a;
+   const area=Math.sqrt(3)/4*a*a, per=3*a, vol=area*t, lateral=per*t, lp=2*area+lateral;
+   const put=(id,val)=>{const e=view.querySelector(id);if(e)e.textContent=val;};
+   const isV=formulaMode==='volume', isLateral=formulaMode==='lateral';
+   const result=isV?vol:isLateral?lateral:lp;
+   const unit=isV?'³':'²';
+   put('#prismaFormulaKicker',isV?'RUMUS VOLUME':isLateral?'RUMUS LUAS SELIMUT':'RUMUS LUAS PERMUKAAN');
+   put('#prismaFormulaEquation',isV?'V = L alas × t':isLateral?'LS = K alas × t':'LP = 2 × L alas + K alas × t');
+   put('#prismaFormulaExplanation',isV
+     ?'Kalikan luas satu alas segitiga dengan panjang prisma untuk mengetahui isi ruangnya.'
+     :isLateral
+       ?'Luas selimut adalah jumlah luas tiga sisi tegak berbentuk persegi panjang.'
+       :'Luas permukaan adalah luas dua alas segitiga ditambah seluruh luas sisi tegak.');
+   put('#prismaFormulaCalculation',isV
+     ?`V = (${area.toFixed(2)}) × ${t}`
+     :isLateral
+       ?`LS = (${per.toFixed(2)}) × ${t}`
+       :`LP = 2 × (${area.toFixed(2)}) + (${per.toFixed(2)} × ${t})`);
+   put('#prismaFormulaAnswerLabel',isV?'Volume prisma':isLateral?'Luas selimut prisma':'Luas permukaan prisma');
+   put('#prismaFormulaAnswer',`${result.toFixed(2)} cm${unit}`);
+   if(guide) guide.innerHTML=`
+      <div class="prisma-guide-heading"><span class="prisma-guide-bulb" aria-hidden="true">💡</span><span>Pahami bagian-bagian rumus</span></div>
+      <div class="prisma-guide-grid">
+        <div class="prisma-guide-item">
+          <b>Luas alas segitiga</b>
+          <span class="prisma-guide-symbol">L alas = √3/4 × a²</span>
+          <small>${area.toFixed(2)} cm²</small>
+        </div>
+        <div class="prisma-guide-item">
+          <b>Keliling alas segitiga</b>
+          <span class="prisma-guide-symbol">K alas = 3 × a</span>
+          <small>${per.toFixed(2)} cm</small>
+        </div>
+        <div class="prisma-guide-item">
+          <b>Panjang prisma</b>
+          <span class="prisma-guide-symbol">t = panjang prisma</span>
+          <small>${t} cm</small>
+        </div>
+      </div>
+      <p class="prisma-guide-note">Cara membaca rumus: hitung luas alas dan keliling alas terlebih dahulu. Gunakan luas alas untuk menghitung volume, sedangkan keliling alas digunakan untuk menghitung luas selimut.</p>`;
+   put('#prismaExampleSide',`${a} cm`);
+   put('#prismaExampleText',`Jika sisi alas ${a} cm dan panjang prisma ${t} cm, ${isV?'volume':isLateral?'luas selimut':'luas permukaan'} prisma adalah ${result.toFixed(2)} cm${unit}.`);
+ }
+ range?.addEventListener('input',()=>calc(range.value));
+ input?.addEventListener('input',()=>calc(input.value));
+ view.querySelector('#prismaLengthInput')?.addEventListener('input',()=>calc(input?.value||4));
+ view.querySelectorAll('[data-formula-mode]').forEach(b=>b.addEventListener('click',()=>{
+   formulaMode=b.dataset.formulaMode;
+   view.querySelectorAll('[data-formula-mode]').forEach(x=>{
+     const active=x.dataset.formulaMode===formulaMode;
+     x.classList.toggle('is-active',active);x.setAttribute('aria-pressed',String(active));
+   });
+   calc(input?.value||4);
+ }));
  selection('face');buildState('whole');calc(4);
  window.openPrismaMaterial=()=>{if(typeof window.openMaterialDetail==='function')window.openMaterialDetail('prismaView','page-prisma');else{body.classList.remove('page-materi');body.classList.add('page-prisma');view.classList.remove('app-page-hidden');view.setAttribute('aria-hidden','false');}stage('observe')};
 })();

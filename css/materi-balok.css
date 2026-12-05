@@ -799,3 +799,215 @@ body.page-balok .kubus-build-actions .build-action-green.is-active {
     font-size: 11px;
   }
 }
+
+
+/* Pilihan rumus Balok: tiga tombol pastel untuk Volume, Luas Permukaan,
+   dan Panjang Kerangka. Hanya memengaruhi halaman Balok. */
+body.page-balok #balokView .formula-choice-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+body.page-balok #balokView .formula-choice-buttons .formula-choice {
+  min-width: 0;
+  min-height: 82px;
+  padding: 10px 8px;
+  border: 1.5px solid #e3dcfb;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fff, #f5f1ff);
+  color: #394879;
+  box-shadow: 0 4px 10px rgba(87, 79, 150, .09);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+body.page-balok #balokView .formula-choice-buttons .formula-choice:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 14px rgba(87, 79, 150, .13);
+}
+body.page-balok #balokView .formula-choice-buttons .formula-choice.is-active {
+  border-color: #a98af2;
+  background: linear-gradient(145deg, #f2eaff, #e6ddff);
+  color: #6338b5;
+  box-shadow: 0 0 0 2px rgba(169, 138, 242, .13), 0 5px 12px rgba(87, 79, 150, .12);
+}
+body.page-balok #balokView .formula-choice-icon.frame-icon {
+  color: #168b75;
+  background: linear-gradient(145deg, #dffaf0, #c8f0e2);
+}
+@media (max-width: 560px) {
+  body.page-balok #balokView .formula-choice-buttons {
+    grid-template-columns: 1fr;
+  }
+  body.page-balok #balokView .formula-choice-buttons .formula-choice {
+    min-height: 68px;
+  }
+}
+
+
+/* Rumus luas permukaan ditulis lebih terurai agar setiap perkalian
+   panjang × lebar, panjang × tinggi, dan lebar × tinggi terlihat jelas. */
+body.page-balok #balokFormulaView .formula-equation.is-area-formula {
+  font-size: clamp(18px, 1.75vw, 27px);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  body.page-balok #balokFormulaView .formula-equation.is-area-formula {
+    font-size: clamp(17px, 4vw, 23px);
+  }
+}
+
+
+/* Kartu pengingat satuan Balok — membantu membedakan cm, cm², dan cm³. */
+body.page-balok #balokFormulaView .balok-unit-guide {
+  min-width: 0;
+  padding: clamp(14px, 1.4vw, 19px);
+  border: 1px solid rgba(211, 220, 255, .98);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff 0%, #f2f7ff 48%, #fff3f8 100%);
+  box-shadow: 0 7px 20px rgba(77, 91, 160, .09);
+}
+body.page-balok #balokFormulaView .balok-unit-guide-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 13px;
+}
+body.page-balok #balokFormulaView .balok-unit-guide-icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #fff0bd, #ffe2a0);
+  font-size: 23px;
+}
+body.page-balok #balokFormulaView .balok-unit-guide-heading h3 {
+  margin: 0 0 3px;
+  color: #56369b;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 900;
+  line-height: 1.3;
+}
+body.page-balok #balokFormulaView .balok-unit-guide-heading p {
+  margin: 0;
+  color: #657195;
+  font-size: 12px;
+  line-height: 1.45;
+}
+body.page-balok #balokFormulaView .balok-unit-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+body.page-balok #balokFormulaView .balok-unit-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 11px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+}
+body.page-balok #balokFormulaView .balok-unit-symbol {
+  font-size: clamp(24px, 2vw, 31px);
+  font-weight: 1000;
+  line-height: 1.1;
+}
+body.page-balok #balokFormulaView .balok-unit-item b {
+  color: #263765;
+  font-size: 12px;
+  line-height: 1.3;
+}
+body.page-balok #balokFormulaView .balok-unit-item span {
+  color: #536181;
+  font-size: 11px;
+  line-height: 1.45;
+}
+body.page-balok #balokFormulaView .balok-unit-length {
+  border-color: #c8e6ff;
+  background: linear-gradient(145deg, #edf8ff, #e2f1ff);
+}
+body.page-balok #balokFormulaView .balok-unit-length .balok-unit-symbol { color: #2583ca; }
+body.page-balok #balokFormulaView .balok-unit-area {
+  border-color: #f5cce2;
+  background: linear-gradient(145deg, #fff2f8, #ffe8f2);
+}
+body.page-balok #balokFormulaView .balok-unit-area .balok-unit-symbol { color: #d34f99; }
+body.page-balok #balokFormulaView .balok-unit-volume {
+  border-color: #c5edda;
+  background: linear-gradient(145deg, #edfff5, #e0f8eb);
+}
+body.page-balok #balokFormulaView .balok-unit-volume .balok-unit-symbol { color: #168b69; }
+body.page-balok #balokFormulaView .balok-unit-tip {
+  margin-top: 11px;
+  padding: 11px 13px;
+  border: 1px dashed #d7c7fa;
+  border-radius: 14px;
+  background: rgba(247, 242, 255, .85);
+}
+body.page-balok #balokFormulaView .balok-unit-tip strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #6942b3;
+  font-size: 12px;
+  font-weight: 900;
+}
+body.page-balok #balokFormulaView .balok-unit-tip p {
+  margin: 0;
+  color: #485779;
+  font-size: 12px;
+  line-height: 1.55;
+}
+@media (max-width: 560px) {
+  body.page-balok #balokFormulaView .balok-unit-guide-grid {
+    grid-template-columns: 1fr;
+  }
+  body.page-balok #balokFormulaView .balok-unit-item {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: center;
+  }
+  body.page-balok #balokFormulaView .balok-unit-symbol {
+    grid-row: span 2;
+  }
+  body.page-balok #balokFormulaView .balok-unit-item span {
+    grid-column: 2;
+  }
+}
+
+
+/* Contoh kehidupan Balok: samakan ukuran visual dengan kartu contoh Tabung.
+   Gambar kotak sepatu dibuat ringkas agar kartu tidak terlalu tinggi. */
+body.page-balok #balokFormulaView .formula-example-visual {
+  min-height: 82px;
+  align-items: center;
+  gap: 12px;
+}
+
+body.page-balok #balokFormulaView .formula-example-visual .balok-example-image {
+  display: block;
+  width: 66px !important;
+  height: 66px !important;
+  min-width: 66px;
+  max-width: 66px;
+  flex: 0 0 66px;
+  object-fit: contain;
+  object-position: center;
+}
+
+body.page-balok #balokFormulaView .formula-example-visual > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  color: #4a4380;
+  font-size: 13px;
+}
+
+body.page-balok #balokFormulaView .formula-example-visual small {
+  color: #7881a3;
+  line-height: 1.5;
+}

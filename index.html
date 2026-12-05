@@ -26,6 +26,7 @@
     <link href="css/kuis.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/games.css" rel="stylesheet" />
+    <link href="css/games-interactions.css" rel="stylesheet" />
     <link href="css/progress.css" rel="stylesheet" />
     <link href="css/materi-limas.css" rel="stylesheet" />
     <script
@@ -147,8 +148,14 @@
         </section>
         <section aria-label="Menu cepat dan ilustrasi" class="feature-row">
           <div aria-label="Menu cepat" class="quick-links">
-            <button class="quick-card quick-materi" data-page="Materi">
-              <img alt="Materi" src="assets/images/button_materi.png" />
+            <button
+              class="quick-card quick-progress"
+              data-page="Progres Belajar"
+            >
+              <img
+                alt="Progres Belajar"
+                src="assets/images/button_progres.png"
+              />
             </button>
             <button class="quick-card quick-explore" data-page="Eksplorasi 3D">
               <img
@@ -570,7 +577,8 @@
               <div class="kubus-learning-tip">
                 <span>💡</span>
                 <p>
-                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna sorotan dengan nama bagian dan jumlahnya!
+                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna
+                  sorotan dengan nama bagian dan jumlahnya!
                 </p>
               </div>
             </aside>
@@ -583,9 +591,8 @@
                   <h1>Bongkar &amp; Bentuk Kubus!</h1>
                 </div>
                 <p>
-                  Amati bagaimana enam sisi berbentuk persegi
-                  membentuk kubus, kemudian terbuka menjadi jaring-jaring
-                  dan disusun kembali.
+                  Amati bagaimana enam sisi berbentuk persegi membentuk kubus,
+                  kemudian terbuka menjadi jaring-jaring dan disusun kembali.
                 </p>
               </header>
               <div
@@ -735,8 +742,8 @@
               <div class="kubus-learning-tip">
                 <span>🌟</span>
                 <p>
-                  Ingat! Kubus memiliki enam sisi berbentuk persegi
-                  yang sama besar, 12 rusuk sama panjang, dan 8 titik sudut.
+                  Ingat! Kubus memiliki enam sisi berbentuk persegi yang sama
+                  besar, 12 rusuk sama panjang, dan 8 titik sudut.
                 </p>
               </div>
             </aside>
@@ -764,8 +771,8 @@
                 />
                 <div class="formula-instruction-bubble">
                   <p>
-                    Amati bentuk kubus, ubah panjang sisinya, lalu temukan cara
-                    menghitung volumenya dan luas permukaannya.
+                    Amati bentuk kubus dan ubah panjang sisinya. Temukan cara
+                    menghitung volume, luas permukaan, dan panjang kerangkanya.
                   </p>
                 </div>
               </div>
@@ -811,7 +818,10 @@
                   />
                   <div>
                     <h2>Atur Panjang Sisi Kubus</h2>
-                    <p>Atur panjang sisi kubus untuk melihat perubahan volume dan luas permukaannya.</p>
+                    <p>
+                      Atur panjang sisi kubus untuk melihat perubahan volume dan
+                      luas permukaannya.
+                    </p>
                   </div>
                 </div>
                 <div class="formula-slider-row">
@@ -877,6 +887,16 @@
                     ><strong>Luas Permukaan</strong
                     ><small>Luas seluruh sisi</small>
                   </button>
+                  <button
+                    aria-pressed="false"
+                    class="formula-choice"
+                    data-formula-mode="frame"
+                    type="button"
+                  >
+                    <span class="formula-choice-icon frame-icon">⌗</span
+                    ><strong>Panjang Kerangka</strong
+                    ><small>Total 12 rusuk</small>
+                  </button>
                 </div>
                 <div aria-live="polite" class="formula-equation-card">
                   <span class="formula-equation-kicker" id="kubusFormulaKicker"
@@ -895,6 +915,13 @@
                   <div class="formula-answer">
                     <span id="kubusFormulaAnswerLabel">Volume kubus</span
                     ><strong id="kubusFormulaAnswer">64 cm³</strong>
+                  </div>
+                  <div class="formula-unit-note">
+                    <strong>Ingat satuannya!</strong>
+                    <span
+                      >Panjang kerangka menggunakan cm, luas permukaan
+                      menggunakan cm², dan volume menggunakan cm³.</span
+                    >
                   </div>
                 </div>
               </div>
@@ -919,8 +946,8 @@
                   </div>
                 </div>
                 <p id="kubusExampleText">
-                  Gunakan panjang sisi kubus untuk menghitung
-                  volume dan luas permukaannya.
+                  Gunakan panjang sisi kubus untuk menghitung volume dan luas
+                  permukaannya.
                 </p>
               </div>
             </aside>
@@ -999,7 +1026,10 @@
               </article>
               <article class="bola-card bola-objective">
                 <div class="bola-ribbon">
-                  <img src="assets/images/materi/icons/07_clipboard.png" alt="" />
+                  <img
+                    src="assets/images/materi/icons/07_clipboard.png"
+                    alt=""
+                  />
                   <h2>Tujuan Pembelajaran</h2>
                 </div>
                 <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
@@ -1023,7 +1053,10 @@
             <div class="bola-column">
               <article class="bola-card bola-observe-card">
                 <div class="bola-ribbon">
-                  <img src="assets/images/materi/icons/06_lampu_petunjuk.png" alt="" />
+                  <img
+                    src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                    alt=""
+                  />
                   <h2>Ayo Amati!</h2>
                 </div>
                 <p class="bola-lead">Perhatikan beberapa benda di bawah ini!</p>
@@ -1066,10 +1099,7 @@
                 id="bolaVideoButton"
                 type="button"
               >
-                <img
-                  alt=""
-                  src="assets/images/materi/icons/08_video.png"
-                />
+                <img alt="" src="assets/images/materi/icons/08_video.png" />
                 <span>Tonton Video Pengantar</span>
               </button>
             </div>
@@ -1078,12 +1108,13 @@
           <section class="bola-panel bola-shape" data-bola-panel="shape" hidden>
             <div class="bola-card bola-model-card">
               <div class="bola-ribbon">
-                <img src="assets/images/materi/icons/03_jelajahi_unsur.png" alt="" />
+                <img
+                  src="assets/images/materi/icons/03_jelajahi_unsur.png"
+                  alt=""
+                />
                 <h1>Ayo Amati Bentuk Bola!</h1>
               </div>
-              <p>
-                Pilih unsur bola atau sentuh langsung model 3D-nya.
-              </p>
+              <p>Pilih unsur bola atau sentuh langsung model 3D-nya.</p>
               <div class="bola-model-stage">
                 <model-viewer
                   id="bolaInteractiveModel"
@@ -1111,7 +1142,10 @@
             </div>
             <aside class="bola-card bola-explore-card">
               <div class="bola-ribbon">
-                <img src="assets/images/materi/icons/06_lampu_petunjuk.png" alt="" />
+                <img
+                  src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                  alt=""
+                />
                 <h2>Jelajahi Bagian Bola</h2>
               </div>
               <p>Pilih salah satu unsur berikut untuk melihat penjelasannya.</p>
@@ -1227,7 +1261,10 @@
             </div>
             <aside class="bola-card bola-build-aside">
               <div class="bola-ribbon">
-                <img src="assets/images/materi/icons/06_lampu_petunjuk.png" alt="" />
+                <img
+                  src="assets/images/materi/icons/06_lampu_petunjuk.png"
+                  alt=""
+                />
                 <h2>Apa yang Terjadi?</h2>
               </div>
               <h3 id="bolaBuildTitle">Bola Utuh</h3>
@@ -1250,7 +1287,10 @@
             <div class="bola-formula-left">
               <article class="bola-card bola-formula-intro">
                 <div class="bola-ribbon">
-                  <img src="assets/images/materi/icons/07_clipboard.png" alt="" />
+                  <img
+                    src="assets/images/materi/icons/07_clipboard.png"
+                    alt=""
+                  />
                   <h1>Yuk, Pahami Rumus Bola!</h1>
                 </div>
                 <p>
@@ -1942,9 +1982,9 @@
                     </div>
                   </div>
                   <div
-                    class="formula-choice-buttons"
+                    class="formula-choice-buttons tabung-formula-options"
                     role="group"
-                    aria-label="Pilih jenis perhitungan"
+                    aria-label="Pilih rumus tabung"
                   >
                     <button
                       aria-pressed="true"
@@ -1953,17 +1993,45 @@
                       type="button"
                     >
                       <span class="formula-choice-icon volume-icon">▦</span
-                      ><strong>Volume</strong><small>Isi ruang tabung</small>
+                      ><strong>Volume</strong><small>Isi ruang</small>
                     </button>
                     <button
                       aria-pressed="false"
                       class="formula-choice"
-                      data-tabung-calc="surface"
+                      data-tabung-calc="lateral"
                       type="button"
                     >
-                      <span class="formula-choice-icon area-icon">▧</span
-                      ><strong>Luas Permukaan</strong
-                      ><small>Luas seluruh sisi</small>
+                      <span class="formula-choice-icon area-icon">▤</span
+                      ><strong>Luas Selimut</strong><small>Sisi lengkung</small>
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      class="formula-choice"
+                      data-tabung-calc="base"
+                      type="button"
+                    >
+                      <span class="formula-choice-icon base-icon">◯</span
+                      ><strong>Luas Alas</strong><small>Satu lingkaran</small>
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      class="formula-choice"
+                      data-tabung-calc="closed"
+                      type="button"
+                    >
+                      <span class="formula-choice-icon closed-icon">▣</span
+                      ><strong>Permukaan Tertutup</strong
+                      ><small>Alas + tutup + selimut</small>
+                    </button>
+                    <button
+                      aria-pressed="false"
+                      class="formula-choice"
+                      data-tabung-calc="open"
+                      type="button"
+                    >
+                      <span class="formula-choice-icon open-icon">◒</span
+                      ><strong>Permukaan Terbuka</strong
+                      ><small>Tanpa tutup</small>
                     </button>
                   </div>
                   <div class="formula-equation-card" aria-live="polite">
@@ -1986,6 +2054,28 @@
                       <span id="tabungAnswerLabel">Volume tabung</span
                       ><strong id="tabungAnswer">1.540 cm³</strong>
                     </div>
+                    <section
+                      class="tabung-formula-understanding"
+                      aria-live="polite"
+                    >
+                      <h3>
+                        <span aria-hidden="true">💡</span> Pahami bagian rumus
+                      </h3>
+                      <div class="tabung-formula-parts" id="tabungFormulaParts">
+                        <div>
+                          <strong>π</strong
+                          ><span>Konstanta lingkaran (22/7)</span>
+                        </div>
+                        <div>
+                          <strong>r</strong><span>Jari-jari alas tabung</span>
+                        </div>
+                        <div><strong>t</strong><span>Tinggi tabung</span></div>
+                      </div>
+                      <p id="tabungFormulaNote">
+                        Volume dihitung dari luas alas lingkaran dikalikan
+                        tinggi tabung.
+                      </p>
+                    </section>
                   </div>
                 </div>
                 <div class="formula-example-card">
@@ -2294,7 +2384,8 @@
               <div class="prisma-learning-tip">
                 <span>💡</span>
                 <p>
-                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna sorotan dengan nama bagian dan jumlahnya!
+                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna
+                  sorotan dengan nama bagian dan jumlahnya!
                 </p>
               </div>
             </aside>
@@ -2627,8 +2718,8 @@
                     V = L alas × tinggi prisma
                   </div>
                   <p id="prismaFormulaExplanation">
-                    Volume prisma diperoleh dengan mengalikan luas alas
-                    segitiga dan panjang prisma.
+                    Volume prisma diperoleh dengan mengalikan luas alas segitiga
+                    dan panjang prisma.
                   </p>
                   <div
                     class="formula-calculation"
@@ -2657,14 +2748,12 @@
                   <img
                     alt="Tenda berbentuk prisma segitiga"
                     class="formula-gift-icon"
-                    style="object-fit: contain;"
+                    style="object-fit: contain"
                     src="assets/images/materi/prisma/01_tenda_prisma.png"
                   />
                   <div>
                     <strong>Tenda prisma segitiga</strong
-                    ><small
-                      >Sisi alas <b id="prismaExampleSide">4 cm</b></small
-                    >
+                    ><small>Sisi alas <b id="prismaExampleSide">4 cm</b></small>
                   </div>
                 </div>
                 <p id="prismaExampleText">
@@ -2948,7 +3037,8 @@
               <div class="kubus-learning-tip">
                 <span>💡</span>
                 <p>
-                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna sorotan dengan nama bagian dan jumlahnya!
+                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna
+                  sorotan dengan nama bagian dan jumlahnya!
                 </p>
               </div>
             </aside>
@@ -2961,8 +3051,8 @@
                   <h1>Bongkar &amp; Bentuk Balok!</h1>
                 </div>
                 <p>
-                  Amati bagaimana enam sisi berbentuk persegi panjang
-                  membentuk balok, kemudian terbuka dan disusun kembali.
+                  Amati bagaimana enam sisi berbentuk persegi panjang membentuk
+                  balok, kemudian terbuka dan disusun kembali.
                 </p>
               </header>
               <div
@@ -3523,7 +3613,10 @@
                   />
                   <h1>Ayo Amati Bentuk Kerucut!</h1>
                 </div>
-                <p>Pilih bagian kerucut untuk melihat sorotannya. Amati alas, selimut, rusuk lengkung, dan titik puncaknya.</p>
+                <p>
+                  Pilih bagian kerucut untuk melihat sorotannya. Amati alas,
+                  selimut, rusuk lengkung, dan titik puncaknya.
+                </p>
               </header>
               <div class="kubus-interactive-stage">
                 <model-viewer
@@ -3617,7 +3710,8 @@
               <div class="kubus-learning-tip">
                 <span>💡</span>
                 <p>
-                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna sorotan dengan nama bagian dan jumlahnya!
+                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna
+                  sorotan dengan nama bagian dan jumlahnya!
                 </p>
               </div>
             </aside>
@@ -3634,7 +3728,8 @@
                   <h1>Bongkar &amp; Bentuk Kerucut!</h1>
                 </div>
                 <p>
-                  Amati perubahan kerucut secara bertahap: bentuk utuh, alas dan selimut terpisah, jaring-jaring, lalu disusun kembali.
+                  Amati perubahan kerucut secara bertahap: bentuk utuh, alas dan
+                  selimut terpisah, jaring-jaring, lalu disusun kembali.
                 </p>
               </header>
               <div
@@ -3711,7 +3806,8 @@
                 </button>
               </div>
               <p class="kubus-build-hint">
-                <span>💡</span> Pilih setiap tahap untuk membandingkan bentuk ruang kerucut dengan dua bagian penyusun jaring-jaringnya.
+                <span>💡</span> Pilih setiap tahap untuk membandingkan bentuk
+                ruang kerucut dengan dua bagian penyusun jaring-jaringnya.
               </p>
             </section>
             <aside class="kubus-build-info-card">
@@ -3779,7 +3875,9 @@
                 />
                 <div class="formula-instruction-bubble">
                   <p>
-                    Amati unsur ukuran kerucut, atur jari-jari dan tinggi, lalu lihat bagaimana hasil perhitungan volume dan luas permukaan berubah.
+                    Amati unsur ukuran kerucut, atur jari-jari dan tinggi, lalu
+                    lihat bagaimana hasil perhitungan volume dan luas permukaan
+                    berubah.
                   </p>
                 </div>
               </div>
@@ -4245,7 +4343,8 @@
               <div class="kubus-learning-tip">
                 <span>💡</span>
                 <p>
-                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna sorotan dengan nama bagian dan jumlahnya!
+                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna
+                  sorotan dengan nama bagian dan jumlahnya!
                 </p>
               </div>
             </aside>
@@ -5501,19 +5600,27 @@
             </div>
             <div class="kuis-result-content">
               <span class="kuis-eyebrow">HASIL PERMAINANMU</span>
-              <h2 id="kuisResultTitle">Hebat! Kamu sudah menyelesaikan kuis.</h2>
+              <h2 id="kuisResultTitle">
+                Hebat! Kamu sudah menyelesaikan kuis.
+              </h2>
               <div class="kuis-result-scoreline">
                 <div class="kuis-score" id="kuisScore">0</div>
                 <div class="kuis-result-scorecopy">
                   <strong>POIN YANG KAMU RAIH</strong>
-                  <span>Kumpulkan lebih banyak poin dengan terus berlatih!</span>
+                  <span
+                    >Kumpulkan lebih banyak poin dengan terus berlatih!</span
+                  >
                 </div>
               </div>
-              <p id="kuisResultSummary">Terus belajar dan tingkatkan hasilmu.</p>
+              <p id="kuisResultSummary">
+                Terus belajar dan tingkatkan hasilmu.
+              </p>
               <div class="kuis-result-actions">
                 <button id="kuisReview" type="button">Lihat Pembahasan</button>
                 <button id="kuisRetry" type="button">Ulangi Kuis</button>
-                <button id="kuisHomeButton" type="button">Kembali ke Menu Kuis</button>
+                <button id="kuisHomeButton" type="button">
+                  Kembali ke Menu Kuis
+                </button>
               </div>
             </div>
           </div>
@@ -5831,18 +5938,30 @@
         </section>
       </section>
 
-
       <!-- HALAMAN PROGRES BELAJAR: Pusat Perkembangan BangunRuangAR -->
-      <section aria-label="Progres Belajar" class="progress-page app-page-hidden" id="progressView" aria-hidden="true">
+      <section
+        aria-label="Progres Belajar"
+        class="progress-page app-page-hidden"
+        id="progressView"
+        aria-hidden="true"
+      >
         <header class="progress-hero">
           <div class="progress-hero-copy">
-            <span class="progress-eyebrow">PUSAT PERKEMBANGAN BELAJAR</span>
-            <h1>Petualanganmu Terus Bertumbuh! <span>✨</span></h1>
-            <p>Setiap eksplorasi, susunan, dan kreasi membawamu selangkah lebih dekat menjadi Penjelajah Geometri.</p>
-            <div class="progress-hero-note"><span>🌱</span> Terus mencoba, terus menemukan hal baru!</div>
+            <span class="progress-eyebrow">GALERI PRESTASI BELAJAR</span>
+            <h1>Galeri Prestasi Belajarku! <span>✨</span></h1>
+            <p>
+              Setiap eksplorasi, susunan, dan kreasi membawamu selangkah lebih
+              dekat menjadi Penjelajah Geometri.
+            </p>
+            <div class="progress-hero-note">
+              <span>🌱</span> Terus mencoba, terus menemukan hal baru!
+            </div>
           </div>
           <div class="progress-hero-art">
-            <img src="assets/images/ic_robot.png" alt="Maskot robot BangunRuangAR" />
+            <img
+              src="assets/images/ic_robot.png"
+              alt="Maskot robot BangunRuangAR"
+            />
             <span class="progress-spark progress-spark-one">✦</span>
             <span class="progress-spark progress-spark-two">★</span>
           </div>
@@ -5852,18 +5971,33 @@
 
         <section class="progress-overview" aria-label="Ringkasan progres">
           <div class="progress-overview-main">
-            <div class="progress-section-kicker">RINGKASAN PERJALANAN</div>
+            <div class="progress-section-kicker">RINGKASAN PENCAPAIAN</div>
             <div class="progress-overview-row">
               <div class="progress-ring-wrap">
-                <div class="progress-ring-large" id="progressOverallRing" role="img" aria-label="Progres keseluruhan 0 persen">
-                  <div><strong id="progressOverallPercent">0%</strong><small>progres</small></div>
+                <div
+                  class="progress-ring-large"
+                  id="progressOverallRing"
+                  role="img"
+                  aria-label="Progres keseluruhan 0 persen"
+                >
+                  <div>
+                    <strong id="progressOverallPercent">0%</strong
+                    ><small>progres</small>
+                  </div>
                 </div>
               </div>
               <div class="progress-overview-copy">
                 <h2 id="progressGreeting">Ayo mulai petualanganmu!</h2>
-                <p id="progressOverallText">Selesaikan aktivitas di tujuh pulau untuk mengumpulkan bintang dan membuka medali.</p>
-                <div class="progress-mini-track"><span id="progressOverallFill"></span></div>
-                <small id="progressActivityCount">0 dari 28 aktivitas selesai</small>
+                <p id="progressOverallText">
+                  Selesaikan aktivitas di tujuh pulau untuk mengumpulkan bintang
+                  dan membuka medali.
+                </p>
+                <div class="progress-mini-track">
+                  <span id="progressOverallFill"></span>
+                </div>
+                <small id="progressActivityCount"
+                  >0 dari 28 aktivitas selesai</small
+                >
               </div>
             </div>
           </div>
@@ -5877,8 +6011,8 @@
             <article class="progress-stat-card stat-island">
               <span class="progress-stat-icon">🏝️</span>
               <strong id="progressIslandCount">0/7</strong>
-              <span>Pulau selesai</span>
-              <small>petualangan geometri</small>
+              <span>Materi tuntas</span>
+              <small>koleksi geometri</small>
             </article>
             <article class="progress-stat-card stat-mode">
               <span class="progress-stat-icon">🎮</span>
@@ -5898,25 +6032,41 @@
         <section class="progress-panel progress-islands-panel">
           <div class="progress-panel-heading">
             <div>
-              <span class="progress-section-kicker">PETA PERKEMBANGAN</span>
-              <h2>Jejak Petualangan 7 Pulau</h2>
-              <p>Lihat aktivitas yang sudah kamu selesaikan di setiap bangun ruang.</p>
+              <span class="progress-section-kicker">ALBUM KOLEKSI</span>
+              <h2>Koleksi 7 Bangun Ruang</h2>
+              <p>
+                Lihat aktivitas yang sudah kamu selesaikan di setiap bangun
+                ruang.
+              </p>
             </div>
-            <span class="progress-heading-sticker">🧭</span>
+            <span
+              class="progress-heading-sticker"
+              data-progress-heading-icon="collection"
+              >🧭</span
+            >
           </div>
           <div class="progress-island-grid" id="progressIslandGrid">
-            <div class="progress-loading">Menyiapkan peta petualangan...</div>
+            <div class="progress-loading">
+              Menyiapkan koleksi bangun ruang...
+            </div>
           </div>
         </section>
 
         <section class="progress-panel progress-modes-panel">
           <div class="progress-panel-heading">
             <div>
-              <span class="progress-section-kicker">CARA KAMU BELAJAR</span>
-              <h2>Empat Mode, Empat Pengalaman!</h2>
-              <p>Perkembanganmu dilihat dari berbagai aktivitas, bukan hanya menjawab soal.</p>
+              <span class="progress-section-kicker">AKTIVITAS BELAJAR</span>
+              <h2>Empat Aktivitas, Banyak Pengalaman!</h2>
+              <p>
+                Perkembanganmu dilihat dari berbagai aktivitas, bukan hanya
+                menjawab soal.
+              </p>
             </div>
-            <span class="progress-heading-sticker">🎨</span>
+            <span
+              class="progress-heading-sticker"
+              data-progress-heading-icon="modes"
+              >🎨</span
+            >
           </div>
           <div class="progress-mode-grid" id="progressModeGrid"></div>
         </section>
@@ -5930,7 +6080,11 @@
               </div>
               <span class="progress-insight-spark">✦</span>
             </div>
-            <div class="progress-insight-content" id="progressInsightContent" aria-live="polite"></div>
+            <div
+              class="progress-insight-content"
+              id="progressInsightContent"
+              aria-live="polite"
+            ></div>
           </article>
 
           <article class="progress-panel progress-badges-panel">
@@ -5939,31 +6093,47 @@
                 <span class="progress-section-kicker">KOLEKSI PENCAPAIAN</span>
                 <h2>Medali Petualang</h2>
               </div>
-              <span class="progress-heading-sticker">🏆</span>
+              <span
+                class="progress-heading-sticker"
+                data-progress-heading-icon="medals"
+                >🏆</span
+              >
             </div>
             <div class="progress-medal-grid" id="progressMedalGrid"></div>
-            <p class="progress-medal-note" id="progressMedalNote">Selesaikan misi untuk membuka medali pertamamu!</p>
+            <p class="progress-medal-note" id="progressMedalNote">
+              Selesaikan misi untuk membuka medali pertamamu!
+            </p>
           </article>
         </section>
 
         <section class="progress-panel progress-history-panel">
           <div class="progress-panel-heading">
             <div>
-              <span class="progress-section-kicker">LANGKAH TERAKHIR</span>
+              <span class="progress-section-kicker">JEJAK BELAJAR</span>
               <h2>Aktivitas Terbaru</h2>
-              <p>Catatan misi yang sudah kamu selesaikan.</p>
+              <p>Catatan aktivitas yang sudah kamu selesaikan.</p>
             </div>
-            <span class="progress-heading-sticker">📚</span>
+            <span
+              class="progress-heading-sticker"
+              data-progress-heading-icon="history"
+              >📚</span
+            >
           </div>
           <div class="progress-history-list" id="progressHistoryList"></div>
         </section>
 
         <section class="progress-support-panel">
-          <div class="progress-support-art"><img src="assets/images/siswi.png" alt="" /></div>
+          <div class="progress-support-art">
+            <img src="assets/images/siswi.png" alt="" />
+          </div>
           <div class="progress-support-copy">
             <span class="progress-section-kicker">BELAJAR BERSAMA</span>
             <h2>Guru dan orang tua ikut mendukungmu! 💗</h2>
-            <p>Untuk saat ini, progres tersimpan di browser/perangkat ini. Kode penghubung, pemantauan guru/orang tua, dan laporan email mingguan memerlukan sistem akun serta backend.</p>
+            <p>
+              Untuk saat ini, progres tersimpan di browser/perangkat ini. Kode
+              penghubung, pemantauan guru/orang tua, dan laporan email mingguan
+              memerlukan sistem akun serta backend.
+            </p>
           </div>
           <div class="progress-support-status">
             <span class="progress-status-dot"></span>
@@ -5975,9 +6145,16 @@
       <!-- AKHIR HALAMAN PROGRES BELAJAR -->
 
       <!-- HALAMAN GAMES: BangunRuang Adventure -->
-      <section aria-label="Games BangunRuang Adventure" class="games-page app-page-hidden" id="gamesView" aria-hidden="true">
+      <section
+        aria-label="Games BangunRuang Adventure"
+        class="games-page app-page-hidden"
+        id="gamesView"
+        aria-hidden="true"
+      >
         <header class="games-hero" aria-label="Games BangunRuang Adventure">
-          <h1 class="games-hero-accessible-title">Games BangunRuang Adventure</h1>
+          <h1 class="games-hero-accessible-title">
+            Games BangunRuang Adventure
+          </h1>
           <img
             class="games-hero-banner"
             src="assets/images/games/banner-games-adventure.png"
@@ -5992,83 +6169,250 @@
               <div>
                 <span class="games-section-kicker">PETA PETUALANGAN</span>
                 <h2>Jelajahi 7 Pulau Geometri</h2>
-                <p>Pilih pulau untuk melihat misi dan tantangan yang menantimu.</p>
+                <p>
+                  Pilih pulau untuk melihat misi dan tantangan yang menantimu.
+                </p>
               </div>
-              <div class="games-total-stars"><span>⭐</span><strong id="gamesTotalStars">0 / 21</strong><small>bintang terkumpul</small></div>
+              <div class="games-total-stars">
+                <span>⭐</span><strong id="gamesTotalStars">0 / 21</strong
+                ><small>bintang terkumpul</small>
+              </div>
             </div>
             <div class="games-map-stage" id="gamesMapStage">
-              <img class="games-map-image" src="assets/images/games/island-map-empty-hd.png" alt="Peta petualangan dengan tujuh pulau geometri" />
-              <button class="games-island island-kubus" type="button" data-island="kubus" aria-label="Buka Pulau Kubus">
-                <img src="assets/images/Eksplorasi3D/01_Kubus.png" alt="" /><span class="island-name">Pulau Kubus</span><span class="island-stars" data-island-stars="kubus">⭐ 0/3</span>
+              <img
+                class="games-map-image"
+                src="assets/images/games/island-map-empty-hd.png"
+                alt="Peta petualangan dengan tujuh pulau geometri"
+              />
+              <button
+                class="games-island island-kubus"
+                type="button"
+                data-island="kubus"
+                aria-label="Buka Pulau Kubus"
+              >
+                <img
+                  src="assets/images/Eksplorasi3D/01_Kubus.png"
+                  alt=""
+                /><span class="island-name">Pulau Kubus</span
+                ><span class="island-stars" data-island-stars="kubus"
+                  >⭐ 0/3</span
+                >
               </button>
-              <button class="games-island island-balok" type="button" data-island="balok" aria-label="Buka Pulau Balok">
-                <img src="assets/images/Eksplorasi3D/02_Balok.png" alt="" /><span class="island-name">Pulau Balok</span><span class="island-stars" data-island-stars="balok">⭐ 0/3</span>
+              <button
+                class="games-island island-balok"
+                type="button"
+                data-island="balok"
+                aria-label="Buka Pulau Balok"
+              >
+                <img
+                  src="assets/images/Eksplorasi3D/02_Balok.png"
+                  alt=""
+                /><span class="island-name">Pulau Balok</span
+                ><span class="island-stars" data-island-stars="balok"
+                  >⭐ 0/3</span
+                >
               </button>
-              <button class="games-island island-prisma" type="button" data-island="prisma" aria-label="Buka Pulau Prisma">
-                <img src="assets/images/Eksplorasi3D/03_Prisma.png" alt="" /><span class="island-name">Pulau Prisma</span><span class="island-stars" data-island-stars="prisma">⭐ 0/3</span>
+              <button
+                class="games-island island-prisma"
+                type="button"
+                data-island="prisma"
+                aria-label="Buka Pulau Prisma"
+              >
+                <img
+                  src="assets/images/Eksplorasi3D/03_Prisma.png"
+                  alt=""
+                /><span class="island-name">Pulau Prisma</span
+                ><span class="island-stars" data-island-stars="prisma"
+                  >⭐ 0/3</span
+                >
               </button>
-              <button class="games-island island-limas" type="button" data-island="limas" aria-label="Buka Pulau Limas">
-                <img src="assets/images/Eksplorasi3D/04_Limas.png" alt="" /><span class="island-name">Pulau Limas</span><span class="island-stars" data-island-stars="limas">⭐ 0/3</span>
+              <button
+                class="games-island island-limas"
+                type="button"
+                data-island="limas"
+                aria-label="Buka Pulau Limas"
+              >
+                <img
+                  src="assets/images/Eksplorasi3D/04_Limas.png"
+                  alt=""
+                /><span class="island-name">Pulau Limas</span
+                ><span class="island-stars" data-island-stars="limas"
+                  >⭐ 0/3</span
+                >
               </button>
-              <button class="games-island island-tabung" type="button" data-island="tabung" aria-label="Buka Pulau Tabung">
-                <img src="assets/images/Eksplorasi3D/05_Tabung.png" alt="" /><span class="island-name">Pulau Tabung</span><span class="island-stars" data-island-stars="tabung">⭐ 0/3</span>
+              <button
+                class="games-island island-tabung"
+                type="button"
+                data-island="tabung"
+                aria-label="Buka Pulau Tabung"
+              >
+                <img
+                  src="assets/images/Eksplorasi3D/05_Tabung.png"
+                  alt=""
+                /><span class="island-name">Pulau Tabung</span
+                ><span class="island-stars" data-island-stars="tabung"
+                  >⭐ 0/3</span
+                >
               </button>
-              <button class="games-island island-kerucut" type="button" data-island="kerucut" aria-label="Buka Pulau Kerucut">
-                <img src="assets/images/Eksplorasi3D/06_Kerucut.png" alt="" /><span class="island-name">Pulau Kerucut</span><span class="island-stars" data-island-stars="kerucut">⭐ 0/3</span>
+              <button
+                class="games-island island-kerucut"
+                type="button"
+                data-island="kerucut"
+                aria-label="Buka Pulau Kerucut"
+              >
+                <img
+                  src="assets/images/Eksplorasi3D/06_Kerucut.png"
+                  alt=""
+                /><span class="island-name">Pulau Kerucut</span
+                ><span class="island-stars" data-island-stars="kerucut"
+                  >⭐ 0/3</span
+                >
               </button>
-              <button class="games-island island-bola" type="button" data-island="bola" aria-label="Buka Pulau Bola">
-                <img src="assets/images/Eksplorasi3D/07_Bola.png" alt="" /><span class="island-name">Pulau Bola</span><span class="island-stars" data-island-stars="bola">⭐ 0/3</span>
+              <button
+                class="games-island island-bola"
+                type="button"
+                data-island="bola"
+                aria-label="Buka Pulau Bola"
+              >
+                <img src="assets/images/Eksplorasi3D/07_Bola.png" alt="" /><span
+                  class="island-name"
+                  >Pulau Bola</span
+                ><span class="island-stars" data-island-stars="bola"
+                  >⭐ 0/3</span
+                >
               </button>
-              <div class="games-map-hint"><span>📍</span> Pilih pulaumu dan mulai petualangan!</div>
+              <div class="games-map-hint">
+                <span>📍</span> Pilih pulaumu dan mulai petualangan!
+              </div>
             </div>
-            <p class="games-map-note">💡 Setiap pulau memiliki tantangan visual, konstruksi, dan refleksi belajar. Selesaikan misi untuk mengumpulkan bintang.</p>
+            <p class="games-map-note">
+              💡 Setiap pulau memiliki tantangan visual, konstruksi, dan
+              refleksi belajar. Selesaikan misi untuk mengumpulkan bintang.
+            </p>
           </section>
 
           <aside class="games-side-column">
             <section class="games-side-card games-goal-card">
-              <h2><img class="games-side-heading-icon" src="assets/images/games/tujuanbelajar.png" alt="" /> <span class="games-side-heading-title">Tujuan Belajarku</span></h2>
-              <p class="games-side-intro">Tentukan target sebelum memulai petualangan.</p>
-              <label class="games-check-row"><input type="checkbox" value="mission" data-game-goal /> <span>Menyelesaikan satu misi games</span></label>
-              <label class="games-check-row"><input type="checkbox" value="independent" data-game-goal /> <span>Mencoba tanpa petunjuk dahulu</span></label>
-              <label class="games-check-row"><input type="checkbox" value="reflection" data-game-goal /> <span>Merefleksikan hasil belajarku</span></label>
-              <button class="games-primary-button games-goal-save" id="gamesSaveGoals" type="button">Simpan Targetku ✨</button>
-              <p class="games-inline-status" id="gamesGoalStatus" aria-live="polite"></p>
+              <h2>
+                <img
+                  class="games-side-heading-icon"
+                  src="assets/images/games/tujuanbelajar.png"
+                  alt=""
+                />
+                <span class="games-side-heading-title">Tujuan Belajarku</span>
+              </h2>
+              <p class="games-side-intro">
+                Tentukan target sebelum memulai petualangan.
+              </p>
+              <label class="games-check-row"
+                ><input type="checkbox" value="mission" data-game-goal />
+                <span>Menyelesaikan satu misi games</span></label
+              >
+              <label class="games-check-row"
+                ><input type="checkbox" value="independent" data-game-goal />
+                <span>Mencoba tanpa petunjuk dahulu</span></label
+              >
+              <label class="games-check-row"
+                ><input type="checkbox" value="reflection" data-game-goal />
+                <span>Merefleksikan hasil belajarku</span></label
+              >
+              <button
+                class="games-primary-button games-goal-save"
+                id="gamesSaveGoals"
+                type="button"
+              >
+                Simpan Targetku ✨
+              </button>
+              <p
+                class="games-inline-status"
+                id="gamesGoalStatus"
+                aria-live="polite"
+              ></p>
             </section>
             <section class="games-side-card games-journey-card">
-              <h2><img class="games-side-heading-icon" src="assets/images/games/perjalanan.png" alt="" /> <span class="games-side-heading-title">Perjalanan Petualangan</span></h2>
-              <div class="games-journey-count"><strong id="gamesIslandCount">0</strong><span>dari 7 Pulau</span></div>
-              <div class="games-progress-track"><span id="gamesProgressFill"></span></div>
-              <div class="games-progress-foot"><span id="gamesProgressPercent">0%</span><small id="gamesProgressText">Mulai dari pulau pilihanmu!</small></div>
+              <h2>
+                <img
+                  class="games-side-heading-icon"
+                  src="assets/images/games/perjalanan.png"
+                  alt=""
+                />
+                <span class="games-side-heading-title"
+                  >Perjalanan Petualangan</span
+                >
+              </h2>
+              <div class="games-journey-count">
+                <strong id="gamesIslandCount">0</strong
+                ><span>dari 7 Pulau</span>
+              </div>
+              <div class="games-progress-track">
+                <span id="gamesProgressFill"></span>
+              </div>
+              <div class="games-progress-foot">
+                <span id="gamesProgressPercent">0%</span
+                ><small id="gamesProgressText"
+                  >Mulai dari pulau pilihanmu!</small
+                >
+              </div>
             </section>
             <section class="games-side-card games-badge-card">
-              <h2><img class="games-side-heading-icon" src="assets/images/games/lencana.png" alt="" /> <span class="games-side-heading-title">Lencanaku</span></h2>
-              <div class="games-badges" aria-label="Koleksi tiga lencana petualangan">
-                <div class="games-badge is-locked" data-badge="first" aria-label="Lencana Penjelajah, terkunci">
-                  <img src="assets/images/games/04-medali-penjelajah-terkunci.png"
-                       data-locked-src="assets/images/games/04-medali-penjelajah-terkunci.png"
-                       data-open-src="assets/images/games/01-medali-penjelajah-terbuka.png"
-                       alt="Medali Penjelajah" />
+              <h2>
+                <img
+                  class="games-side-heading-icon"
+                  src="assets/images/games/lencana.png"
+                  alt=""
+                />
+                <span class="games-side-heading-title">Lencanaku</span>
+              </h2>
+              <div
+                class="games-badges"
+                aria-label="Koleksi tiga lencana petualangan"
+              >
+                <div
+                  class="games-badge is-locked"
+                  data-badge="first"
+                  aria-label="Lencana Penjelajah, terkunci"
+                >
+                  <img
+                    src="assets/images/games/04-medali-penjelajah-terkunci.png"
+                    data-locked-src="assets/images/games/04-medali-penjelajah-terkunci.png"
+                    data-open-src="assets/images/games/01-medali-penjelajah-terbuka.png"
+                    alt="Medali Penjelajah"
+                  />
                   <small>Penjelajah</small>
                   <span class="games-badge-status">Terkunci</span>
                 </div>
-                <div class="games-badge is-locked" data-badge="star" aria-label="Lencana Pengumpul Bintang, terkunci">
-                  <img src="assets/images/games/05-medali-pengamat-terkunci.png"
-                       data-locked-src="assets/images/games/05-medali-pengamat-terkunci.png"
-                       data-open-src="assets/images/games/02-medali-pengamat-terbuka.png"
-                       alt="Medali Pengumpul Bintang" />
+                <div
+                  class="games-badge is-locked"
+                  data-badge="star"
+                  aria-label="Lencana Pengumpul Bintang, terkunci"
+                >
+                  <img
+                    src="assets/images/games/05-medali-pengamat-terkunci.png"
+                    data-locked-src="assets/images/games/05-medali-pengamat-terkunci.png"
+                    data-open-src="assets/images/games/02-medali-pengamat-terbuka.png"
+                    alt="Medali Pengumpul Bintang"
+                  />
                   <small>Pengumpul</small>
                   <span class="games-badge-status">Terkunci</span>
                 </div>
-                <div class="games-badge is-locked" data-badge="master" aria-label="Lencana Master Bangun Ruang, terkunci">
-                  <img src="assets/images/games/06-medali-ahli-geometri-terkunci.png"
-                       data-locked-src="assets/images/games/06-medali-ahli-geometri-terkunci.png"
-                       data-open-src="assets/images/games/03-medali-ahli-geometri-terbuka.png"
-                       alt="Medali Master Bangun Ruang" />
+                <div
+                  class="games-badge is-locked"
+                  data-badge="master"
+                  aria-label="Lencana Master Bangun Ruang, terkunci"
+                >
+                  <img
+                    src="assets/images/games/06-medali-ahli-geometri-terkunci.png"
+                    data-locked-src="assets/images/games/06-medali-ahli-geometri-terkunci.png"
+                    data-open-src="assets/images/games/03-medali-ahli-geometri-terbuka.png"
+                    alt="Medali Master Bangun Ruang"
+                  />
                   <small>Master</small>
                   <span class="games-badge-status">Terkunci</span>
                 </div>
               </div>
-              <p id="gamesBadgeHint">Selesaikan misi untuk membuka medali dan melengkapi koleksimu.</p>
+              <p id="gamesBadgeHint">
+                Selesaikan misi untuk membuka medali dan melengkapi koleksimu.
+              </p>
             </section>
           </aside>
         </div>
@@ -6078,68 +6422,165 @@
             <div>
               <span class="games-section-kicker">PILIH MODE PERMAINAN</span>
               <h2>Jelajahi, Susun, Temukan, dan Rancang!</h2>
-              <p>Pilih cara bermain yang kamu sukai. Setiap mode menghadirkan pengalaman berbeda untuk memahami bangun ruang.</p>
-              <span class="games-selected-island" id="gamesSelectedIsland" aria-live="polite">Pulau terpilih: Kubus</span>
+              <p>
+                Pilih cara bermain yang kamu sukai. Setiap mode menghadirkan
+                pengalaman berbeda untuk memahami bangun ruang.
+              </p>
+              <span
+                class="games-selected-island"
+                id="gamesSelectedIsland"
+                aria-live="polite"
+                >Pulau terpilih: Kubus</span
+              >
             </div>
           </div>
           <div class="games-mode-grid games-mission-grid">
             <article class="games-mode-card games-mission-card mode-spatial">
               <span class="games-mission-step">MODE 01 · AMATI</span>
-              <img src="assets/images/games/modes/spatial-explorer.svg" alt="" />
+              <img
+                src="assets/images/games/modes/spatial-explorer.svg"
+                alt=""
+              />
               <h3>Spatial Explorer</h3>
-              <p>Putar dan amati model 3D. Kenali sisi, rusuk, titik sudut, serta bentuk bangun dari berbagai arah.</p>
+              <p>
+                Putar dan amati model 3D. Kenali sisi, rusuk, titik sudut, serta
+                bentuk bangun dari berbagai arah.
+              </p>
               <small>Amati · Putar · Temukan</small>
-              <button type="button" data-mode="spatial">Mainkan <span>›</span></button>
+              <button type="button" data-mode="spatial">
+                Mainkan <span>›</span>
+              </button>
             </article>
-            <article class="games-mode-card games-mission-card mode-constructor">
+            <article
+              class="games-mode-card games-mission-card mode-constructor"
+            >
               <span class="games-mission-step">MODE 02 · SUSUN</span>
-              <img src="assets/images/games/modes/shape-constructor.svg" alt="" />
+              <img
+                src="assets/images/games/modes/shape-constructor.svg"
+                alt=""
+              />
               <h3>Shape Constructor</h3>
-              <p>Bangun bentuk geometri dengan menyusun komponen dan memahami hubungan antarunsurnya.</p>
+              <p>
+                Bangun bentuk geometri dengan menyusun komponen dan memahami
+                hubungan antarunsurnya.
+              </p>
               <small>Susun · Hubungkan · Bentuk</small>
-              <button type="button" data-mode="constructor">Mainkan <span>›</span></button>
+              <button type="button" data-mode="constructor">
+                Mainkan <span>›</span>
+              </button>
             </article>
             <article class="games-mode-card games-mission-card mode-net">
               <span class="games-mission-step">MODE 03 · TEMUKAN</span>
               <img src="assets/images/games/modes/net-detective.svg" alt="" />
               <h3>Net Detective</h3>
-              <p>Buka dan amati jaring-jaring, lalu temukan susunan bangun datar yang dapat membentuk bangun ruang.</p>
+              <p>
+                Buka dan amati jaring-jaring, lalu temukan susunan bangun datar
+                yang dapat membentuk bangun ruang.
+              </p>
               <small>Buka · Lipat · Buktikan</small>
-              <button type="button" data-mode="net">Mainkan <span>›</span></button>
+              <button type="button" data-mode="net">
+                Mainkan <span>›</span>
+              </button>
             </article>
             <article class="games-mode-card games-mission-card mode-architect">
               <span class="games-mission-step">MODE 04 · RANCANG</span>
-              <img src="assets/images/games/modes/geometry-architect.svg" alt="" />
+              <img
+                src="assets/images/games/modes/geometry-architect.svg"
+                alt=""
+              />
               <h3>Geometry Architect</h3>
-              <p>Rancang benda dan bangunan dari gabungan bangun ruang. Gunakan kreativitas untuk memecahkan tantangan.</p>
+              <p>
+                Rancang benda dan bangunan dari gabungan bangun ruang. Gunakan
+                kreativitas untuk memecahkan tantangan.
+              </p>
               <small>Rancang · Gabungkan · Ciptakan</small>
-              <button type="button" data-mode="architect">Mainkan <span>›</span></button>
+              <button type="button" data-mode="architect">
+                Mainkan <span>›</span>
+              </button>
             </article>
           </div>
         </section>
       </section>
 
-      <div class="games-modal" id="gamesModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gamesModalTitle">
+      <div
+        class="games-modal"
+        id="gamesModal"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gamesModalTitle"
+      >
         <div class="games-modal-backdrop" data-close-games></div>
         <section class="games-modal-card">
-          <button class="games-modal-close" type="button" aria-label="Tutup" data-close-games>×</button>
-          <div class="games-modal-header"><span class="games-section-kicker" id="gamesModalKicker">MISI PULAU</span><h2 id="gamesModalTitle">Pulau Kubus</h2><p id="gamesModalDescription">Amati model, putar, dan temukan ciri-cirinya.</p></div>
+          <button
+            class="games-modal-close"
+            type="button"
+            aria-label="Tutup"
+            data-close-games
+          >
+            ×
+          </button>
+          <div class="games-modal-header">
+            <span class="games-section-kicker" id="gamesModalKicker"
+              >MISI PULAU</span
+            >
+            <h2 id="gamesModalTitle">Pulau Kubus</h2>
+            <p id="gamesModalDescription">
+              Amati model, putar, dan temukan ciri-cirinya.
+            </p>
+          </div>
           <div class="games-modal-content">
             <div class="games-model-wrap" id="gamesModelWrap">
-              <model-viewer id="gamesModelViewer" alt="Model 3D bangun ruang" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="auto" shadow-intensity="0.8" exposure="1.1" environment-image="neutral"></model-viewer>
-              <span class="games-model-tip">↻ Geser model untuk mengamati dari berbagai arah</span>
+              <model-viewer
+                id="gamesModelViewer"
+                src="assets/models/games/kubus_kotak_hadiah.glb"
+                alt="Model 3D bangun ruang; pada misi Geometry Architect Kubus menampilkan kotak hadiah 3D"
+                camera-controls
+                auto-rotate
+                auto-rotate-delay="0"
+                rotation-per-second="18deg"
+                interaction-prompt="auto"
+                shadow-intensity="0.8"
+                exposure="1.1"
+                environment-image="neutral"
+              ></model-viewer>
+              <span class="games-model-tip"
+                >↻ Geser model untuk mengamati dari berbagai arah</span
+              >
             </div>
             <div class="games-task-panel">
-              <span class="games-task-label" id="gamesTaskLabel">TANTANGAN VISUAL</span>
+              <span class="games-task-label" id="gamesTaskLabel"
+                >TANTANGAN VISUAL</span
+              >
               <h3 id="gamesTaskTitle">Amati bangun ruang</h3>
-              <p id="gamesTaskPrompt">Putar model dan pilih pernyataan yang tepat.</p>
+              <p id="gamesTaskPrompt">
+                Putar model dan pilih pernyataan yang tepat.
+              </p>
               <div class="games-activity-tools" id="gamesActivityTools"></div>
               <div class="games-task-options" id="gamesTaskOptions"></div>
-              <p class="games-task-feedback" id="gamesTaskFeedback" aria-live="polite"></p>
+              <p
+                class="games-task-feedback"
+                id="gamesTaskFeedback"
+                aria-live="polite"
+              ></p>
               <div class="games-reflection" id="gamesReflection" hidden>
-                <label for="gamesReflectionText">Apa strategi yang kamu gunakan? Apa yang masih ingin kamu pelajari?</label>
-                <textarea id="gamesReflectionText" rows="3" maxlength="400" placeholder="Tuliskan refleksimu di sini..."></textarea>
-                <button type="button" class="games-primary-button" id="gamesSaveReflection">Simpan Refleksi & Selesaikan Misi</button>
+                <label for="gamesReflectionText"
+                  >Apa strategi yang kamu gunakan? Apa yang masih ingin kamu
+                  pelajari?</label
+                >
+                <textarea
+                  id="gamesReflectionText"
+                  rows="3"
+                  maxlength="400"
+                  placeholder="Tuliskan refleksimu di sini..."
+                ></textarea>
+                <button
+                  type="button"
+                  class="games-primary-button"
+                  id="gamesSaveReflection"
+                >
+                  Simpan Refleksi & Selesaikan Misi
+                </button>
               </div>
             </div>
           </div>

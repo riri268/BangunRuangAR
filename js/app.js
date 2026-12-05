@@ -106,6 +106,22 @@ const bodyPageClasses = [
   "page-kubus", "page-balok", "page-prisma", "page-tabung", "page-limas", "page-kerucut", "page-bola",
 ];
 
+// Paksa satu tampilan aktif saja. Inline !important diperlukan agar
+// aturan display:grid !important milik CSS Progres tidak membatalkan router.
+function setPageVisibility(view, visible) {
+  if (!view) return;
+
+  if (visible) {
+    view.classList.remove("app-page-hidden");
+    view.removeAttribute("aria-hidden");
+    view.style.removeProperty("display");
+  } else {
+    view.classList.add("app-page-hidden");
+    view.setAttribute("aria-hidden", "true");
+    view.style.setProperty("display", "none", "important");
+  }
+}
+
 function navigateToPage(pageName) {
   const target = pageElements[pageName];
   if (!target) {
@@ -114,12 +130,8 @@ function navigateToPage(pageName) {
   }
 
   // Tampilkan hanya halaman tujuan.
-  allPageViews.forEach((view) => {
-    view.classList.add("app-page-hidden");
-    view.setAttribute("aria-hidden", "true");
-  });
-  target.classList.remove("app-page-hidden");
-  target.removeAttribute("aria-hidden");
+  allPageViews.forEach((view) => setPageVisibility(view, false));
+  setPageVisibility(target, true);
   if (pageName === "Progres Belajar") {
     window.refreshProgressDashboard?.();
   }
@@ -135,10 +147,7 @@ function navigateToPage(pageName) {
       limasDetailView,
       kerucutDetailView,
       bolaDetailView,
-    ].filter(Boolean).forEach((view) => {
-      view.classList.add("app-page-hidden");
-      view.setAttribute("aria-hidden", "true");
-    });
+    ].filter(Boolean).forEach((view) => setPageVisibility(view, false));
   }
 
   // Pertahankan class body yang digunakan oleh stylesheet halaman tertentu.
@@ -190,12 +199,8 @@ window.openMaterialDetail = function (viewId, bodyClass) {
     showToast("Halaman materi belum tersedia.");
     return;
   }
-  allPageViews.forEach((item) => {
-    item.classList.add("app-page-hidden");
-    item.setAttribute("aria-hidden", "true");
-  });
-  view.classList.remove("app-page-hidden");
-  view.removeAttribute("aria-hidden");
+  allPageViews.forEach((item) => setPageVisibility(item, false));
+  setPageVisibility(view, true);
   document.body.classList.remove(...bodyPageClasses);
   if (bodyClass) document.body.classList.add(bodyClass);
   document.querySelectorAll(".nav-link").forEach((item) => {
@@ -222,12 +227,7 @@ document.addEventListener("click", (event) => {
 }, true);
 
 // Halaman awal selalu Beranda.
-Object.values(pageElements).forEach((view) => {
-  if (view) {
-    view.classList.add("app-page-hidden");
-    view.setAttribute("aria-hidden", "true");
-  }
-});
+allPageViews.forEach((view) => setPageVisibility(view, false));
 navigateToPage("Beranda");
 
 // Kartu materi pada Beranda.

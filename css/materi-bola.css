@@ -937,3 +937,1357 @@ body.page-bola .bola-step-nav .bola-step img {
     flex-basis: 29px !important;
   }
 }
+
+
+
+/* ==========================================================
+   LABORATORIUM RUMUS BOLA — empat pilihan rumus interaktif.
+   Penambahan dibatasi pada halaman Bola.
+   ========================================================== */
+body.page-bola .bola-formula-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+body.page-bola .bola-formula-tabs button {
+  min-width: 0;
+  min-height: 54px;
+  padding: 9px 7px;
+  border: 1.5px solid #e2d8fa !important;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#fff,#f7f2ff) !important;
+  color: #4b4380 !important;
+  font: 900 clamp(10px,.85vw,13px) Nunito,Arial,sans-serif;
+  line-height: 1.25;
+  box-shadow: 0 3px 8px rgba(86,72,145,.07);
+}
+body.page-bola .bola-formula-tabs button.is-active {
+  border-color: #fff !important;
+  background: linear-gradient(110deg,#b95ce8,#7954e8 58%,#4f91ed) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 0 rgba(180,155,244,.48),0 7px 13px rgba(103,73,194,.17);
+}
+body.page-bola .bola-equations {
+  display: block;
+  margin: 10px 0 12px;
+}
+body.page-bola .bola-equation-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 125px;
+  padding: 17px 14px;
+  border: 1.5px dashed #d9c4f5;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#fff5fb,#f1f7ff);
+  text-align: center;
+}
+body.page-bola .bola-equation-focus small {
+  color: #7653b6;
+  font-size: 11px;
+  font-weight: 1000;
+  letter-spacing: .35px;
+}
+body.page-bola .bola-equation-focus strong {
+  color: #633bb3;
+  font-size: clamp(22px,2.1vw,31px);
+  font-weight: 1000;
+  line-height: 1.35;
+}
+body.page-bola .bola-equation-focus p {
+  max-width: 620px;
+  margin: 0;
+  color: #59658d;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.55;
+}
+body.page-bola .bola-formula-breakdown {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #e2dcf5;
+  border-radius: 18px;
+  background: linear-gradient(145deg,#fff,#f7f4ff 55%,#f0f9ff);
+}
+body.page-bola .bola-formula-breakdown h3 {
+  margin: 0 0 11px;
+  color: #394879;
+  font-size: 14px;
+  font-weight: 1000;
+}
+body.page-bola .bola-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+body.page-bola .bola-breakdown-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  line-height: 1.35;
+}
+body.page-bola .bola-breakdown-card strong {
+  color: #43527b;
+  font-size: 11px;
+}
+body.page-bola .bola-breakdown-card span {
+  color: #697596;
+  font-size: 10px;
+}
+body.page-bola .bola-breakdown-card b {
+  color: #344879;
+  font-size: 14px;
+  font-weight: 1000;
+}
+body.page-bola .breakdown-radius { background:#fff0f7; border-color:#f3c5df; }
+body.page-bola .breakdown-diameter { background:#edf7ff; border-color:#c2e1f7; }
+body.page-bola .breakdown-pi { background:#fff7e8; border-color:#f1dfb4; }
+body.page-bola .bola-formula-hint {
+  margin: 11px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid #8c70df;
+  border-radius: 0 10px 10px 0;
+  background: #f2efff;
+  color: #586387;
+  font-size: 11px !important;
+  line-height: 1.6;
+}
+body.page-bola .bola-worked-example {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #d6e5f5;
+  border-radius: 13px;
+  background: linear-gradient(100deg,#fff,#eff8ff);
+}
+body.page-bola .bola-worked-example strong {
+  color: #4b5681;
+  font-size: 11px;
+}
+body.page-bola .bola-worked-example span {
+  color: #344879;
+  font-size: 13px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+body.page-bola .bola-worked-example b {
+  color: #18866f;
+  font-size: 15px;
+  font-weight: 1000;
+}
+@media (max-width: 900px) {
+  body.page-bola .bola-formula-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  body.page-bola .bola-formula-tabs { gap: 6px; }
+  body.page-bola .bola-formula-tabs button { min-height: 48px; font-size: 10px; }
+  body.page-bola .bola-breakdown-grid { grid-template-columns: 1fr; }
+  body.page-bola .bola-equation-focus { min-height: 110px; padding: 14px 10px; }
+}
+
+
+
+/* ==========================================================
+   LABORATORIUM RUMUS BOLA — mengikuti pola visual Kerucut
+   Fokus hanya pada panel rumus Bola; model dan tahap lain tetap.
+   ========================================================== */
+body.page-bola .bola-calculator {
+  padding: clamp(14px, 1.4vw, 21px);
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(241,248,255,.96));
+  box-shadow: 0 6px 18px rgba(92,82,160,.09);
+}
+body.page-bola .bola-calculator > .bola-ribbon {
+  margin-bottom: 8px;
+}
+body.page-bola .bola-formula-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+body.page-bola .bola-formula-tabs button {
+  min-width: 0;
+  min-height: 83px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 5px;
+  border: 1.5px solid #e4dcf5 !important;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#fff,#f8f5ff) !important;
+  color: #394879 !important;
+  box-shadow: 0 3px 9px rgba(79,78,143,.07);
+  font-family: Nunito,Arial,sans-serif;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+body.page-bola .bola-formula-tabs button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(79,78,143,.12);
+}
+body.page-bola .bola-formula-tabs button strong {
+  font-size: clamp(10px,.85vw,13px);
+  line-height: 1.2;
+  text-align: center;
+}
+body.page-bola .bola-formula-tabs button small {
+  color: #7a82a1;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+}
+body.page-bola .bola-formula-icon {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: white;
+  font-size: 19px;
+  font-weight: 1000;
+  box-shadow: 0 2px 5px rgba(50,50,80,.12);
+}
+body.page-bola .formula-pink { background: linear-gradient(145deg,#f58fc6,#df5ca8); }
+body.page-bola .formula-yellow { background: linear-gradient(145deg,#f7cf68,#e9a82e); }
+body.page-bola .formula-blue { background: linear-gradient(145deg,#79d0f0,#3c9ecb); }
+body.page-bola .formula-green { background: linear-gradient(145deg,#70d5b4,#36ae8d); }
+body.page-bola .bola-formula-tabs button.is-active {
+  border-color: #a77ae9 !important;
+  background: linear-gradient(145deg,#fff8fd,#f7edff) !important;
+  color: #6c45b3 !important;
+  box-shadow: 0 0 0 2px rgba(169,125,232,.16), 0 4px 10px rgba(106,75,177,.12);
+}
+body.page-bola .bola-equations {
+  display: block;
+  margin: 0;
+}
+body.page-bola .bola-equation-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: 17px 15px 14px;
+  border: 1.5px dashed #d9c9ef;
+  border-radius: 19px;
+  background: linear-gradient(145deg,#fffaff,#f3f8ff);
+  text-align: left;
+}
+body.page-bola .bola-equation-focus > small {
+  color: #9664d1;
+  font-size: 10px;
+  font-weight: 1000;
+  letter-spacing: .8px;
+}
+body.page-bola .bola-equation-focus > strong {
+  color: #57369d;
+  font-size: clamp(23px,2vw,32px);
+  font-weight: 1000;
+  line-height: 1.25;
+  letter-spacing: .2px;
+}
+body.page-bola .bola-equation-focus > p {
+  margin: 0;
+  color: #65708f;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+body.page-bola .bola-formula-substitution {
+  padding: 12px 13px;
+  border: 1px solid #dce5f1;
+  border-radius: 12px;
+  background: linear-gradient(100deg,#fff,#f3f9ff);
+  color: #34446e;
+  font-size: 12px;
+  font-weight: 950;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+body.page-bola .bola-formula-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 1px 2px 0;
+}
+body.page-bola .bola-formula-result span {
+  color: #526184;
+  font-size: 11px;
+  font-weight: 900;
+}
+body.page-bola .bola-formula-result strong {
+  color: #159879;
+  font-size: clamp(16px,1.35vw,21px);
+  font-weight: 1000;
+  text-align: right;
+}
+body.page-bola .bola-formula-breakdown {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #e1dced;
+  border-radius: 17px;
+  background: linear-gradient(145deg,#fff,#f7f9ff);
+}
+body.page-bola .bola-formula-breakdown h3 {
+  margin: 0 0 10px;
+  color: #45527c;
+  font-size: 12px;
+  font-weight: 1000;
+}
+body.page-bola .bola-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 7px;
+}
+body.page-bola .bola-breakdown-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 9px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  line-height: 1.35;
+}
+body.page-bola .bola-breakdown-card small {
+  color: #5a6482;
+  font-size: 9px;
+  font-weight: 850;
+}
+body.page-bola .bola-breakdown-card strong {
+  color: #3e4b79;
+  font-size: 13px;
+  font-weight: 1000;
+  overflow-wrap: anywhere;
+}
+body.page-bola .bola-breakdown-card b {
+  color: #299477;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+body.page-bola .breakdown-radius { background:#fff1f8; border-color:#f2d1e3; }
+body.page-bola .breakdown-diameter { background:#eef8ff; border-color:#cfe5f3; }
+body.page-bola .breakdown-pi { background:#effbf5; border-color:#ccebdc; }
+body.page-bola .bola-formula-hint {
+  margin: 9px 0 0;
+  padding: 9px 10px;
+  border-left: 3px solid #9271d9;
+  border-radius: 0 9px 9px 0;
+  background: #f4f0fc;
+  color: #68718d;
+  font-size: 10px !important;
+  font-weight: 750;
+  line-height: 1.5;
+}
+body.page-bola .bola-calculator .bola-results {
+  display: none !important;
+}
+@media (max-width: 1100px) {
+  body.page-bola .bola-formula-tabs button { min-height: 78px; }
+}
+@media (max-width: 900px) {
+  body.page-bola .bola-formula-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  body.page-bola .bola-formula-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  body.page-bola .bola-formula-tabs button { min-height: 72px; }
+  body.page-bola .bola-formula-tabs button strong { font-size: 11px; }
+  body.page-bola .bola-equation-focus { padding: 13px 11px; }
+  body.page-bola .bola-equation-focus > strong { font-size: 23px; }
+  body.page-bola .bola-breakdown-grid { grid-template-columns: 1fr; }
+  body.page-bola .bola-breakdown-card { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  body.page-bola .bola-breakdown-card b { grid-column: 1 / -1; }
+  body.page-bola .bola-formula-result { align-items: flex-start; flex-direction: column; }
+}
+
+
+
+/* ==========================================================
+   PENYESUAIAN RUMUS BOLA — mengikuti komposisi halaman Kerucut
+   Ilustrasi siswi, panel instruksi, dan pecahan bertingkat.
+   ========================================================== */
+body.page-bola .bola-formula {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 14px;
+}
+body.page-bola .bola-formula-left,
+body.page-bola .bola-formula-right {
+  min-width: 0;
+}
+body.page-bola .bola-formula-intro {
+  padding: clamp(14px, 1.4vw, 20px);
+}
+body.page-bola .bola-formula-intro-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+body.page-bola .bola-formula-intro-content > img {
+  display: block;
+  width: clamp(78px, 8.5vw, 118px);
+  height: clamp(94px, 10vw, 136px);
+  flex: 0 0 auto;
+  object-fit: contain;
+  object-position: bottom center;
+}
+body.page-bola .bola-formula-intro-bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1.5px solid #b8d7ff;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(108,131,181,.10);
+}
+body.page-bola .bola-formula-intro-bubble::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 25px;
+  width: 14px;
+  height: 14px;
+  border-left: 1.5px solid #b8d7ff;
+  border-bottom: 1.5px solid #b8d7ff;
+  background: #fff;
+  transform: rotate(45deg);
+}
+body.page-bola .bola-formula-intro-bubble p {
+  position: relative;
+  margin: 0;
+  color: #263875;
+  font-size: clamp(11px, .9vw, 13px);
+  font-weight: 850;
+  line-height: 1.55;
+}
+body.page-bola .bola-stacked-fraction {
+  display: inline-flex;
+  vertical-align: middle;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 .12em;
+  font-size: .68em;
+  line-height: 1;
+  font-weight: 1000;
+}
+body.page-bola .bola-stacked-fraction > span {
+  display: block;
+  padding: 0 .12em;
+}
+body.page-bola .bola-stacked-fraction > i {
+  display: block;
+  width: 100%;
+  min-width: 1.05em;
+  margin: .10em 0;
+  border-top: 1.5px solid currentColor;
+}
+body.page-bola .bola-equation-focus > strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .08em;
+}
+body.page-bola .bola-formula-substitution {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .08em;
+  text-align: left;
+}
+body.page-bola .bola-equation-divider {
+  margin: 0 .25em;
+  color: #9b8bbd;
+}
+@media (max-width: 900px) {
+  body.page-bola .bola-formula {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  body.page-bola .bola-formula-intro-content > img {
+    width: 76px;
+    height: 94px;
+  }
+  body.page-bola .bola-formula-intro-bubble {
+    padding: 10px 11px;
+  }
+}
+
+
+/* ==========================================================
+   PENGATURAN UKURAN BOLA — tepat di bawah model 3D
+   Tanpa panel latar besar; tiap kontrol berdiri sendiri.
+   ========================================================== */
+body.page-bola .bola-size-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 2px 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.page-bola .bola-size-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 2px;
+  color: #344274;
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 1000;
+}
+body.page-bola .bola-size-heading span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 11px;
+  background: #f2eaff;
+  font-size: 20px;
+}
+body.page-bola .bola-size-controls .bola-range-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 0;
+  padding: 0;
+  color: #344274;
+  font-size: 13px;
+  font-weight: 900;
+}
+body.page-bola .bola-size-controls .bola-range-label strong {
+  color: #8150d9;
+  white-space: nowrap;
+}
+body.page-bola .bola-size-controls #bolaRadiusRange {
+  display: block;
+  width: 100%;
+  margin: 0 0 4px;
+  accent-color: #9259ed;
+  cursor: pointer;
+}
+body.page-bola .bola-size-controls .bola-number-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  color: #344274;
+  font-size: 12px;
+  font-weight: 850;
+}
+body.page-bola .bola-size-controls .bola-number-wrap input {
+  width: 92px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #ded5fa;
+  border-radius: 11px;
+  background: #fff;
+  color: #253775;
+  font: 900 13px Nunito, Arial, sans-serif;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  body.page-bola .bola-size-controls { margin-top: 2px; }
+}
+@media (max-width: 600px) {
+  body.page-bola .bola-size-controls { gap: 8px; padding: 0 2px 6px; }
+  body.page-bola .bola-size-heading { font-size: 14px; }
+  body.page-bola .bola-size-controls .bola-number-wrap input { width: 84px; }
+}
+
+
+/* ==========================================================
+   PENYEMPURNAAN PANEL RUMUS BOLA
+   Ikon memakai aset PNG materi Bola; kontrol ukuran tetap transparan
+   dan tiap elemen memiliki jarak yang jelas seperti materi Kerucut.
+   ========================================================== */
+body.page-bola #bolaView .bola-size-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 4px 4px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.page-bola #bolaView .bola-size-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 2px;
+  padding: 0;
+  color: #344274;
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 1000;
+  line-height: 1.25;
+}
+
+body.page-bola #bolaView .bola-size-heading img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  object-fit: contain;
+  object-position: center;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-range-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  color: #344274;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+body.page-bola #bolaView .bola-size-controls #bolaRadiusRange {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #9259ed;
+  cursor: pointer;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  color: #344274;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+body.page-bola #bolaView .bola-example .bola-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+body.page-bola #bolaView .bola-example .bola-ribbon img {
+  display: block;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  margin: -7px 0 -7px -4px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(52, 34, 120, .14));
+}
+
+body.page-bola #bolaView .bola-example .bola-ribbon h2 {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  body.page-bola #bolaView .bola-size-heading img {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  body.page-bola #bolaView .bola-example .bola-ribbon img {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+}
+
+
+
+/* ==========================================================
+   TATA LETAK LABORATORIUM RUMUS BOLA
+   Mengikuti urutan Materi Kerucut: pengantar, model 3D,
+   pengaturan ukuran di kolom kiri; rumus dan contoh di kanan.
+   ========================================================== */
+body.page-bola #bolaView .bola-formula {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  align-items: start;
+  gap: clamp(14px, 1.35vw, 20px);
+  width: 100%;
+}
+
+body.page-bola #bolaView .bola-formula-left,
+body.page-bola #bolaView .bola-formula-right {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+
+body.page-bola #bolaView .bola-formula-intro,
+body.page-bola #bolaView .bola-formula-model,
+body.page-bola #bolaView .bola-calculator,
+body.page-bola #bolaView .bola-example {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid rgba(255,255,255,.98);
+  border-radius: 22px;
+  box-shadow: 0 6px 18px rgba(82,91,160,.09);
+}
+
+body.page-bola #bolaView .bola-formula-intro {
+  padding: clamp(13px, 1.25vw, 18px);
+  background: linear-gradient(115deg,#eaf7ff 0%,#f2efff 48%,#fff0f7 100%);
+}
+
+body.page-bola #bolaView .bola-formula-model {
+  padding: clamp(13px, 1.25vw, 18px);
+  background: linear-gradient(145deg,#fff 0%,#eef8ff 58%,#f5efff 100%);
+}
+
+body.page-bola #bolaView .bola-formula-model .bola-model-stage {
+  min-height: clamp(280px, 27vw, 370px);
+  border-radius: 18px;
+}
+
+body.page-bola #bolaView .bola-formula-model model-viewer {
+  height: clamp(280px, 27vw, 370px);
+}
+
+body.page-bola #bolaView .bola-formula-model > p {
+  margin: 10px 2px 0;
+  color: #344274;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.5;
+}
+
+/* Bagian ukuran berdiri sendiri tepat setelah kartu model 3D. */
+body.page-bola #bolaView .bola-size-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+  margin: -1px 0 0;
+  padding: 2px 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.page-bola #bolaView .bola-size-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 3px;
+  color: #344274;
+  font-size: clamp(15px, 1.12vw, 18px);
+  font-weight: 1000;
+  line-height: 1.25;
+}
+
+body.page-bola #bolaView .bola-size-heading img {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  object-fit: contain;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-range-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  color: #344274;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-range-label strong {
+  color: #8150d9;
+  white-space: nowrap;
+}
+
+body.page-bola #bolaView .bola-size-controls #bolaRadiusRange {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #9259ed;
+  cursor: pointer;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: #344274;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap input {
+  width: 88px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #ded5fa;
+  border-radius: 11px;
+  background: #fff;
+  color: #253775;
+  font: 900 13px Nunito,Arial,sans-serif;
+  text-align: center;
+}
+
+/* Kolom kanan: kartu rumus dan contoh tetap terpisah. */
+body.page-bola #bolaView .bola-calculator {
+  padding: clamp(13px, 1.25vw, 18px);
+  background: linear-gradient(145deg,#fff 0%,#f5f0ff 55%,#eef8ff 100%);
+}
+
+body.page-bola #bolaView .bola-calculator > .bola-ribbon {
+  margin-bottom: 8px;
+}
+
+body.page-bola #bolaView .bola-example {
+  padding: clamp(13px, 1.25vw, 18px);
+  background: linear-gradient(120deg,#fff8e9 0%,#fff0f7 100%);
+}
+
+body.page-bola #bolaView .bola-example .bola-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+body.page-bola #bolaView .bola-example .bola-ribbon img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  object-fit: contain;
+}
+
+body.page-bola #bolaView .bola-example-visual {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  min-width: 0;
+  margin: 8px 0 10px;
+  padding: 9px 12px;
+  border-radius: 17px;
+  background: linear-gradient(110deg,#fff4d9 0%,#fff0f7 100%);
+}
+
+body.page-bola #bolaView .bola-example-visual img {
+  display: block;
+  width: clamp(90px, 10vw, 132px);
+  height: clamp(82px, 9vw, 116px);
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(70,65,120,.12));
+}
+
+body.page-bola #bolaView .bola-example-visual div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+body.page-bola #bolaView .bola-example-visual strong {
+  color: #59418d;
+  font-size: 12px;
+  font-weight: 1000;
+}
+
+body.page-bola #bolaView .bola-example-visual small {
+  color: #68718d;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+body.page-bola #bolaView .bola-example > p {
+  margin: 5px 0 0;
+  color: #65708f;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.55;
+}
+
+body.page-bola #bolaView .bola-formula-breakdown {
+  margin-top: 11px;
+}
+
+@media (max-width: 900px) {
+  body.page-bola #bolaView .bola-formula {
+    grid-template-columns: minmax(0,1fr);
+  }
+  body.page-bola #bolaView .bola-formula-left,
+  body.page-bola #bolaView .bola-formula-right {
+    gap: 12px;
+  }
+  body.page-bola #bolaView .bola-formula-model .bola-model-stage,
+  body.page-bola #bolaView .bola-formula-model model-viewer {
+    min-height: 300px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.page-bola #bolaView .bola-formula-intro,
+  body.page-bola #bolaView .bola-formula-model,
+  body.page-bola #bolaView .bola-calculator,
+  body.page-bola #bolaView .bola-example {
+    padding: 12px;
+    border-radius: 18px;
+  }
+  body.page-bola #bolaView .bola-formula-model .bola-model-stage,
+  body.page-bola #bolaView .bola-formula-model model-viewer {
+    min-height: 260px;
+    height: 260px;
+  }
+  body.page-bola #bolaView .bola-size-controls {
+    gap: 8px;
+    padding: 1px 2px 7px;
+  }
+  body.page-bola #bolaView .bola-size-heading img {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+  body.page-bola #bolaView .bola-example-visual {
+    gap: 8px;
+    padding: 8px;
+  }
+  body.page-bola #bolaView .bola-example-visual img {
+    width: 82px;
+    height: 78px;
+  }
+}
+
+
+/* ==========================================================
+   KOREKSI AKHIR: pisahkan panel Rumus Bola seperti Kerucut.
+   Hapus bidang/latar pembungkus .bola-panel khusus tahap formula;
+   latar hanya dimiliki kartu pengantar, model, kalkulator, dan contoh.
+   ========================================================== */
+body.page-bola #bolaView .bola-panel.bola-formula:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr) !important;
+  align-items: start !important;
+  gap: clamp(14px, 1.5vw, 22px) !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 8px 0 22px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.page-bola #bolaView .bola-formula-left,
+body.page-bola #bolaView .bola-formula-right {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 900px) {
+  body.page-bola #bolaView .bola-panel.bola-formula:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding-top: 4px !important;
+  }
+  body.page-bola #bolaView .bola-formula-left,
+  body.page-bola #bolaView .bola-formula-right {
+    gap: 12px !important;
+  }
+}
+
+
+
+/* ==========================================================
+   POLISH — kontrol Atur Ukuran Bola
+   Tetap tanpa kartu/background besar; memperjelas hierarki,
+   ikon, label, slider, dan input angka.
+   ========================================================== */
+body.page-bola #bolaView .bola-size-controls {
+  gap: 10px !important;
+  padding: 2px 4px 10px !important;
+}
+
+body.page-bola #bolaView .bola-size-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  margin: 0 0 5px !important;
+  color: #303d78 !important;
+  font-size: clamp(16px, 1.2vw, 19px) !important;
+  font-weight: 1000 !important;
+  letter-spacing: -.2px;
+}
+
+body.page-bola #bolaView .bola-size-heading img {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #fff8e8, #f1eaff);
+  box-shadow: 0 3px 9px rgba(105, 80, 165, .10);
+  object-fit: contain;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-range-label {
+  align-items: center !important;
+  margin: 1px 0 0 !important;
+  color: #46527f !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-range-label strong {
+  padding: 4px 10px;
+  border: 1px solid #e5d8ff;
+  border-radius: 999px;
+  background: rgba(255,255,255,.78);
+  color: #7950ce !important;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+body.page-bola #bolaView .bola-size-controls #bolaRadiusRange {
+  height: 8px;
+  margin: 2px 0 5px !important;
+  border-radius: 999px;
+  accent-color: #9259ed;
+  cursor: pointer;
+}
+
+body.page-bola #bolaView .bola-size-controls #bolaRadiusRange:focus-visible {
+  outline: 3px solid rgba(146, 89, 237, .22);
+  outline-offset: 4px;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap {
+  min-height: 38px;
+  color: #46527f !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap input {
+  width: 88px !important;
+  min-height: 38px !important;
+  padding: 7px 12px !important;
+  border: 1.5px solid #e2d8f6 !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.92) !important;
+  color: #344274 !important;
+  font: 1000 13px Nunito, Arial, sans-serif !important;
+  text-align: center !important;
+  box-shadow: 0 2px 7px rgba(87, 75, 145, .06);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap input:focus {
+  outline: none;
+  border-color: #a77aef !important;
+  box-shadow: 0 0 0 3px rgba(146, 89, 237, .13);
+}
+
+@media (max-width: 600px) {
+  body.page-bola #bolaView .bola-size-controls {
+    gap: 8px !important;
+    padding: 1px 2px 8px !important;
+  }
+
+  body.page-bola #bolaView .bola-size-heading {
+    gap: 8px !important;
+    font-size: 15px !important;
+  }
+
+  body.page-bola #bolaView .bola-size-heading img {
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px !important;
+  }
+
+  body.page-bola #bolaView .bola-size-controls .bola-number-wrap input {
+    width: 82px !important;
+  }
+}
+
+/* ==========================================================
+   FINAL DESIGN — PANEL TERPISAH "ATUR UKURAN BOLA"
+   Panel kontrol memiliki latar sendiri, terpisah dari model 3D
+   dan panel rumus. Fungsi slider serta input tidak diubah.
+   ========================================================== */
+body.page-bola #bolaView .bola-size-controls {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 11px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: clamp(14px, 1.5vw, 20px) !important;
+  border: 1.5px solid rgba(255, 255, 255, .98) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, rgba(247, 241, 255, .98) 0%, rgba(255, 248, 252, .98) 55%, rgba(240, 248, 255, .98) 100%) !important;
+  box-shadow: 0 5px 16px rgba(103, 75, 178, .08), inset 0 1px 0 rgba(255, 255, 255, .98) !important;
+}
+
+body.page-bola #bolaView .bola-size-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 0 2px !important;
+  color: #303d78 !important;
+  font-size: clamp(16px, 1.2vw, 19px) !important;
+  font-weight: 1000 !important;
+  line-height: 1.25 !important;
+}
+
+body.page-bola #bolaView .bola-size-heading img {
+  display: block !important;
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  padding: 4px !important;
+  border: 1px solid rgba(255, 255, 255, .98) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #fff, #f0eaff) !important;
+  box-shadow: 0 3px 8px rgba(105, 80, 165, .10) !important;
+  object-fit: contain !important;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-range-label {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  color: #46527f !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-range-label strong {
+  padding: 4px 10px !important;
+  border: 1px solid #e5d8ff !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .88) !important;
+  color: #7950ce !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+body.page-bola #bolaView .bola-size-controls #bolaRadiusRange {
+  display: block !important;
+  width: 100% !important;
+  height: 8px !important;
+  margin: 0 0 3px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  accent-color: #9259ed !important;
+  cursor: pointer !important;
+}
+
+body.page-bola #bolaView .bola-size-controls #bolaRadiusRange:focus-visible {
+  outline: 3px solid rgba(146, 89, 237, .22) !important;
+  outline-offset: 4px !important;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  color: #46527f !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap input {
+  width: 88px !important;
+  min-height: 38px !important;
+  padding: 7px 12px !important;
+  border: 1.5px solid #e2d8f6 !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .96) !important;
+  color: #344274 !important;
+  font: 1000 13px Nunito, Arial, sans-serif !important;
+  text-align: center !important;
+  box-shadow: 0 2px 7px rgba(87, 75, 145, .06) !important;
+  transition: border-color .18s ease, box-shadow .18s ease !important;
+}
+
+body.page-bola #bolaView .bola-size-controls .bola-number-wrap input:focus {
+  outline: none !important;
+  border-color: #a77aef !important;
+  box-shadow: 0 0 0 3px rgba(146, 89, 237, .13) !important;
+}
+
+@media (max-width: 600px) {
+  body.page-bola #bolaView .bola-size-controls {
+    gap: 9px !important;
+    padding: 13px !important;
+    border-radius: 17px !important;
+  }
+
+  body.page-bola #bolaView .bola-size-heading {
+    gap: 8px !important;
+    font-size: 15px !important;
+  }
+
+  body.page-bola #bolaView .bola-size-heading img {
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px !important;
+  }
+
+  body.page-bola #bolaView .bola-size-controls .bola-number-wrap input {
+    width: 82px !important;
+  }
+}
+
+
+
+/* ==========================================================
+   PERBAIKAN TATA LETAK RUMUS BOLA
+   Pecahan dan pangkat tetap menyatu dalam alur matematika.
+   ========================================================== */
+
+/* Hindari flex pada teks rumus: flex memisahkan teks, pecahan,
+   dan elemen <sup> menjadi item-item terpisah. */
+body.page-bola .bola-equation-focus > strong {
+  display: block !important;
+  color: #57369d !important;
+  font-size: clamp(25px, 2.2vw, 34px) !important;
+  font-weight: 1000 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .1px !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+}
+
+body.page-bola .bola-formula-substitution {
+  display: block !important;
+  width: 100% !important;
+  min-height: 54px !important;
+  padding: 13px 15px !important;
+  border: 1px solid #dce5f1 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(100deg, #fff, #f3f9ff) !important;
+  color: #34446e !important;
+  font-size: clamp(12px, 1vw, 14px) !important;
+  font-weight: 950 !important;
+  line-height: 1.8 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* Pecahan vertikal tampil sebagai satu kesatuan inline. */
+body.page-bola .bola-stacked-fraction {
+  display: inline-flex !important;
+  vertical-align: middle !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 1.05em !important;
+  margin: 0 .12em !important;
+  font-size: .72em !important;
+  line-height: 1 !important;
+  font-weight: 1000 !important;
+  white-space: nowrap !important;
+}
+
+body.page-bola .bola-stacked-fraction > span {
+  display: block !important;
+  padding: 0 .12em !important;
+  line-height: 1.05 !important;
+}
+
+body.page-bola .bola-stacked-fraction > i {
+  display: block !important;
+  width: 100% !important;
+  min-width: 1.05em !important;
+  margin: .12em 0 !important;
+  border-top: 1.5px solid currentColor !important;
+}
+
+/* Pangkat harus tetap kecil dan berada di kanan atas basisnya. */
+body.page-bola .bola-equation-focus sup,
+body.page-bola .bola-formula-substitution sup {
+  display: inline !important;
+  position: relative !important;
+  vertical-align: super !important;
+  top: auto !important;
+  font-size: .62em !important;
+  line-height: 0 !important;
+}
+
+/* Pecahan pada kartu pemahaman rumus juga dijaga agar tidak terpecah. */
+body.page-bola .bola-breakdown-card .bola-stacked-fraction {
+  display: inline-flex !important;
+  vertical-align: middle !important;
+}
+
+@media (max-width: 600px) {
+  body.page-bola .bola-equation-focus > strong {
+    font-size: clamp(23px, 6vw, 29px) !important;
+    line-height: 1.55 !important;
+  }
+
+  body.page-bola .bola-formula-substitution {
+    min-height: 50px !important;
+    padding: 11px 9px !important;
+    font-size: 12px !important;
+    line-height: 1.8 !important;
+  }
+}

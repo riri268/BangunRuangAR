@@ -28,7 +28,7 @@
   const medals = [
     { id:"first", name:"Penjelajah", open:asset("01-medali-penjelajah-terbuka.png"), locked:asset("04-medali-penjelajah-terkunci.png"), earned:s=>totalStars(s)>=1, requirement:"Kumpulkan bintang pertamamu." },
     { id:"star", name:"Pengamat", open:asset("02-medali-pengamat-terbuka.png"), locked:asset("05-medali-pengamat-terkunci.png"), earned:s=>totalStars(s)>=10, requirement:"Kumpulkan 10 bintang." },
-    { id:"master", name:"Ahli Geometri", open:asset("03-medali-ahli-geometri-terbuka.png"), locked:asset("06-medali-ahli-geometri-terkunci.png"), earned:s=>completedIslands(s)===7, requirement:"Selesaikan tujuh pulau." }
+    { id:"master", name:"Ahli Geometri", open:asset("03-medali-ahli-geometri-terbuka.png"), locked:asset("06-medali-ahli-geometri-terkunci.png"), earned:s=>completedIslands(s)===7, requirement:"Lengkapi seluruh tujuh materi." }
   ];
 
   function readState() {
@@ -80,19 +80,26 @@
   }
 
   function setHeadingAssets() {
-    const stickers = document.querySelectorAll("#progressView .progress-heading-sticker");
-    if (stickers[0]) stickers[0].innerHTML = `<img src="${asset("ic_peta.png")}" alt="Ikon peta perjalanan">`;
-    if (stickers[1]) stickers[1].innerHTML = `<img src="${asset("mode.png")}" alt="Ikon mode permainan">`;
+    const headingIcons = [
+      ["collection", "icon_kuiscampuran.png", "Ikon koleksi bangun ruang"],
+      ["modes", "mode.png", "Ikon aktivitas belajar"],
+      ["medals", "ic_juara.png", "Ikon medali pencapaian"],
+      ["history", "aktivitas.png", "Ikon aktivitas terbaru"]
+    ];
+    headingIcons.forEach(([key, file, alt]) => {
+      const sticker = $(`#progressView [data-progress-heading-icon="${key}"]`);
+      if (sticker) sticker.innerHTML = `<img src="${asset(file)}" alt="${alt}" loading="lazy">`;
+    });
     const overviewKicker = $("#progressView .progress-overview-main .progress-section-kicker");
     if (overviewKicker) overviewKicker.textContent = "RINGKASAN PENCAPAIAN";
     const mapTitle = $("#progressView .progress-islands-panel .progress-panel-heading h2");
     const mapDescription = $("#progressView .progress-islands-panel .progress-panel-heading p");
     const modeTitle = $("#progressView .progress-modes-panel .progress-panel-heading h2");
     const modeDescription = $("#progressView .progress-modes-panel .progress-panel-heading p");
-    if (mapTitle) mapTitle.textContent = "Peta Perjalanan 7 Pulau";
-    if (mapDescription) mapDescription.textContent = "Jelajahi setiap pulau dan selesaikan semua tantangannya!";
-    if (modeTitle) modeTitle.textContent = "Mode Permainan";
-    if (modeDescription) modeDescription.textContent = "Empat cara seru untuk belajar, bereksplorasi, menyusun, membongkar, dan merancang bangun ruang!";
+    if (mapTitle) mapTitle.textContent = "Koleksi 7 Bangun Ruang";
+    if (mapDescription) mapDescription.textContent = "Lengkapi koleksi dengan mencoba empat aktivitas pada setiap bangun ruang.";
+    if (modeTitle) modeTitle.textContent = "Aktivitas Belajar";
+    if (modeDescription) modeDescription.textContent = "Lihat pengalaman belajar yang sudah kamu coba pada setiap materi.";
   }
 
   function renderOverview(state) {
@@ -112,7 +119,7 @@
     };
     const statIcons = [
       [".stat-star",asset("ic_bintang.png"),"Bintang"],
-      [".stat-island",asset("ic_peta.png"),"Pulau"],
+      [".stat-island",asset("icon_kuiscampuran.png"),"Materi"],
       [".stat-mode",asset("mode.png"),"Aktivitas"],
       [".stat-medal",asset("01-medali-pencapaian.png"),"Medali"]
     ];
@@ -135,8 +142,8 @@
     setText("#progressActivityCount",`${activities} dari 28 aktivitas selesai`);
     setText("#progressGreeting",activities ? "Lihat, kamu terus berkembang!" : "Ayo mulai petualanganmu!");
     setText("#progressOverallText",activities
-      ? `Kamu sudah menyelesaikan ${activities} aktivitas. Terus jelajahi pulau dan coba semua mode permainan!`
-      : "Selesaikan aktivitas di tujuh pulau untuk mengumpulkan bintang dan membuka medali.");
+      ? `Kamu sudah menyelesaikan ${activities} aktivitas. Terus lengkapi koleksi bangun ruang dan buka medali pencapaian!`
+      : "Mulai pelajari tujuh bangun ruang, kumpulkan bintang, dan buka medali pencapaian.");
     setText("#progressStarCount",stars);
     setText("#progressIslandCount",`${islandsDone}/7`);
     setText("#progressModeCount",`${uniqueModes}/4`);
@@ -160,12 +167,14 @@
           : (count > 0 || isSelected)
             ? `<span class="progress-island-marker is-current" aria-label="Pulau sedang dijelajahi">📍</span>`
             : "";
-      const statusText = stars >= 3 ? "Selesai" : !unlocked ? "Terkunci" : (count > 0 || isSelected) ? "Dalam perjalanan" : "Belum dimulai";
+      const statusText = stars >= 3 ? "Koleksi lengkap" : !unlocked ? "Belum terbuka" : count > 0 ? "Sedang dikumpulkan" : "Siap dipelajari";
       const starMarkup = [1,2,3].map(n=>`<span class="${n<=stars?"earned":""}">★</span>`).join("");
-      return `<article class="progress-island-card ${count?"has-progress":"not-started"}" style="--island-left:${[9,23,37,51,65,79,93][index]}%">
+      // Titik tengah pulau diselaraskan dengan artwork peta berdasarkan tangkapan layar.
+      const islandCenters = [8.7, 22.1, 35.8, 49.8, 63.3, 77.6, 92.2];
+      return `<article class="progress-island-card ${count?"has-progress":"not-started"}" data-island="${island.id}" style="--island-left:${islandCenters[index]}%">
         ${marker}
         <div class="progress-island-art"><img src="${island.image}" alt="Bangun ruang ${island.name}" loading="lazy"></div>
-        <div class="progress-island-top"><strong>${island.name}</strong><small>${count}/4 mode</small></div>
+        <div class="progress-island-top"><strong>${island.name}</strong><small>${count}/4 aktivitas</small></div>
         <div class="progress-island-status">${statusText}</div>
         <div class="progress-island-stars" aria-label="${stars} dari 3 bintang">${starMarkup}</div>
         <div class="progress-island-track"><span style="width:${percent(count,4)}%;background:${island.color}"></span></div>
@@ -217,9 +226,9 @@
     const activities = activityCount(state);
     if (!activities) {
       host.innerHTML = [
-        insightItem("ic_juara.png","Mulai petualanganmu","Pilih satu pulau dan coba Spatial Explorer untuk mengamati bangun ruang dari berbagai arah."),
+        insightItem("ic_juara.png","Mulai petualanganmu","Pilih satu bangun ruang dan coba Spatial Explorer untuk mengamatinya dari berbagai arah."),
         insightItem("icon_target.png","Coba empat pengalaman","Lanjutkan dengan menyusun, membongkar jaring-jaring, dan merancang benda."),
-        insightItem("ic_peta.png","Jelajahi tujuh pulau","Setiap pulau memberi pengalaman berbeda untuk memahami bangun ruang.")
+        insightItem("ic_peta.png","Lengkapi koleksi","Setiap bangun ruang memberi pengalaman berbeda untuk memahami geometri.")
       ].join("");
       return;
     }
@@ -232,9 +241,9 @@
     const unfinished = islands.filter(island=>completedFor(state,island.id).length<4).length;
     const allModes = counts.every(mode=>mode.count>0);
     host.innerHTML = [
-      insightItem("ic_juara.png","Kekuatanmu",`${best.name} sudah kamu selesaikan di ${best.count} dari 7 pulau. Pertahankan rasa ingin tahumu!`),
+      insightItem("ic_juara.png","Kekuatanmu",`${best.name} sudah kamu selesaikan pada ${best.count} dari 7 materi. Pertahankan rasa ingin tahumu!`),
       insightItem("icon_target.png",allModes?"Semua mode sudah dicoba":"Perlu ditingkatkan",allModes?"Lanjutkan memperdalam pemahaman dengan mencoba bangun ruang yang berbeda.":`Coba ${least.name} berikutnya. Saat ini mode tersebut baru selesai di ${least.count} pulau.`),
-      insightItem("ic_peta.png","Rekomendasi berikutnya",`${unfinished} pulau masih dapat kamu lengkapi. Teruskan petualanganmu!`)
+      insightItem("ic_peta.png","Rekomendasi berikutnya",`${unfinished} materi masih dapat kamu lengkapi. Teruskan belajar!`)
     ].join("");
   }
 

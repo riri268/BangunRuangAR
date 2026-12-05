@@ -141,298 +141,89 @@
     "Kerucut",
     "Bola",
   ];
+  // Bank soal diselaraskan dengan tujuh materi yang tersedia di BangunRuangAR.
+  // Format setiap soal: [pertanyaan, pilihan, indeks jawaban, pembahasan, level kognitif].
   const bank = {
     Kubus: [
-      [
-        "Kubus memiliki ... sisi berbentuk persegi.",
-        ["4", "6", "8", "12"],
-        1,
-        "Kubus mempunyai enam sisi persegi yang sama besar.",
-        "C1",
-      ],
-      [
-        "Jika panjang rusuk kubus 5 cm, volumenya adalah ...",
-        ["25 cm³", "75 cm³", "125 cm³", "150 cm³"],
-        2,
-        "Volume kubus = s × s × s = 5 × 5 × 5 = 125 cm³.",
-        "C2",
-      ],
-      [
-        "Kubus memiliki ... rusuk.",
-        ["6", "8", "10", "12"],
-        3,
-        "Kubus memiliki 12 rusuk dengan panjang sama.",
-        "C1",
-      ],
-      [
-        "Luas permukaan kubus dengan rusuk 4 cm adalah ...",
-        ["64 cm²", "80 cm²", "96 cm²", "128 cm²"],
-        2,
-        "Luas permukaan = 6 × 4² = 96 cm².",
-        "C3",
-      ],
-      [
-        "Volume kubus 216 cm³. Panjang rusuknya adalah ...",
-        ["4 cm", "5 cm", "6 cm", "8 cm"],
-        2,
-        "Akar pangkat tiga dari 216 adalah 6.",
-        "C3",
-      ],
+      ["Berapa banyak sisi berbentuk persegi yang dimiliki kubus?", ["4 sisi", "6 sisi", "8 sisi", "12 sisi"], 1, "Kubus memiliki enam sisi dan seluruh sisinya berbentuk persegi yang sama besar.", "C1"],
+      ["Sebuah kubus memiliki 12 rusuk yang sama panjang. Jika satu rusuk panjangnya 4 cm, panjang seluruh kerangkanya adalah ...", ["16 cm", "32 cm", "48 cm", "64 cm"], 2, "Panjang kerangka kubus = 12 × s = 12 × 4 = 48 cm.", "C3"],
+      ["Jaring-jaring kubus tersusun atas ...", ["6 persegi yang sama besar", "4 persegi dan 2 segitiga", "2 persegi dan 4 persegi panjang", "6 persegi panjang berbeda ukuran"], 0, "Kubus memiliki enam sisi persegi yang sama besar. Ketika dibuka, keenam sisi itu membentuk jaring-jaring.", "C2"],
+      ["Panjang rusuk sebuah kubus 4 cm. Volume kubus tersebut adalah ...", ["16 cm³", "48 cm³", "64 cm³", "96 cm³"], 2, "V = s³ = 4 × 4 × 4 = 64 cm³.", "C3"],
+      ["Sebuah kubus memiliki panjang rusuk 5 cm. Luas seluruh permukaannya adalah ...", ["100 cm²", "125 cm²", "150 cm²", "180 cm²"], 2, "Luas permukaan = 6 × s² = 6 × 25 = 150 cm².", "C3"],
+      ["Panjang rusuk kubus A adalah 3 cm. Kubus B memiliki panjang rusuk dua kali kubus A. Perbandingan volume B terhadap A adalah ...", ["2 : 1", "4 : 1", "6 : 1", "8 : 1"], 3, "Volume berubah menurut pangkat tiga rusuk. Jika rusuk menjadi 2 kali, volume menjadi 2³ = 8 kali.", "C4"],
+      ["Dina menghitung luas permukaan kubus dengan rusuk 4 cm sebagai 6 × 4 = 24 cm². Penilaian yang tepat terhadap cara Dina adalah ...", ["Benar, karena kubus memiliki 6 sisi", "Salah, karena luas satu sisi harus dihitung 4 × 4 lalu dikalikan 6 sehingga hasilnya 96 cm²", "Salah, karena 4 harus dikalikan 12 sehingga hasilnya 48 cm²", "Benar, tetapi satuannya seharusnya cm³"], 1, "Luas satu sisi adalah 4 × 4 = 16 cm². Karena ada enam sisi, luas permukaan = 6 × 16 = 96 cm². Dina belum menguadratkan panjang sisi.", "C5"],
     ],
     Balok: [
-      [
-        "Balok mempunyai ... sisi.",
-        ["4", "6", "8", "12"],
-        1,
-        "Balok memiliki enam sisi berbentuk persegi panjang atau pasangan persegi panjang.",
-        "C1",
-      ],
-      [
-        "Balok berukuran 8 cm × 4 cm × 3 cm. Volumenya ...",
-        ["48 cm³", "72 cm³", "96 cm³", "120 cm³"],
-        2,
-        "Volume = p × l × t = 8 × 4 × 3 = 96 cm³.",
-        "C2",
-      ],
-      [
-        "Banyak rusuk pada balok adalah ...",
-        ["8", "10", "12", "14"],
-        2,
-        "Balok memiliki 12 rusuk.",
-        "C1",
-      ],
-      [
-        "Luas permukaan balok 5 × 3 × 2 cm adalah ...",
-        ["52 cm²", "62 cm²", "72 cm²", "82 cm²"],
-        1,
-        "2(pl + pt + lt) = 2(15 + 10 + 6) = 62 cm².",
-        "C3",
-      ],
-      [
-        "Volume balok 240 cm³, panjang 10 cm dan lebar 6 cm. Tingginya ...",
-        ["2 cm", "3 cm", "4 cm", "5 cm"],
-        2,
-        "Tinggi = 240 ÷ (10 × 6) = 4 cm.",
-        "C3",
-      ],
+      ["Balok memiliki ... sisi.", ["4 sisi", "6 sisi", "8 sisi", "12 sisi"], 1, "Balok memiliki enam sisi. Sisi-sisi yang berhadapan memiliki bentuk dan ukuran yang sama.", "C1"],
+      ["Berapa banyak rusuk yang dimiliki balok?", ["8 rusuk", "10 rusuk", "12 rusuk", "14 rusuk"], 2, "Balok memiliki 12 rusuk.", "C1"],
+      ["Jaring-jaring balok tersusun atas ...", ["6 lingkaran", "2 persegi dan 4 segitiga", "6 persegi panjang yang membentuk sisi-sisi balok", "4 persegi dan 2 lingkaran"], 2, "Jaring-jaring balok terdiri atas enam sisi berbentuk persegi panjang; beberapa pasang sisi dapat berupa persegi jika ukurannya sama.", "C2"],
+      ["Sebuah balok berukuran panjang 8 cm, lebar 4 cm, dan tinggi 3 cm. Volumenya adalah ...", ["72 cm³", "88 cm³", "96 cm³", "120 cm³"], 2, "V = p × l × t = 8 × 4 × 3 = 96 cm³.", "C3"],
+      ["Balok berukuran 5 cm × 3 cm × 2 cm. Luas permukaannya adalah ...", ["31 cm²", "52 cm²", "62 cm²", "72 cm²"], 2, "L = 2(pl + pt + lt) = 2(15 + 10 + 6) = 62 cm².", "C3"],
+      ["Sebuah balok memiliki p = 8 cm, l = 5 cm, dan t = 3 cm. Jika seluruh 12 rusuknya akan diberi pita, panjang pita minimum adalah ...", ["32 cm", "48 cm", "64 cm", "80 cm"], 2, "Panjang kerangka balok = 4(p + l + t) = 4(8 + 5 + 3) = 64 cm.", "C4"],
+      ["Sebuah kotak berbentuk balok berukuran 10 cm × 6 cm × 4 cm. Raka menyatakan volumenya 240 cm³. Evaluasi yang tepat adalah ...", ["Benar, karena 10 × 6 × 4 = 240 cm³", "Salah, karena seharusnya 2 × (10 × 6 + 10 × 4 + 6 × 4) = 248 cm³", "Salah, karena volume dihitung dengan 4 × (10 + 6 + 4) = 80 cm³", "Benar, tetapi satuannya cm²"], 0, "Pernyataan Raka benar. Volume balok = panjang × lebar × tinggi = 10 × 6 × 4 = 240 cm³.", "C5"],
     ],
     Prisma: [
-      [
-        "Prisma segitiga memiliki ... sisi.",
-        ["4", "5", "6", "7"],
-        1,
-        "Prisma segitiga memiliki 2 sisi segitiga dan 3 sisi tegak.",
-        "C1",
-      ],
-      [
-        "Volume prisma = ...",
-        [
-          "Luas alas × tinggi",
-          "Keliling alas × tinggi",
-          "½ × alas × tinggi",
-          "Panjang × lebar",
-        ],
-        0,
-        "Volume prisma diperoleh dari luas alas dikalikan tinggi prisma.",
-        "C2",
-      ],
-      [
-        "Alas prisma segitiga memiliki luas 12 cm² dan tinggi prisma 8 cm. Volumenya ...",
-        ["20 cm³", "48 cm³", "96 cm³", "120 cm³"],
-        2,
-        "12 × 8 = 96 cm³.",
-        "C3",
-      ],
-      [
-        "Prisma segilima memiliki ... sisi tegak.",
-        ["3", "4", "5", "6"],
-        2,
-        "Jumlah sisi tegak prisma sama dengan jumlah sisi pada alasnya.",
-        "C2",
-      ],
-      [
-        "Jika luas alas prisma tetap dan tinggi menjadi dua kali, volumenya ...",
-        ["Tetap", "Setengah", "Dua kali", "Empat kali"],
-        2,
-        "Volume berbanding lurus dengan tinggi prisma.",
-        "C3",
-      ],
+      ["Materi prisma yang dipelajari menggunakan alas berbentuk ...", ["Lingkaran", "Segitiga sama sisi", "Persegi", "Segilima"], 1, "Materi BangunRuangAR membahas prisma segitiga dengan alas segitiga sama sisi.", "C1"],
+      ["Prisma segitiga memiliki ... sisi, ... rusuk, dan ... titik sudut.", ["5 sisi, 9 rusuk, 6 titik sudut", "6 sisi, 9 rusuk, 5 titik sudut", "5 sisi, 8 rusuk, 6 titik sudut", "4 sisi, 6 rusuk, 5 titik sudut"], 0, "Prisma segitiga memiliki dua sisi alas segitiga dan tiga sisi tegak, sembilan rusuk, serta enam titik sudut.", "C2"],
+      ["Alas prisma segitiga sama sisi memiliki panjang sisi 4 cm. Luas alasnya adalah ...", ["4√3 cm²", "8√3 cm²", "12√3 cm²", "16√3 cm²"], 0, "Luas segitiga sama sisi = (√3/4) × a² = (√3/4) × 16 = 4√3 cm².", "C3"],
+      ["Luas alas prisma segitiga 12 cm² dan panjang prisma 8 cm. Volume prisma adalah ...", ["20 cm³", "48 cm³", "96 cm³", "120 cm³"], 2, "Volume prisma = luas alas × panjang/tinggi prisma = 12 × 8 = 96 cm³.", "C3"],
+      ["Alas prisma segitiga sama sisi memiliki sisi 5 cm dan panjang prisma 10 cm. Luas selimutnya adalah ...", ["75 cm²", "100 cm²", "125 cm²", "150 cm²"], 3, "Keliling alas = 3 × 5 = 15 cm. Luas selimut = keliling alas × panjang prisma = 15 × 10 = 150 cm².", "C3"],
+      ["Luas alas prisma tetap. Panjang prisma diperbesar menjadi 3 kali semula. Perubahan volume prisma adalah ...", ["Tetap", "Menjadi 2 kali", "Menjadi 3 kali", "Menjadi 9 kali"], 2, "Volume = luas alas × panjang prisma. Jika luas alas tetap dan panjang prisma menjadi tiga kali, volume juga menjadi tiga kali.", "C4"],
+      ["Sebuah prisma segitiga memiliki luas alas 10 cm², keliling alas 12 cm, dan panjang prisma 7 cm. Beni menghitung luas permukaannya dengan 10 + (12 × 7) = 94 cm². Evaluasi yang tepat adalah ...", ["Benar, karena luas alas cukup dihitung satu kali", "Salah, karena dua alas harus dihitung: 2 × 10 + 12 × 7 = 104 cm²", "Salah, karena luas selimut harus dikurangi luas alas", "Benar, tetapi satuannya cm³"], 1, "Luas permukaan prisma = 2 × luas alas + luas selimut = 2(10) + (12 × 7) = 104 cm². Kedua alas segitiga harus dihitung.", "C5"],
     ],
     Limas: [
-      [
-        "Limas segiempat memiliki ... sisi.",
-        ["4", "5", "6", "8"],
-        1,
-        "Limas segiempat memiliki satu alas dan empat sisi tegak.",
-        "C1",
-      ],
-      [
-        "Volume limas adalah ...",
-        [
-          "Luas alas × tinggi",
-          "⅓ × luas alas × tinggi",
-          "½ × luas alas × tinggi",
-          "3 × luas alas × tinggi",
-        ],
-        1,
-        "Volume limas adalah sepertiga hasil kali luas alas dan tinggi.",
-        "C2",
-      ],
-      [
-        "Luas alas limas 36 cm² dan tinggi 9 cm. Volumenya ...",
-        ["108 cm³", "162 cm³", "216 cm³", "324 cm³"],
-        0,
-        "⅓ × 36 × 9 = 108 cm³.",
-        "C3",
-      ],
-      [
-        "Limas segitiga memiliki ... titik sudut.",
-        ["3", "4", "5", "6"],
-        1,
-        "Limas segitiga memiliki tiga titik sudut pada alas dan satu puncak.",
-        "C2",
-      ],
-      [
-        "Jika tinggi limas menjadi tiga kali sedangkan alas tetap, volumenya ...",
-        ["⅓ kali", "Tetap", "2 kali", "3 kali"],
-        3,
-        "Volume sebanding dengan tinggi jika luas alas tidak berubah.",
-        "C3",
-      ],
+      ["Limas yang dipelajari pada materi ini memiliki alas berbentuk ...", ["Lingkaran", "Segitiga", "Persegi", "Persegi panjang"], 2, "Materi ini membahas limas segiempat beraturan dengan alas berbentuk persegi.", "C1"],
+      ["Limas segiempat memiliki ... sisi, ... rusuk, dan ... titik sudut.", ["5 sisi, 8 rusuk, 5 titik sudut", "6 sisi, 8 rusuk, 6 titik sudut", "5 sisi, 12 rusuk, 8 titik sudut", "4 sisi, 8 rusuk, 5 titik sudut"], 0, "Limas segiempat memiliki satu alas persegi dan empat sisi tegak segitiga, delapan rusuk, serta lima titik sudut.", "C2"],
+      ["Luas alas limas segiempat 36 cm² dan tinggi tegaknya 9 cm. Volume limas adalah ...", ["108 cm³", "162 cm³", "216 cm³", "324 cm³"], 0, "V = ⅓ × luas alas × tinggi = ⅓ × 36 × 9 = 108 cm³.", "C3"],
+      ["Sisi alas persegi sebuah limas 6 cm. Luas alasnya adalah ...", ["12 cm²", "24 cm²", "36 cm²", "48 cm²"], 2, "Luas persegi = sisi × sisi = 6 × 6 = 36 cm².", "C3"],
+      ["Jaring-jaring limas segiempat terdiri atas ...", ["Satu persegi dan empat segitiga", "Dua persegi dan empat segitiga", "Satu lingkaran dan satu juring", "Empat persegi panjang dan dua segitiga"], 0, "Jaring-jaring limas segiempat terdiri atas satu alas persegi dan empat sisi tegak berbentuk segitiga.", "C2"],
+      ["Luas alas limas tetap dan tinggi tegaknya menjadi 2 kali semula. Volume limas akan ...", ["Tetap", "Menjadi setengah", "Menjadi 2 kali", "Menjadi 4 kali"], 2, "Volume limas = ⅓ × luas alas × tinggi. Jika luas alas tetap dan tinggi menjadi dua kali, volume juga menjadi dua kali.", "C4"],
+      ["Sebuah limas segiempat beraturan memiliki sisi alas 6 cm dan tinggi sisi tegak (apotema) 5 cm. Seorang siswa menghitung luas permukaan hanya dengan menjumlahkan luas alas dan satu segitiga. Penilaian yang tepat adalah ...", ["Benar, karena limas hanya memiliki satu sisi tegak", "Salah, karena ada empat segitiga: 36 + 4 × (½ × 6 × 5) = 96 cm²", "Salah, karena luas alas harus dihitung dua kali", "Benar, jika hasilnya dinyatakan dalam cm³"], 1, "Limas memiliki empat sisi tegak segitiga. Luas permukaan = 36 + 4(½ × 6 × 5) = 36 + 60 = 96 cm².", "C5"],
     ],
     Tabung: [
-      [
-        "Tabung memiliki ... sisi.",
-        ["2", "3", "4", "5"],
-        1,
-        "Tabung mempunyai dua sisi datar berbentuk lingkaran dan satu sisi lengkung.",
-        "C1",
-      ],
-      [
-        "Rumus volume tabung adalah ...",
-        ["πr²t", "2πrt", "πrt²", "2πr²"],
-        0,
-        "Volume tabung = luas alas lingkaran × tinggi = πr²t.",
-        "C2",
-      ],
-      [
-        "Jari-jari tabung 7 cm dan tinggi 10 cm. Gunakan π=22/7. Volumenya ...",
-        ["770 cm³", "1.100 cm³", "1.540 cm³", "2.200 cm³"],
-        2,
-        "π × 7² × 10 = 1.540 cm³.",
-        "C3",
-      ],
-      [
-        "Jika jari-jari tabung menjadi dua kali dan tinggi tetap, volume menjadi ...",
-        ["2 kali", "3 kali", "4 kali", "8 kali"],
-        2,
-        "Volume bergantung pada kuadrat jari-jari, sehingga menjadi empat kali.",
-        "C4",
-      ],
-      [
-        "Tabung dan prisma memiliki tinggi dan luas alas sama. Volume keduanya ...",
-        [
-          "Tabung lebih besar",
-          "Prisma lebih besar",
-          "Sama",
-          "Tidak dapat dibandingkan",
-        ],
-        2,
-        "Keduanya dihitung dari luas alas dikali tinggi.",
-        "C4",
-      ],
+      ["Tabung memiliki ... sisi, yaitu ...", ["2 sisi datar berbentuk lingkaran", "3 sisi: 2 lingkaran datar dan 1 sisi lengkung", "4 sisi datar berbentuk persegi", "1 sisi datar dan 2 sisi lengkung"], 1, "Tabung memiliki dua sisi datar berbentuk lingkaran (alas dan tutup) serta satu sisi lengkung (selimut).", "C1"],
+      ["Tabung memiliki ... rusuk lengkung dan ... titik sudut.", ["1 rusuk lengkung dan 2 titik sudut", "2 rusuk lengkung dan 0 titik sudut", "2 rusuk lurus dan 2 titik sudut", "3 rusuk lengkung dan 1 titik sudut"], 1, "Tabung memiliki dua rusuk lengkung pada pertemuan selimut dengan alas dan tutup, serta tidak memiliki titik sudut.", "C2"],
+      ["Jari-jari tabung 7 cm dan tinggi 10 cm. Jika π = 22/7, volumenya adalah ...", ["770 cm³", "1.100 cm³", "1.540 cm³", "2.200 cm³"], 2, "V = πr²t = (22/7) × 7² × 10 = 1.540 cm³.", "C3"],
+      ["Tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, luas selimutnya adalah ...", ["220 cm²", "440 cm²", "616 cm²", "748 cm²"], 1, "Luas selimut = 2πrt = 2 × (22/7) × 7 × 10 = 440 cm².", "C3"],
+      ["Tabung tertutup memiliki jari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, luas permukaannya adalah ...", ["440 cm²", "594 cm²", "748 cm²", "880 cm²"], 2, "Luas permukaan tertutup = 2πr(r + t) = 2 × (22/7) × 7 × 17 = 748 cm².", "C3"],
+      ["Sebuah tabung tanpa tutup memiliki jari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, bagian yang dihitung untuk luas permukaannya adalah ...", ["Dua lingkaran dan satu selimut", "Satu lingkaran dan satu selimut", "Satu lingkaran saja", "Selimut saja"], 1, "Tabung terbuka tanpa tutup memiliki satu alas dan satu selimut. Luasnya = πr² + 2πrt.", "C4"],
+      ["Dua tabung memiliki luas alas yang sama. Tinggi tabung kedua 2 kali tinggi tabung pertama. Kesimpulan yang tepat tentang volumenya adalah ...", ["Volume tabung kedua sama", "Volume tabung kedua 2 kali volume pertama", "Volume tabung kedua 4 kali volume pertama", "Volume tabung kedua 8 kali volume pertama"], 1, "Volume tabung = luas alas × tinggi. Jika luas alas tetap dan tinggi menjadi dua kali, volume juga menjadi dua kali.", "C5"],
     ],
     Kerucut: [
-      [
-        "Kerucut memiliki ... titik puncak.",
-        ["0", "1", "2", "3"],
-        1,
-        "Kerucut memiliki satu titik puncak.",
-        "C1",
-      ],
-      [
-        "Volume kerucut adalah ...",
-        ["πr²t", "⅓πr²t", "2πrt", "πrl"],
-        1,
-        "Volume kerucut sepertiga volume tabung dengan alas dan tinggi sama.",
-        "C2",
-      ],
-      [
-        "Jari-jari kerucut 3 cm dan tinggi 4 cm. Volumenya ...",
-        ["12π cm³", "18π cm³", "24π cm³", "36π cm³"],
-        0,
-        "⅓ × π × 3² × 4 = 12π cm³.",
-        "C3",
-      ],
-      [
-        "Kerucut dan tabung memiliki alas serta tinggi sama. Perbandingan volumenya (kerucut : tabung) ...",
-        ["1 : 2", "1 : 3", "2 : 3", "3 : 1"],
-        1,
-        "Volume kerucut adalah sepertiga volume tabung.",
-        "C4",
-      ],
-      [
-        "Garis dari puncak kerucut ke tepi lingkaran alas disebut ...",
-        ["Jari-jari", "Diameter", "Garis pelukis", "Tinggi"],
-        2,
-        "Garis pelukis menghubungkan puncak dengan titik pada keliling alas.",
-        "C2",
-      ],
+      ["Kerucut memiliki ... titik puncak.", ["0", "1", "2", "3"], 1, "Kerucut memiliki satu titik puncak.", "C1"],
+      ["Garis miring yang menghubungkan puncak kerucut dengan tepi lingkaran alas disebut ...", ["Jari-jari", "Diameter", "Garis pelukis", "Tinggi tegak"], 2, "Garis pelukis adalah garis miring dari puncak ke titik pada keliling alas. Tinggi tegak berbeda karena diukur tegak lurus ke alas.", "C2"],
+      ["Jari-jari kerucut 3 cm dan tinggi tegak 4 cm. Volume kerucut adalah ...", ["9π cm³", "12π cm³", "18π cm³", "36π cm³"], 1, "V = ⅓πr²t = ⅓ × π × 3² × 4 = 12π cm³.", "C3"],
+      ["Kerucut memiliki jari-jari 5 cm dan tinggi tegak 12 cm. Panjang garis pelukisnya adalah ...", ["10 cm", "12 cm", "13 cm", "17 cm"], 2, "Garis pelukis s = √(r² + t²) = √(5² + 12²) = √169 = 13 cm.", "C3"],
+      ["Kerucut dengan jari-jari 7 cm dan garis pelukis 10 cm memiliki luas selimut ... (π = 22/7)", ["154 cm²", "220 cm²", "374 cm²", "440 cm²"], 1, "Luas selimut = πrs = (22/7) × 7 × 10 = 220 cm².", "C3"],
+      ["Dua kerucut memiliki jari-jari alas sama. Tinggi kerucut kedua 3 kali tinggi pertama. Perbandingan volume kerucut kedua terhadap pertama adalah ...", ["1 : 3", "1 : 1", "2 : 3", "3 : 1"], 3, "Volume kerucut = ⅓ × luas alas × tinggi. Dengan luas alas sama, volume berbanding lurus dengan tinggi, sehingga perbandingannya 3 : 1.", "C4"],
+      ["Sebuah kerucut memiliki jari-jari 7 cm dan garis pelukis 10 cm. Siswa menghitung luas permukaan hanya dengan πrs = 220 cm². Evaluasi yang tepat adalah ... (π = 22/7)", ["Benar, karena luas permukaan hanya selimut", "Salah, harus ditambah luas alas πr² = 154 cm² sehingga totalnya 374 cm²", "Salah, harus dikurangi luas alas sehingga hasilnya 66 cm²", "Benar, tetapi satuannya cm³"], 2, "πrs hanya menghitung luas selimut. Luas permukaan kerucut = luas alas + luas selimut = 154 + 220 = 374 cm².", "C5"],
     ],
     Bola: [
-      [
-        "Bola memiliki ... sisi lengkung.",
-        ["1", "2", "3", "Tidak memiliki sisi"],
-        0,
-        "Bola memiliki satu sisi lengkung.",
-        "C1",
-      ],
-      [
-        "Rumus volume bola adalah ...",
-        ["πr²", "2πr", "⅓πr³", "4/3πr³"],
-        3,
-        "Volume bola = 4/3 × π × r³.",
-        "C2",
-      ],
-      [
-        "Jari-jari bola 3 cm. Volumenya ...",
-        ["12π cm³", "24π cm³", "36π cm³", "48π cm³"],
-        2,
-        "4/3 × π × 3³ = 36π cm³.",
-        "C3",
-      ],
-      [
-        "Jika jari-jari bola menjadi dua kali, volumenya menjadi ...",
-        ["2 kali", "4 kali", "6 kali", "8 kali"],
-        3,
-        "Volume bola sebanding dengan pangkat tiga jari-jari: 2³ = 8.",
-        "C4",
-      ],
-      [
-        "Diameter bola 14 cm. Jari-jarinya adalah ...",
-        ["5 cm", "6 cm", "7 cm", "14 cm"],
-        2,
-        "Jari-jari adalah setengah diameter, yaitu 7 cm.",
-        "C2",
-      ],
+      ["Bola memiliki ... permukaan lengkung.", ["1", "2", "3", "Tidak memiliki permukaan"], 0, "Bola memiliki satu permukaan lengkung dan tidak mempunyai rusuk maupun titik sudut.", "C1"],
+      ["Jika diameter bola 14 cm, jari-jarinya adalah ...", ["5 cm", "6 cm", "7 cm", "14 cm"], 2, "Jari-jari adalah setengah diameter, sehingga r = 14 ÷ 2 = 7 cm.", "C2"],
+      ["Rumus luas permukaan bola adalah ...", ["L = πr²", "L = 2πr", "L = 4πr²", "L = ⅓πr³"], 2, "Luas permukaan bola = 4 × π × r².", "C2"],
+      ["Jari-jari bola 3 cm. Volumenya adalah ...", ["12π cm³", "24π cm³", "36π cm³", "48π cm³"], 2, "V = 4/3 × π × r³ = 4/3 × π × 27 = 36π cm³.", "C3"],
+      ["Jari-jari bola 5 cm. Luas permukaannya adalah ...", ["25π cm²", "50π cm²", "75π cm²", "100π cm²"], 3, "L = 4πr² = 4 × π × 5² = 100π cm².", "C3"],
+      ["Sebuah bola dipotong melalui bidang yang melewati titik pusat sehingga terbentuk dua bagian sama besar. Volume setiap bagian adalah ...", ["⅓ volume bola", "½ volume bola", "⅔ volume bola", "Sama dengan volume bola"], 1, "Bidang melalui pusat membagi bola menjadi dua bagian sama besar. Volume setiap setengah bola adalah setengah volume bola utuh.", "C4"],
+      ["Jari-jari sebuah bola diperbesar menjadi 2 kali semula. Pernyataan yang tepat adalah ...", ["Luas permukaan dan volume sama-sama menjadi 2 kali", "Luas permukaan menjadi 4 kali dan volume menjadi 8 kali", "Luas permukaan menjadi 8 kali dan volume menjadi 4 kali", "Luas permukaan dan volume sama-sama menjadi 4 kali"], 1, "Luas permukaan bergantung pada r² sehingga menjadi 2² = 4 kali. Volume bergantung pada r³ sehingga menjadi 2³ = 8 kali.", "C5"],
     ],
   };
   const typeInfo = {
     materi: {
       title: "Kuis Per Materi",
-      desc: "Pilih satu bangun ruang untuk mengukur pemahamanmu. Terdiri dari 5 soal.",
+      desc: "Pilih satu bangun ruang untuk mengukur pemahamanmu. Terdiri dari 7 soal.",
       icon: "assets/images/kuis/icon_kuispermateri.png",
-      count: 5,
+      count: 7,
     },
     campuran: {
       title: "Kuis Campuran",
-      desc: "Uji kemampuanmu pada berbagai bangun ruang dalam satu sesi. Terdiri dari 10 soal.",
+      desc: "Uji pemahamanmu melalui 10 soal yang mencakup ketujuh bangun ruang.",
       icon: "assets/images/kuis/icon_kuiscampuran.png",
       count: 10,
     },
     tantangan: {
       title: "Kuis Tantangan",
-      desc: "Hadapi soal penalaran dengan tingkat kognitif lebih tinggi. Terdiri dari 10 soal.",
+      desc: "Hadapi 10 soal penalaran yang didominasi analisis dan evaluasi (C4–C5).",
       icon: "assets/images/kuis/icontantangan.png",
       count: 10,
     },
@@ -497,12 +288,37 @@
     return a;
   }
   function startQuiz() {
-    let pool =
-      selectedType === "materi"
-        ? bank[topicSelect.value]
-        : topics.flatMap((t) => bank[t].map((q) => ({ ...q, topic: t })));
-    if (selectedType === "tantangan")
-      pool = pool.filter((q) => ["C3", "C4", "C5"].includes(q[4]));
+    let pool = [];
+    if (selectedType === "materi") {
+      pool = bank[topicSelect.value].map((q) => ({ ...q, topic: topicSelect.value }));
+    } else if (selectedType === "campuran") {
+      // Satu soal dari setiap bangun ruang, ditambah tiga soal acak yang berbeda.
+      const onePerTopic = topics.map((topic) => {
+        const selected = shuffle(bank[topic])[0];
+        return { ...selected, topic };
+      });
+      const used = new Set(onePerTopic.map((q) => `${q.topic}|${q[0]}`));
+      const additional = shuffle(
+        topics.flatMap((topic) => bank[topic]
+          .filter((q) => !used.has(`${topic}|${q[0]}`))
+          .map((q) => ({ ...q, topic }))),
+      ).slice(0, 3);
+      pool = shuffle([...onePerTopic, ...additional]);
+    } else {
+      // Tantangan selalu mencakup ketujuh materi: satu soal C4/C5 per materi,
+      // lalu tiga soal C4/C5 tambahan dari bank yang belum terpilih.
+      const onePerTopic = topics.map((topic) => {
+        const advanced = bank[topic].filter((q) => ["C4", "C5"].includes(q[4]));
+        return { ...shuffle(advanced)[0], topic };
+      });
+      const used = new Set(onePerTopic.map((q) => `${q.topic}|${q[0]}`));
+      const additional = shuffle(
+        topics.flatMap((topic) => bank[topic]
+          .filter((q) => ["C4", "C5"].includes(q[4]) && !used.has(`${topic}|${q[0]}`))
+          .map((q) => ({ ...q, topic }))),
+      ).slice(0, 3);
+      pool = shuffle([...onePerTopic, ...additional]);
+    }
     questions = shuffle(pool)
       .slice(0, typeInfo[selectedType].count)
       .map((q) => ({
@@ -511,10 +327,8 @@
         choices: q[1],
         answer: q[2],
         explanation: q[3],
-        level: q[4] || q[5],
+        level: q[4],
       }));
-    if (selectedType === "materi")
-      questions = questions.map((q) => ({ ...q, topic: topicSelect.value }));
     index = 0;
     score = 0;
     answers = [];

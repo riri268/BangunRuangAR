@@ -2305,3 +2305,2432 @@
   #progressView .progress-island-art img,
   #progressView .progress-mode-card { transition: none !important; }
 }
+
+
+/* =========================================================
+   GALERI PRESTASI — DESAIN FINAL
+   Mengubah tampilan peta menjadi album koleksi bangun ruang.
+   Seluruh selector tetap dibatasi pada #progressView.
+   ========================================================= */
+#progressView.progress-page {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 1.15vw, 18px);
+  padding: 0 0 28px;
+}
+#progressView > .progress-hero,
+#progressView > .progress-overview,
+#progressView > .progress-islands-panel,
+#progressView > .progress-modes-panel,
+#progressView > .progress-lower-grid,
+#progressView > .progress-history-panel,
+#progressView > .progress-support-panel { grid-column: 1 / -1; min-width: 0; }
+
+/* Banner menggunakan aset banner milik proyek. */
+#progressView .progress-hero {
+  min-height: clamp(150px, 13vw, 194px);
+  border: 2px solid rgba(255,255,255,.96);
+  border-radius: 24px;
+  background-position: center;
+  box-shadow: 0 8px 22px rgba(79,111,164,.12);
+}
+
+/* Ringkasan yang ceria, tetap memanfaatkan data aktual. */
+#progressView .progress-overview {
+  grid-template-columns: minmax(250px, 1.08fr) minmax(0, 3.92fr);
+  gap: 11px;
+}
+#progressView .progress-overview-main {
+  background: linear-gradient(135deg,#e4f7ff 0%,#eef0ff 55%,#fff0f7 100%);
+}
+#progressView .progress-stat-card { border-radius: 20px; }
+#progressView .stat-star { background: linear-gradient(145deg,#fff5ce,#ffe9b4); }
+#progressView .stat-island { background: linear-gradient(145deg,#e3f8eb,#d9f4ed); }
+#progressView .stat-mode { background: linear-gradient(145deg,#e3f3ff,#e5eaff); }
+#progressView .stat-medal { background: linear-gradient(145deg,#ffe8f3,#f1e7ff); }
+
+/* Panel koleksi: tanpa artwork peta/pulau. */
+#progressView .progress-islands-panel {
+  padding: clamp(14px,1.2vw,19px);
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 23px;
+  background: linear-gradient(135deg,rgba(255,255,255,.97),rgba(239,248,255,.96));
+  box-shadow: 0 7px 19px rgba(64,100,153,.10);
+}
+#progressView .progress-islands-panel .progress-panel-heading { margin-bottom: 13px; }
+#progressView .progress-islands-panel .progress-heading-sticker {
+  background: linear-gradient(145deg,#fff1c9,#ffe5f1);
+}
+#progressView .progress-island-grid {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: clamp(8px,.85vw,13px);
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  padding: 3px 1px 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#progressView .progress-island-card {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  height: auto;
+  min-height: 190px;
+  padding: 12px 8px 10px;
+  transform: none;
+  border: 1.5px solid rgba(255,255,255,.98);
+  border-radius: 19px;
+  background: var(--collection-bg,linear-gradient(145deg,#f1e9ff,#fff));
+  box-shadow: 0 5px 13px rgba(76,100,147,.10), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+#progressView .progress-island-card:nth-child(1) { --collection-bg:linear-gradient(150deg,#f1e7ff,#fff8ff); }
+#progressView .progress-island-card:nth-child(2) { --collection-bg:linear-gradient(150deg,#e4f5ff,#f8fcff); }
+#progressView .progress-island-card:nth-child(3) { --collection-bg:linear-gradient(150deg,#fff3d9,#fffaf0); }
+#progressView .progress-island-card:nth-child(4) { --collection-bg:linear-gradient(150deg,#e7f8e9,#fbfff8); }
+#progressView .progress-island-card:nth-child(5) { --collection-bg:linear-gradient(150deg,#ffe9f3,#fff8fb); }
+#progressView .progress-island-card:nth-child(6) { --collection-bg:linear-gradient(150deg,#eee8ff,#fbf9ff); }
+#progressView .progress-island-card:nth-child(7) { --collection-bg:linear-gradient(150deg,#fff0dc,#fffaf2); }
+#progressView .progress-island-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 18px rgba(76,100,147,.16);
+}
+#progressView .progress-island-card.not-started .progress-island-art img {
+  filter: saturate(.78) drop-shadow(0 4px 4px rgba(42,75,126,.13));
+}
+#progressView .progress-island-art {
+  order: 1;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(78px,7.3vw,112px);
+  min-height: 0;
+  margin: 0 0 7px;
+}
+#progressView .progress-island-art img,
+#progressView .progress-island-card:nth-child(n) .progress-island-art img {
+  width: 100%;
+  height: 100%;
+  max-width: 112px;
+  max-height: 112px;
+  object-fit: contain;
+  object-position: center;
+}
+#progressView .progress-island-top {
+  order: 2;
+  width: 100%;
+  margin: 0;
+}
+#progressView .progress-island-top strong {
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid rgba(255,255,255,.98);
+  border-radius: 14px;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 2px 5px rgba(59,83,126,.08);
+  font-size: clamp(10px,.76vw,12px);
+}
+#progressView .progress-island-top small { display:none; }
+#progressView .progress-island-status {
+  order: 3;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 20px;
+  margin-top: 7px;
+  padding: 4px 7px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.78);
+  color: #66799e;
+  font-size: clamp(7px,.55vw,9px);
+  white-space: nowrap;
+}
+#progressView .progress-island-card.has-progress .progress-island-status {
+  color: #25875f;
+  background: #e4f8ed;
+}
+#progressView .progress-island-stars {
+  order: 4;
+  margin-top: 7px;
+  padding: 4px 8px;
+  background: rgba(255,255,255,.85);
+}
+#progressView .progress-island-stars span { font-size: 14px; }
+#progressView .progress-island-track {
+  display: block;
+  order: 5;
+  width: 85%;
+  height: 5px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(155,174,201,.22);
+}
+#progressView .progress-island-track span { display:block; height:100%; border-radius:inherit; }
+#progressView .progress-island-marker {
+  top: 7px;
+  right: 7px;
+  width: 23px;
+  height: 23px;
+  font-size: 11px;
+}
+#progressView .progress-island-marker.is-current { font-size: 12px; }
+
+/* Mode/aktivitas belajar: pastel berbeda untuk tiap pengalaman. */
+#progressView .progress-modes-panel {
+  padding: clamp(14px,1.2vw,19px);
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 23px;
+  background: linear-gradient(135deg,#fff,#f5f0ff);
+}
+#progressView .progress-mode-grid { gap: 11px; }
+#progressView .progress-mode-card {
+  min-height: 128px;
+  border: 1.5px solid rgba(255,255,255,.98);
+  box-shadow: 0 5px 13px rgba(76,100,147,.09);
+}
+#progressView .progress-mode-card:nth-child(1) { background:linear-gradient(140deg,#e2f5ff,#f0f1ff); }
+#progressView .progress-mode-card:nth-child(2) { background:linear-gradient(140deg,#fff0d9,#ffeaf3); }
+#progressView .progress-mode-card:nth-child(3) { background:linear-gradient(140deg,#fff8d9,#fff0df); }
+#progressView .progress-mode-card:nth-child(4) { background:linear-gradient(140deg,#e5f8e9,#e2f4ff); }
+
+/* Panel bawah tersusun rapi, tidak lagi dipaksa menjadi empat kolom sempit. */
+#progressView .progress-lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  gap: clamp(10px,1vw,15px);
+}
+#progressView .progress-insight-panel,
+#progressView .progress-badges-panel,
+#progressView > .progress-history-panel,
+#progressView > .progress-support-panel {
+  min-width: 0;
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 22px;
+  box-shadow: 0 6px 16px rgba(76,100,147,.09);
+}
+#progressView .progress-insight-panel { background:linear-gradient(145deg,#e8f7ff,#f2efff); }
+#progressView .progress-badges-panel { background:linear-gradient(145deg,#fff8e9,#fff0f7); }
+#progressView > .progress-history-panel { background:linear-gradient(145deg,#fff,#eef7ff); }
+#progressView > .progress-support-panel { background:linear-gradient(145deg,#fff0f7,#eff7ff); }
+#progressView .progress-medal-card { min-height: 145px; background:rgba(255,255,255,.72); }
+#progressView .progress-medal-card img { height: clamp(82px,7.5vw,112px); }
+#progressView .progress-history-item { background:linear-gradient(90deg,#eff8ff,#f8f1ff); }
+#progressView .progress-support-panel { display:grid; }
+
+/* Tablet */
+@media (max-width: 1100px) {
+  #progressView .progress-overview { grid-template-columns:1fr; }
+  #progressView .progress-island-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #progressView .progress-island-card { min-height:175px; }
+  #progressView .progress-lower-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width: 760px) {
+  #progressView .progress-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #progressView .progress-island-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #progressView .progress-island-card { min-height:165px; }
+  #progressView .progress-island-art { height:88px; }
+  #progressView .progress-mode-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #progressView .progress-lower-grid { grid-template-columns:1fr; }
+  #progressView .progress-insight-panel,
+  #progressView .progress-badges-panel { grid-column:1; }
+  #progressView > .progress-history-panel,
+  #progressView > .progress-support-panel { grid-column:1; }
+}
+@media (max-width: 520px) {
+  #progressView .progress-hero { min-height:108px; }
+  #progressView .progress-islands-panel,
+  #progressView .progress-modes-panel { padding:12px 10px; }
+  #progressView .progress-island-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  #progressView .progress-island-card { min-height:158px; padding:10px 7px; }
+  #progressView .progress-island-art { height:82px; }
+  #progressView .progress-island-status { font-size:8px; }
+  #progressView .progress-mode-grid { grid-template-columns:1fr; }
+  #progressView .progress-mode-card { min-height:104px; grid-template-columns:82px minmax(0,1fr); }
+  #progressView .progress-medal-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #progressView .progress-medal-card { min-height:115px; }
+  #progressView .progress-medal-card img { height:65px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #progressView .progress-island-card,
+  #progressView .progress-island-art img,
+  #progressView .progress-mode-card { transition:none !important; }
+}
+
+
+
+/* =========================================================
+   FINAL LAYOUT — DASHBOARD PROGRES BELAJAR
+   Tata letak mengikuti referensi: banner, ringkasan + insight,
+   koleksi bangun ruang, aktivitas, medali, riwayat, pendamping.
+   Semua perubahan dibatasi pada #progressView.
+   ========================================================= */
+#progressView.progress-page {
+  --pr-ink: #263f78;
+  --pr-muted: #71809d;
+  --pr-border: rgba(255,255,255,.98);
+  --pr-shadow: 0 8px 22px rgba(65, 95, 148, .10);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "hero hero hero"
+    "overview overview insight"
+    "collection collection collection"
+    "modes modes modes"
+    "medals history support";
+  gap: clamp(11px, 1vw, 16px);
+  padding: 0 0 30px;
+  color: var(--pr-ink);
+  align-items: stretch;
+}
+
+#progressView > .progress-hero { grid-area: hero; min-width: 0; }
+#progressView > .progress-overview { grid-area: overview; min-width: 0; }
+#progressView > .progress-islands-panel { grid-area: collection; min-width: 0; }
+#progressView > .progress-modes-panel { grid-area: modes; min-width: 0; }
+#progressView > .progress-lower-grid { display: contents; }
+#progressView .progress-insight-panel { grid-area: insight; min-width: 0; }
+#progressView .progress-badges-panel { grid-area: medals; min-width: 0; }
+#progressView > .progress-history-panel { grid-area: history; min-width: 0; }
+#progressView > .progress-support-panel { grid-area: support; min-width: 0; }
+
+/* Banner utama */
+#progressView .progress-hero {
+  min-height: clamp(150px, 13vw, 190px);
+  border: 2px solid var(--pr-border);
+  border-radius: 25px;
+  background-color: #dff4ff;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--pr-shadow);
+}
+
+/* Ringkasan dan statistik */
+#progressView .progress-overview {
+  display: grid;
+  grid-template-columns: minmax(215px, .92fr) minmax(0, 2.08fr);
+  gap: 10px;
+  align-self: stretch;
+}
+#progressView .progress-overview-main,
+#progressView .progress-stat-card,
+#progressView .progress-panel,
+#progressView .progress-support-panel {
+  border: 2px solid var(--pr-border);
+  border-radius: 22px;
+  box-shadow: var(--pr-shadow);
+}
+#progressView .progress-overview-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(12px, 1vw, 16px);
+  background: linear-gradient(140deg, #e3f6ff 0%, #e9efff 58%, #f8eaff 100%);
+}
+#progressView .progress-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+#progressView .progress-stat-card {
+  min-height: 105px;
+  padding: 9px 7px;
+  border-radius: 19px;
+}
+#progressView .progress-stat-icon { width: 46px; height: 46px; }
+#progressView .progress-stat-card strong { font-size: clamp(20px, 1.55vw, 26px); }
+#progressView .stat-star { background: linear-gradient(145deg, #fff5cd, #ffe8b0); }
+#progressView .stat-island { background: linear-gradient(145deg, #e1f8eb, #d8f3ec); }
+#progressView .stat-mode { background: linear-gradient(145deg, #e1f2ff, #e4eaff); }
+#progressView .stat-medal { background: linear-gradient(145deg, #ffe8f3, #f0e6ff); }
+
+/* Panel bersama: heading konsisten dan mudah dibaca */
+#progressView .progress-panel {
+  padding: clamp(13px, 1.05vw, 17px);
+  background: rgba(255,255,255,.94);
+}
+#progressView .progress-panel-heading { margin-bottom: 11px; }
+#progressView .progress-panel-heading h2 {
+  color: #203e79;
+  font-size: clamp(15px, 1.05vw, 19px);
+}
+#progressView .progress-panel-heading p {
+  color: #72809a;
+  font-size: 9px;
+}
+#progressView .progress-section-kicker { color: #5598b6; }
+
+/* Koleksi tujuh bangun ruang */
+#progressView .progress-islands-panel {
+  background: linear-gradient(135deg, #ffffff 0%, #f3f9ff 56%, #fff5fb 100%);
+}
+#progressView .progress-island-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(8px, .8vw, 13px);
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  padding: 2px 1px 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#progressView .progress-island-card {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 174px;
+  padding: 10px 7px 9px;
+  transform: none;
+  border: 1.5px solid rgba(255,255,255,.98);
+  border-radius: 19px;
+  background: var(--collection-bg, #f4f0ff);
+  box-shadow: 0 5px 14px rgba(76,100,147,.09);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+#progressView .progress-island-card:nth-child(1) { --collection-bg: linear-gradient(150deg,#f1e7ff,#fff8ff); }
+#progressView .progress-island-card:nth-child(2) { --collection-bg: linear-gradient(150deg,#e4f5ff,#f8fcff); }
+#progressView .progress-island-card:nth-child(3) { --collection-bg: linear-gradient(150deg,#fff3d9,#fffaf0); }
+#progressView .progress-island-card:nth-child(4) { --collection-bg: linear-gradient(150deg,#e7f8e9,#fbfff8); }
+#progressView .progress-island-card:nth-child(5) { --collection-bg: linear-gradient(150deg,#ffe9f3,#fff8fb); }
+#progressView .progress-island-card:nth-child(6) { --collection-bg: linear-gradient(150deg,#eee8ff,#fbf9ff); }
+#progressView .progress-island-card:nth-child(7) { --collection-bg: linear-gradient(150deg,#fff0dc,#fffaf2); }
+#progressView .progress-island-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 18px rgba(76,100,147,.14);
+}
+#progressView .progress-island-art {
+  order: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 100%;
+  height: clamp(68px, 6.4vw, 96px);
+  min-height: 0;
+  margin: 0 0 7px;
+}
+#progressView .progress-island-art img {
+  width: 100%;
+  height: 100%;
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: contain;
+  object-position: center;
+}
+#progressView .progress-island-top { order: 2; width: 100%; margin: 0; }
+#progressView .progress-island-top strong {
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid rgba(255,255,255,.98);
+  border-radius: 14px;
+  background: rgba(255,255,255,.88);
+  color: #244277;
+  font-size: 11px;
+}
+#progressView .progress-island-top small { display: none; }
+#progressView .progress-island-status {
+  order: 3;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 18px;
+  margin-top: 6px;
+  padding: 3px 7px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.8);
+  color: #6d7c98;
+  font-size: 8px;
+  white-space: nowrap;
+}
+#progressView .progress-island-card.has-progress .progress-island-status {
+  color: #25875f;
+  background: #e4f8ed;
+}
+#progressView .progress-island-stars {
+  order: 4;
+  margin-top: 6px;
+  padding: 3px 7px;
+  background: rgba(255,255,255,.88);
+}
+#progressView .progress-island-stars span { font-size: 13px; }
+#progressView .progress-island-track {
+  display: block;
+  order: 5;
+  width: 84%;
+  height: 5px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(155,174,201,.24);
+}
+#progressView .progress-island-track span { display: block; height: 100%; border-radius: inherit; }
+#progressView .progress-island-marker {
+  top: 7px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+
+/* Aktivitas belajar */
+#progressView .progress-modes-panel {
+  background: linear-gradient(135deg, #ffffff 0%, #f4f0ff 100%);
+}
+#progressView .progress-mode-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#progressView .progress-mode-card {
+  min-height: 122px;
+  grid-template-columns: minmax(72px, 36%) minmax(0, 1fr);
+  padding: 9px;
+  border: 1.5px solid rgba(255,255,255,.98);
+  border-radius: 19px;
+  box-shadow: 0 5px 13px rgba(76,100,147,.09);
+}
+#progressView .progress-mode-card:nth-child(1) { background: linear-gradient(140deg,#e2f5ff,#f0f1ff); }
+#progressView .progress-mode-card:nth-child(2) { background: linear-gradient(140deg,#fff0d9,#ffeaf3); }
+#progressView .progress-mode-card:nth-child(3) { background: linear-gradient(140deg,#fff8d9,#fff0df); }
+#progressView .progress-mode-card:nth-child(4) { background: linear-gradient(140deg,#e5f8e9,#e2f4ff); }
+#progressView .progress-mode-icon { height: 90px; background: rgba(255,255,255,.38); }
+#progressView .progress-mode-icon img { max-width: 100px; max-height: 100px; }
+#progressView .progress-mode-card h3 { font-size: 11px; }
+#progressView .progress-mode-card p { min-height: 30px; font-size: 8px; }
+
+/* Insight, medali, aktivitas, dan pendamping */
+#progressView .progress-insight-panel {
+  background: linear-gradient(145deg, #e7f7ff, #f0edff);
+}
+#progressView .progress-insight-item {
+  min-height: 54px;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 14px;
+  background: rgba(255,255,255,.78);
+}
+#progressView .progress-badges-panel {
+  background: linear-gradient(145deg, #fff8e9, #fff0f7);
+}
+#progressView .progress-medal-grid { gap: 6px; }
+#progressView .progress-medal-card {
+  min-height: 136px;
+  padding: 6px 4px 8px;
+  border: 1px solid rgba(255,255,255,.95);
+  background: rgba(255,255,255,.72);
+}
+#progressView .progress-medal-card img { height: clamp(72px, 6vw, 92px); }
+#progressView > .progress-history-panel {
+  background: linear-gradient(145deg, #ffffff, #eef7ff);
+}
+#progressView .progress-history-item {
+  min-height: 55px;
+  padding: 7px;
+  border: 1px solid rgba(255,255,255,.85);
+  background: linear-gradient(90deg, #eff8ff, #f8f2ff);
+}
+#progressView > .progress-support-panel {
+  align-content: start;
+  background: linear-gradient(145deg, #fff0f7, #f0eaff 55%, #e7f7ff);
+}
+
+/* Laptop / tablet landscape */
+@media (max-width: 1180px) {
+  #progressView.progress-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "hero hero"
+      "overview overview"
+      "insight insight"
+      "collection collection"
+      "modes modes"
+      "medals history"
+      "support support";
+  }
+  #progressView .progress-overview {
+    grid-template-columns: minmax(220px, .9fr) minmax(0, 2.1fr);
+  }
+  #progressView .progress-island-grid { grid-template-columns: repeat(7, minmax(0,1fr)); }
+  #progressView .progress-mode-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* Tablet portrait */
+@media (max-width: 760px) {
+  #progressView.progress-page {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas:
+      "hero"
+      "overview"
+      "insight"
+      "collection"
+      "modes"
+      "medals"
+      "history"
+      "support";
+    gap: 10px;
+  }
+  #progressView .progress-overview { grid-template-columns: 1fr; }
+  #progressView .progress-stat-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #progressView .progress-stat-card { min-height: 94px; padding: 8px 4px; }
+  #progressView .progress-stat-icon { width: 39px; height: 39px; }
+  #progressView .progress-stat-card strong { font-size: 20px; }
+  #progressView .progress-island-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 8px;
+  }
+  #progressView .progress-island-card { min-height: 155px; }
+  #progressView .progress-island-art { height: 72px; }
+  #progressView .progress-mode-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #progressView .progress-lower-grid { display: contents; }
+}
+
+/* Ponsel */
+@media (max-width: 520px) {
+  #progressView .progress-hero { min-height: 112px; border-radius: 18px; }
+  #progressView .progress-overview-main { padding: 12px; }
+  #progressView .progress-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #progressView .progress-stat-card { min-height: 90px; }
+  #progressView .progress-island-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #progressView .progress-island-card { min-height: 150px; }
+  #progressView .progress-island-art { height: 76px; }
+  #progressView .progress-mode-grid { grid-template-columns: 1fr; }
+  #progressView .progress-mode-card { min-height: 104px; grid-template-columns: 82px minmax(0,1fr); }
+  #progressView .progress-medal-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #progressView .progress-medal-card { min-height: 112px; }
+  #progressView .progress-medal-card img { height: 65px; }
+  #progressView .progress-support-panel { grid-template-columns: 56px minmax(0,1fr); padding: 10px; }
+  #progressView .progress-support-art { width: 56px; height: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #progressView .progress-island-card,
+  #progressView .progress-island-art img,
+  #progressView .progress-mode-card { transition: none !important; }
+}
+
+
+/* =========================================================
+   V7 — SPACING DARI SIDEBAR & KONSISTENSI UKURAN ILUSTRASI
+   Penyesuaian hanya pada dashboard Progres Belajar.
+   ========================================================= */
+
+/* Beri ruang kiri-kanan agar seluruh panel tidak menempel sidebar/tepi layar. */
+#progressView.progress-page {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 clamp(16px, 1.35vw, 24px) 30px;
+  column-gap: clamp(12px, 1vw, 16px);
+  row-gap: clamp(12px, 1vw, 16px);
+}
+
+/* Empat ikon statistik menggunakan kotak visual yang sama. */
+#progressView .progress-stat-icon {
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px;
+  min-height: 58px;
+  display: grid;
+  place-items: center;
+}
+#progressView .progress-stat-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 58px;
+  max-height: 58px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Ilustrasi tujuh bangun ruang: ukuran kanvas seragam, tidak terpotong. */
+#progressView .progress-island-art {
+  width: 100%;
+  height: 94px;
+  min-height: 94px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 7px;
+}
+#progressView .progress-island-art img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  min-width: 88px;
+  min-height: 88px;
+  max-width: 88px;
+  max-height: 88px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Empat ilustrasi aktivitas dibuat seukuran dan sejajar di tengah. */
+#progressView .progress-mode-icon {
+  width: 100%;
+  height: 88px;
+  min-height: 88px;
+  display: grid;
+  place-items: center;
+}
+#progressView .progress-mode-icon img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  max-width: 84px;
+  max-height: 84px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Tiga medali memiliki bidang gambar seragam. */
+#progressView .progress-medal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+#progressView .progress-medal-card img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Ikon kecil pada insight, riwayat, dan pendamping juga distandarkan. */
+#progressView .progress-insight-item > span {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  flex: 0 0 38px;
+}
+#progressView .progress-insight-item > span img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+#progressView .progress-history-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  flex: 0 0 42px;
+}
+#progressView .progress-history-icon img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+#progressView .progress-support-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Laptop kecil dan tablet: pertahankan jarak aman, skala ilustrasi seimbang. */
+@media (max-width: 1180px) {
+  #progressView.progress-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  #progressView .progress-island-art,
+  #progressView .progress-island-art img {
+    height: 82px;
+    min-height: 82px;
+    width: 82px;
+    min-width: 82px;
+    max-width: 82px;
+    max-height: 82px;
+  }
+  #progressView .progress-mode-icon,
+  #progressView .progress-mode-icon img {
+    height: 78px;
+    max-height: 78px;
+  }
+  #progressView .progress-mode-icon img {
+    width: 78px;
+    max-width: 78px;
+  }
+}
+
+/* Ponsel: ruang tepi tetap ada dan gambar tetap proporsional. */
+@media (max-width: 760px) {
+  #progressView.progress-page {
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 22px;
+  }
+  #progressView .progress-stat-icon {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px;
+    min-height: 46px;
+  }
+  #progressView .progress-stat-icon img {
+    max-width: 46px;
+    max-height: 46px;
+  }
+  #progressView .progress-island-art,
+  #progressView .progress-island-art img {
+    height: 76px;
+    min-height: 76px;
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    max-height: 76px;
+  }
+  #progressView .progress-mode-icon,
+  #progressView .progress-mode-icon img {
+    height: 76px;
+    max-height: 76px;
+  }
+  #progressView .progress-mode-icon img {
+    width: 76px;
+    max-width: 76px;
+  }
+  #progressView .progress-medal-card img {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+@media (max-width: 520px) {
+  #progressView.progress-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+
+
+/* =========================================================
+   FINAL POLISH — RINGKASAN PENCAPAIAN
+   Komposisi lebih seimbang, hierarki angka lebih jelas,
+   ikon seragam, dan tetap menggunakan palet pastel ceria.
+   Seluruh selector dibatasi pada #progressView.
+   ========================================================= */
+
+#progressView .progress-overview {
+  grid-template-columns: minmax(250px, 1.02fr) minmax(0, 1.98fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+#progressView .progress-overview-main {
+  position: relative;
+  min-height: 226px;
+  padding: 18px 19px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,.98);
+  border-radius: 23px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,255,255,.62) 0 18%, transparent 19%),
+    linear-gradient(140deg, #c9efff 0%, #dceaff 53%, #eee2ff 100%) !important;
+  box-shadow: 0 8px 20px rgba(65, 111, 169, .13),
+              inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+#progressView .progress-overview-main::after {
+  content: "";
+  position: absolute;
+  right: -22px;
+  bottom: -35px;
+  width: 112px;
+  height: 112px;
+  border: 16px solid rgba(255,255,255,.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#progressView .progress-overview-main .progress-section-kicker {
+  position: relative;
+  z-index: 1;
+  color: #347fa5;
+  font-size: 9px;
+  letter-spacing: 1.35px;
+}
+
+#progressView .progress-overview-row {
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+#progressView .progress-ring-large {
+  width: clamp(82px, 6.2vw, 96px);
+  height: clamp(82px, 6.2vw, 96px);
+  background: conic-gradient(#36c77b var(--progress-angle), rgba(255,255,255,.8) 0);
+  box-shadow: 0 5px 13px rgba(54, 150, 111, .16);
+}
+
+#progressView .progress-ring-large::before {
+  inset: 8px;
+  background: linear-gradient(145deg, #fff, #f7fbff);
+}
+
+#progressView .progress-ring-large strong {
+  color: #21875e;
+  font-size: clamp(21px, 1.55vw, 25px);
+}
+
+#progressView .progress-ring-large small {
+  color: #7187a1;
+  font-size: 9px;
+}
+
+#progressView .progress-overview-copy h2 {
+  margin-bottom: 6px;
+  color: #173c78;
+  font-size: clamp(13px, 1vw, 16px);
+  line-height: 1.28;
+}
+
+#progressView .progress-overview-copy p {
+  margin-bottom: 10px;
+  color: #4e6689;
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+#progressView .progress-mini-track {
+  height: 8px;
+  background: rgba(255,255,255,.8);
+}
+
+#progressView .progress-overview-copy > small {
+  margin-top: 6px;
+  color: #526c91;
+  font-size: 9px;
+}
+
+#progressView .progress-stat-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+#progressView .progress-stat-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  column-gap: 12px;
+  row-gap: 3px;
+  min-height: 107px;
+  padding: 13px 15px;
+  border: 1.5px solid rgba(255,255,255,.98);
+  border-radius: 21px;
+  text-align: left;
+  box-shadow: 0 6px 15px rgba(62, 91, 142, .10),
+              inset 0 1px 0 rgba(255,255,255,.88);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+#progressView .progress-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 19px rgba(62, 91, 142, .14),
+              inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+#progressView .progress-stat-icon {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: grid;
+  place-items: center;
+  width: 62px !important;
+  height: 62px !important;
+  min-width: 62px;
+  min-height: 62px;
+  margin: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#progressView .progress-stat-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 62px;
+  max-height: 62px;
+  object-fit: contain;
+  object-position: center;
+}
+
+#progressView .progress-stat-card strong {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  color: #183b76;
+  font-size: clamp(23px, 1.7vw, 29px);
+  line-height: 1.02;
+  letter-spacing: -.5px;
+  font-weight: 1000;
+}
+
+#progressView .progress-stat-card > span:not(.progress-stat-icon) {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  color: #244477;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 1000;
+}
+
+#progressView .progress-stat-card small {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
+  color: #617493;
+  font-size: 8.5px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+#progressView .progress-stat-card.stat-star {
+  background: linear-gradient(135deg, #fff1bd 0%, #ffe39b 100%);
+}
+#progressView .progress-stat-card.stat-island {
+  background: linear-gradient(135deg, #c9f3e5 0%, #b5eadf 100%);
+}
+#progressView .progress-stat-card.stat-mode {
+  background: linear-gradient(135deg, #d4eaff 0%, #c2dcff 100%);
+}
+#progressView .progress-stat-card.stat-medal {
+  background: linear-gradient(135deg, #fbdcf0 0%, #efcef5 100%);
+}
+
+/* Laptop kecil: pertahankan kartu statistik 2 x 2, beri ruang baca. */
+@media (max-width: 1180px) {
+  #progressView .progress-overview {
+    grid-template-columns: minmax(225px, .95fr) minmax(0, 1.65fr);
+  }
+  #progressView .progress-overview-main {
+    min-height: 218px;
+    padding: 14px;
+  }
+  #progressView .progress-stat-card {
+    grid-template-columns: 54px minmax(0, 1fr);
+    min-height: 100px;
+    padding: 10px 11px;
+    column-gap: 9px;
+  }
+  #progressView .progress-stat-icon {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px;
+    min-height: 52px;
+  }
+  #progressView .progress-stat-icon img {
+    max-width: 52px;
+    max-height: 52px;
+  }
+}
+
+/* Tablet/ponsel: susun progres di atas statistik agar tidak sesak. */
+@media (max-width: 760px) {
+  #progressView .progress-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #progressView .progress-overview-main {
+    min-height: 0;
+    padding: 15px;
+  }
+  #progressView .progress-overview-row {
+    gap: 12px;
+    margin-top: 9px;
+  }
+  #progressView .progress-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #progressView .progress-stat-card {
+    grid-template-columns: 48px minmax(0, 1fr);
+    min-height: 91px;
+    padding: 9px 10px;
+    column-gap: 8px;
+    border-radius: 17px;
+  }
+  #progressView .progress-stat-icon {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px;
+    min-height: 46px;
+  }
+  #progressView .progress-stat-icon img {
+    max-width: 46px;
+    max-height: 46px;
+  }
+  #progressView .progress-stat-card strong {
+    font-size: 22px;
+  }
+  #progressView .progress-stat-card > span:not(.progress-stat-icon) {
+    font-size: 10px;
+  }
+  #progressView .progress-stat-card small {
+    font-size: 7.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  #progressView .progress-stat-card {
+    grid-template-columns: 39px minmax(0, 1fr);
+    min-height: 84px;
+    padding: 8px;
+    column-gap: 6px;
+  }
+  #progressView .progress-stat-icon {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px;
+    min-height: 38px;
+  }
+  #progressView .progress-stat-icon img {
+    max-width: 38px;
+    max-height: 38px;
+  }
+  #progressView .progress-stat-card strong { font-size: 19px; }
+  #progressView .progress-stat-card > span:not(.progress-stat-icon) { font-size: 9px; }
+}
+
+
+/* =========================================================
+   RE-DESIGN PROGRES BELAJAR — FINAL DASHBOARD LAYOUT
+   Mengikuti referensi dashboard pengguna.
+   Seluruh selector dibatasi pada #progressView.
+   ========================================================= */
+
+#progressView.progress-page {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.05fr) minmax(210px, 1.05fr)
+                         minmax(210px, 1.05fr) minmax(280px, 1.35fr);
+  gap: 12px;
+  padding: 0 4px 28px 12px;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+#progressView > * { min-width: 0; }
+
+/* Banner utama: gunakan banner PNG yang sudah tersedia. */
+#progressView > .progress-hero {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: clamp(150px, 12vw, 190px);
+  margin: 0;
+  border: 0;
+  border-radius: 20px;
+  background-color: transparent !important;
+  background-image: url("../assets/images/progresbelajar/banner_progres%20belajar.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  box-shadow: none !important;
+}
+
+/* Ringkasan mengambil tiga kolom, insight berada di kolom kanan. */
+#progressView > .progress-overview {
+  grid-column: 1 / 4;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.05fr) minmax(0, 3fr);
+  gap: 10px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+#progressView .progress-overview-main,
+#progressView .progress-stat-card,
+#progressView .progress-panel,
+#progressView > .progress-support-panel {
+  border: 1px solid rgba(255,255,255,.98);
+  border-radius: 20px;
+  box-shadow: 0 5px 16px rgba(52,91,145,.10),
+              inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+#progressView .progress-overview-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 130px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg,#e4f5ff 0%,#f1efff 100%);
+}
+
+#progressView .progress-overview-row {
+  gap: 10px;
+  margin-top: 7px;
+}
+
+#progressView .progress-ring-large {
+  width: clamp(72px,5.8vw,88px);
+  height: clamp(72px,5.8vw,88px);
+}
+
+#progressView .progress-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 9px;
+  align-items: stretch;
+}
+
+#progressView .progress-stat-card {
+  min-height: 112px;
+  padding: 10px 9px;
+  border-radius: 18px;
+}
+
+/* Insight dipindahkan ke sisi kanan ringkasan, tanpa mengubah HTML/JS. */
+#progressView .progress-lower-grid { display: contents; }
+
+#progressView .progress-insight-panel {
+  grid-column: 4;
+  grid-row: 2;
+  align-self: stretch;
+  padding: 13px 14px;
+  background: rgba(255,255,255,.96);
+}
+
+#progressView .progress-insight-panel .progress-panel-heading {
+  margin-bottom: 10px;
+}
+
+#progressView .progress-panel-heading h2 {
+  font-size: clamp(15px,1.2vw,18px);
+}
+
+#progressView .progress-insight-item {
+  min-height: 58px;
+  padding: 8px 9px;
+  border: 1px solid rgba(232,237,250,.9);
+  border-radius: 13px;
+  background: linear-gradient(135deg,#f2edff,#fff7fc);
+}
+
+#progressView .progress-insight-item + .progress-insight-item {
+  margin-top: 7px;
+}
+
+#progressView .progress-insight-item > span {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+
+/* Peta tujuh pulau memenuhi lebar konten.
+   Memakai background_7_pulau_semua_hijau.png dari folder aset pengguna. */
+#progressView > .progress-islands-panel {
+  grid-column: 1 / -1;
+  padding: 13px 15px 14px;
+  border-radius: 21px;
+  background: rgba(255,255,255,.96);
+}
+
+#progressView .progress-island-grid {
+  width: 100%;
+  height: clamp(190px,16vw,230px);
+  min-height: 190px;
+  aspect-ratio: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 17px;
+  background-color: #bcecff;
+  background-image: url("../assets/images/progresbelajar/background_7_pulau_semua_hijau.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+#progressView .progress-island-card {
+  top: 2%;
+  height: 96%;
+  width: 14.2857%;
+  padding-inline: 2px;
+}
+
+#progressView .progress-island-art {
+  height: 48%;
+  min-height: 78px;
+}
+
+#progressView .progress-island-art img {
+  width: clamp(58px,6.1vw,88px);
+  max-height: 108px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 4px rgba(38,75,116,.18));
+}
+
+#progressView .progress-island-top strong {
+  padding: 4px 10px;
+  font-size: 10px;
+}
+
+#progressView .progress-island-status {
+  margin-top: 3px;
+  font-size: 8px;
+}
+
+#progressView .progress-island-stars {
+  margin-top: 3px;
+  padding: 3px 7px;
+}
+
+#progressView .progress-island-marker {
+  top: 5%;
+  right: 8%;
+}
+
+/* Aktivitas belajar tetap ditampilkan sebagai panel penuh agar fitur tidak hilang. */
+#progressView > .progress-modes-panel {
+  grid-column: 1 / -1;
+  padding: 13px 15px 15px;
+  border-radius: 21px;
+}
+
+#progressView .progress-mode-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+}
+
+#progressView .progress-mode-card {
+  min-height: 116px;
+  grid-template-columns: minmax(68px,36%) minmax(0,1fr);
+  padding: 8px;
+  border-radius: 17px;
+}
+
+#progressView .progress-mode-icon {
+  height: 92px;
+}
+
+#progressView .progress-mode-icon img {
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+/* Panel bawah: medali, aktivitas terbaru, dan pendamping. */
+#progressView .progress-badges-panel {
+  grid-column: 1;
+  grid-row: auto;
+  padding: 13px 12px;
+}
+
+#progressView > .progress-history-panel {
+  grid-column: 2 / 4;
+  padding: 13px 14px;
+}
+
+#progressView > .progress-support-panel {
+  grid-column: 4;
+  display: grid;
+  grid-template-columns: 62px minmax(0,1fr);
+  gap: 9px;
+  align-content: center;
+  padding: 12px;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#fff0f6 0%,#f2edff 55%,#e9f7ff 100%);
+}
+
+#progressView .progress-support-art {
+  width: 62px;
+  height: 76px;
+  align-self: center;
+}
+
+#progressView .progress-support-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#progressView .progress-support-copy h2 {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+#progressView .progress-support-copy p {
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+#progressView .progress-support-status,
+#progressView .progress-monitor-box {
+  grid-column: 1 / -1;
+}
+
+#progressView .progress-monitor-box {
+  margin-top: 7px;
+  padding: 9px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 13px;
+  background: rgba(255,255,255,.68);
+}
+
+#progressView .progress-monitor-code {
+  font-size: 15px;
+}
+
+/* Laptop dan tablet landscape: dua kolom yang tetap seimbang. */
+@media (max-width: 1250px) {
+  #progressView.progress-page {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    padding-left: 9px;
+    padding-right: 4px;
+  }
+
+  #progressView > .progress-hero,
+  #progressView > .progress-islands-panel,
+  #progressView > .progress-modes-panel {
+    grid-column: 1 / -1;
+  }
+
+  #progressView > .progress-overview {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(220px,.9fr) minmax(0,2.1fr);
+  }
+
+  #progressView .progress-insight-panel {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  #progressView .progress-insight-content {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
+  }
+
+  #progressView .progress-insight-item + .progress-insight-item {
+    margin-top: 0;
+  }
+
+  #progressView .progress-mode-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  #progressView .progress-badges-panel { grid-column: 1; }
+  #progressView > .progress-history-panel { grid-column: 2; }
+  #progressView > .progress-support-panel { grid-column: 1 / -1; }
+}
+
+@media (max-width: 820px) {
+  #progressView.progress-page {
+    grid-template-columns: minmax(0,1fr);
+    gap: 10px;
+    padding: 0 7px 20px;
+  }
+
+  #progressView > .progress-hero,
+  #progressView > .progress-overview,
+  #progressView > .progress-islands-panel,
+  #progressView > .progress-modes-panel,
+  #progressView .progress-insight-panel,
+  #progressView .progress-badges-panel,
+  #progressView > .progress-history-panel,
+  #progressView > .progress-support-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #progressView > .progress-overview {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  #progressView .progress-insight-content {
+    grid-template-columns: 1fr;
+  }
+
+  #progressView .progress-insight-item + .progress-insight-item {
+    margin-top: 7px;
+  }
+
+  #progressView .progress-island-grid {
+    min-width: 690px;
+    height: 195px;
+  }
+
+  #progressView .progress-mode-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  #progressView > .progress-support-panel {
+    grid-template-columns: 72px minmax(0,1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  #progressView > .progress-hero {
+    min-height: 108px;
+    background-size: contain !important;
+  }
+
+  #progressView .progress-overview-main {
+    padding: 12px;
+  }
+
+  #progressView .progress-ring-large {
+    width: 76px;
+    height: 76px;
+  }
+
+  #progressView .progress-stat-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  #progressView .progress-islands-panel,
+  #progressView .progress-modes-panel,
+  #progressView .progress-panel {
+    padding: 11px 10px;
+  }
+
+  #progressView .progress-island-grid {
+    min-width: 650px;
+    height: 180px;
+  }
+
+  #progressView .progress-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #progressView .progress-mode-card {
+    min-height: 100px;
+    grid-template-columns: 84px minmax(0,1fr);
+  }
+
+  #progressView .progress-medal-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  #progressView > .progress-support-panel {
+    grid-template-columns: 62px minmax(0,1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #progressView *,
+  #progressView *::before,
+  #progressView *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+
+/* =========================================================
+   FIX FINAL — KOREKSI LAYOUT DASHBOARD & PETA 7 PULAU
+   Menimpa aturan lama yang saling bertabrakan.
+   Hanya berlaku untuk #progressView.
+   ========================================================= */
+
+/* Desktop: banner penuh, ringkasan + insight, lalu panel-panel berikutnya. */
+#progressView.progress-page {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(290px, .92fr) !important;
+  grid-template-areas:
+    "hero hero hero"
+    "overview overview insight"
+    "collection collection collection"
+    "modes modes modes"
+    "medals history support" !important;
+  gap: 14px !important;
+  padding: 0 16px 30px !important;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+#progressView > .progress-hero {
+  grid-area: hero !important;
+  width: 100%;
+  min-height: clamp(150px, 12vw, 184px) !important;
+  margin: 0 !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+}
+
+#progressView > .progress-overview {
+  grid-area: overview !important;
+  display: grid !important;
+  grid-template-columns: minmax(220px, .9fr) minmax(0, 2.1fr) !important;
+  gap: 11px !important;
+  min-width: 0;
+}
+
+#progressView .progress-overview-main {
+  min-height: 0;
+  padding: 15px;
+}
+
+#progressView .progress-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+#progressView .progress-stat-card {
+  min-width: 0;
+  min-height: 104px !important;
+  padding: 10px 12px !important;
+}
+
+#progressView .progress-insight-panel {
+  grid-area: insight !important;
+  align-self: stretch;
+  min-width: 0;
+}
+
+#progressView > .progress-islands-panel {
+  grid-area: collection !important;
+  min-width: 0;
+}
+
+#progressView > .progress-modes-panel {
+  grid-area: modes !important;
+  min-width: 0;
+}
+
+#progressView > .progress-lower-grid {
+  display: contents !important;
+}
+
+#progressView .progress-badges-panel { grid-area: medals !important; }
+#progressView > .progress-history-panel { grid-area: history !important; }
+#progressView > .progress-support-panel { grid-area: support !important; }
+
+/* Peta: setiap bangun ruang berada di tengah pulau masing-masing.
+   Hilangkan kartu vertikal/putih yang sebelumnya menutupi ilustrasi pulau. */
+#progressView .progress-island-grid {
+  position: relative !important;
+  display: block !important;
+  width: 100%;
+  height: clamp(205px, 17vw, 238px) !important;
+  min-height: 205px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border-radius: 18px;
+  background-position: center !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+#progressView .progress-island-card {
+  position: absolute !important;
+  inset: 0 auto 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 14.285714% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 5px 2px 7px !important;
+  margin: 0 !important;
+  transform: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  text-align: center;
+}
+
+#progressView .progress-island-card:nth-child(1) { left: 0 !important; }
+#progressView .progress-island-card:nth-child(2) { left: 14.285714% !important; }
+#progressView .progress-island-card:nth-child(3) { left: 28.571428% !important; }
+#progressView .progress-island-card:nth-child(4) { left: 42.857142% !important; }
+#progressView .progress-island-card:nth-child(5) { left: 57.142856% !important; }
+#progressView .progress-island-card:nth-child(6) { left: 71.428570% !important; }
+#progressView .progress-island-card:nth-child(7) { left: 85.714284% !important; }
+
+#progressView .progress-island-art {
+  order: 1 !important;
+  display: grid !important;
+  place-items: end center !important;
+  flex: 0 0 54% !important;
+  width: 100% !important;
+  height: 54% !important;
+  min-height: 0 !important;
+  margin: 0 0 2px !important;
+}
+
+#progressView .progress-island-art img {
+  display: block !important;
+  width: clamp(54px, 5.7vw, 82px) !important;
+  height: clamp(54px, 5.7vw, 82px) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+}
+
+#progressView .progress-island-top {
+  order: 2 !important;
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+#progressView .progress-island-top strong {
+  display: inline-block !important;
+  max-width: 94% !important;
+  padding: 4px 8px !important;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.98);
+  border-radius: 14px;
+  background: rgba(255,255,255,.96) !important;
+  color: #203d78 !important;
+  font-size: clamp(9px, .75vw, 11px) !important;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#progressView .progress-island-status {
+  order: 3 !important;
+  display: inline-flex !important;
+  justify-content: center;
+  max-width: 96%;
+  min-height: 16px;
+  margin-top: 3px !important;
+  padding: 2px 6px !important;
+  border-radius: 12px;
+  background: rgba(255,255,255,.94) !important;
+  color: #647895;
+  font-size: 7px !important;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+#progressView .progress-island-stars {
+  order: 4 !important;
+  display: flex !important;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 3px !important;
+  padding: 2px 6px !important;
+  border-radius: 12px;
+  background: rgba(255,255,255,.94) !important;
+}
+
+#progressView .progress-island-stars span {
+  font-size: 12px !important;
+  line-height: 1;
+}
+
+#progressView .progress-island-track { display: none !important; }
+
+#progressView .progress-island-marker {
+  position: absolute !important;
+  z-index: 5 !important;
+  top: 5px !important;
+  right: 8px !important;
+  display: grid !important;
+  place-items: center;
+  width: 21px !important;
+  height: 21px !important;
+  min-width: 21px;
+  min-height: 21px;
+  padding: 0 !important;
+  border: 2px solid #fff !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: #718096 !important;
+  box-shadow: 0 2px 6px rgba(35,65,105,.18) !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+}
+
+#progressView .progress-island-marker.is-complete {
+  background: #35c66e !important;
+  color: #fff !important;
+}
+
+#progressView .progress-island-marker.is-current {
+  background: #f05b9b !important;
+  color: #fff !important;
+}
+
+/* Aktivitas: empat kartu sama lebar, ilustrasi pada kanvas seragam. */
+#progressView .progress-mode-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+#progressView .progress-mode-card {
+  min-width: 0;
+  min-height: 116px !important;
+  grid-template-columns: 82px minmax(0, 1fr) !important;
+  gap: 9px !important;
+}
+
+#progressView .progress-mode-icon {
+  display: grid !important;
+  place-items: center !important;
+  width: 82px !important;
+  height: 82px !important;
+  min-height: 82px !important;
+}
+
+#progressView .progress-mode-icon img {
+  width: 78px !important;
+  height: 78px !important;
+  max-width: 78px !important;
+  max-height: 78px !important;
+  object-fit: contain !important;
+}
+
+/* Panel bawah: proporsi seimbang dan tidak memaksa kolom terlalu sempit. */
+#progressView .progress-badges-panel,
+#progressView > .progress-history-panel,
+#progressView > .progress-support-panel {
+  min-width: 0;
+  align-self: stretch;
+}
+
+#progressView .progress-medal-card img {
+  width: 88px;
+  height: 88px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Laptop/tablet landscape: insight turun ke bawah ringkasan. */
+@media (max-width: 1250px) {
+  #progressView.progress-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-areas:
+      "hero hero"
+      "overview overview"
+      "insight insight"
+      "collection collection"
+      "modes modes"
+      "medals history"
+      "support support" !important;
+    padding-inline: 12px !important;
+  }
+
+  #progressView > .progress-overview {
+    grid-template-columns: minmax(220px, .9fr) minmax(0, 2.1fr) !important;
+  }
+
+  #progressView .progress-insight-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #progressView .progress-insight-item + .progress-insight-item {
+    margin-top: 0;
+  }
+
+  #progressView .progress-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #progressView .progress-island-grid {
+    height: 205px !important;
+    min-height: 205px !important;
+  }
+}
+
+/* Tablet portrait dan ponsel. */
+@media (max-width: 820px) {
+  #progressView.progress-page {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      "hero"
+      "overview"
+      "insight"
+      "collection"
+      "modes"
+      "medals"
+      "history"
+      "support" !important;
+    gap: 10px !important;
+    padding: 0 10px 22px !important;
+  }
+
+  #progressView > .progress-overview {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #progressView .progress-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #progressView .progress-insight-content {
+    grid-template-columns: 1fr;
+  }
+
+  #progressView .progress-insight-item + .progress-insight-item {
+    margin-top: 7px;
+  }
+
+  #progressView .progress-island-grid {
+    width: 100% !important;
+    min-width: 690px !important;
+    height: 195px !important;
+    min-height: 195px !important;
+    overflow: visible !important;
+  }
+
+  #progressView .progress-islands-panel {
+    overflow-x: auto;
+  }
+
+  #progressView .progress-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #progressView > .progress-hero {
+    min-height: 105px !important;
+    background-size: contain !important;
+  }
+
+  #progressView .progress-island-grid {
+    min-width: 650px !important;
+    height: 180px !important;
+    min-height: 180px !important;
+  }
+
+  #progressView .progress-island-art img {
+    width: 58px !important;
+    height: 58px !important;
+  }
+
+  #progressView .progress-island-top strong {
+    font-size: 8px !important;
+  }
+
+  #progressView .progress-island-status { display: none !important; }
+
+  #progressView .progress-mode-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* =========================================================
+   FINAL VISUAL PASS — dashboard lebih lega, ikon lebih dominan,
+   teks lebih terbaca, dan susunan panel mengikuti referensi.
+   Seluruh perubahan tetap dibatasi pada #progressView.
+   ========================================================= */
+#progressView.progress-page {
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  grid-template-rows: auto auto auto auto auto !important;
+  column-gap: 14px !important;
+  row-gap: 14px !important;
+  padding: 0 4px 28px !important;
+}
+#progressView > .progress-hero {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  min-height: clamp(150px, 14vw, 205px) !important;
+  border-radius: 26px !important;
+  background-position: center center !important;
+}
+#progressView > .progress-overview {
+  grid-column: 1 / span 9 !important;
+  grid-row: 2 !important;
+  grid-template-columns: minmax(230px, .92fr) minmax(0, 2.08fr) !important;
+  gap: 12px !important;
+  align-self: stretch;
+}
+#progressView .progress-overview-main,
+#progressView .progress-stat-card {
+  border-radius: 22px !important;
+  min-height: 142px;
+}
+#progressView .progress-overview-main { padding: 18px 19px !important; }
+#progressView .progress-section-kicker {
+  font-size: 10px !important;
+  letter-spacing: 1.45px !important;
+}
+#progressView .progress-overview-row { gap: 15px !important; margin-top: 12px !important; }
+#progressView .progress-ring-large { width: 100px !important; height: 100px !important; }
+#progressView .progress-ring-large::before { inset: 9px !important; }
+#progressView .progress-ring-large strong { font-size: 27px !important; }
+#progressView .progress-ring-large small { font-size: 10px !important; }
+#progressView .progress-overview-copy h2 { font-size: clamp(15px, 1.15vw, 18px) !important; margin-bottom: 6px !important; }
+#progressView .progress-overview-copy p { font-size: 10px !important; line-height: 1.5 !important; margin-bottom: 10px !important; }
+#progressView .progress-mini-track { height: 8px !important; }
+#progressView .progress-overview-copy > small { font-size: 9px !important; }
+#progressView .progress-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+#progressView .progress-stat-card {
+  display: grid !important;
+  grid-template-columns: 68px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-content: center !important;
+  justify-items: start !important;
+  column-gap: 10px !important;
+  row-gap: 3px !important;
+  padding: 12px 14px !important;
+  text-align: left !important;
+}
+#progressView .progress-stat-icon {
+  grid-column: 1 !important;
+  grid-row: 1 / 4 !important;
+  width: 66px !important;
+  height: 66px !important;
+  margin: 0 !important;
+}
+#progressView .progress-stat-card strong { grid-column: 2 !important; grid-row: 1 !important; font-size: 27px !important; }
+#progressView .progress-stat-card > span:not(.progress-stat-icon) { grid-column: 2 !important; grid-row: 2 !important; font-size: 11px !important; }
+#progressView .progress-stat-card small { grid-column: 2 !important; grid-row: 3 !important; font-size: 9px !important; }
+
+/* Insight sejajar dengan ringkasan, bukan terpisah jauh di bagian bawah. */
+#progressView .progress-lower-grid { display: contents !important; }
+#progressView .progress-insight-panel {
+  grid-column: 10 / -1 !important;
+  grid-row: 2 !important;
+  align-self: stretch;
+  padding: 15px !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, #f0f6ff, #f8efff) !important;
+}
+#progressView .progress-insight-panel .progress-panel-heading.compact h2 { font-size: 17px !important; }
+#progressView .progress-insight-content { gap: 8px !important; }
+#progressView .progress-insight-item { gap: 9px !important; padding: 9px !important; border: 1px solid rgba(255,255,255,.9); border-radius: 14px !important; }
+#progressView .progress-insight-item > span { width: 40px !important; height: 40px !important; flex-basis: 40px !important; }
+#progressView .progress-insight-item strong { font-size: 10px !important; }
+#progressView .progress-insight-item p { font-size: 9px !important; line-height: 1.45 !important; }
+
+/* Album koleksi: tujuh ilustrasi lebih besar dan label tidak terpotong. */
+#progressView > .progress-islands-panel {
+  grid-column: 1 / -1 !important;
+  grid-row: 3 !important;
+  padding: 17px 18px 16px !important;
+  border-radius: 24px !important;
+}
+#progressView .progress-islands-panel .progress-panel-heading { margin-bottom: 12px !important; }
+#progressView .progress-panel-heading h2 { font-size: 21px !important; }
+#progressView .progress-panel-heading p { font-size: 10px !important; }
+#progressView .progress-heading-sticker { width: 48px !important; height: 48px !important; flex-basis: 48px !important; }
+#progressView .progress-island-grid {
+  aspect-ratio: 2172 / 520 !important;
+  min-height: 245px !important;
+  border-radius: 20px !important;
+}
+#progressView .progress-island-card { top: 2% !important; height: 96% !important; }
+#progressView .progress-island-art { height: 48% !important; min-height: 108px !important; }
+#progressView .progress-island-art img {
+  width: clamp(68px, 7vw, 98px) !important;
+  max-height: 132px !important;
+}
+#progressView .progress-island-top strong { padding: 5px 12px !important; font-size: 12px !important; }
+#progressView .progress-island-status { margin-top: 5px !important; padding: 3px 9px !important; font-size: 9px !important; }
+#progressView .progress-island-stars { margin-top: 5px !important; padding: 4px 9px !important; gap: 3px !important; }
+#progressView .progress-island-stars span { font-size: 16px !important; }
+#progressView .progress-island-marker { width: 25px !important; height: 25px !important; font-size: 13px !important; }
+
+/* Aktivitas belajar: ilustrasi asli menjadi fokus kartu. */
+#progressView > .progress-modes-panel {
+  grid-column: 1 / -1 !important;
+  grid-row: 4 !important;
+  padding: 17px 18px !important;
+  border-radius: 24px !important;
+}
+#progressView .progress-mode-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px !important; }
+#progressView .progress-mode-card {
+  min-height: 138px !important;
+  grid-template-columns: 96px minmax(0, 1fr) !important;
+  gap: 11px !important;
+  padding: 11px 12px !important;
+  border-radius: 20px !important;
+}
+#progressView .progress-mode-icon { width: 96px !important; height: 108px !important; border-radius: 17px !important; }
+#progressView .progress-mode-icon img { width: 96px !important; height: 100px !important; max-width: 100px !important; max-height: 100px !important; }
+#progressView .progress-mode-card h3 { font-size: 13px !important; line-height: 1.2 !important; }
+#progressView .progress-mode-card p { min-height: 38px !important; font-size: 10px !important; line-height: 1.4 !important; }
+#progressView .progress-mode-track { height: 8px !important; margin-top: 8px !important; }
+#progressView .progress-mode-count { font-size: 10px !important; }
+
+/* Tiga panel penutup memiliki ruang seimbang. */
+#progressView .progress-badges-panel { grid-column: 1 / span 4 !important; grid-row: 5 !important; }
+#progressView > .progress-history-panel { grid-column: 5 / span 4 !important; grid-row: 5 !important; }
+#progressView > .progress-support-panel { grid-column: 9 / -1 !important; grid-row: 5 !important; }
+#progressView .progress-badges-panel,
+#progressView > .progress-history-panel { padding: 16px !important; border-radius: 22px !important; }
+#progressView .progress-medal-grid { gap: 9px !important; }
+#progressView .progress-medal-card { padding: 8px 5px 9px !important; border: 1px solid rgba(255,255,255,.9); border-radius: 16px !important; }
+#progressView .progress-medal-card img { width: 100% !important; height: 112px !important; }
+#progressView .progress-medal-card strong { font-size: 10px !important; }
+#progressView .progress-medal-card small { font-size: 9px !important; }
+#progressView .progress-medal-note { font-size: 10px !important; }
+#progressView .progress-history-item { gap: 9px !important; padding: 9px !important; }
+#progressView .progress-history-icon { width: 46px !important; height: 46px !important; flex-basis: 46px !important; }
+#progressView .progress-history-copy strong { font-size: 10px !important; }
+#progressView .progress-history-copy small { font-size: 9px !important; }
+#progressView .progress-support-panel { padding: 15px !important; border-radius: 22px !important; }
+#progressView .progress-support-art { width: 72px !important; height: 86px !important; }
+#progressView .progress-support-copy h2 { font-size: 14px !important; }
+#progressView .progress-support-copy p { font-size: 9px !important; line-height: 1.45 !important; }
+#progressView .progress-support-status strong { font-size: 9px !important; }
+#progressView .progress-support-status small { font-size: 8px !important; }
+#progressView .progress-monitor-code { font-size: 16px !important; }
+
+@media (max-width: 1250px) {
+  #progressView.progress-page {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-rows: auto !important;
+    gap: 12px !important;
+  }
+  #progressView > .progress-hero { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  #progressView > .progress-overview { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  #progressView .progress-insight-panel { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  #progressView > .progress-islands-panel,
+  #progressView > .progress-modes-panel { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  #progressView .progress-badges-panel { grid-column: 1 / span 3 !important; grid-row: auto !important; }
+  #progressView > .progress-history-panel { grid-column: 4 / span 3 !important; grid-row: auto !important; }
+  #progressView > .progress-support-panel { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  #progressView .progress-insight-content { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #progressView .progress-island-grid { min-height: 220px !important; }
+}
+@media (max-width: 820px) {
+  #progressView.progress-page { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; padding-inline: 8px !important; }
+  #progressView > .progress-overview { grid-template-columns: 1fr !important; }
+  #progressView .progress-overview-main { min-height: 0 !important; }
+  #progressView .progress-stat-card { min-height: 112px !important; }
+  #progressView .progress-insight-panel,
+  #progressView > .progress-islands-panel,
+  #progressView > .progress-modes-panel,
+  #progressView > .progress-support-panel { grid-column: 1 / -1 !important; }
+  #progressView .progress-insight-content { grid-template-columns: 1fr !important; }
+  #progressView .progress-badges-panel { grid-column: 1 / -1 !important; }
+  #progressView > .progress-history-panel { grid-column: 1 / -1 !important; }
+  #progressView .progress-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #progressView .progress-island-grid { min-width: 700px !important; height: 205px !important; min-height: 205px !important; }
+  #progressView .progress-islands-panel { overflow-x: auto !important; }
+}
+@media (max-width: 520px) {
+  #progressView.progress-page { grid-template-columns: 1fr !important; }
+  #progressView .progress-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #progressView .progress-stat-card { grid-template-columns: 48px minmax(0, 1fr) !important; padding: 9px !important; }
+  #progressView .progress-stat-icon { width: 46px !important; height: 46px !important; }
+  #progressView .progress-stat-card strong { font-size: 22px !important; }
+  #progressView .progress-stat-card > span:not(.progress-stat-icon) { font-size: 9px !important; }
+  #progressView .progress-stat-card small { font-size: 8px !important; }
+  #progressView .progress-mode-grid { grid-template-columns: 1fr !important; }
+  #progressView .progress-mode-card { grid-template-columns: 82px minmax(0,1fr) !important; min-height: 112px !important; }
+  #progressView .progress-mode-icon { width: 82px !important; height: 88px !important; }
+  #progressView .progress-mode-icon img { width: 80px !important; height: 84px !important; }
+  #progressView .progress-island-grid { min-width: 660px !important; height: 185px !important; min-height: 185px !important; }
+  #progressView .progress-island-art { min-height: 78px !important; }
+  #progressView .progress-island-art img { width: 58px !important; height: 68px !important; }
+  #progressView .progress-island-top strong { font-size: 9px !important; }
+  #progressView .progress-island-status { display: none !important; }
+  #progressView .progress-medal-card img { height: 92px !important; }
+}
+
+
+/* =========================================================
+   PENYELARASAN IKON PANEL DAN PENANDA STATUS PULAU
+   Ikon panel memakai aset progresbelajar yang konsisten.
+   Penanda status tidak lagi berbentuk lingkaran merah muda.
+   ========================================================= */
+#progressView .progress-heading-sticker {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  padding: 5px;
+  border: 1px solid rgba(205, 222, 241, .78);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f1f9ff 0%, #f7f4ff 100%);
+  box-shadow: 0 3px 9px rgba(65, 96, 145, .09);
+}
+#progressView .progress-heading-sticker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#progressView .progress-island-marker {
+  top: 2%;
+  right: 7%;
+  width: auto;
+  min-width: 25px;
+  height: 23px;
+  padding: 0 7px;
+  border: 1.5px solid rgba(255,255,255,.98);
+  border-radius: 9px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 2px 5px rgba(40, 76, 126, .14);
+}
+#progressView .progress-island-marker.is-complete {
+  background: #55b985;
+}
+#progressView .progress-island-marker.is-current {
+  background: #63a9d6;
+}
+#progressView .progress-island-marker.is-locked,
+#progressView .progress-island-marker.is-not-started {
+  background: #e9eef5;
+  color: #71819a;
+}
+@media (max-width: 640px) {
+  #progressView .progress-island-marker {
+    min-width: 17px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 6px;
+    font-size: 9px;
+  }
+}
+
+
+
+/* =========================================================
+   FINAL RESPONSIVE ALIGNMENT — SIDEBAR & PETA TUJUH PULAU
+   Lapisan akhir agar tidak ditimpa oleh aturan lama di atas.
+   Semua selector tetap dibatasi pada #progressView.
+   ========================================================= */
+
+/* Beri gutter nyata antara sidebar dan seluruh halaman progres. */
+#progressView.progress-page {
+  box-sizing: border-box !important;
+  width: calc(100% - clamp(8px, 1.05vw, 18px)) !important;
+  max-width: none !important;
+  margin-left: clamp(8px, 1.05vw, 18px) !important;
+  margin-right: 0 !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  min-width: 0 !important;
+}
+
+/* Semua panel mengikuti lebar kolom yang tersedia, tanpa mendorong viewport. */
+#progressView,
+#progressView > *,
+#progressView .progress-overview,
+#progressView .progress-stat-grid,
+#progressView .progress-mode-grid,
+#progressView .progress-lower-grid {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Peta: kartu dan bangun ruang diposisikan terhadap kanvas peta yang sama. */
+#progressView .progress-islands-panel {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+#progressView .progress-island-grid {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: clamp(218px, 17vw, 252px) !important;
+  min-height: 218px !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+}
+#progressView .progress-island-card {
+  top: 0 !important;
+  height: 100% !important;
+  width: 14.2857% !important;
+  padding: 0 2px !important;
+  justify-content: flex-start !important;
+}
+#progressView .progress-island-art {
+  flex: 0 0 48% !important;
+  height: 48% !important;
+  min-height: 0 !important;
+  margin-top: 7% !important;
+  align-items: flex-end !important;
+}
+#progressView .progress-island-art img {
+  width: clamp(56px, 6.1vw, 92px) !important;
+  height: 100% !important;
+  max-height: 116px !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+}
+/* Lebar disesuaikan menurut siluet, bukan satu ukuran untuk semua bangun. */
+#progressView .progress-island-card[data-island="kubus"] .progress-island-art img,
+#progressView .progress-island-card[data-island="balok"] .progress-island-art img {
+  width: clamp(62px, 6.4vw, 96px) !important;
+}
+#progressView .progress-island-card[data-island="prisma"] .progress-island-art img,
+#progressView .progress-island-card[data-island="limas"] .progress-island-art img,
+#progressView .progress-island-card[data-island="kerucut"] .progress-island-art img {
+  width: clamp(54px, 5.6vw, 82px) !important;
+}
+#progressView .progress-island-card[data-island="tabung"] .progress-island-art img,
+#progressView .progress-island-card[data-island="bola"] .progress-island-art img {
+  width: clamp(58px, 5.9vw, 88px) !important;
+}
+#progressView .progress-island-top { margin-top: 0 !important; }
+#progressView .progress-island-top strong {
+  max-width: 98% !important;
+  padding: 4px 7px !important;
+  font-size: clamp(8px, .72vw, 11px) !important;
+}
+#progressView .progress-island-status {
+  margin-top: 4px !important;
+  padding: 2px 5px !important;
+  font-size: clamp(6px, .52vw, 8px) !important;
+}
+#progressView .progress-island-stars {
+  margin-top: 3px !important;
+  padding: 2px 6px !important;
+}
+#progressView .progress-island-stars span {
+  font-size: clamp(10px, .9vw, 14px) !important;
+}
+#progressView .progress-island-marker {
+  top: 3% !important;
+  right: 5% !important;
+}
+
+/* Laptop kecil dan tablet: tetap satu peta yang utuh di dalam area gulirnya. */
+@media (max-width: 1100px) {
+  #progressView.progress-page {
+    width: calc(100% - 12px) !important;
+    margin-left: 12px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #progressView > .progress-hero,
+  #progressView > .progress-overview,
+  #progressView > .progress-islands-panel,
+  #progressView > .progress-modes-panel,
+  #progressView .progress-insight-panel,
+  #progressView .progress-badges-panel,
+  #progressView > .progress-history-panel,
+  #progressView > .progress-support-panel {
+    grid-column: 1 / -1 !important;
+  }
+  #progressView .progress-islands-panel {
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+  }
+  #progressView .progress-island-grid {
+    width: 100% !important;
+    min-width: 720px !important;
+    height: 224px !important;
+    min-height: 224px !important;
+  }
+  #progressView .progress-island-art {
+    margin-top: 14px !important;
+    flex-basis: 48% !important;
+    height: 48% !important;
+  }
+  #progressView .progress-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Ponsel: halaman tidak melebar; hanya peta yang dapat digeser horizontal. */
+@media (max-width: 640px) {
+  #progressView.progress-page {
+    width: calc(100% - 8px) !important;
+    margin-left: 8px !important;
+    padding: 0 2px 18px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  #progressView .progress-hero {
+    min-height: 112px !important;
+    background-size: contain !important;
+    background-position: center !important;
+  }
+  #progressView .progress-overview {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #progressView .progress-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #progressView .progress-island-grid {
+    min-width: 700px !important;
+    height: 205px !important;
+    min-height: 205px !important;
+  }
+  #progressView .progress-island-art {
+    margin-top: 12px !important;
+    flex-basis: 48% !important;
+    height: 48% !important;
+  }
+  #progressView .progress-island-art img {
+    max-height: 100px !important;
+  }
+  #progressView .progress-mode-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #progressView .progress-support-panel {
+    grid-template-columns: 58px minmax(0, 1fr) !important;
+  }
+}
+
+/* Layar sangat kecil: pastikan teks dan kartu tetap muat. */
+@media (max-width: 380px) {
+  #progressView .progress-stat-card {
+    grid-template-columns: 40px minmax(0, 1fr) !important;
+    column-gap: 7px !important;
+    padding: 8px !important;
+  }
+  #progressView .progress-stat-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  #progressView .progress-stat-card strong {
+    font-size: 19px !important;
+  }
+  #progressView .progress-panel {
+    padding: 10px !important;
+  }
+}
+
+/* =========================================================
+   KOREKSI POSISI IKON PADA TUJUH PULAU
+   Hanya mengatur titik tengah kartu agar mengikuti pusat pulau
+   pada panorama; ukuran ikon, label, dan elemen lain tetap.
+   ========================================================= */
+#progressView .progress-island-card {
+  transform: translateX(-50%) !important;
+}
+#progressView .progress-island-card:nth-child(1) { left: 9% !important; }
+#progressView .progress-island-card:nth-child(2) { left: 22% !important; }
+#progressView .progress-island-card:nth-child(3) { left: 35.8% !important; }
+#progressView .progress-island-card:nth-child(4) { left: 49.8% !important; }
+#progressView .progress-island-card:nth-child(5) { left: 64.3% !important; }
+#progressView .progress-island-card:nth-child(6) { left: 78.5% !important; }
+#progressView .progress-island-card:nth-child(7) { left: 92.7% !important; }

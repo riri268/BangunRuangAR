@@ -12,30 +12,15 @@
   const toast = (message) => window.showToast?.(message);
 
   function openTabungMaterial() {
-    const allViews = [
-      document.getElementById("dashboardView"), document.getElementById("materiView"),
-      document.getElementById("exploreView"), document.getElementById("videoView"),
-      document.getElementById("latihanView"), document.getElementById("kuisView"),
-      document.getElementById("kubusView"), document.getElementById("balokView"),
-      document.getElementById("prismaView"), document.getElementById("limasView"),
-      document.getElementById("tabungView")
-    ].filter(Boolean);
-    allViews.forEach((item) => {
-      item.classList.add("app-page-hidden");
-      item.setAttribute("aria-hidden", "true");
-    });
-    view.classList.remove("app-page-hidden");
-    view.removeAttribute("aria-hidden");
-    document.body.classList.remove("page-materi","page-kubus","page-balok","page-prisma","page-limas","page-tabung");
-    document.body.classList.add("page-tabung");
-    document.querySelectorAll(".nav-link").forEach((link) => {
-      const active = link.dataset.page === "Materi";
-      link.classList.toggle("active", active);
-      link.setAttribute("aria-current", active ? "page" : "false");
-    });
-    document.getElementById("sidebar")?.classList.remove("open");
-    document.body.classList.remove("sidebar-open");
-    window.scrollTo({top:0,behavior:"smooth"});
+    if (typeof window.openMaterialDetail === "function") {
+      window.openMaterialDetail("tabungView", "page-tabung");
+    } else {
+      view.classList.remove("app-page-hidden");
+      view.removeAttribute("aria-hidden");
+      view.style.removeProperty("display");
+      document.body.classList.remove("page-materi", "page-kubus", "page-balok", "page-prisma", "page-limas", "page-kerucut", "page-bola");
+      document.body.classList.add("page-tabung");
+    }
     showStage("observe");
   }
   window.openTabungMaterial = openTabungMaterial;
@@ -58,14 +43,16 @@
   $$("[data-tabung-step]").forEach((button) => button.addEventListener("click",() => showStage(button.dataset.tabungStep)));
   $$("[data-tabung-next]").forEach((button) => button.addEventListener("click",() => showStage(button.dataset.tabungNext)));
   $("#tabungNext").addEventListener("click",() => showStage(stages[(stages.indexOf(activeStage)+1)%stages.length]));
-  $("#tabungBack").addEventListener("click",() => {
-    view.classList.add("app-page-hidden");
-    view.setAttribute("aria-hidden","true");
-    document.body.classList.remove("page-tabung");
-    document.body.classList.add("page-materi");
-    document.getElementById("materiView")?.classList.remove("app-page-hidden");
-    document.getElementById("materiView")?.removeAttribute("aria-hidden");
-    window.scrollTo({top:0,behavior:"smooth"});
+  $("#tabungBack").addEventListener("click", () => {
+    if (typeof window.navigateToPage === "function") {
+      window.navigateToPage("Materi");
+    } else {
+      view.classList.add("app-page-hidden");
+      view.setAttribute("aria-hidden", "true");
+      view.style.setProperty("display", "none", "important");
+      document.body.classList.remove("page-tabung");
+      document.body.classList.add("page-materi");
+    }
   });
 
   const parts = {
@@ -214,44 +201,90 @@
   setBuildState('solid');
 
   const fmt = (value) => new Intl.NumberFormat("id-ID",{maximumFractionDigits:2}).format(value);
+  const fractionPi = '<span class="tabung-math-fraction" aria-label="dua puluh dua per tujuh"><span>22</span><span>7</span></span>';
+  const formulaInfo = {
+    volume: {
+      kicker:"RUMUS VOLUME", equation:"V = π × r² × t",
+      help:"Volume menunjukkan banyaknya ruang yang dapat diisi di dalam tabung.",
+      label:"Volume tabung", unit:"cm³", note:"Volume diperoleh dengan mengalikan luas alas lingkaran dengan tinggi tabung.",
+      parts:[["π",`Konstanta lingkaran (π ≈ ${fractionPi})`],["r","Jari-jari alas tabung"],["t","Tinggi tabung"]],
+      example:"Volume tabung"
+    },
+    lateral: {
+      kicker:"RUMUS LUAS SELIMUT", equation:"Lₛ = 2 × π × r × t",
+      help:"Luas selimut adalah luas sisi lengkung tabung jika dibentangkan menjadi persegi panjang.",
+      label:"Luas selimut tabung", unit:"cm²", note:"Panjang persegi panjang sama dengan keliling alas (2 × π × r), sedangkan lebarnya sama dengan tinggi tabung.",
+      parts:[["2 × π × r","Keliling lingkaran alas"],["t","Tinggi tabung"],["Lₛ","Luas sisi lengkung saja"]],
+      example:"Luas selimut tabung"
+    },
+    base: {
+      kicker:"RUMUS LUAS ALAS / TUTUP", equation:"Lₐ = π × r²",
+      help:"Alas dan tutup tabung berbentuk dua lingkaran yang sama besar. Rumus ini menghitung luas satu lingkaran.",
+      label:"Luas satu alas / tutup", unit:"cm²", note:"Jika yang dihitung alas dan tutup sekaligus, kalikan luas satu lingkaran dengan 2.",
+      parts:[["π",`Konstanta lingkaran (π ≈ ${fractionPi})`],["r²","Jari-jari × jari-jari"],["Lₐ","Luas satu lingkaran"]],
+      example:"Luas satu lingkaran alas"
+    },
+    closed: {
+      kicker:"RUMUS LUAS PERMUKAAN TERTUTUP", equation:"Lₚ = 2 × π × r × (r + t)",
+      help:"Tabung tertutup memiliki alas, tutup, dan selimut. Luas permukaannya adalah jumlah luas ketiga bagian tersebut.",
+      label:"Luas permukaan tabung tertutup", unit:"cm²", note:"Rumus ini menghitung dua lingkaran (alas dan tutup) ditambah satu selimut tabung.",
+      parts:[["2 × π × r²","Luas alas dan tutup"],["2 × π × r × t","Luas selimut"],["Lₚ","Jumlah seluruh sisi"]],
+      example:"Luas permukaan tabung tertutup"
+    },
+    open: {
+      kicker:"RUMUS LUAS PERMUKAAN TERBUKA", equation:"Lₚ = π × r² + 2 × π × r × t",
+      help:"Tabung terbuka tanpa tutup memiliki satu alas dan satu selimut. Karena tidak memiliki tutup, luas tutup tidak dihitung.",
+      label:"Luas permukaan tabung tanpa tutup", unit:"cm²", note:"Gunakan rumus ini untuk benda berbentuk tabung yang terbuka di bagian atas, misalnya wadah atau kaleng tanpa penutup.",
+      parts:[["π × r²","Luas satu alas"],["2 × π × r × t","Luas selimut"],["Tanpa tutup","Lingkaran atas tidak dihitung"]],
+      example:"Luas permukaan tabung tanpa tutup"
+    }
+  };
+
   function updateFormula() {
     const r = Number($("#tabungRadius").value), t = Number($("#tabungHeight").value);
     const pi = 22/7;
-    const volume = pi*r*r*t;
-    const surface = 2*pi*r*(r+t);
+    const values = {
+      volume: pi*r*r*t,
+      lateral: 2*pi*r*t,
+      base: pi*r*r,
+      closed: 2*pi*r*(r+t),
+      open: pi*r*r + 2*pi*r*t
+    };
+    const info = formulaInfo[activeCalc] || formulaInfo.volume;
+    const value = values[activeCalc] ?? values.volume;
     $("#tabungRadiusValue").textContent = `${r} cm`;
     $("#tabungHeightValue").textContent = `${t} cm`;
     const exampleRadius = $("#tabungExampleRadius");
     const exampleHeight = $("#tabungExampleHeight");
     if (exampleRadius) exampleRadius.textContent = `${r} cm`;
     if (exampleHeight) exampleHeight.textContent = `${t} cm`;
-    if (activeCalc === "volume") {
-      $("[data-tabung-calc='volume']").setAttribute("aria-pressed", "true");
-      $("[data-tabung-calc='surface']").setAttribute("aria-pressed", "false");
-      $("#tabungEquationKicker").textContent = "RUMUS VOLUME";
-      $("#tabungEquation").textContent = "V = π × r² × t";
-      $("#tabungEquationHelp").textContent = "Volume adalah banyaknya ruang yang dapat diisi di dalam tabung.";
-      $("#tabungCalculation").textContent = `V = 22/7 × ${r}² × ${t}`;
-      $("#tabungAnswerLabel").textContent = "Volume tabung";
-      $("#tabungAnswer").textContent = `${fmt(volume)} cm³`;
-      $("#tabungExampleText").textContent = `Dengan jari-jari ${r} cm dan tinggi ${t} cm, volume tabung adalah ${fmt(volume)} cm³.`;
-    } else {
-      $("[data-tabung-calc='volume']").setAttribute("aria-pressed", "false");
-      $("[data-tabung-calc='surface']").setAttribute("aria-pressed", "true");
-      $("#tabungEquationKicker").textContent = "RUMUS LUAS PERMUKAAN";
-      $("#tabungEquation").textContent = "L = 2 × π × r × (r + t)";
-      $("#tabungEquationHelp").textContent = "Luas permukaan merupakan jumlah luas dua lingkaran dan selimut tabung.";
-      $("#tabungCalculation").textContent = `L = 2 × 22/7 × ${r} × (${r} + ${t})`;
-      $("#tabungAnswerLabel").textContent = "Luas permukaan";
-      $("#tabungAnswer").textContent = `${fmt(surface)} cm²`;
-      $("#tabungExampleText").textContent = `Dengan jari-jari ${r} cm dan tinggi ${t} cm, luas permukaan tabung adalah ${fmt(surface)} cm².`;
-    }
+
+    $$('[data-tabung-calc]').forEach((button) => {
+      const active = button.dataset.tabungCalc === activeCalc;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    $("#tabungEquationKicker").textContent = info.kicker;
+    $("#tabungEquation").textContent = info.equation;
+    $("#tabungEquationHelp").textContent = info.help;
+    const substitutions = {
+      volume:`V = ${fractionPi} × ${r}² × ${t}`,
+      lateral:`Lₛ = 2 × ${fractionPi} × ${r} × ${t}`,
+      base:`Lₐ = ${fractionPi} × ${r}²`,
+      closed:`Lₚ = 2 × ${fractionPi} × ${r} × (${r} + ${t})`,
+      open:`Lₚ = ${fractionPi} × ${r}² + 2 × ${fractionPi} × ${r} × ${t}`
+    };
+    $("#tabungCalculation").innerHTML = `${substitutions[activeCalc]} = ${fmt(value)}`;
+    $("#tabungAnswerLabel").textContent = info.label;
+    $("#tabungAnswer").textContent = `${fmt(value)} ${info.unit}`;
+    $("#tabungFormulaParts").innerHTML = info.parts.map(([term,desc]) => `<div><strong>${term}</strong><span>${desc}</span></div>`).join('');
+    $("#tabungFormulaNote").textContent = info.note;
+    $("#tabungExampleText").textContent = `Dengan jari-jari ${r} cm dan tinggi ${t} cm, ${info.example.toLowerCase()} adalah ${fmt(value)} ${info.unit}.`;
   }
   $("#tabungRadius").addEventListener("input",updateFormula);
   $("#tabungHeight").addEventListener("input",updateFormula);
-  $$("[data-tabung-calc]").forEach((button) => button.addEventListener("click",() => {
+  $$('[data-tabung-calc]').forEach((button) => button.addEventListener('click',() => {
     activeCalc = button.dataset.tabungCalc;
-    $$("[data-tabung-calc]").forEach((b) => b.classList.toggle("is-active",b===button));
     updateFormula();
   }));
   updateFormula();

@@ -2825,3 +2825,462 @@ body.page-prisma .prisma-build-actions button.is-active {
   body.page-prisma .prisma-build-actions button,
   body.page-prisma #prismaBuildSvg .prisma-svg-face { transition:none !important; }
 }
+
+
+/* ==========================================================
+   LABORATORIUM RUMUS PRISMA — PENATAAN ULANG
+   Tombol sejajar, palet warna harmonis, dan penjelasan terstruktur.
+   ========================================================== */
+body.page-prisma .formula-choice-card {
+  padding: clamp(14px, 1.4vw, 20px);
+  background: linear-gradient(145deg, #ffffff 0%, #f8f7ff 100%);
+}
+body.page-prisma .formula-card-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+body.page-prisma .formula-card-title h2 {
+  margin: 0 0 3px;
+  color: #26366c;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.3;
+  font-weight: 900;
+}
+body.page-prisma .formula-card-title p {
+  margin: 0;
+  color: #697795;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Ketiga pilihan rumus selalu sejajar dalam satu baris. */
+body.page-prisma .formula-choice-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+  margin: 13px 0 16px;
+}
+body.page-prisma .formula-choice {
+  display: flex;
+  min-width: 0;
+  min-height: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 7px;
+  border: 1px solid #dfe4f1;
+  border-radius: 16px;
+  color: #33436f;
+  background: #ffffff;
+  box-shadow: 0 3px 9px rgba(63, 76, 125, .07);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+body.page-prisma .formula-choice:nth-child(1) {
+  border-color: #efc3d9;
+  background: linear-gradient(145deg, #fff8fb, #fceaf2);
+}
+body.page-prisma .formula-choice:nth-child(2) {
+  border-color: #bfdaef;
+  background: linear-gradient(145deg, #f7fbff, #e9f4fc);
+}
+body.page-prisma .formula-choice:nth-child(3) {
+  border-color: #ead5ad;
+  background: linear-gradient(145deg, #fffdf7, #fbf2df);
+}
+body.page-prisma .formula-choice:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 13px rgba(63, 76, 125, .12);
+}
+body.page-prisma .formula-choice.is-active {
+  border-width: 2px;
+  box-shadow: 0 4px 12px rgba(63, 76, 125, .12);
+  transform: translateY(-1px);
+}
+body.page-prisma .formula-choice:nth-child(1).is-active {
+  border-color: #d85d99;
+  color: #9e376d;
+  background: linear-gradient(145deg, #fce5f0, #f8d6e7);
+}
+body.page-prisma .formula-choice:nth-child(2).is-active {
+  border-color: #4c9bd0;
+  color: #286c9d;
+  background: linear-gradient(145deg, #e2f2fc, #d4eafb);
+}
+body.page-prisma .formula-choice:nth-child(3).is-active {
+  border-color: #d6a34b;
+  color: #8c621e;
+  background: linear-gradient(145deg, #fbf0d7, #f7e6bd);
+}
+body.page-prisma .formula-choice-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 2px 5px rgba(55, 65, 100, .14);
+}
+body.page-prisma .formula-choice:nth-child(1) .formula-choice-icon {
+  background: linear-gradient(145deg, #e879ae, #c94f8c);
+}
+body.page-prisma .formula-choice:nth-child(2) .formula-choice-icon {
+  background: linear-gradient(145deg, #62b5e3, #347fb9);
+}
+body.page-prisma .formula-choice:nth-child(3) .formula-choice-icon {
+  background: linear-gradient(145deg, #e9b957, #c78b2e);
+}
+body.page-prisma .formula-choice strong {
+  color: inherit;
+  font-size: clamp(11px, .9vw, 13px);
+  line-height: 1.25;
+  font-weight: 900;
+}
+body.page-prisma .formula-choice small {
+  color: #687795;
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+/* Kartu rumus dan penjelasan. */
+body.page-prisma .formula-equation-card {
+  padding: clamp(15px, 1.5vw, 20px);
+  border: 1px solid #d9dff0;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff 0%, #f7f8ff 100%);
+  box-shadow: 0 3px 10px rgba(63, 76, 125, .05);
+}
+body.page-prisma .formula-equation-kicker {
+  display: inline-flex;
+  margin-bottom: 6px;
+  color: #7653aa;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+body.page-prisma .formula-equation {
+  margin: 2px 0 9px;
+  color: #4d3a91;
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.3;
+  font-weight: 950;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+body.page-prisma .formula-equation-card > p {
+  margin: 0 0 13px;
+  color: #596783;
+  font-size: 12px;
+  line-height: 1.65;
+  font-weight: 550;
+}
+body.page-prisma .formula-calculation {
+  padding: 11px 13px;
+  border: 1px solid #e1e6f1;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #35466e;
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+body.page-prisma .formula-answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  margin-top: 12px;
+  color: #52617d;
+  font-size: 12px;
+  line-height: 1.45;
+}
+body.page-prisma .formula-answer strong {
+  color: #16836f;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.25;
+  font-weight: 950;
+}
+
+/* Panduan simbol dipisahkan menjadi tiga informasi yang mudah dipindai. */
+body.page-prisma .prisma-formula-guide {
+  display: grid;
+  gap: 11px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #e1e5f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+body.page-prisma .prisma-guide-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #3c4d78;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 900;
+}
+body.page-prisma .prisma-guide-bulb {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #fff3d7;
+  font-size: 16px;
+}
+body.page-prisma .prisma-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+body.page-prisma .prisma-guide-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 11px;
+  border: 1px solid #e4e8f1;
+  border-radius: 11px;
+  background: #f9faff;
+}
+body.page-prisma .prisma-guide-item b {
+  color: #465575;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 850;
+}
+body.page-prisma .prisma-guide-symbol {
+  color: #5c4a91;
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+body.page-prisma .prisma-guide-item small {
+  color: #16836f;
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 850;
+}
+body.page-prisma .prisma-guide-note {
+  margin: 0 !important;
+  padding: 10px 11px;
+  border-left: 3px solid #9b87cf;
+  border-radius: 0 8px 8px 0;
+  background: #f6f4fb;
+  color: #5b6781 !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+  font-weight: 550;
+}
+body.page-prisma .formula-example-card {
+  padding: clamp(14px, 1.4vw, 19px);
+}
+body.page-prisma .formula-example-visual {
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #eadfca;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #fff9ed, #fff5f8);
+}
+body.page-prisma .formula-example-visual strong {
+  color: #4e477b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+body.page-prisma .formula-example-visual small {
+  color: #687590;
+  font-size: 11px;
+  line-height: 1.5;
+}
+body.page-prisma .formula-example-card > p {
+  color: #5d6b86;
+  font-size: 11px;
+  line-height: 1.6;
+}
+body.page-prisma .formula-choice:focus-visible {
+  outline: 3px solid #6a9ee8;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  body.page-prisma .formula-choice-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  body.page-prisma .formula-choice {
+    min-height: 92px;
+    padding: 8px 4px;
+  }
+  body.page-prisma .formula-choice strong {
+    font-size: 10px;
+  }
+  body.page-prisma .formula-choice small {
+    font-size: 9px;
+  }
+  body.page-prisma .formula-choice-icon {
+    width: 33px;
+    height: 33px;
+    font-size: 17px;
+  }
+  body.page-prisma .prisma-guide-grid {
+    grid-template-columns: 1fr;
+  }
+  body.page-prisma .formula-equation {
+    font-size: clamp(20px, 6vw, 25px);
+  }
+}
+@media (max-width: 360px) {
+  body.page-prisma .formula-choice-buttons {
+    gap: 4px;
+  }
+  body.page-prisma .formula-choice {
+    min-height: 88px;
+  }
+}
+
+
+
+/* ==========================================================
+   AKSEN WARNA LABORATORIUM RUMUS PRISMA
+   Khusus area judul, rumus, hasil, dan penjelasan.
+   Tombol pilihan rumus (.formula-choice) sengaja TIDAK diubah.
+   ========================================================== */
+
+/* Latar utama dibuat lebih hidup tetapi tetap lembut. */
+body.page-prisma .formula-choice-card {
+  background:
+    radial-gradient(ellipse at 2% 0%, rgba(255, 220, 235, .42), transparent 34%),
+    radial-gradient(ellipse at 100% 100%, rgba(205, 232, 255, .48), transparent 38%),
+    linear-gradient(145deg, #fffdfb 0%, #f8f7ff 52%, #f1f8ff 100%);
+  border: 1px solid #e5def5;
+  box-shadow: 0 7px 20px rgba(91, 86, 151, .09);
+}
+
+/* Ikon dan judul instruksi di bagian atas. */
+body.page-prisma .formula-card-title {
+  padding: 3px 2px 8px;
+}
+body.page-prisma .formula-card-title h2 {
+  color: #35477f;
+}
+body.page-prisma .formula-card-title p {
+  color: #78829c;
+}
+
+/* Panel rumus: aksen warna mengikuti jenis rumus yang dipilih,
+   tanpa menyentuh kartu tombol pilihan di atasnya. */
+body.page-prisma .formula-equation-card {
+  border-color: #dcdcf0;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255, 226, 239, .30), transparent 42%),
+    linear-gradient(145deg, #fff 0%, #fbfaff 58%, #f3f8ff 100%);
+  box-shadow: 0 5px 16px rgba(83, 89, 151, .07);
+}
+body.page-prisma .formula-equation-kicker {
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: #7651a8;
+  background: #f0e9ff;
+}
+body.page-prisma .formula-equation {
+  color: #51409a;
+  text-shadow: 0 1px 0 rgba(255,255,255,.8);
+}
+body.page-prisma .formula-equation-card > p {
+  color: #66728e;
+}
+
+/* Baris substitusi nilai. */
+body.page-prisma .formula-calculation {
+  border-color: #dce5f2;
+  background: linear-gradient(90deg, #fff 0%, #f2f8ff 100%);
+  color: #3d527e;
+  box-shadow: inset 0 1px 2px rgba(80, 105, 150, .04);
+}
+
+/* Label hasil dan angka jawaban. */
+body.page-prisma .formula-answer {
+  padding: 9px 11px;
+  border: 1px solid #d7eee6;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #f1fbf7, #f7fffb);
+  color: #4f6d69;
+}
+body.page-prisma .formula-answer strong {
+  color: #13866f;
+}
+
+/* Kotak pemahaman rumus diberi nuansa pastel yang lebih ceria. */
+body.page-prisma .prisma-formula-guide {
+  border-color: #e4dff1;
+  background: linear-gradient(145deg, #fff 0%, #fffafd 55%, #f7fbff 100%);
+  box-shadow: 0 3px 10px rgba(88, 91, 145, .045);
+}
+body.page-prisma .prisma-guide-heading {
+  color: #4b477e;
+}
+body.page-prisma .prisma-guide-bulb {
+  border: 1px solid #f6df9d;
+  background: linear-gradient(145deg, #fff7df, #ffedbd);
+}
+
+/* Tiga kotak informasi diberi aksen berbeda; bukan tombol. */
+body.page-prisma .prisma-guide-item:nth-child(1) {
+  border-color: #f0d5e4;
+  background: linear-gradient(145deg, #fff8fc, #fff0f6);
+}
+body.page-prisma .prisma-guide-item:nth-child(2) {
+  border-color: #d4e5f4;
+  background: linear-gradient(145deg, #f8fcff, #edf6ff);
+}
+body.page-prisma .prisma-guide-item:nth-child(3) {
+  border-color: #eee0bd;
+  background: linear-gradient(145deg, #fffdf7, #fff7e8);
+}
+body.page-prisma .prisma-guide-item b {
+  color: #465477;
+}
+body.page-prisma .prisma-guide-item:nth-child(1) .prisma-guide-symbol {
+  color: #a34d7b;
+}
+body.page-prisma .prisma-guide-item:nth-child(2) .prisma-guide-symbol {
+  color: #3677a6;
+}
+body.page-prisma .prisma-guide-item:nth-child(3) .prisma-guide-symbol {
+  color: #9a6a24;
+}
+body.page-prisma .prisma-guide-item small {
+  color: #16836f;
+}
+
+/* Catatan penutup memakai aksen lavender-biru yang lembut. */
+body.page-prisma .prisma-guide-note {
+  border-left-color: #8e80c8;
+  background: linear-gradient(100deg, #f4f0ff, #f0f7ff);
+  color: #5b6682 !important;
+}
+
+/* Area contoh, bila tampil pada pilihan rumus lain. */
+body.page-prisma .formula-example-visual {
+  border-color: #e8d9b9;
+  background: linear-gradient(110deg, #fff7e8, #fff2f8 55%, #f1f8ff);
+}
+body.page-prisma .formula-example-visual strong {
+  color: #625083;
+}
+body.page-prisma .formula-example-card > p {
+  color: #66728c;
+}

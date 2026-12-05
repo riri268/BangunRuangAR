@@ -54,17 +54,23 @@
     if (typeof window.showToast === "function") window.showToast(message);
   }
   function openKerucut() {
-    view.classList.remove("app-page-hidden");
-    view.removeAttribute("aria-hidden");
-    pageClasses.forEach((name) => body.classList.remove(name));
-    body.classList.add("page-kerucut");
-    document.querySelectorAll(".nav-link").forEach((link) =>
-      link.classList.toggle("active", link.dataset.page === "Materi"),
-    );
-    document.getElementById("sidebar")?.classList.remove("open");
-    const main = document.querySelector(".main-content");
-    if (main) main.scrollTo({ top: 0, behavior: "smooth" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Gunakan router utama agar halaman lain disembunyikan secara konsisten.
+    if (typeof window.openMaterialDetail === "function") {
+      window.openMaterialDetail("kerucutView", "page-kerucut");
+    } else {
+      // Fallback jika modul ini dijalankan tanpa router utama.
+      view.classList.remove("app-page-hidden");
+      view.removeAttribute("aria-hidden");
+      pageClasses.forEach((name) => body.classList.remove(name));
+      body.classList.add("page-kerucut");
+      document.querySelectorAll(".nav-link").forEach((link) =>
+        link.classList.toggle("active", link.dataset.page === "Materi"),
+      );
+      document.getElementById("sidebar")?.classList.remove("open");
+      const main = document.querySelector(".main-content");
+      if (main) main.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
     showStage("observe");
   }
   function backToMateri() {
@@ -163,6 +169,17 @@
     return true;
   }
 
+  // Kartu Kerucut di Beranda berada di luar #kerucutView.
+  // app.js sengaja menyerahkan pembukaannya kepada modul materi ini.
+  document.querySelectorAll('[data-material="Kerucut"]').forEach((control) => {
+    control.addEventListener("click", (event) => {
+      event.preventDefault();
+      openKerucut();
+      toast("Selamat datang di petualangan belajar Kerucut!");
+    });
+  });
+
+  // Kontrol bertopik Kerucut yang memang berada di dalam halaman Kerucut.
   view.querySelectorAll('[data-materi-topic="Kerucut"], [data-material="Kerucut"]').forEach((control) => {
     control.addEventListener("click", (event) => {
       event.preventDefault();
@@ -295,12 +312,88 @@
     button.addEventListener("click", () => setBuildState(button.dataset.buildAction)),
   );
 
-  // Laboratorium rumus: jari-jari dan tinggi; garis pelukis dihitung otomatis.
+  // Laboratorium rumus Kerucut: empat pilihan perhitungan.
+  // Garis pelukis dihitung otomatis dari Teorema Pythagoras.
   let formulaMode = "volume";
   const format = (value) => Number(value).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+  const fractionHTML = (numerator = "1", denominator = "3") =>
+    `<span class="cone-fraction" aria-label="${numerator} per ${denominator}"><span>${numerator}</span><span>${denominator}</span></span>`;
+
   function clampDimension(value) {
     return Math.min(20, Math.max(1, Number(value) || 1));
   }
+
+  const formulaModes = {
+    volume: {
+      kicker: "RUMUS VOLUME",
+      title: "Volume",
+      short: "Isi ruang kerucut",
+      equation: `V = ${fractionHTML()} × π × r² × t`,
+      explanation: "Volume adalah sepertiga dari luas alas lingkaran dikalikan tinggi tegak kerucut.",
+      answerLabel: "Volume kerucut",
+      color: "volume",
+    },
+    base: {
+      kicker: "RUMUS LUAS ALAS",
+      title: "Luas Alas",
+      short: "Satu lingkaran",
+      equation: "Lₐ = π × r²",
+      explanation: "Alas kerucut berbentuk lingkaran. Luasnya dihitung dengan mengalikan π dengan jari-jari kuadrat.",
+      answerLabel: "Luas alas kerucut",
+      color: "base",
+    },
+    lateral: {
+      kicker: "RUMUS LUAS SELIMUT",
+      title: "Luas Selimut",
+      short: "Bidang lengkung",
+      equation: "Lₛ = π × r × s",
+      explanation: "Luas selimut adalah luas bidang lengkung kerucut. Gunakan jari-jari alas (r) dan garis pelukis (s).",
+      answerLabel: "Luas selimut kerucut",
+      color: "lateral",
+    },
+    area: {
+      kicker: "RUMUS LUAS PERMUKAAN",
+      title: "Luas Permukaan",
+      short: "Alas + selimut",
+      equation: "Lₚ = Lₐ + Lₛ = πr² + πrs",
+      explanation: "Luas permukaan merupakan jumlah luas alas lingkaran dan luas selimut kerucut.",
+      answerLabel: "Luas permukaan kerucut",
+      color: "area",
+    },
+  };
+
+  const formulaCard = formulaView?.querySelector(".formula-equation-card");
+  const choiceButtons = formulaView?.querySelector(".formula-choice-buttons");
+
+  if (choiceButtons) {
+    choiceButtons.innerHTML = `
+      <button aria-pressed="true" class="formula-choice is-active" data-formula-mode="volume" type="button">
+        <span class="formula-choice-icon volume-icon">▦</span><strong>Volume</strong><small>Isi ruang kerucut</small>
+      </button>
+      <button aria-pressed="false" class="formula-choice" data-formula-mode="base" type="button">
+        <span class="formula-choice-icon cone-base-icon">◯</span><strong>Luas Alas</strong><small>Satu lingkaran</small>
+      </button>
+      <button aria-pressed="false" class="formula-choice" data-formula-mode="lateral" type="button">
+        <span class="formula-choice-icon cone-lateral-icon">◒</span><strong>Luas Selimut</strong><small>Bidang lengkung</small>
+      </button>
+      <button aria-pressed="false" class="formula-choice" data-formula-mode="area" type="button">
+        <span class="formula-choice-icon area-icon">▧</span><strong>Luas Permukaan</strong><small>Alas + selimut</small>
+      </button>`;
+  }
+
+  if (formulaCard && !formulaCard.querySelector(".cone-formula-parts")) {
+    formulaCard.insertAdjacentHTML("beforeend", `
+      <section class="cone-formula-parts" aria-label="Pahami bagian-bagian rumus">
+        <h3><span aria-hidden="true">💡</span> Pahami bagian-bagian rumus</h3>
+        <div class="cone-formula-part-grid">
+          <article class="cone-formula-part part-pink"><strong>Luas alas (Lₐ)</strong><span>π × r²</span><b id="kerucutPartBase">153,94 cm²</b></article>
+          <article class="cone-formula-part part-blue"><strong>Garis pelukis (s)</strong><span>√(r² + t²)</span><b id="kerucutPartSlant">13 cm</b></article>
+          <article class="cone-formula-part part-mint"><strong>Luas selimut (Lₛ)</strong><span>π × r × s</span><b id="kerucutPartLateral">285,88 cm²</b></article>
+        </div>
+        <p class="cone-formula-note" id="kerucutFormulaNote">Ingat! Tinggi (t) diukur tegak dari alas ke puncak, sedangkan garis pelukis (s) adalah garis miring dari puncak ke tepi alas.</p>
+      </section>`);
+  }
+
   function updateKerucutFormula(changedKey, rawValue) {
     const values = {};
     ["Radius", "Height"].forEach((key) => {
@@ -312,32 +405,79 @@
       if (range) range.value = String(value);
       values[key] = value;
     });
-    const r = values.Radius, t = values.Height;
-    const s = Math.sqrt(r*r + t*t);
-    const volume = Math.PI * r * r * t / 3;
-    const area = Math.PI * r * r + Math.PI * r * s;
-    const isVolume = formulaMode === "volume";
+
+    const r = values.Radius;
+    const t = values.Height;
+    const s = Math.sqrt(r * r + t * t);
+    const base = Math.PI * r * r;
+    const lateral = Math.PI * r * s;
+    const volume = base * t / 3;
+    const surface = base + lateral;
+    const calculations = {
+      volume: {
+        value: volume,
+        html: `V = ${fractionHTML()} × 3,14 × ${r}² × ${t} ≈ ${format(volume)}`
+      },
+      base: {
+        value: base,
+        html: `Lₐ = 3,14 × ${r}² ≈ ${format(base)}`
+      },
+      lateral: {
+        value: lateral,
+        html: `Lₛ = 3,14 × ${r} × ${format(s)} ≈ ${format(lateral)}`
+      },
+      area: {
+        value: surface,
+        html: `Lₚ = ${format(base)} + ${format(lateral)} ≈ ${format(surface)}`
+      },
+    };
+    const active = formulaModes[formulaMode] || formulaModes.volume;
+    const result = calculations[formulaMode] || calculations.volume;
     const get = (id) => document.getElementById(`kerucut${id}`);
+
     if (get("SlantValue")) get("SlantValue").textContent = `${format(s)} cm`;
-    if (get("FormulaKicker")) get("FormulaKicker").textContent = isVolume ? "RUMUS VOLUME" : "RUMUS LUAS PERMUKAAN";
-    if (get("FormulaEquation")) get("FormulaEquation").textContent = isVolume ? "V = ⅓πr²t" : "L = πr² + πrs";
-    if (get("FormulaExplanation")) get("FormulaExplanation").textContent = isVolume
-      ? "Sepertiga dari luas alas dikalikan tinggi kerucut."
-      : "Jumlahkan luas alas lingkaran dan luas selimut kerucut.";
-    if (get("FormulaCalculation")) get("FormulaCalculation").textContent = isVolume
-      ? `V = ⅓ × π × ${r}² × ${t} ≈ ${format(volume)}`
-      : `L = π × ${r}² + π × ${r} × ${format(s)} ≈ ${format(area)}`;
-    if (get("FormulaAnswerLabel")) get("FormulaAnswerLabel").textContent = isVolume ? "Volume kerucut" : "Luas permukaan kerucut";
-    if (get("FormulaAnswer")) get("FormulaAnswer").textContent = `${format(isVolume ? volume : area)} cm${isVolume ? "³" : "²"}`;
-    if (get("ExampleSide")) get("ExampleSide").textContent = `r = ${r} cm, t = ${t} cm`;
-    if (get("ExampleText")) get("ExampleText").textContent = isVolume
-      ? `Kerucut dengan jari-jari ${r} cm dan tinggi ${t} cm memiliki volume sekitar ${format(volume)} cm³.`
-      : `Dengan garis pelukis ${format(s)} cm, luas permukaan kerucut sekitar ${format(area)} cm².`;
+    if (get("FormulaKicker")) get("FormulaKicker").textContent = active.kicker;
+    if (get("FormulaEquation")) get("FormulaEquation").innerHTML = active.equation;
+    if (get("FormulaExplanation")) get("FormulaExplanation").textContent = active.explanation;
+    if (get("FormulaCalculation")) get("FormulaCalculation").innerHTML = result.html;
+    if (get("FormulaAnswerLabel")) get("FormulaAnswerLabel").textContent = active.answerLabel;
+    if (get("FormulaAnswer")) get("FormulaAnswer").textContent = `${format(result.value)} cm${formulaMode === "volume" ? "³" : "²"}`;
+
+    const partBase = document.getElementById("kerucutPartBase");
+    const partSlant = document.getElementById("kerucutPartSlant");
+    const partLateral = document.getElementById("kerucutPartLateral");
+    if (partBase) partBase.textContent = `${format(base)} cm²`;
+    if (partSlant) partSlant.textContent = `${format(s)} cm`;
+    if (partLateral) partLateral.textContent = `${format(lateral)} cm²`;
+
+    const note = document.getElementById("kerucutFormulaNote");
+    if (note) {
+      note.textContent = formulaMode === "volume"
+        ? "Untuk volume, gunakan tinggi tegak (t), bukan garis pelukis (s). Ingat faktor sepertiga pada rumus volume kerucut."
+        : formulaMode === "base"
+          ? "Luas alas hanya menghitung lingkaran di bagian bawah kerucut. Nilai r adalah jari-jari, yaitu jarak dari pusat ke tepi lingkaran."
+          : formulaMode === "lateral"
+            ? "Luas selimut memakai garis pelukis (s), bukan tinggi tegak (t). Garis pelukis dapat dihitung dengan Teorema Pythagoras."
+            : "Luas permukaan = luas alas + luas selimut. Jadi, hitung kedua bagian tersebut terlebih dahulu, lalu jumlahkan.";
+    }
+
+    if (get("ExampleSide")) get("ExampleSide").textContent = `r = ${r} cm, t = ${t} cm, s = ${format(s)} cm`;
+    if (get("ExampleText")) {
+      get("ExampleText").textContent = formulaMode === "volume"
+        ? `Kerucut dengan jari-jari ${r} cm dan tinggi ${t} cm memiliki volume sekitar ${format(volume)} cm³.`
+        : formulaMode === "base"
+          ? `Luas lingkaran alas kerucut dengan jari-jari ${r} cm adalah ${format(base)} cm².`
+          : formulaMode === "lateral"
+            ? `Dengan jari-jari ${r} cm dan garis pelukis ${format(s)} cm, luas selimut kerucut adalah ${format(lateral)} cm².`
+            : `Luas permukaan kerucut adalah luas alas ${format(base)} cm² ditambah luas selimut ${format(lateral)} cm², yaitu ${format(surface)} cm².`;
+    }
   }
+
   ["Radius", "Height"].forEach((key) => {
     document.getElementById(`kerucut${key}Range`)?.addEventListener("input", (event) => updateKerucutFormula(key, event.target.value));
     document.getElementById(`kerucut${key}Input`)?.addEventListener("input", (event) => updateKerucutFormula(key, event.target.value));
   });
+
   view.querySelectorAll("[data-formula-mode]").forEach((button) => button.addEventListener("click", () => {
     formulaMode = button.dataset.formulaMode;
     view.querySelectorAll("[data-formula-mode]").forEach((item) => {

@@ -29,6 +29,7 @@
       const openers = {
         Prisma: "openPrismaMaterial",
         Tabung: "openTabungMaterial",
+        Kerucut: "openKerucutMaterial",
       };
       const openerName = openers[topic];
 
