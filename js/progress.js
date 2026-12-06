@@ -270,24 +270,72 @@
     }).join("");
   }
 
+  const PARENT_EMAIL_KEY = "bangunruangProgress.parentEmail.v1";
+
   function renderSupport() {
     const panel = $("#progressView .progress-support-panel");
     if (!panel) return;
-    let codeBox = $(".progress-monitor-box",panel);
-    if (!codeBox) {
-      codeBox = document.createElement("div");
-      codeBox.className = "progress-monitor-box";
-      panel.appendChild(codeBox);
+
+    const art = $(".progress-support-art", panel);
+    const copy = $(".progress-support-copy", panel);
+    const status = $(".progress-support-status", panel);
+
+    if (copy) {
+      copy.innerHTML = `
+        <span class="progress-section-kicker">BELAJAR BERSAMA</span>
+        <h2>Pantauan Guru &amp; Orang Tua</h2>
+        <p>Terima laporan perkembangan belajar siswa melalui email secara berkala.</p>`;
     }
-    const code = ensurePreviewCode();
-    codeBox.innerHTML = `
-      <div class="progress-monitor-title"><span>🔗</span> Kode Pemantauan</div>
-      <div class="progress-monitor-code-row">
-        <strong class="progress-monitor-code">${escapeHtml(code)}</strong>
-        <button class="progress-monitor-copy" type="button" data-copy-monitor-code="${escapeHtml(code)}" aria-label="Salin kode pratinjau">▢</button>
+
+    const savedEmail = (() => {
+      try { return localStorage.getItem(PARENT_EMAIL_KEY) || ""; }
+      catch (_) { return ""; }
+    })();
+
+    if (status) {
+      status.innerHTML = savedEmail
+        ? `<span class="progress-status-dot is-saved"></span>
+           <strong>Email sudah dicatat</strong>
+           <small>Perangkat ini</small>`
+        : `<span class="progress-status-dot"></span>
+           <strong>Atur penerima laporan</strong>
+           <small>Belum diatur</small>`;
+    }
+
+    let formBox = $(".progress-monitor-box", panel);
+    if (!formBox) {
+      formBox = document.createElement("div");
+      formBox.className = "progress-monitor-box";
+      panel.appendChild(formBox);
+    }
+
+    formBox.innerHTML = `
+      <div class="progress-email-features" aria-label="Isi laporan">
+        <span><b>▥</b> Hasil Kuis &amp; Latihan</span>
+        <span><b>▦</b> Rekap Mingguan</span>
+        <span><b>♧</b> Notifikasi Perkembangan</span>
       </div>
-      <small class="progress-monitor-note">Kode pratinjau lokal. Belum dapat digunakan untuk akses dari perangkat lain.</small>
-      <div class="progress-email-note">✉️ Laporan email mingguan: menunggu backend.</div>`;
+      <form class="progress-email-form" data-progress-email-form>
+        <label class="progress-email-input-wrap">
+          <span aria-hidden="true">✉</span>
+          <input
+            type="email"
+            name="parentEmail"
+            value="${escapeHtml(savedEmail)}"
+            placeholder="Masukkan alamat email (contoh: nama@email.com)"
+            aria-label="Alamat email guru atau orang tua"
+            autocomplete="email"
+            required>
+        </label>
+        <button class="progress-email-submit" type="submit">
+          <span aria-hidden="true">➤</span> Simpan Email &amp; Aktifkan Laporan
+        </button>
+        <small class="progress-email-feedback" role="status">
+          ${savedEmail
+            ? "Email tersimpan di browser ini. Pengiriman laporan memerlukan aktivasi backend."
+            : "Masukkan email penerima laporan. Pengiriman otomatis diaktifkan setelah backend terhubung."}
+        </small>
+      </form>`;
   }
 
   function refresh() {
@@ -303,6 +351,36 @@
     renderHistory(state);
     renderSupport();
   }
+
+  document.addEventListener("submit", event => {
+    const form = event.target.closest?.("[data-progress-email-form]");
+    if (!form) return;
+    event.preventDefault();
+
+    const input = $('input[name="parentEmail"]', form);
+    const feedback = $(".progress-email-feedback", form);
+    const email = (input?.value || "").trim();
+
+    if (!input || !input.checkValidity()) {
+      input?.reportValidity();
+      return;
+    }
+
+    try {
+      localStorage.setItem(PARENT_EMAIL_KEY, email);
+      if (feedback) {
+        feedback.textContent = "Email berhasil dicatat di browser ini. Pengiriman laporan otomatis akan aktif setelah backend dihubungkan.";
+        feedback.classList.add("is-saved");
+      }
+      const status = $("#progressView .progress-support-status");
+      if (status) {
+        status.innerHTML = `<span class="progress-status-dot is-saved"></span>
+          <strong>Email sudah dicatat</strong><small>Perangkat ini</small>`;
+      }
+    } catch (_) {
+      if (feedback) feedback.textContent = "Email belum dapat disimpan. Periksa pengaturan penyimpanan browser.";
+    }
+  });
 
   document.addEventListener("click",async event=>{
     const copyButton = event.target.closest?.("[data-copy-monitor-code]");

@@ -1,0 +1,63 @@
+/* =========================================================
+   GAMES BALOK — stylesheet khusus pulau Balok
+   Ubah file ini untuk tata letak/warna Geometry Architect,
+   Spatial Explorer, Shape Constructor, dan Net Detective Balok.
+   Selector dibatasi .is-games-balok.
+   ========================================================= */
+#gamesModal.is-games-balok {
+  --games-shape-accent: #62b9d7;
+  --games-shape-accent-soft: #e5f6fc;
+}
+#gamesModal.is-games-balok .games-modal-header {
+  border-color: color-mix(in srgb, var(--games-shape-accent) 25%, white);
+}
+#gamesModal.is-games-balok .ga-progress-line i b {
+  background: linear-gradient(90deg, #62b9d7, #70cfb0);
+}
+#gamesModal.is-games-balok .ga-design-summary {
+  border-color: #b9e2ef;
+  background: linear-gradient(120deg, #f0fbff, #f5fff9);
+}
+#gamesModal.is-games-balok .ga-instruction b {
+  color: #28517c;
+}
+
+#gamesModal.is-games-balok .ga-shoebox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #cce8ef;
+  border-radius: 14px;
+  background: #f2fbfd;
+}
+#gamesModal.is-games-balok .ga-shoebox-toggle {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #58b7d5, #69cbb2);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+#gamesModal.is-games-balok .ga-shoebox-actions span {
+  color: #55758a;
+  font-size: .82rem;
+}
+#gamesModal.is-games-balok .ga-shoebox-toggle:focus-visible {
+  outline: 3px solid #f3c96b;
+  outline-offset: 3px;
+}
+
+
+/* ===== Pola jaring-jaring khusus Balok ===== */
+.net-balok .net-face {width:28px;height:18px}
+.net-balok .net-face:nth-child(1) {grid-column:2;grid-row:1}
+.net-balok .net-face:nth-child(2) {grid-column:2;grid-row:2}
+.net-balok .net-face:nth-child(3) {grid-column:1;grid-row:2}
+.net-balok .net-face:nth-child(4) {grid-column:3;grid-row:2}
+.net-balok .net-face:nth-child(5) {grid-column:4;grid-row:2}
+.net-balok .net-face:nth-child(6) {grid-column:2;grid-row:3}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9f6ff">
+  <title>Mode Fokus | BangunRuangAR</title>
+  <link rel="stylesheet" href="css/mode-fokus.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a href="../index.html" class="brand"><span class="brand-mark">◇</span> BangunRuangAR</a>
+      <span class="top-tag"><span class="dot"></span> Mode Fokus</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true"><span class="shape shape-one">◆</span><span class="shape shape-two">●</span><span class="shape shape-three">▲</span><span class="hero-cube">⬡</span></div>
+      <p class="eyebrow">RUANG BELAJAR DIGITAL</p>
+      <h1>Belajar fokus,<br><span>jelajahi geometri!</span></h1>
+      <p>Guru mengelola sesi pembelajaran. Siswa masuk dengan akun pribadi dan kode sesi dari guru.</p>
+      <div class="hero-pills"><span>✦ Interaktif</span><span>▧ Terpantau selama sesi</span><span>♡ Ramah siswa</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Pilih akses">
+      <button class="tab active" type="button" data-panel="teacher"><span>🧑‍🏫</span> Kendali Guru</button>
+      <button class="tab" type="button" data-panel="student"><span>🎒</span> Gabung Siswa</button>
+    </nav>
+
+    <section id="teacher" class="panel active">
+      <div class="section-heading"><div class="heading-icon teacher-icon">✦</div><div><p class="eyebrow">AREA PENGELOLA</p><h2>Kendali Guru</h2><p class="muted">Masuk dengan akun guru yang sudah diberi peran oleh administrator Firebase.</p></div></div>
+      <div class="login-card">
+        <div class="field-row">
+          <label>Email guru<input id="teacherEmail" type="email" autocomplete="username" placeholder="nama@sekolah.sch.id"></label>
+          <label>Password<input id="teacherPassword" type="password" autocomplete="current-password" placeholder="Password akun guru"></label>
+        </div>
+        <button id="teacherLogin" class="btn btn-blue" type="button">Masuk sebagai guru <span>→</span></button>
+        <button id="teacherLogout" class="btn btn-light" type="button" hidden>Keluar</button>
+        <p id="teacherWelcome" class="inline-status" hidden></p>
+      </div>
+
+      <div id="teacherControls" hidden>
+        <div class="section-heading compact"><div class="heading-icon student-icon">♧</div><div><p class="eyebrow">PENGELOLAAN KELAS</p><h2>Kelola Akun Siswa</h2><p class="muted">Buat akun satu per satu atau unggah daftar siswa dari Excel.</p></div></div>
+        <div class="management-grid">
+          <article class="subcard">
+            <div class="subcard-title"><span class="mini-icon mint">＋</span><div><h3>Buat akun manual</h3><p>Isi identitas dasar siswa.</p></div></div>
+            <div class="form-stack">
+              <label>Nama lengkap siswa<input id="newStudentName" maxlength="80" placeholder="Contoh: Aulia Putri"></label>
+              <div class="field-row">
+                <label>Kelas<input id="newStudentClass" maxlength="40" placeholder="VIII A"></label>
+                <label>Sekolah <span class="optional">(opsional)</span><input id="newStudentSchool" maxlength="100" placeholder="Nama sekolah"></label>
+              </div>
+              <button id="createStudent" class="btn btn-mint" type="button">Buat akun siswa</button>
+            </div>
+          </article>
+          <article class="subcard">
+            <div class="subcard-title"><span class="mini-icon peach">⇧</span><div><h3>Impor dari Excel</h3><p>Kolom wajib: Nama dan Kelas. Format .xlsx atau .csv.</p></div></div>
+            <label class="file-picker">Pilih file daftar siswa<input id="studentFile" type="file" accept=".xlsx,.xls,.csv"></label>
+            <p id="fileName" class="file-name">Belum ada file dipilih.</p>
+            <button id="importStudents" class="btn btn-peach" type="button">Impor dan buat akun</button>
+            <button id="downloadTemplate" class="text-button" type="button">Unduh contoh format Excel</button>
+          </article>
+        </div>
+
+        <div id="createdCredential" class="credential-card" hidden>
+          <div><p class="eyebrow">AKUN SISWA BERHASIL DIBUAT</p><h3 id="credentialName">Nama Siswa</h3><p class="muted">Sampaikan kode dan PIN ini kepada siswa secara pribadi. PIN hanya ditampilkan saat dibuat.</p></div>
+          <div class="credential-values"><div><small>KODE SISWA</small><strong id="credentialCode"></strong></div><div><small>PIN AWAL</small><strong id="credentialPin"></strong></div></div>
+          <div class="button-row"><button id="copyCredential" class="btn btn-blue" type="button">Salin informasi akun</button><button id="downloadCredentials" class="btn btn-light" type="button" hidden>Unduh daftar kode & PIN</button></div>
+        </div>
+
+        <div class="list-header"><div><p class="eyebrow">DAFTAR AKUN</p><h3>Siswa yang dikelola</h3></div><button id="refreshStudents" class="btn btn-light small" type="button">↻ Muat ulang</button></div>
+        <div id="studentList" class="student-list"><p class="empty-state">Masuk sebagai guru untuk melihat daftar siswa.</p></div>
+
+        <div class="section-heading compact session-heading"><div class="heading-icon session-icon">◷</div><div><p class="eyebrow">PEMBELAJARAN</p><h2>Buat Sesi Belajar</h2><p class="muted">Atur kelas, materi, dan durasi sesi.</p></div></div>
+        <div class="subcard session-card">
+          <div class="field-row three">
+            <label>Kelas<input id="className" placeholder="Kelas VIII A"></label>
+            <label>Materi<input id="lessonName" placeholder="Bangun Ruang - Kubus"></label>
+            <label>Durasi (menit)<input id="duration" type="number" min="5" max="240" value="45"></label>
+          </div>
+          <button id="createSession" class="btn btn-blue" type="button">Buat kode sesi</button>
+          <div id="sessionCreated" class="session-code" hidden><small>KODE SESI</small><strong id="sessionCode">—</strong><p id="sessionMeta"></p><div class="button-row"><button id="startSession" class="btn btn-mint" type="button">Mulai pembelajaran</button><button id="endSession" class="btn btn-peach" type="button" hidden>Akhiri sesi & siapkan laporan</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="student" class="panel">
+      <div class="section-heading"><div class="heading-icon student-icon">✧</div><div><p class="eyebrow">AREA SISWA</p><h2>Gabung Sesi Belajar</h2><p class="muted">Masuk menggunakan kode siswa dan PIN yang diberikan guru.</p></div></div>
+      <div class="login-card">
+        <div class="field-row">
+          <label>Kode siswa<input id="studentCode" maxlength="7" autocomplete="username" placeholder="BRXXXXX"></label>
+          <label>PIN 6 angka<input id="studentPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••••"></label>
+        </div>
+        <button id="studentLogin" class="btn btn-mint" type="button">Masuk sebagai siswa <span>→</span></button>
+        <p class="helper">Lupa PIN? Hubungi guru untuk meminta PIN baru.</p>
+      </div>
+      <div id="changePinArea" class="subcard" hidden>
+        <h3>Ganti PIN awal</h3><p class="muted">Untuk keamanan, buat PIN pribadi baru sebelum bergabung ke sesi.</p>
+        <div class="field-row"><label>PIN baru (6 angka)<input id="newStudentPin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN baru"></label><label>Ulangi PIN baru<input id="confirmStudentPin" type="password" inputmode="numeric" maxlength="6" placeholder="Ulangi PIN"></label></div>
+        <button id="changeStudentPin" class="btn btn-mint" type="button">Simpan PIN baru</button>
+      </div>
+      <div id="studentJoinArea" class="subcard" hidden>
+        <div class="student-welcome"><span>🌟</span><div><h3 id="studentWelcomeName">Halo, Sobat Geometri!</h3><p id="studentWelcomeClass" class="muted"></p></div></div>
+        <label>Kode sesi dari guru<input id="joinCode" maxlength="12" placeholder="Contoh: BR4821"></label>
+        <button id="joinSession" class="btn btn-blue" type="button">Gabung sesi</button>
+      </div>
+      <div id="studentStatus" class="notice" hidden></div>
+      <div id="focusInstructions" class="notice blue" hidden><h3>📱 Siapkan perangkat untuk belajar</h3><p><b>Android:</b> guru dapat membantu mengaktifkan penyematan layar (screen pinning) jika tersedia.</p><p><b>iPhone/iPad:</b> gunakan Akses Terpandu (Guided Access) melalui Pengaturan → Aksesibilitas.</p><p>Penguncian aplikasi dilakukan oleh fitur sistem operasi dan harus diaktifkan secara manual. Website tidak dapat mengunci perangkat atau memastikan aplikasi lain tidak dibuka.</p><label class="check"><input id="focusConfirmed" type="checkbox"> Saya sudah membaca instruksi dan siap mengikuti sesi.</label><button id="confirmReady" class="btn btn-mint" type="button" disabled>Konfirmasi siap belajar</button></div>
+      <div id="activeSession" class="notice green" hidden><h3>🎉 Sesi belajar aktif</h3><p id="activeSessionInfo"></p><p>Biarkan halaman ini terbuka selama pembelajaran. Jika halaman tidak terlihat, sistem dapat mencatat perubahan visibilitas, tetapi tidak dapat mengetahui aplikasi apa yang dibuka.</p><strong id="connectionState">Terhubung</strong></div>
+    </section>
+
+    <footer><span>✦</span> BangunRuangAR · Belajar geometri dengan menyenangkan</footer>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script type="module" src="js/activity-tracker.js"></script>
+  <script type="module" src="js/mode-fokus.js"></script>
+</body>
+</html>

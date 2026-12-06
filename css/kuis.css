@@ -1987,3 +1987,38 @@ body.page-kuis .page-bg::after{display:none}
     transform: none !important;
   }
 }
+
+
+/* =========================================================
+   REVISI: hapus overlay gelap/transparan pada Persiapan Kuis.
+   Kartu persiapan dan seluruh elemen di dalamnya tetap utuh.
+   ========================================================= */
+.kuis-view > #kuisSetup {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+
+/* =========================================================
+   REVISI KECIL — warna pilihan materi pada dropdown kuis
+   Hanya mengatur opsi Kubus sampai Bola; elemen lain tetap.
+   ========================================================= */
+#kuisSetup #kuisTopic option {
+  color: #17366f;
+  background-color: #ffffff;
+  font-weight: 700;
+}
+
+#kuisSetup #kuisTopic option:nth-child(1) { background-color: #f3e8ff; }
+#kuisSetup #kuisTopic option:nth-child(2) { background-color: #e4f3ff; }
+#kuisSetup #kuisTopic option:nth-child(3) { background-color: #e3fbf2; }
+#kuisSetup #kuisTopic option:nth-child(4) { background-color: #fff0e5; }
+#kuisSetup #kuisTopic option:nth-child(5) { background-color: #fff8d9; }
+#kuisSetup #kuisTopic option:nth-child(6) { background-color: #ffe9f3; }
+#kuisSetup #kuisTopic option:nth-child(7) { background-color: #e5f8ff; }
+
+#kuisSetup #kuisTopic option:checked {
+  color: #123b78;
+  font-weight: 900;
+}

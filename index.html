@@ -27,6 +27,15 @@
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/games.css" rel="stylesheet" />
     <link href="css/games-interactions.css" rel="stylesheet" />
+    <link href="css/games-balok.css" rel="stylesheet" />
+    <link href="css/games-kubus.css" rel="stylesheet" />
+    <link href="css/games-icons.css" rel="stylesheet" />
+    <link href="css/games-prisma.css" rel="stylesheet" />
+    <link href="css/games-limas.css" rel="stylesheet" />
+    <link href="css/games-tabung.css" rel="stylesheet" />
+    <link href="css/games-kerucut.css" rel="stylesheet" />
+    <link href="css/games-bola.css" rel="stylesheet" />
+    <link href="css/games-redesign.css" rel="stylesheet" />
     <link href="css/progress.css" rel="stylesheet" />
     <link href="css/materi-limas.css" rel="stylesheet" />
     <script
@@ -74,6 +83,9 @@
         <button class="nav-link" data-page="Games">
           <img alt="" src="assets/images/icon_games.png" /><span>Games</span>
         </button>
+        <a class="nav-link" href="monitoring/public/mode-fokus.html" style="text-decoration:none;display:flex;align-items:center;gap:12px;">
+          <span aria-hidden="true">🎯</span><span>Mode Fokus</span>
+        </a>
         <div class="nav-divider"></div>
         <button class="nav-link progress-link" data-page="Progres Belajar">
           <img alt="" src="assets/images/icon progresbelajar.png" /><span
@@ -93,25 +105,24 @@
       <header class="topbar">
         <div class="topbar-spacer"></div>
         <label class="search-box">
-          <span class="search-icon">⌕</span>
-          <input
-            autocomplete="off"
-            id="searchInput"
-            placeholder="Cari materi, video, atau soal..."
-            type="search"
-          />
-          <kbd>⌘ K</kbd>
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          </span>
+          <input autocomplete="off" id="searchInput" placeholder="Cari materi, video, atau soal..." type="search" />
+          <kbd><span>Ctrl</span><b>K</b></kbd>
         </label>
-        <button aria-label="Notifikasi" class="round-action notification">
-          ♧<i></i>
+        <button aria-label="Notifikasi" class="round-action notification" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+          <i></i>
         </button>
-        <button aria-label="Ganti tema" class="theme-toggle" id="themeToggle">
-          <span>☀</span><b></b>
+        <button aria-label="Ganti tema" class="theme-toggle" id="themeToggle" type="button">
+          <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.7"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></span>
+          <b aria-hidden="true"></b>
         </button>
-        <button class="profile-pill" id="profileButton">
-          <span class="profile-avatar">👩🏻‍🎓</span
-          ><span class="profile-name">Halo, Siswa</span
-          ><span class="chevron">⌄</span>
+        <button class="profile-pill" id="profileButton" type="button" aria-haspopup="dialog" aria-controls="studentProfileModal" aria-expanded="false">
+          <span class="profile-avatar"><img id="topbarProfileAvatar" src="assets/images/avatar-siswa-1.png" alt="" /></span>
+          <span class="profile-name" id="topbarProfileName">Halo, Sobat!</span>
+          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="m5 7.5 5 5 5-5"></path></svg></span>
         </button>
       </header>
       <div class="dashboard-view" id="dashboardView">
@@ -6174,7 +6185,7 @@
                 </p>
               </div>
               <div class="games-total-stars">
-                <span>⭐</span><strong id="gamesTotalStars">0 / 21</strong
+                <span>⭐</span><strong id="gamesTotalStars">0 / 28</strong
                 ><small>bintang terkumpul</small>
               </div>
             </div>
@@ -6195,7 +6206,7 @@
                   alt=""
                 /><span class="island-name">Pulau Kubus</span
                 ><span class="island-stars" data-island-stars="kubus"
-                  >⭐ 0/3</span
+                  >⭐ 0/4</span
                 >
               </button>
               <button
@@ -6209,7 +6220,7 @@
                   alt=""
                 /><span class="island-name">Pulau Balok</span
                 ><span class="island-stars" data-island-stars="balok"
-                  >⭐ 0/3</span
+                  >⭐ 0/4</span
                 >
               </button>
               <button
@@ -6223,7 +6234,7 @@
                   alt=""
                 /><span class="island-name">Pulau Prisma</span
                 ><span class="island-stars" data-island-stars="prisma"
-                  >⭐ 0/3</span
+                  >⭐ 0/4</span
                 >
               </button>
               <button
@@ -6237,7 +6248,7 @@
                   alt=""
                 /><span class="island-name">Pulau Limas</span
                 ><span class="island-stars" data-island-stars="limas"
-                  >⭐ 0/3</span
+                  >⭐ 0/4</span
                 >
               </button>
               <button
@@ -6251,7 +6262,7 @@
                   alt=""
                 /><span class="island-name">Pulau Tabung</span
                 ><span class="island-stars" data-island-stars="tabung"
-                  >⭐ 0/3</span
+                  >⭐ 0/4</span
                 >
               </button>
               <button
@@ -6265,7 +6276,7 @@
                   alt=""
                 /><span class="island-name">Pulau Kerucut</span
                 ><span class="island-stars" data-island-stars="kerucut"
-                  >⭐ 0/3</span
+                  >⭐ 0/4</span
                 >
               </button>
               <button
@@ -6278,7 +6289,7 @@
                   class="island-name"
                   >Pulau Bola</span
                 ><span class="island-stars" data-island-stars="bola"
-                  >⭐ 0/3</span
+                  >⭐ 0/4</span
                 >
               </button>
               <div class="games-map-hint">
@@ -6438,7 +6449,7 @@
             <article class="games-mode-card games-mission-card mode-spatial">
               <span class="games-mission-step">MODE 01 · AMATI</span>
               <img
-                src="assets/images/games/modes/spatial-explorer.svg"
+                src="assets/images/games/ikon-01-kubus-rotasi.png"
                 alt=""
               />
               <h3>Spatial Explorer</h3>
@@ -6456,7 +6467,7 @@
             >
               <span class="games-mission-step">MODE 02 · SUSUN</span>
               <img
-                src="assets/images/games/modes/shape-constructor.svg"
+                src="assets/images/games/ikon-02-susunan-kubus.png"
                 alt=""
               />
               <h3>Shape Constructor</h3>
@@ -6471,7 +6482,7 @@
             </article>
             <article class="games-mode-card games-mission-card mode-net">
               <span class="games-mission-step">MODE 03 · TEMUKAN</span>
-              <img src="assets/images/games/modes/net-detective.svg" alt="" />
+              <img src="assets/images/games/ikon-03-kubus-jaring.png" alt="" />
               <h3>Net Detective</h3>
               <p>
                 Buka dan amati jaring-jaring, lalu temukan susunan bangun datar
@@ -6485,7 +6496,7 @@
             <article class="games-mode-card games-mission-card mode-architect">
               <span class="games-mission-step">MODE 04 · RANCANG</span>
               <img
-                src="assets/images/games/modes/geometry-architect.svg"
+                src="assets/images/games/ikon-04-rumah-bangun-ruang.png"
                 alt=""
               />
               <h3>Geometry Architect</h3>
@@ -6533,7 +6544,6 @@
             <div class="games-model-wrap" id="gamesModelWrap">
               <model-viewer
                 id="gamesModelViewer"
-                src="assets/models/games/kubus_kotak_hadiah.glb"
                 alt="Model 3D bangun ruang; pada misi Geometry Architect Kubus menampilkan kotak hadiah 3D"
                 camera-controls
                 auto-rotate
@@ -6587,8 +6597,121 @@
         </section>
       </div>
     </main>
+
+      <!-- PROFIL SISWA: avatar pilihan dan identitas tersimpan di perangkat -->
+      <div
+        class="student-profile-modal"
+        id="studentProfileModal"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="studentProfileTitle"
+      >
+        <button class="student-profile-backdrop" type="button" data-close-profile aria-label="Tutup profil"></button>
+        <section class="student-profile-panel">
+          <button class="student-profile-close" type="button" data-close-profile aria-label="Tutup profil">×</button>
+          <div class="student-profile-heading">
+            <span class="student-profile-kicker">BANGUNRUANG • RUANG SISWA</span>
+            <h2 id="studentProfileTitle">Profil Sobat BangunRuang</h2>
+            <p>Kenali dirimu, pilih avatar favorit, dan lanjutkan petualangan geometrimu!</p>
+          </div>
+
+          <div class="student-profile-body">
+            <aside class="student-profile-preview">
+              <div class="student-profile-avatar-stage">
+                <img id="profilePreviewAvatar" src="assets/images/avatar-siswa-1.png" alt="Avatar siswa terpilih" />
+                <span class="student-profile-spark student-spark-one">✦</span>
+                <span class="student-profile-spark student-spark-two">✧</span>
+              </div>
+              <span class="student-profile-preview-label">Sobat BangunRuang</span>
+              <h3 id="profilePreviewName">Halo, Sobat!</h3>
+              <p id="profilePreviewClass">Siswa Kelas VIII</p>
+              <div class="student-profile-mini-stats">
+                <div><strong id="profileMissionCount">0</strong><span>Misi selesai</span></div>
+                <div><strong id="profilePointCount">0</strong><span>Poin</span></div>
+              </div>
+            </aside>
+
+            <form class="student-profile-form" id="studentProfileForm">
+              <section class="profile-form-section">
+                <div class="profile-section-title">
+                  <span class="profile-section-icon"><img src="assets/images/ic_robot.png" alt="" /></span>
+                  <div><h3>Pilih avatar kamu</h3><p>Avatar ini akan tampil di bagian profil atas.</p></div>
+                </div>
+                <div class="profile-avatar-options" role="group" aria-label="Pilihan avatar siswa">
+                  <button class="profile-avatar-option is-selected" type="button" data-avatar="avatar-siswa-1.png" aria-pressed="true">
+                    <img src="assets/images/avatar-siswa-1.png" alt="" />
+                    <span>Siswa</span><i aria-hidden="true">✓</i>
+                  </button>
+                  <button class="profile-avatar-option" type="button" data-avatar="avatar-siswi-berhijab.png" aria-pressed="false">
+                    <img src="assets/images/avatar-siswi-berhijab.png" alt="" />
+                    <span>Siswi Berhijab</span><i aria-hidden="true">✓</i>
+                  </button>
+                  <button class="profile-avatar-option" type="button" data-avatar="avatar-siswa-kacamata.png" aria-pressed="false">
+                    <img src="assets/images/avatar-siswa-kacamata.png" alt="" />
+                    <span>Siswa Kacamata</span><i aria-hidden="true">✓</i>
+                  </button>
+                  <button class="profile-avatar-option" type="button" data-avatar="avatar-siswi-pita.png" aria-pressed="false">
+                    <img src="assets/images/avatar-siswi-pita.png" alt="" />
+                    <span>Siswi Pita</span><i aria-hidden="true">✓</i>
+                  </button>
+                </div>
+              </section>
+
+              <section class="profile-form-section profile-identity-section">
+                <div class="profile-section-title">
+                  <span class="profile-section-icon"><img src="assets/images/icon_materi.png" alt="" /></span>
+                  <div><h3>Identitas Sobat</h3><p>Isi data agar pengalaman belajarmu lebih personal.</p></div>
+                </div>
+                <label class="profile-field profile-field-full">
+                  <span>Nama lengkap <small>(opsional)</small></span>
+                  <input id="profileFullName" name="fullName" type="text" maxlength="70" placeholder="Masukkan nama lengkap" autocomplete="name" />
+                </label>
+                <div class="profile-field-grid">
+                  <label class="profile-field">
+                    <span>Nama panggilan <b>*</b></span>
+                    <input id="profileNickname" name="nickname" type="text" maxlength="30" placeholder="Contoh: Riri" required />
+                  </label>
+                  <label class="profile-field">
+                    <span>Kelas <b>*</b></span>
+                    <select id="profileClass" name="studentClass" required>
+                      <option value="">Pilih kelas</option>
+                      <option value="Kelas VII">Kelas VII</option>
+                      <option value="Kelas VIII">Kelas VIII</option>
+                      <option value="Kelas IX">Kelas IX</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="profile-field profile-field-full">
+                  <span>Asal sekolah <small>(opsional)</small></span>
+                  <input id="profileSchool" name="school" type="text" maxlength="90" placeholder="Nama sekolah" />
+                </label>
+              </section>
+
+              <section class="profile-form-section profile-journey-section">
+                <div class="profile-section-title">
+                  <span class="profile-section-icon"><img src="assets/images/icon_games.png" alt="" /></span>
+                  <div><h3>Petualangan belajarku</h3><p>Ringkasan aktivitas yang tercatat pada perangkat ini.</p></div>
+                </div>
+                <div class="profile-journey-stats">
+                  <div><span><img src="assets/images/icon_materi.png" alt="" /></span><strong id="profileMaterialCount">0/7</strong><small>Materi dipelajari</small></div>
+                  <div><span><img src="assets/images/icon_latihansoal.png" alt="" /></span><strong id="profileJourneyMission">0</strong><small>Misi selesai</small></div>
+                  <div><span><img src="assets/images/icon_kuis.png" alt="" /></span><strong id="profileJourneyPoints">0</strong><small>Total poin</small></div>
+                </div>
+              </section>
+
+              <div class="student-profile-actions">
+                <p class="profile-save-note" id="profileSaveNote" aria-live="polite">Data profil disimpan di browser perangkat ini.</p>
+                <button class="profile-save-button" type="submit"><span>💾</span> Simpan Profil</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
     <div aria-live="polite" class="toast" id="toast" role="status"></div>
     <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
     <script src="js/games.js"></script>
     <script src="js/progress.js"></script>
     <script src="js/materi.js"></script>

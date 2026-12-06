@@ -327,9 +327,7 @@ document.addEventListener("click", (event) => {
   closeSidebar();
 });
 
-document.getElementById("profileButton")?.addEventListener("click", () =>
-  showToast("Halo! Selamat belajar di BangunRuang."),
-);
+// Tombol profil ditangani oleh js/profile.js agar modal dapat dibuka dan disimpan.
 document.querySelector(".notification")?.addEventListener("click", () =>
   showToast("Belum ada notifikasi baru."),
 );

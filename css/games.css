@@ -38,7 +38,7 @@
 .games-hero:before { width:250px;height:250px;right:12%;top:-170px; }
 .games-hero:after { width:170px;height:170px;left:34%;bottom:-140px; }
 .games-hero-copy { position:relative;z-index:2;max-width:740px;text-align:left; }
-.games-eyebrow,.games-section-kicker {
+.games-eyebrow, .games-section-kicker {
   display:inline-block;color:#5689ad;font-size:11px;font-weight:1000;letter-spacing:1.7px;
 }
 .games-hero h1 { margin:4px 0 7px;color:#203d83;font-size:clamp(25px,3.2vw,43px);line-height:1.1;font-weight:1000;letter-spacing:-1px; }
@@ -49,7 +49,7 @@
 .games-hero-student { position:relative;z-index:1;object-fit:contain;align-self:flex-end;max-height:190px;width:clamp(94px,13vw,155px);margin-bottom:-24px; }
 .games-hero-girl { width:clamp(100px,14vw,166px); }
 .games-dashboard-grid { display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,292px);gap:16px;margin-top:17px;align-items:stretch; }
-.games-map-panel,.games-modes-panel,.games-side-card {
+.games-map-panel, .games-modes-panel, .games-side-card {
   border:2px solid rgba(255,255,255,.98);border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,250,255,.96));box-shadow:var(--g-shadow);
 }
 .games-map-panel { min-width:0;padding:19px 20px 14px; }
@@ -62,26 +62,21 @@
 .games-total-stars small {font-size:9px;font-weight:800}
 .games-map-stage { position:relative;width:100%;overflow:hidden;border:2px solid rgba(255,255,255,.9);border-radius:19px;isolation:isolate;box-shadow:0 8px 20px rgba(55,102,151,.10); }
 .games-map-image { display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain; }
-.games-island {
-  position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  width:15%;min-width:70px;padding:0 3px 5px;border:0;border-radius:15px;background:transparent;
-  color:#17316f;transform:translate(-50%,-50%);cursor:pointer;transition:transform .2s ease,filter .2s ease;
-  text-align:center;
-}
-.games-island:hover,.games-island:focus-visible { transform:translate(-50%,-54%) scale(1.06);filter:drop-shadow(0 5px 6px rgba(42,77,133,.25));outline:none; }
-.games-island:focus-visible { outline:3px solid #ffb52e;outline-offset:3px; }
-.games-island img { width:clamp(43px,6vw,78px);height:clamp(43px,6vw,78px);object-fit:contain;filter:drop-shadow(0 5px 3px rgba(44,72,120,.18)); }
-.games-island .island-name { display:block;margin-top:-1px;padding:4px 9px;border:2px solid #fff;border-radius:11px;background:linear-gradient(180deg,#fff9e6,#ffe4a7);box-shadow:0 3px 6px rgba(97,80,39,.16);font-size:clamp(9px,.9vw,12px);font-weight:1000;white-space:nowrap; }
-.games-island .island-stars { display:block;margin-top:3px;padding:2px 8px;border-radius:12px;background:rgba(255,255,255,.94);font-size:clamp(8px,.75vw,10px);font-weight:1000;white-space:nowrap; }
-.island-kubus { left:16%;top:31%; }
-.island-balok { left:38%;top:29%; }
-.island-prisma { left:63%;top:29%; }
-.island-limas { left:84%;top:31%; }
-.island-tabung { left:20%;top:70%; }
-.island-kerucut { left:50%;top:76%; }
-.island-bola { left:80%;top:70%; }
-.island-bola img { width:clamp(39px,5.2vw,68px);height:clamp(39px,5.2vw,68px); }
-.island-bola .island-name { background:linear-gradient(180deg,#f2eaff,#d9c3ff); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .games-map-hint { position:absolute;z-index:3;right:1.5%;bottom:2%;max-width:145px;padding:8px 10px;border:2px solid #fff;border-radius:12px;background:linear-gradient(135deg,#fff0c7,#ffe0b3);box-shadow:0 4px 10px rgba(74,74,100,.15);font-size:10px;line-height:1.25;font-weight:1000;color:#4c3672;text-align:center; }
 .games-map-note { margin:9px 2px 0;padding:9px 12px;border-radius:13px;background:#eff8ff;color:#63758f;font-size:10px;font-weight:800;line-height:1.45; }
 .games-side-column { display:flex;flex-direction:column;gap:13px; }
@@ -182,23 +177,23 @@
   .games-hero-tags {gap:4px;margin-top:8px}
   .games-hero-tags span {padding:5px 7px;font-size:8px}
   .games-dashboard-grid {margin-top:11px;gap:10px}
-  .games-map-panel,.games-modes-panel {padding:12px;border-radius:20px}
+  .games-map-panel, .games-modes-panel {padding:12px;border-radius:20px}
   .games-section-heading h2 {font-size:17px}
   .games-section-heading p {font-size:10px}
   .games-total-stars {min-width:88px;padding:7px}
   .games-total-stars strong {font-size:11px}
   .games-total-stars small {font-size:8px}
-  .games-island {min-width:0;width:18%;padding:0 1px}
-  .games-island img {width:clamp(28px,9vw,46px);height:clamp(28px,9vw,46px)}
-  .games-island .island-name {padding:3px 5px;font-size:clamp(7px,2vw,9px);border-width:1px}
-  .games-island .island-stars {font-size:7px;padding:2px 5px}
-  .island-kubus {left:16%;top:31%}
-  .island-balok {left:38%;top:29%}
-  .island-prisma {left:63%;top:29%}
-  .island-limas {left:84%;top:31%}
-  .island-tabung {left:20%;top:70%}
-  .island-kerucut {left:50%;top:76%}
-  .island-bola {left:80%;top:70%}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .games-map-hint {max-width:94px;padding:5px;font-size:7px}
   .games-map-note {font-size:9px}
   .games-side-column {grid-template-columns:1fr}
@@ -221,10 +216,10 @@
 
 /* Aktivitas manipulatif khusus setiap mode */
 .games-activity-tools { margin:0 0 10px; }
-.games-build-tool,.games-net-tool,.games-architect-tip { padding:11px;border:1px solid #dceafa;border-radius:15px;background:linear-gradient(145deg,#f3fbff,#f8f4ff); }
+.games-build-tool, .games-net-tool, .games-architect-tip { padding:11px;border:1px solid #dceafa;border-radius:15px;background:linear-gradient(145deg,#f3fbff,#f8f4ff); }
 .games-build-copy { display:flex;flex-direction:column;gap:2px;color:#304b79; }
 .games-build-copy strong {font-size:12px;font-weight:1000}
-.games-build-copy span,.games-net-reveal>span {color:#73829c;font-size:10px;font-weight:750;line-height:1.4}
+.games-build-copy span, .games-net-reveal>span {color:#73829c;font-size:10px;font-weight:750;line-height:1.4}
 .games-build-counter {display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}
 .games-build-counter button {width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#167dc6;font-size:22px;font-weight:1000;box-shadow:0 3px 8px rgba(46,108,164,.13);cursor:pointer}
 .games-build-counter strong {min-width:28px;text-align:center;color:#1e4a8c;font-size:23px;font-weight:1000}
@@ -240,38 +235,38 @@
 .games-net-diagram {position:relative;display:grid;grid-template-columns:repeat(5,22px);grid-template-rows:repeat(3,22px);gap:2px;min-height:70px;place-content:center;padding:5px}
 .games-net-diagram:empty:before {content:"";display:block}
 .games-net-diagram .net-face {background:linear-gradient(145deg,#8bdcff,#3d9ee5);border:1px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(36,85,133,.15)}
-.net-kubus .net-face:nth-child(1){grid-column:2;grid-row:1}
-.net-kubus .net-face:nth-child(2){grid-column:2;grid-row:2}
-.net-kubus .net-face:nth-child(3){grid-column:1;grid-row:2}
-.net-kubus .net-face:nth-child(4){grid-column:3;grid-row:2}
-.net-kubus .net-face:nth-child(5){grid-column:4;grid-row:2}
-.net-kubus .net-face:nth-child(6){grid-column:2;grid-row:3}
-.net-balok .net-face {width:28px;height:18px}
-.net-balok .net-face:nth-child(1){grid-column:2;grid-row:1}
-.net-balok .net-face:nth-child(2){grid-column:2;grid-row:2}
-.net-balok .net-face:nth-child(3){grid-column:1;grid-row:2}
-.net-balok .net-face:nth-child(4){grid-column:3;grid-row:2}
-.net-balok .net-face:nth-child(5){grid-column:4;grid-row:2}
-.net-balok .net-face:nth-child(6){grid-column:2;grid-row:3}
-.net-prisma .net-face:nth-child(1){grid-column:2;grid-row:1}
-.net-prisma .net-face:nth-child(2){grid-column:2;grid-row:2}
-.net-prisma .net-face:nth-child(3){grid-column:3;grid-row:2}
-.net-prisma .net-face:nth-child(4){grid-column:4;grid-row:2}
-.net-prisma .net-face:nth-child(5){grid-column:2;grid-row:3}
-.net-limas .net-face:nth-child(1){grid-column:2;grid-row:2}
-.net-limas .net-face:nth-child(2){grid-column:2;grid-row:1}
-.net-limas .net-face:nth-child(3){grid-column:1;grid-row:2}
-.net-limas .net-face:nth-child(4){grid-column:3;grid-row:2}
-.net-limas .net-face:nth-child(5){grid-column:2;grid-row:3}
-.net-tabung .net-face {border-radius:2px}
-.net-tabung .net-face:nth-child(1){grid-column:2/5;grid-row:2}
-.net-tabung .net-face:nth-child(2),.net-tabung .net-face:nth-child(3){width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#ffb4d5,#ed70a8)}
-.net-tabung .net-face:nth-child(2){grid-column:1;grid-row:2}
-.net-tabung .net-face:nth-child(3){grid-column:5;grid-row:2}
-.net-kerucut .net-face:first-child {grid-column:2/5;grid-row:1/3;border-radius:50% 50% 4px 4px;background:linear-gradient(145deg,#ffb4d5,#e96eaa)}
-.net-kerucut .net-face:last-child {grid-column:3;grid-row:3;border-radius:50%;background:#65c9ee}
-.net-bola:before {content:"Tidak ada pola datar sederhana";align-self:center;grid-column:1/6;color:#7a6a9c;font-size:9px;font-weight:900}
-.net-bola .net-face {display:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .games-architect-tip {display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .games-architect-tip>span {font-size:25px}
 .games-architect-tip div {display:flex;flex-direction:column;gap:3px}
@@ -296,8 +291,7 @@
   background: transparent;
   box-shadow: none;
 }
-.games-page .games-hero::before,
-.games-page .games-hero::after {
+.games-page .games-hero::before, .games-page .games-hero::after {
   display: none;
   content: none;
 }
@@ -340,10 +334,7 @@
   min-width: 0;
   max-width: 100%;
 }
-.games-page .games-dashboard-grid,
-.games-page .games-map-panel,
-.games-page .games-side-column,
-.games-page .games-modes-panel {
+.games-page .games-dashboard-grid, .games-page .games-map-panel, .games-page .games-side-column, .games-page .games-modes-panel {
   min-width: 0;
   max-width: 100%;
 }
@@ -367,92 +358,23 @@
   object-fit: cover;
   object-position: center;
 }
-.games-page .games-island {
-  --island-icon: clamp(37px, 5.1cqw, 76px);
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  width: 17%;
-  min-width: 0;
-  max-width: 190px;
-  padding: 0 2px 4px;
-  border: 0;
-  border-radius: 13px;
-  background: transparent;
-  color: #17316f;
-  text-align: center;
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  transition: transform .18s ease, filter .18s ease;
-}
-.games-page .games-island img {
-  display: block;
-  width: var(--island-icon);
-  height: var(--island-icon);
-  max-width: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 3px rgba(36, 67, 112, .22));
-}
-.games-page .games-island .island-name {
-  display: block;
-  max-width: 100%;
-  margin-top: 0;
-  padding: clamp(3px, .42cqw, 6px) clamp(5px, .7cqw, 11px);
-  border: 2px solid #fff;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #fff9e3, #ffdc91);
-  box-shadow: 0 3px 7px rgba(97, 80, 39, .18);
-  color: #17316f;
-  font-size: clamp(8px, .78cqw, 12px);
-  font-weight: 1000;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-.games-page .games-island .island-stars {
-  display: inline-block;
-  margin-top: 3px;
-  padding: 2px 7px;
-  border-radius: 12px;
-  background: rgba(255,255,255,.96);
-  box-shadow: 0 2px 5px rgba(40,65,110,.10);
-  color: #344b79;
-  font-size: clamp(7px, .65cqw, 10px);
-  font-weight: 1000;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-.games-page .games-island:hover,
-.games-page .games-island:focus-visible {
-  z-index: 6;
-  transform: translate(-50%, -54%) scale(1.055);
-  filter: drop-shadow(0 5px 7px rgba(42,77,133,.25));
-  outline: none;
-}
-.games-page .games-island:focus-visible {
-  outline: 3px solid #ffb52e;
-  outline-offset: 3px;
-}
+
+
+
+
+
+
 
 /* Pusat ikon dan label berada di bidang hijau, bukan di jembatan/gerbang. */
-.games-page .island-kubus   { left: 15.5%; top: 29.5%; }
-.games-page .island-balok   { left: 36.5%; top: 27.0%; }
-.games-page .island-prisma  { left: 63.0%; top: 27.0%; }
-.games-page .island-limas   { left: 84.5%; top: 30.0%; }
-.games-page .island-tabung  { left: 22.0%; top: 69.0%; }
-.games-page .island-kerucut { left: 50.0%; top: 75.0%; }
-.games-page .island-bola    { left: 77.0%; top: 69.0%; }
-.games-page .island-bola img {
-  width: calc(var(--island-icon) * .94);
-  height: calc(var(--island-icon) * .94);
-}
-.games-page .island-bola .island-name {
-  background: linear-gradient(180deg, #f4edff, #dac5ff);
-}
+
+
+
+
+
+
+
+
+
 .games-page .games-map-hint {
   z-index: 3;
   right: 1.5%;
@@ -487,8 +409,7 @@
   .games-page { padding: 0 0 22px; }
   .games-page .games-hero { margin-bottom: 7px; }
   .games-page .games-dashboard-grid { margin-top: 8px; gap: 9px; }
-  .games-page .games-map-panel,
-  .games-page .games-modes-panel { padding: 10px; border-radius: 18px; }
+  .games-page .games-map-panel, .games-page .games-modes-panel { padding: 10px; border-radius: 18px; }
   .games-page .games-section-heading { align-items: flex-start; }
   .games-page .games-section-heading h2 { font-size: 16px; }
   .games-page .games-section-heading p { font-size: 9px; }
@@ -497,29 +418,16 @@
   .games-page .games-total-stars strong { font-size: 10px; }
   .games-page .games-total-stars small { font-size: 7px; }
   .games-page .games-map-stage { border-radius: 12px; }
-  .games-page .games-island {
-    --island-icon: clamp(27px, 8.2cqw, 42px);
-    width: 19%;
-    padding: 0 1px 2px;
-  }
-  .games-page .games-island .island-name {
-    padding: 2px 4px;
-    border-width: 1px;
-    border-radius: 7px;
-    font-size: clamp(6px, 1.85cqw, 8px);
-  }
-  .games-page .games-island .island-stars {
-    margin-top: 2px;
-    padding: 1px 4px;
-    font-size: clamp(6px, 1.55cqw, 7px);
-  }
-  .games-page .island-kubus   { left: 15.5%; top: 29.5%; }
-  .games-page .island-balok   { left: 36.5%; top: 27.0%; }
-  .games-page .island-prisma  { left: 63.0%; top: 27.0%; }
-  .games-page .island-limas   { left: 84.5%; top: 30.0%; }
-  .games-page .island-tabung  { left: 22.0%; top: 69.0%; }
-  .games-page .island-kerucut { left: 50.0%; top: 75.0%; }
-  .games-page .island-bola    { left: 77.0%; top: 69.0%; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .games-page .games-map-hint { display: none; }
   .games-page .games-map-note { margin-top: 7px; padding: 7px 9px; font-size: 8px; }
   .games-page .games-side-column { grid-template-columns: 1fr; }
@@ -533,12 +441,9 @@
 @media (max-width: 380px) {
   .games-page .games-section-heading { flex-wrap: wrap; }
   .games-page .games-total-stars { margin-left: auto; }
-  .games-page .games-island {
-    --island-icon: clamp(24px, 7.7cqw, 31px);
-    width: 20%;
-  }
-  .games-page .games-island .island-name { font-size: 6px; }
-  .games-page .games-island .island-stars { font-size: 5.5px; }
+  
+  
+  
 }
 
 /* =========================================================
@@ -546,77 +451,24 @@
    Fokus: memperbesar ikon, label, dan area klik tanpa
    mengubah posisi peta, aset, atau komponen halaman lain.
    ========================================================= */
-.games-page .games-island {
-  --island-icon: clamp(72px, 8.8cqw, 96px);
-  width: 19.5%;
-  max-width: 220px;
-  gap: 1px;
-}
-.games-page .games-island img {
-  flex: 0 0 auto;
-  transform: scale(1.16);
-  transform-origin: center center;
-}
-.games-page .games-island .island-name {
-  margin-top: 1px;
-  padding: clamp(4px, .48cqw, 7px) clamp(7px, .85cqw, 12px);
-  border-width: 2px;
-  border-radius: 11px;
-  font-size: clamp(10px, 1.15cqw, 14px);
-  line-height: 1.15;
-}
-.games-page .games-island .island-stars {
-  margin-top: 4px;
-  padding: 3px 8px;
-  font-size: clamp(9px, .9cqw, 12px);
-  line-height: 1.2;
-}
-.games-page .island-bola img {
-  width: calc(var(--island-icon) * .96);
-  height: calc(var(--island-icon) * .96);
-}
+
+
+
+
+
 
 /* Tablet dan ponsel: ikon tetap jelas, tetapi tidak saling bertumpuk. */
 @media (max-width: 600px) {
-  .games-page .games-island {
-    --island-icon: clamp(36px, 10.5cqw, 48px);
-    width: 21.5%;
-    gap: 0;
-    padding: 0 1px 2px;
-  }
-  .games-page .games-island img {
-    transform: scale(1.12);
-  }
-  .games-page .games-island .island-name {
-    margin-top: 1px;
-    padding: 2px 4px;
-    border-width: 1px;
-    border-radius: 7px;
-    font-size: clamp(8px, 2.35cqw, 10px);
-  }
-  .games-page .games-island .island-stars {
-    margin-top: 2px;
-    padding: 2px 5px;
-    font-size: clamp(7px, 2.05cqw, 9px);
-  }
-  .games-page .island-bola img {
-    width: calc(var(--island-icon) * .96);
-    height: calc(var(--island-icon) * .96);
-  }
+  
+  
+  
+  
+  
 }
 @media (max-width: 380px) {
-  .games-page .games-island {
-    --island-icon: clamp(34px, 10.2cqw, 40px);
-    width: 22%;
-  }
-  .games-page .games-island .island-name {
-    font-size: clamp(7.5px, 2.2cqw, 8.5px);
-    padding: 2px 3px;
-  }
-  .games-page .games-island .island-stars {
-    font-size: 7px;
-    padding: 1px 4px;
-  }
+  
+  
+  
 }
 
 
@@ -629,12 +481,12 @@
    - Tabung digeser ke kiri agar lebih berada di tengah pulau kiri bawah.
    - Kerucut dinaikkan sedikit agar lebih seimbang dengan area hijau pulau tengah bawah.
    Elemen pulau lain dan aturan responsif lainnya tetap dipertahankan. */
-.games-page .island-tabung  { left: 23.5%; top: 70.5%; }
-.games-page .island-kerucut { left: 50%;   top: 75.5%; }
+
+
 
 @media (max-width: 600px) {
-  .games-page .island-tabung  { left: 23.5%; top: 70.5%; }
-  .games-page .island-kerucut { left: 50%;   top: 75.5%; }
+  
+  
 }
 
 
@@ -652,12 +504,9 @@
 .games-hero {
   background: linear-gradient(112deg, #c9f2fb 0%, #e5eaff 48%, #f9e2f2 100%);
 }
-.games-eyebrow,
-.games-section-kicker { color: #5689ad; }
+.games-eyebrow, .games-section-kicker { color: #5689ad; }
 
-.games-map-panel,
-.games-modes-panel,
-.games-side-card {
+.games-map-panel, .games-modes-panel, .games-side-card {
   background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(246,250,255,.97));
   border-color: rgba(255,255,255,.99);
 }
@@ -669,12 +518,8 @@
   border: 2px solid rgba(255,255,255,.94);
   box-shadow: 0 8px 20px rgba(55,102,151,.10);
 }
-.games-island .island-name {
-  background: linear-gradient(180deg, #fff9e8, #ffe5ad);
-}
-.island-bola .island-name {
-  background: linear-gradient(180deg, #f5edff, #dfd0ff);
-}
+
+
 .games-map-hint {
   background: linear-gradient(135deg, #fff1ca, #ffe2b8);
 }
@@ -723,9 +568,7 @@
   background: linear-gradient(145deg, #fff, #fcfaff);
   border-color: #e4e6f7;
 }
-.games-build-tool,
-.games-net-tool,
-.games-architect-tip {
+.games-build-tool, .games-net-tool, .games-architect-tip {
   background: linear-gradient(120deg, #effaff 0%, #fff2f8 55%, #f5f0ff 100%);
 }
 
@@ -763,8 +606,7 @@
   font-weight: 800;
   line-height: 1.55;
 }
-.games-eyebrow,
-.games-section-kicker {
+.games-eyebrow, .games-section-kicker {
   color: #397fa7;
   font-weight: 1000;
   letter-spacing: 1.55px;
@@ -828,9 +670,7 @@
 .games-progress-track span {
   background: linear-gradient(90deg, #62d1bd 0%, #69b9ed 55%, #9c91e9 100%);
 }
-.games-progress-foot,
-.games-badge small,
-.games-badge-card>p {
+.games-progress-foot, .games-badge small, .games-badge-card>p {
   color: #617391;
 }
 
@@ -865,12 +705,10 @@
 .games-modal-card {
   color: #263f73;
 }
-.games-modal-header h2,
-.games-task-panel h3 {
+.games-modal-header h2, .games-task-panel h3 {
   letter-spacing: -.25px;
 }
-.games-modal-header p,
-.games-task-panel>p {
+.games-modal-header p, .games-task-panel>p {
   color: #586d8d;
   line-height: 1.55;
 }
@@ -881,13 +719,10 @@
   }
 }
 @media (max-width: 600px) {
-  .games-section-heading p,
-  .games-side-intro {
+  .games-section-heading p, .games-side-intro {
     line-height: 1.45;
   }
-  .games-side-column .games-side-card:nth-child(1),
-  .games-side-column .games-side-card:nth-child(2),
-  .games-side-column .games-side-card:nth-child(3) {
+  .games-side-column .games-side-card:nth-child(1), .games-side-column .games-side-card:nth-child(2), .games-side-column .games-side-card:nth-child(3) {
     border-radius: 19px;
   }
 }
@@ -905,14 +740,7 @@
   min-height: 48px;
   padding: 8px 14px;
 }
-.games-page .games-side-card h2 .games-side-heading-icon {
-  display: block;
-  flex: 0 0 27px;
-  width: 27px;
-  height: 27px;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 2px rgba(31, 66, 119, .12));
-}
+
 .games-page .games-side-card h2 .games-side-heading-title {
   display: block;
   min-width: 0;
@@ -992,11 +820,7 @@
     gap: 9px;
     padding: 7px 12px;
   }
-  .games-page .games-side-card h2 .games-side-heading-icon {
-    flex-basis: 25px;
-    width: 25px;
-    height: 25px;
-  }
+  
   .games-page .games-badges {
     gap: 4px;
   }
@@ -1018,20 +842,10 @@
    Hanya memperbesar ikon Tujuan Belajarku dan Perjalanan Petualangan.
    Elemen lain serta tata letak panel tetap dipertahankan.
    ========================================================= */
-.games-page .games-goal-card h2 .games-side-heading-icon,
-.games-page .games-journey-card h2 .games-side-heading-icon {
-  flex-basis: 33px;
-  width: 33px;
-  height: 33px;
-}
+
 
 @media (max-width: 600px) {
-  .games-page .games-goal-card h2 .games-side-heading-icon,
-  .games-page .games-journey-card h2 .games-side-heading-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
+  
 }
 
 /* =========================================================
@@ -1062,12 +876,7 @@
   font-size: 29px;
   line-height: 1;
 }
-.games-side-card h2 .side-heading-icon,
-.games-side-card h2 .games-heading-icon {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-}
+
 
 @media (max-width: 850px) {
   .games-side-card h2 img {
@@ -1088,9 +897,7 @@
     min-height: 54px;
     gap: 9px;
   }
-  .games-side-card h2 img,
-  .games-side-card h2 .side-heading-icon,
-  .games-side-card h2 .games-heading-icon {
+  .games-side-card h2 img {
     flex-basis: 38px;
     width: 38px;
     height: 38px;
@@ -1126,10 +933,7 @@
 }
 
 /* Ikon header: ukuran konsisten dan tidak terdorong oleh teks */
-.games-page .games-side-column .games-side-card h2 img,
-.games-page .games-side-column .games-side-card h2 .games-side-heading-icon,
-.games-page .games-side-column .games-side-card h2 .side-heading-icon,
-.games-page .games-side-column .games-side-card h2 .games-heading-icon {
+.games-page .games-side-column .games-side-card h2 img {
   display: block;
   flex: 0 0 36px;
   width: 36px;
@@ -1145,8 +949,7 @@
 }
 
 /* Penting: reset aturan span umum agar judul tidak ikut dianggap ikon */
-.games-page .games-side-column .games-side-card h2 .games-side-heading-title,
-.games-page .games-side-column .games-side-card h2 > span:not(.games-side-heading-icon):not(.side-heading-icon):not(.games-heading-icon) {
+.games-page .games-side-column .games-side-card h2 .games-side-heading-title {
   display: block;
   flex: 1 1 auto;
   min-width: 0;
@@ -1275,10 +1078,7 @@
     padding: 7px 13px;
     margin-bottom: 12px;
   }
-  .games-page .games-side-column .games-side-card h2 img,
-  .games-page .games-side-column .games-side-card h2 .games-side-heading-icon,
-  .games-page .games-side-column .games-side-card h2 .side-heading-icon,
-  .games-page .games-side-column .games-side-card h2 .games-heading-icon {
+  .games-page .games-side-column .games-side-card h2 img {
     flex-basis: 35px;
     width: 35px;
     min-width: 35px;
@@ -1287,8 +1087,7 @@
     min-height: 35px;
     max-height: 35px;
   }
-  .games-page .games-side-column .games-side-card h2 .games-side-heading-title,
-  .games-page .games-side-column .games-side-card h2 > span:not(.games-side-heading-icon):not(.side-heading-icon):not(.games-heading-icon) {
+  .games-page .games-side-column .games-side-card h2 .games-side-heading-title {
     font-size: 14px;
     line-height: 1.25;
   }
@@ -1717,9 +1516,7 @@
 .games-page .mode-net.games-mission-card button { background: linear-gradient(100deg,#f4bd55,#ee8e9d); }
 .games-page .mode-architect.games-mission-card button { background: linear-gradient(100deg,#55c7a7,#58a9dc); }
 .games-page .games-mission-card button:hover { transform: translateY(-2px); filter: brightness(1.04); }
-.games-page .games-mission-card button:focus-visible,
-.games-page .games-task-option:focus-visible,
-.games-page .games-modal-close:focus-visible {
+.games-page .games-mission-card button:focus-visible, .games-page .games-task-option:focus-visible, .games-page .games-modal-close:focus-visible {
   outline: 3px solid rgba(67,151,211,.45);
   outline-offset: 3px;
 }
@@ -1996,9 +1793,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .games-page .games-mission-card,
-  .games-page .games-mission-card button,
-  #gamesModal .games-task-option { transition: none; }
+  .games-page .games-mission-card, .games-page .games-mission-card button, #gamesModal .games-task-option { transition: none; }
 }
 
 
@@ -2089,23 +1884,10 @@
   border-radius:22px;
   font-size:11px;
 }
-.games-page .games-island.is-selected {
-  z-index:4;
-  filter:drop-shadow(0 6px 8px rgba(61,111,173,.28));
-}
-.games-page .games-island.is-selected .island-name {
-  border-color:#fff;
-  background:linear-gradient(180deg,#fff3c5,#ffd978);
-  box-shadow:0 0 0 3px rgba(255,255,255,.72),0 5px 12px rgba(105,82,35,.2);
-}
-.games-page .games-island.is-selected .island-stars {
-  background:#fff;
-  color:#9b6b0a;
-  box-shadow:0 2px 7px rgba(57,86,130,.12);
-}
-.games-page .games-island[aria-pressed="true"] img {
-  filter:drop-shadow(0 7px 5px rgba(50,100,168,.27));
-}
+
+
+
+
 @media (max-width:1100px) {
   .games-page .games-mode-grid.games-mission-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));

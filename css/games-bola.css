@@ -1,0 +1,387 @@
+/* =========================================================
+   GAMES — MATERI BOLA
+   Aturan visual khusus materi Bola (jaring-jaring).
+   ========================================================= */
+.net-bola:before {content:"Tidak ada pola datar sederhana";align-self:center;grid-column:1/6;color:#7a6a9c;font-size:9px;font-weight:900}
+.net-bola .net-face {display:none}
+
+
+/* =========================================================
+   GAMES — BOLA: modal dan aktivitas khusus
+   Semua selector dibatasi pada modal/panel materi Bola.
+   ========================================================= */
+#gamesModal.is-games-bola .games-modal-card {
+  width: min(1040px, calc(100vw - 28px));
+  max-height: min(92vh, 900px);
+}
+
+#gamesModal.is-games-bola .games-modal-content {
+  grid-template-columns: minmax(0, 1.02fr) minmax(300px, .98fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+#gamesModal.is-games-bola .games-model-wrap {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.98) 0 18%, rgba(231,247,255,.94) 58%, rgba(238,232,255,.96) 100%);
+  border-color: #fff;
+}
+
+#gamesModal.is-games-bola .games-model-wrap model-viewer {
+  width: 100%;
+  height: 350px;
+  min-height: 300px;
+  --poster-color: transparent;
+}
+
+#gamesModal.is-games-bola .games-task-panel {
+  min-width: 0;
+  background: linear-gradient(145deg, #fff 0%, #f5faff 54%, #fff4fa 100%);
+}
+
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-instruction,
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-instruction {
+  background: linear-gradient(110deg, #e9f8ff, #fff1f8);
+}
+
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-constructor-layout {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 10px;
+}
+
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-parts-tray,
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-drop-grid {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #dceaf6;
+  border-radius: 15px;
+  background: rgba(255,255,255,.78);
+}
+
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-parts-tray > b {
+  display: block;
+  margin-bottom: 8px;
+  color: #31547d;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-part {
+  min-height: 42px;
+  cursor: pointer;
+}
+
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-drop-grid {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-drop-slot {
+  min-height: 48px;
+  padding: 8px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f5fbff, #fff8fc);
+}
+
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-drop-slot.is-filled {
+  border-color: #69cba6;
+  background: #eafff4;
+}
+
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-net-observe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-net-observe button {
+  min-height: 42px;
+  border: 1px solid #cfe4f4;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #effaff, #f8f2ff);
+  color: #315b82;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-net-observe button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-net-note {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: #fff8e8;
+  color: #80612a;
+  font-size: 11px;
+  line-height: 1.55;
+  font-weight: 800;
+}
+
+#gamesModal.is-games-bola .is-bola-spatial,
+#gamesModal.is-games-bola .is-bola-constructor,
+#gamesModal.is-games-bola .is-bola-net,
+#gamesModal.is-games-bola .is-bola-architect {
+  background:
+    radial-gradient(ellipse at 50% 40%, #fff 0%, #edf9ff 62%, #eeeaff 100%);
+}
+
+@media (max-width: 760px) {
+  #gamesModal.is-games-bola .games-modal-card {
+    width: min(100%, calc(100vw - 16px));
+    padding: 14px;
+  }
+
+  #gamesModal.is-games-bola .games-modal-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  #gamesModal.is-games-bola .games-model-wrap {
+    min-height: 270px;
+  }
+
+  #gamesModal.is-games-bola .games-model-wrap model-viewer {
+    height: 260px;
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 420px) {
+  #gamesModal.is-games-bola .ga-bola-constructor-activity .ga-constructor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Mode 1-3 menggunakan model geometri konseptual; Mode 4 menggunakan benda nyata. */
+#gamesModal.is-games-bola .ga-bola-net-views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+#gamesModal.is-games-bola .ga-bola-view-choice {
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid #cfe4f4;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f2fbff, #fff5fa);
+  color: #315b82;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+#gamesModal.is-games-bola .ga-bola-view-choice:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(73, 126, 168, .12);
+}
+#gamesModal.is-games-bola .ga-bola-view-choice.is-active {
+  border-color: #62b9d8;
+  background: linear-gradient(110deg, #dff5ff, #f0eaff);
+  color: #245b87;
+  box-shadow: inset 0 0 0 1px rgba(98,185,216,.22);
+}
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-net-note {
+  min-height: 48px;
+}
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-constructor-layout {
+  align-items: stretch;
+}
+#gamesModal.is-games-bola .ga-bola-constructor-activity .ga-part.is-placed {
+  opacity: .62;
+}
+#gamesModal.is-games-bola .games-model-wrap model-viewer {
+  object-fit: contain;
+}
+@media (max-width: 520px) {
+  #gamesModal.is-games-bola .ga-bola-net-views {
+    grid-template-columns: 1fr;
+  }
+  #gamesModal.is-games-bola .ga-bola-view-choice {
+    min-height: 38px;
+  }
+}
+
+/* =========================================================
+   PENYAJIAN AKTIVITAS BOLA — ringkas, ceria, dan konsisten
+   ========================================================= */
+#gamesModal.is-games-bola #gamesTaskPrompt[hidden] { display: none !important; }
+#gamesModal.is-games-bola .ga-activity {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+#gamesModal.is-games-bola .ga-instruction {
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid #e3eff9;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #e8f8ff 0%, #f0edff 52%, #fff0f7 100%);
+}
+#gamesModal.is-games-bola .ga-instruction b {
+  color: #294d82;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 950;
+}
+#gamesModal.is-games-bola .ga-instruction span {
+  color: #61738e;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+#gamesModal.is-games-bola .ga-bola-spatial-activity .ga-discovery-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#gamesModal.is-games-bola .ga-bola-spatial-activity .ga-discovery {
+  min-height: 48px;
+  border: 1px solid #dceaf7;
+  border-radius: 13px;
+  background: #fff;
+  color: #345579;
+  box-shadow: 0 3px 9px rgba(70, 112, 157, .06);
+  font-size: 11px;
+  font-weight: 850;
+}
+#gamesModal.is-games-bola .ga-bola-spatial-activity .ga-discovery:nth-child(4n+1) { background: #fff0f7; border-color: #f4d2e4; }
+#gamesModal.is-games-bola .ga-bola-spatial-activity .ga-discovery:nth-child(4n+2) { background: #eaf8ff; border-color: #cfeafa; }
+#gamesModal.is-games-bola .ga-bola-spatial-activity .ga-discovery:nth-child(4n+3) { background: #edfbf5; border-color: #d0efdf; }
+#gamesModal.is-games-bola .ga-bola-spatial-activity .ga-discovery:nth-child(4n) { background: #fff8e8; border-color: #f2e5bd; }
+#gamesModal.is-games-bola .ga-bola-spatial-activity .ga-discovery.is-found {
+  border-color: #75cba9;
+  background: #e8fff3;
+  color: #287b61;
+}
+#gamesModal.is-games-bola .ga-bola-quiz-card {
+  padding: 13px;
+  border: 1px solid #e0eaf7;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff 0%, #f2faff 52%, #fff4fa 100%);
+}
+#gamesModal.is-games-bola .ga-bola-quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #64809d;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: .65px;
+}
+#gamesModal.is-games-bola .ga-bola-quiz-question {
+  display: block;
+  margin: 12px 0 10px;
+  color: #294d82;
+  font-size: 13px;
+  line-height: 1.4;
+}
+#gamesModal.is-games-bola .ga-bola-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#gamesModal.is-games-bola .ga-bola-answer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #dce8f5;
+  border-radius: 12px;
+  background: #fff;
+  color: #405d7c;
+  text-align: left;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+#gamesModal.is-games-bola .ga-bola-answer:nth-child(4n+1) { background: #fff0f7; }
+#gamesModal.is-games-bola .ga-bola-answer:nth-child(4n+2) { background: #eaf8ff; }
+#gamesModal.is-games-bola .ga-bola-answer:nth-child(4n+3) { background: #edfbf5; }
+#gamesModal.is-games-bola .ga-bola-answer:nth-child(4n) { background: #fff8e8; }
+#gamesModal.is-games-bola .ga-bola-answer:hover:not(:disabled) { transform: translateY(-1px); border-color: #91c8e8; }
+#gamesModal.is-games-bola .ga-bola-answer > span {
+  display: grid;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255,255,255,.85);
+  color: #54799d;
+  font-size: 10px;
+  font-weight: 950;
+}
+#gamesModal.is-games-bola .ga-bola-answer.is-correct { border-color: #70c9a2; background: #e5fff1; color: #247b5d; }
+#gamesModal.is-games-bola .ga-bola-answer.is-wrong { border-color: #eea3b5; background: #fff0f3; color: #a84e68; }
+#gamesModal.is-games-bola .ga-bola-answer:disabled { cursor: default; opacity: .78; }
+#gamesModal.is-games-bola .ga-bola-quiz-feedback {
+  min-height: 34px;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f1f6fc;
+  color: #637991;
+  font-size: 10px;
+  line-height: 1.45;
+  font-weight: 800;
+}
+#gamesModal.is-games-bola .ga-bola-quiz-feedback.is-retry { background: #fff1f3; color: #a84e68; }
+#gamesModal.is-games-bola .ga-bola-quiz-feedback.is-correct { background: #e8fff3; color: #287b61; }
+#gamesModal.is-games-bola .ga-bola-net-status {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #eff8ff;
+  color: #4b779c;
+  font-size: 10px;
+  font-weight: 900;
+  text-align: center;
+}
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-net-observe button {
+  background: linear-gradient(100deg, #8bd7c1, #75c8e7);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(87, 174, 187, .16);
+}
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-net-observe button:disabled {
+  background: #e9eef5;
+  color: #9aa9ba;
+  box-shadow: none;
+}
+#gamesModal.is-games-bola .ga-bola-net-activity .ga-net-note {
+  margin: 0;
+  background: #fff8e9;
+  color: #806638;
+}
+#gamesModal.is-games-bola .ga-bola-view-choice:nth-child(1) { background: #eaf8ff; }
+#gamesModal.is-games-bola .ga-bola-view-choice:nth-child(2) { background: #fff0f7; }
+#gamesModal.is-games-bola .ga-bola-view-choice:nth-child(3) { background: #edfbf5; }
+#gamesModal.is-games-bola .ga-bola-view-choice.is-active { border-color: #6bbbd9; box-shadow: inset 0 0 0 1px rgba(107,187,217,.25); }
+#gamesModal.is-games-bola .ga-progress-line { margin-top: 2px; }
+#gamesModal.is-games-bola .games-activity-finish { margin-top: 2px; }
+#gamesModal.is-games-bola .ga-design-controls {
+  padding: 13px;
+  border: 1px solid #e0eaf7;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #f4faff 55%, #fff5fa);
+}
+#gamesModal.is-games-bola .ga-design-controls > b { color: #36577b; font-size: 11px; }
+#gamesModal.is-games-bola .ga-design-summary { border-color: #dcecf5; background: #f0fbff; color: #426d8b; }
+@media (max-width: 520px) {
+  #gamesModal.is-games-bola .ga-bola-spatial-activity .ga-discovery-list,
+  #gamesModal.is-games-bola .ga-bola-quiz-options { grid-template-columns: minmax(0, 1fr); }
+  #gamesModal.is-games-bola .ga-bola-net-views { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #gamesModal.is-games-bola .ga-bola-view-choice { padding: 8px 5px; font-size: 10px; }
+}
