@@ -24,6 +24,8 @@ const pageElements = {
   Video: document.getElementById("videoView"),
   "Latihan Soal": document.getElementById("latihanView"),
   Kuis: document.getElementById("kuisView"),
+  "Mode Fokus": document.getElementById("modeFokusView"),
+  "Kendali Guru": document.getElementById("kendaliGuruView"),
 };
 
 // Kubus adalah subhalaman dari menu Materi. Elemen ini harus ikut
@@ -100,7 +102,7 @@ const allPageViews = [
   kerucutDetailView,
 ].filter(Boolean);
 const bodyPageClasses = [
-  "page-materi", "page-kubus", "page-kuis", "page-explore",
+  "page-materi", "page-kubus", "page-kuis", "page-explore", "page-monitoring",
   "page-explorasi3d", "page-video", "page-latihan",
   "page-latihan-soal", "page-games", "page-progress",
   "page-kubus", "page-balok", "page-prisma", "page-tabung", "page-limas", "page-kerucut", "page-bola",
@@ -123,6 +125,27 @@ function setPageVisibility(view, visible) {
 }
 
 function navigateToPage(pageName) {
+  const role = document.body.dataset.userRole || "loading";
+
+  // Kedua menu tetap terlihat, tetapi hanya portal sesuai peran yang dapat dibuka.
+  // Pengunjung (guest) dapat memilih portal untuk masuk; akun tidak dikenal ditolak.
+  if (pageName === "Kendali Guru" && role !== "guest" && role !== "teacher") {
+    showToast(
+      role === "student"
+        ? "🔒 Kendali Guru hanya tersedia untuk akun guru."
+        : "🔒 Akses Kendali Guru belum dapat diverifikasi. Silakan masuk kembali."
+    );
+    return;
+  }
+  if (pageName === "Mode Fokus" && role !== "guest" && role !== "student") {
+    showToast(
+      role === "teacher"
+        ? "🔒 Mode Fokus hanya tersedia untuk akun siswa."
+        : "🔒 Akses Mode Fokus belum dapat diverifikasi. Silakan masuk kembali."
+    );
+    return;
+  }
+
   const target = pageElements[pageName];
   if (!target) {
     showToast(`Halaman ${pageName} belum tersedia.`);
@@ -132,6 +155,12 @@ function navigateToPage(pageName) {
   // Tampilkan hanya halaman tujuan.
   allPageViews.forEach((view) => setPageVisibility(view, false));
   setPageVisibility(target, true);
+
+  // Muat halaman monitoring sekali saja di dalam area konten utama.
+  const monitoringFrame = target.querySelector?.("iframe.monitoring-frame");
+  if (monitoringFrame && !monitoringFrame.src) {
+    monitoringFrame.src = monitoringFrame.dataset.src;
+  }
   if (pageName === "Progres Belajar") {
     window.refreshProgressDashboard?.();
   }
@@ -160,6 +189,8 @@ function navigateToPage(pageName) {
     "Latihan Soal": "page-latihan-soal",
     Games: "page-games",
     "Progres Belajar": "page-progress",
+    "Mode Fokus": "page-monitoring",
+    "Kendali Guru": "page-monitoring",
   }[pageName];
   if (pageClass) document.body.classList.add(pageClass);
 
@@ -341,3 +372,42 @@ document.addEventListener("keydown", (event) => {
     closeSidebar();
   }
 });
+
+
+/* Tinggi halaman monitoring mengikuti isi dokumen di dalam iframe.
+   Ini menjaga sidebar utama tetap di luar iframe dan mencegah scroll ganda. */
+function observeMonitoringFrame(frame) {
+  if (!frame || frame.dataset.heightObserver === "ready") return;
+  frame.dataset.heightObserver = "ready";
+  const syncHeight = () => {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      const update = () => {
+        const height = Math.max(
+          doc.documentElement?.scrollHeight || 0,
+          doc.body?.scrollHeight || 0,
+          720
+        );
+        frame.style.height = `${height + 18}px`;
+      };
+      update();
+      if (frame._monitoringResizeObserver) frame._monitoringResizeObserver.disconnect();
+      if (doc.body && "ResizeObserver" in frame.contentWindow) {
+        frame._monitoringResizeObserver = new frame.contentWindow.ResizeObserver(update);
+        frame._monitoringResizeObserver.observe(doc.body);
+      }
+      if (frame._monitoringMutationObserver) frame._monitoringMutationObserver.disconnect();
+      frame._monitoringMutationObserver = new frame.contentWindow.MutationObserver(update);
+      frame._monitoringMutationObserver.observe(doc.body || doc.documentElement, {
+        childList: true, subtree: true, attributes: true, characterData: true
+      });
+      frame.contentWindow.addEventListener("resize", update);
+    } catch (error) {
+      // Fallback: iframe tetap dapat discroll jika browser membatasi pengukuran.
+      frame.style.height = "1100px";
+    }
+  };
+  frame.addEventListener("load", syncHeight);
+}
+document.querySelectorAll("iframe.monitoring-frame").forEach(observeMonitoringFrame);

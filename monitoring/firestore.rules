@@ -14,61 +14,74 @@ service cloud.firestore {
     function isAdminTeacher() {
       return isTeacher() && userDoc().data.isAdmin == true;
     }
+    function ownsStudent(studentUid) {
+      return signedIn()
+        && request.auth.uid == studentUid
+        && request.auth.token.role == 'student';
+    }
     function managesStudent(studentUid) {
       return isTeacher()
+        && exists(/databases/$(database)/documents/students/$(studentUid))
         && get(/databases/$(database)/documents/students/$(studentUid)).data.teacherUid == request.auth.uid;
-    }
-    function ownsStudent(studentUid) {
-      return signedIn() && request.auth.uid == studentUid
-        && request.auth.token.role == 'student';
     }
     function managesSession(sessionId) {
       return isTeacher()
+        && exists(/databases/$(database)/documents/classSessions/$(sessionId))
         && get(/databases/$(database)/documents/classSessions/$(sessionId)).data.teacherUid == request.auth.uid;
     }
-
-    // Peran guru hanya dibuat/diubah melalui Firebase Console tepercaya atau Admin SDK.
-    match /users/{uid} {
-      allow read: if signedIn() && request.auth.uid == uid;
-      allow write: if false;
+    function activeStudentSession(sessionId) {
+      return ownsStudent(request.auth.uid)
+        && exists(/databases/$(database)/documents/classSessions/$(sessionId))
+        && get(/databases/$(database)/documents/classSessions/$(sessionId)).data.status == 'active';
     }
 
-    // Dokumen akun siswa dibuat oleh Cloud Functions/Admin SDK.
+    // Peran guru hanya dikelola melalui Firebase Console tepercaya atau Admin SDK.
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Profil siswa dibuat melalui Cloud Functions. Siswa hanya boleh memperbarui avatar.
     match /students/{studentUid} {
       allow get: if ownsStudent(studentUid) || managesStudent(studentUid) || isAdminTeacher();
       allow list: if isTeacher() && resource.data.teacherUid == request.auth.uid;
       allow create, delete: if false;
-      allow update: if managesStudent(studentUid)
-        || (ownsStudent(studentUid)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar','updatedAt']));
+      allow update: if ownsStudent(studentUid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'updatedAt']);
     }
 
-    // Hash PIN tidak boleh dibaca atau ditulis dari browser.
+    // Hash PIN tidak boleh diakses langsung dari browser.
     match /studentCodes/{code} {
       allow read, write: if false;
     }
 
     match /classSessions/{sessionId} {
-      allow read: if managesSession(sessionId)
-        || (signedIn() && resource.data.status in ['created','active']
-          && request.auth.token.role == 'student');
+      allow get, list: if managesSession(sessionId)
+        || (signedIn() && request.auth.token.role == 'student'
+          && resource.data.status in ['created', 'active']);
       allow create: if isTeacher()
         && request.resource.data.teacherUid == request.auth.uid
-        && request.resource.data.status == 'created';
+        && request.resource.data.status == 'created'
+        && request.resource.data.keys().hasOnly(['teacherUid', 'code', 'className', 'lessonName', 'durationMinutes', 'status', 'createdAt']);
       allow update: if managesSession(sessionId)
-        && request.resource.data.teacherUid == resource.data.teacherUid;
+        && request.resource.data.teacherUid == resource.data.teacherUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'startedAt', 'endedAt', 'reportRequested']);
       allow delete: if false;
 
       match /participants/{studentUid} {
-        allow read: if managesSession(sessionId)
-          || (ownsStudent(studentUid) && request.auth.uid == studentUid);
+        allow read: if managesSession(sessionId) || ownsStudent(studentUid);
         allow create: if ownsStudent(studentUid)
           && request.auth.uid == studentUid
-          && get(/databases/$(database)/documents/classSessions/$(sessionId)).data.status == 'active'
-          && request.resource.data.studentId == request.auth.uid;
+          && activeStudentSession(sessionId)
+          && request.resource.data.studentId == request.auth.uid
+          && request.resource.data.name == get(/databases/$(database)/documents/students/$(studentUid)).data.name
+          && request.resource.data.studentClass == get(/databases/$(database)/documents/students/$(studentUid)).data.studentClass
+          && request.resource.data.keys().hasOnly(['studentId', 'name', 'studentClass', 'status', 'joinedAt', 'lastHeartbeat', 'visibility']);
         allow update: if ownsStudent(studentUid)
           && request.auth.uid == studentUid
-          && request.resource.data.studentId == resource.data.studentId;
+          && activeStudentSession(sessionId)
+          && request.resource.data.studentId == resource.data.studentId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'lastHeartbeat', 'visibility']);
         allow delete: if false;
       }
 
@@ -76,8 +89,10 @@ service cloud.firestore {
         allow read: if managesSession(sessionId);
         allow create: if ownsStudent(request.resource.data.studentId)
           && request.resource.data.studentId == request.auth.uid
-          && get(/databases/$(database)/documents/classSessions/$(sessionId)).data.status == 'active'
-          && request.resource.data.event in ['heartbeat','page_visible','page_hidden'];
+          && activeStudentSession(sessionId)
+          && request.resource.data.event is string
+          && request.resource.data.event in ['page_visible', 'page_hidden', 'quiz_completed', 'practice_completed', 'game_completed', 'material_opened', 'video_opened', 'exploration_opened', 'reflection_saved', 'activity']
+          && request.resource.data.keys().hasOnly(['studentId', 'event', 'visibility', 'payload', 'at']);
         allow update, delete: if false;
       }
     }
@@ -86,13 +101,11 @@ service cloud.firestore {
       allow read: if isTeacher();
       allow write: if isAdminTeacher();
     }
-
     match /sessionReports/{reportId} {
-      allow read: if isTeacher();
+      allow read: if isTeacher() && resource.data.teacherUid == request.auth.uid;
       allow write: if false;
     }
 
-    // Default-deny untuk koleksi lain.
     match /{document=**} {
       allow read, write: if false;
     }

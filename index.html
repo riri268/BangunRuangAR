@@ -83,9 +83,24 @@
         <button class="nav-link" data-page="Games">
           <img alt="" src="assets/images/icon_games.png" /><span>Games</span>
         </button>
-        <a class="nav-link" href="monitoring/public/mode-fokus.html" style="text-decoration:none;display:flex;align-items:center;gap:12px;">
+        <button
+          class="nav-link"
+          id="studentModeNav"
+          data-page="Mode Fokus"
+          data-role-menu="student"
+          type="button"
+        >
           <span aria-hidden="true">🎯</span><span>Mode Fokus</span>
-        </a>
+        </button>
+        <button
+          class="nav-link"
+          id="teacherControlNav"
+          data-page="Kendali Guru"
+          data-role-menu="teacher"
+          type="button"
+        >
+          <span aria-hidden="true">👩‍🏫</span><span>Kendali Guru</span>
+        </button>
         <div class="nav-divider"></div>
         <button class="nav-link progress-link" data-page="Progres Belajar">
           <img alt="" src="assets/images/icon progresbelajar.png" /><span
@@ -106,25 +121,95 @@
         <div class="topbar-spacer"></div>
         <label class="search-box">
           <span class="search-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"></path></svg>
+            <svg viewBox="0 0 24 24" focusable="false">
+              <circle cx="10.8" cy="10.8" r="6.7"></circle>
+              <path d="m16 16 4.2 4.2"></path>
+            </svg>
           </span>
-          <input autocomplete="off" id="searchInput" placeholder="Cari materi, video, atau soal..." type="search" />
+          <input
+            autocomplete="off"
+            id="searchInput"
+            placeholder="Cari materi, video, atau soal..."
+            type="search"
+          />
           <kbd><span>Ctrl</span><b>K</b></kbd>
         </label>
-        <button aria-label="Notifikasi" class="round-action notification" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+        <button
+          aria-label="Notifikasi"
+          class="round-action notification"
+          type="button"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M10 21h4"></path>
+          </svg>
           <i></i>
         </button>
-        <button aria-label="Ganti tema" class="theme-toggle" id="themeToggle" type="button">
-          <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.7"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></span>
+        <button
+          aria-label="Ganti tema"
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+        >
+          <span aria-hidden="true"
+            ><svg viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="12" r="3.7"></circle>
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              ></path></svg
+          ></span>
           <b aria-hidden="true"></b>
         </button>
-        <button class="profile-pill" id="profileButton" type="button" aria-haspopup="dialog" aria-controls="studentProfileModal" aria-expanded="false">
-          <span class="profile-avatar"><img id="topbarProfileAvatar" src="assets/images/avatar-siswa-1.png" alt="" /></span>
+        <button
+          class="profile-pill"
+          id="profileButton"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="studentProfileModal"
+          aria-expanded="false"
+        >
+          <span class="profile-avatar"
+            ><img
+              id="topbarProfileAvatar"
+              src="assets/images/avatar-siswa-1.png"
+              alt=""
+          /></span>
           <span class="profile-name" id="topbarProfileName">Halo, Sobat!</span>
-          <span class="chevron" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="m5 7.5 5 5 5-5"></path></svg></span>
+          <span class="chevron" aria-hidden="true"
+            ><svg viewBox="0 0 20 20" focusable="false">
+              <path d="m5 7.5 5 5 5-5"></path></svg
+          ></span>
         </button>
       </header>
+
+      <!-- Monitoring dimuat di area konten utama; sidebar BangunRuangAR tetap terlihat. -->
+      <section
+        class="monitoring-view"
+        id="modeFokusView"
+        aria-label="Mode Fokus"
+      >
+        <iframe
+          class="monitoring-frame"
+          title="Mode Fokus — BangunRuangAR"
+          data-src="monitoring/public/mode-fokus.html"
+          loading="lazy"
+          scrolling="no"
+        ></iframe>
+      </section>
+      <section
+        class="monitoring-view"
+        id="kendaliGuruView"
+        aria-label="Kendali Guru"
+      >
+        <iframe
+          class="monitoring-frame"
+          title="Kendali Guru — BangunRuangAR"
+          data-src="monitoring/public/kendali-guru.html"
+          loading="lazy"
+          scrolling="no"
+        ></iframe>
+      </section>
+
       <div class="dashboard-view" id="dashboardView">
         <section
           aria-label="Banner utama dan progres belajar"
@@ -5950,209 +6035,122 @@
       </section>
 
       <!-- HALAMAN PROGRES BELAJAR: Pusat Perkembangan BangunRuangAR -->
-      <section
-        aria-label="Progres Belajar"
-        class="progress-page app-page-hidden"
-        id="progressView"
-        aria-hidden="true"
-      >
-        <header class="progress-hero">
-          <div class="progress-hero-copy">
-            <span class="progress-eyebrow">GALERI PRESTASI BELAJAR</span>
-            <h1>Galeri Prestasi Belajarku! <span>✨</span></h1>
-            <p>
-              Setiap eksplorasi, susunan, dan kreasi membawamu selangkah lebih
-              dekat menjadi Penjelajah Geometri.
-            </p>
-            <div class="progress-hero-note">
-              <span>🌱</span> Terus mencoba, terus menemukan hal baru!
-            </div>
-          </div>
-          <div class="progress-hero-art">
-            <img
-              src="assets/images/ic_robot.png"
-              alt="Maskot robot BangunRuangAR"
-            />
-            <span class="progress-spark progress-spark-one">✦</span>
-            <span class="progress-spark progress-spark-two">★</span>
-          </div>
-          <div class="progress-hero-cloud cloud-one"></div>
-          <div class="progress-hero-cloud cloud-two"></div>
-        </header>
+      <section aria-hidden="true" aria-label="Progres Belajar" class="progress-page app-page-hidden" id="progressView">
+  <header class="progress-banner">
+    <img
+      class="progress-banner-image"
+      src="assets/images/progresbelajar/banner_progres%20belajar.png"
+      alt="Progres Belajarku"
+    >
+  </header>
 
-        <section class="progress-overview" aria-label="Ringkasan progres">
-          <div class="progress-overview-main">
-            <div class="progress-section-kicker">RINGKASAN PENCAPAIAN</div>
-            <div class="progress-overview-row">
-              <div class="progress-ring-wrap">
-                <div
-                  class="progress-ring-large"
-                  id="progressOverallRing"
-                  role="img"
-                  aria-label="Progres keseluruhan 0 persen"
-                >
-                  <div>
-                    <strong id="progressOverallPercent">0%</strong
-                    ><small>progres</small>
-                  </div>
-                </div>
-              </div>
-              <div class="progress-overview-copy">
-                <h2 id="progressGreeting">Ayo mulai petualanganmu!</h2>
-                <p id="progressOverallText">
-                  Selesaikan aktivitas di tujuh pulau untuk mengumpulkan bintang
-                  dan membuka medali.
-                </p>
-                <div class="progress-mini-track">
-                  <span id="progressOverallFill"></span>
-                </div>
-                <small id="progressActivityCount"
-                  >0 dari 28 aktivitas selesai</small
-                >
-              </div>
-            </div>
+  <section aria-label="Ringkasan progres" class="progress-overview">
+    <article class="progress-overview-main">
+      <div class="progress-section-kicker">RINGKASAN PEMBELAJARAN</div>
+      <div class="progress-overview-row">
+        <div class="progress-ring-wrap">
+          <div aria-label="Progres keseluruhan 0 persen" class="progress-ring-large" id="progressOverallRing" role="img">
+            <div><strong id="progressOverallPercent">0%</strong><small>progres</small></div>
           </div>
-          <div class="progress-stat-grid">
-            <article class="progress-stat-card stat-star">
-              <span class="progress-stat-icon">⭐</span>
-              <strong id="progressStarCount">0</strong>
-              <span>Bintang terkumpul</span>
-              <small>dari 21 bintang</small>
-            </article>
-            <article class="progress-stat-card stat-island">
-              <span class="progress-stat-icon">🏝️</span>
-              <strong id="progressIslandCount">0/7</strong>
-              <span>Materi tuntas</span>
-              <small>koleksi geometri</small>
-            </article>
-            <article class="progress-stat-card stat-mode">
-              <span class="progress-stat-icon">🎮</span>
-              <strong id="progressModeCount">0/4</strong>
-              <span>Mode dicoba</span>
-              <small>empat cara bermain</small>
-            </article>
-            <article class="progress-stat-card stat-medal">
-              <span class="progress-stat-icon">🏅</span>
-              <strong id="progressMedalCount">0/3</strong>
-              <span>Medali terbuka</span>
-              <small>koleksi pencapaian</small>
-            </article>
-          </div>
-        </section>
+        </div>
+        <div class="progress-overview-copy">
+          <h2 id="progressGreeting">Ayo mulai perjalanan belajarmu!</h2>
+          <p id="progressOverallText">Pelajari tujuh bangun ruang, lanjutkan dengan kuis, lalu uji pemahaman melalui latihan soal.</p>
+          <div class="progress-mini-track"><span id="progressOverallFill"></span></div>
+          <small id="progressActivityCount">0 dari 17 aktivitas selesai</small>
+        </div>
+      </div>
+    </article>
 
-        <section class="progress-panel progress-islands-panel">
-          <div class="progress-panel-heading">
-            <div>
-              <span class="progress-section-kicker">ALBUM KOLEKSI</span>
-              <h2>Koleksi 7 Bangun Ruang</h2>
-              <p>
-                Lihat aktivitas yang sudah kamu selesaikan di setiap bangun
-                ruang.
-              </p>
-            </div>
-            <span
-              class="progress-heading-sticker"
-              data-progress-heading-icon="collection"
-              >🧭</span
-            >
-          </div>
-          <div class="progress-island-grid" id="progressIslandGrid">
-            <div class="progress-loading">
-              Menyiapkan koleksi bangun ruang...
-            </div>
-          </div>
-        </section>
+    <div class="progress-stat-grid" aria-label="Statistik pembelajaran">
+      <article class="progress-stat-card stat-star">
+        <span class="progress-stat-icon"><img src="assets/images/progresbelajar/ic_bintang.png" alt=""></span>
+        <strong id="progressStarCount">0/7</strong>
+        <span>Materi dipelajari</span><small>dari 7 materi</small>
+      </article>
+      <article class="progress-stat-card stat-island">
+        <span class="progress-stat-icon"><img src="assets/images/progresbelajar/icon_kuiscampuran.png" alt=""></span>
+        <strong id="progressIslandCount">0/9</strong>
+        <span>Kuis diselesaikan</span><small>dari 9 aktivitas kuis</small>
+      </article>
+      <article class="progress-stat-card stat-mode">
+        <span class="progress-stat-icon"><img src="assets/images/progresbelajar/mode.png" alt=""></span>
+        <strong id="progressModeCount">0/1</strong>
+        <span>Latihan selesai</span><small>dari 1 jenis latihan</small>
+      </article>
+      <article class="progress-stat-card stat-medal">
+        <span class="progress-stat-icon"><img src="assets/images/progresbelajar/01-medali-pencapaian.png" alt=""></span>
+        <strong id="progressMedalCount">0/17</strong>
+        <span>Total aktivitas</span><small>dari 17 aktivitas</small>
+      </article>
+    </div>
+  </section>
 
-        <section class="progress-panel progress-modes-panel">
-          <div class="progress-panel-heading">
-            <div>
-              <span class="progress-section-kicker">AKTIVITAS BELAJAR</span>
-              <h2>Empat Aktivitas, Banyak Pengalaman!</h2>
-              <p>
-                Perkembanganmu dilihat dari berbagai aktivitas, bukan hanya
-                menjawab soal.
-              </p>
-            </div>
-            <span
-              class="progress-heading-sticker"
-              data-progress-heading-icon="modes"
-              >🎨</span
-            >
-          </div>
-          <div class="progress-mode-grid" id="progressModeGrid"></div>
-        </section>
+  <section class="progress-panel progress-modes-panel">
+    <div class="progress-panel-heading">
+      <div>
+        <span class="progress-section-kicker">AKTIVITAS BELAJAR</span>
+        <h2>Progres Materi, Kuis, dan Latihan</h2>
+        <p>Pantau penyelesaian setiap bagian pembelajaran.</p>
+      </div>
+      <span class="progress-heading-sticker" data-progress-heading-icon="modes" aria-hidden="true"></span>
+    </div>
+    <div class="progress-mode-grid" id="progressModeGrid"></div>
+  </section>
 
-        <section class="progress-lower-grid">
-          <article class="progress-panel progress-insight-panel">
-            <div class="progress-panel-heading compact">
-              <div>
-                <span class="progress-section-kicker">TEMAN BELAJARMU</span>
-                <h2>Learning Insight <span>💡</span></h2>
-              </div>
-              <span class="progress-insight-spark">✦</span>
-            </div>
-            <div
-              class="progress-insight-content"
-              id="progressInsightContent"
-              aria-live="polite"
-            ></div>
-          </article>
+  <section class="progress-panel progress-materials-panel">
+    <div class="progress-panel-heading">
+      <div>
+        <span class="progress-section-kicker">KOLEKSI BANGUN RUANG</span>
+        <h2>Rincian Materi yang Dipelajari</h2>
+        <p>Tujuh materi akan ditandai setelah kamu mempelajarinya.</p>
+      </div>
+      <span class="progress-heading-sticker" data-progress-heading-icon="collection" aria-hidden="true"></span>
+    </div>
+    <div class="progress-material-grid" id="progressIslandGrid"></div>
+  </section>
 
-          <article class="progress-panel progress-badges-panel">
-            <div class="progress-panel-heading compact">
-              <div>
-                <span class="progress-section-kicker">KOLEKSI PENCAPAIAN</span>
-                <h2>Medali Petualang</h2>
-              </div>
-              <span
-                class="progress-heading-sticker"
-                data-progress-heading-icon="medals"
-                >🏆</span
-              >
-            </div>
-            <div class="progress-medal-grid" id="progressMedalGrid"></div>
-            <p class="progress-medal-note" id="progressMedalNote">
-              Selesaikan misi untuk membuka medali pertamamu!
-            </p>
-          </article>
-        </section>
+  <div class="progress-lower-grid">
+    <article class="progress-panel progress-insight-panel">
+      <div class="progress-panel-heading compact">
+        <div><span class="progress-section-kicker">TEMAN BELAJARMU</span><h2>Learning Insight <span aria-hidden="true">💡</span></h2></div>
+        <span class="progress-insight-spark" aria-hidden="true">✦</span>
+      </div>
+      <div aria-live="polite" class="progress-insight-content" id="progressInsightContent"></div>
+    </article>
 
-        <section class="progress-panel progress-history-panel">
-          <div class="progress-panel-heading">
-            <div>
-              <span class="progress-section-kicker">JEJAK BELAJAR</span>
-              <h2>Aktivitas Terbaru</h2>
-              <p>Catatan aktivitas yang sudah kamu selesaikan.</p>
-            </div>
-            <span
-              class="progress-heading-sticker"
-              data-progress-heading-icon="history"
-              >📚</span
-            >
-          </div>
-          <div class="progress-history-list" id="progressHistoryList"></div>
-        </section>
+    <article class="progress-panel progress-badges-panel">
+      <div class="progress-panel-heading compact">
+        <div><span class="progress-section-kicker">KOLEKSI PENCAPAIAN</span><h2>Lencana Pencapaian</h2></div>
+        <span class="progress-heading-sticker" data-progress-heading-icon="medals" aria-hidden="true"></span>
+      </div>
+      <div class="progress-medal-grid" id="progressMedalGrid"></div>
+      <p class="progress-medal-note" id="progressMedalNote">Selesaikan aktivitas untuk membuka lencana pertamamu!</p>
+    </article>
+  </div>
 
-        <section class="progress-support-panel">
-          <div class="progress-support-art">
-            <img src="assets/images/siswi.png" alt="" />
-          </div>
-          <div class="progress-support-copy">
-            <span class="progress-section-kicker">BELAJAR BERSAMA</span>
-            <h2>Guru dan orang tua ikut mendukungmu! 💗</h2>
-            <p>
-              Untuk saat ini, progres tersimpan di browser/perangkat ini. Kode
-              penghubung, pemantauan guru/orang tua, dan laporan email mingguan
-              memerlukan sistem akun serta backend.
-            </p>
-          </div>
-          <div class="progress-support-status">
-            <span class="progress-status-dot"></span>
-            <strong>Persiapan sistem akun</strong>
-            <small>Pemantauan belum diaktifkan</small>
-          </div>
-        </section>
-      </section>
+  <div class="progress-bottom-grid">
+    <section class="progress-panel progress-history-panel">
+      <div class="progress-panel-heading">
+        <div><span class="progress-section-kicker">JEJAK BELAJAR</span><h2>Aktivitas Terbaru</h2><p>Catatan aktivitas yang sudah kamu selesaikan.</p></div>
+        <span class="progress-heading-sticker" data-progress-heading-icon="history" aria-hidden="true"></span>
+      </div>
+      <div class="progress-history-list" id="progressHistoryList"></div>
+    </section>
+
+    <section class="progress-support-panel">
+      <div class="progress-support-top">
+        <div class="progress-support-art"><img alt="" src="assets/images/progresbelajar/05-guru-orang-tua.png"></div>
+        <div class="progress-support-copy">
+          <span class="progress-section-kicker">BELAJAR BERSAMA</span>
+          <h2>Pantauan Guru &amp; Orang Tua</h2>
+          <p>Atur alamat email penerima untuk persiapan laporan perkembangan belajar.</p>
+        </div>
+      </div>
+      <div class="progress-support-status"><span class="progress-status-dot"></span><strong>Atur penerima laporan</strong><small>Belum diatur</small></div>
+    </section>
+  </div>
+</section>
       <!-- AKHIR HALAMAN PROGRES BELAJAR -->
 
       <!-- HALAMAN GAMES: BangunRuang Adventure -->
@@ -6448,10 +6446,7 @@
           <div class="games-mode-grid games-mission-grid">
             <article class="games-mode-card games-mission-card mode-spatial">
               <span class="games-mission-step">MODE 01 · AMATI</span>
-              <img
-                src="assets/images/games/ikon-01-kubus-rotasi.png"
-                alt=""
-              />
+              <img src="assets/images/games/ikon-01-kubus-rotasi.png" alt="" />
               <h3>Spatial Explorer</h3>
               <p>
                 Putar dan amati model 3D. Kenali sisi, rusuk, titik sudut, serta
@@ -6466,10 +6461,7 @@
               class="games-mode-card games-mission-card mode-constructor"
             >
               <span class="games-mission-step">MODE 02 · SUSUN</span>
-              <img
-                src="assets/images/games/ikon-02-susunan-kubus.png"
-                alt=""
-              />
+              <img src="assets/images/games/ikon-02-susunan-kubus.png" alt="" />
               <h3>Shape Constructor</h3>
               <p>
                 Bangun bentuk geometri dengan menyusun komponen dan memahami
@@ -6598,119 +6590,226 @@
       </div>
     </main>
 
-      <!-- PROFIL SISWA: avatar pilihan dan identitas tersimpan di perangkat -->
-      <div
-        class="student-profile-modal"
-        id="studentProfileModal"
-        aria-hidden="true"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="studentProfileTitle"
-      >
-        <button class="student-profile-backdrop" type="button" data-close-profile aria-label="Tutup profil"></button>
-        <section class="student-profile-panel">
-          <button class="student-profile-close" type="button" data-close-profile aria-label="Tutup profil">×</button>
-          <div class="student-profile-heading">
-            <span class="student-profile-kicker">BANGUNRUANG • RUANG SISWA</span>
-            <h2 id="studentProfileTitle">Profil Sobat BangunRuang</h2>
-            <p>Kenali dirimu, pilih avatar favorit, dan lanjutkan petualangan geometrimu!</p>
-          </div>
+    <!-- PROFIL SISWA: avatar pilihan dan identitas tersimpan di perangkat -->
+    <div
+      class="student-profile-modal"
+      id="studentProfileModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="studentProfileTitle"
+    >
+      <button
+        class="student-profile-backdrop"
+        type="button"
+        data-close-profile
+        aria-label="Tutup profil"
+      ></button>
+      <section class="student-profile-panel">
+        <button
+          class="student-profile-close"
+          type="button"
+          data-close-profile
+          aria-label="Tutup profil"
+        >
+          ×
+        </button>
+        <div class="student-profile-heading">
+          <span class="student-profile-kicker">BANGUNRUANG • RUANG SISWA</span>
+          <h2 id="studentProfileTitle">Profil Sobat BangunRuang</h2>
+          <p>
+            Kenali dirimu, pilih avatar favorit, dan lanjutkan petualangan
+            geometrimu!
+          </p>
+        </div>
 
-          <div class="student-profile-body">
-            <aside class="student-profile-preview">
-              <div class="student-profile-avatar-stage">
-                <img id="profilePreviewAvatar" src="assets/images/avatar-siswa-1.png" alt="Avatar siswa terpilih" />
-                <span class="student-profile-spark student-spark-one">✦</span>
-                <span class="student-profile-spark student-spark-two">✧</span>
+        <div class="student-profile-body">
+          <aside class="student-profile-preview">
+            <div class="student-profile-avatar-stage">
+              <img
+                id="profilePreviewAvatar"
+                src="assets/images/avatar-siswa-1.png"
+                alt="Avatar siswa terpilih"
+              />
+              <span class="student-profile-spark student-spark-one">✦</span>
+              <span class="student-profile-spark student-spark-two">✧</span>
+            </div>
+            <span class="student-profile-preview-label">Sobat BangunRuang</span>
+            <h3 id="profilePreviewName">Halo, Sobat!</h3>
+            <p id="profilePreviewClass">Siswa Kelas VIII</p>
+            <div class="student-profile-mini-stats">
+              <div>
+                <strong id="profileMissionCount">0</strong
+                ><span>Misi selesai</span>
               </div>
-              <span class="student-profile-preview-label">Sobat BangunRuang</span>
-              <h3 id="profilePreviewName">Halo, Sobat!</h3>
-              <p id="profilePreviewClass">Siswa Kelas VIII</p>
-              <div class="student-profile-mini-stats">
-                <div><strong id="profileMissionCount">0</strong><span>Misi selesai</span></div>
-                <div><strong id="profilePointCount">0</strong><span>Poin</span></div>
+              <div>
+                <strong id="profilePointCount">0</strong><span>Poin</span>
               </div>
-            </aside>
+            </div>
+          </aside>
 
-            <form class="student-profile-form" id="studentProfileForm">
-              <section class="profile-form-section">
-                <div class="profile-section-title">
-                  <span class="profile-section-icon"><img src="assets/images/ic_robot.png" alt="" /></span>
-                  <div><h3>Pilih avatar kamu</h3><p>Avatar ini akan tampil di bagian profil atas.</p></div>
+          <form class="student-profile-form" id="studentProfileForm">
+            <section class="profile-form-section">
+              <div class="profile-section-title">
+                <span class="profile-section-icon"
+                  ><img src="assets/images/ic_robot.png" alt=""
+                /></span>
+                <div>
+                  <h3>Pilih avatar kamu</h3>
+                  <p>Avatar ini akan tampil di bagian profil atas.</p>
                 </div>
-                <div class="profile-avatar-options" role="group" aria-label="Pilihan avatar siswa">
-                  <button class="profile-avatar-option is-selected" type="button" data-avatar="avatar-siswa-1.png" aria-pressed="true">
-                    <img src="assets/images/avatar-siswa-1.png" alt="" />
-                    <span>Siswa</span><i aria-hidden="true">✓</i>
-                  </button>
-                  <button class="profile-avatar-option" type="button" data-avatar="avatar-siswi-berhijab.png" aria-pressed="false">
-                    <img src="assets/images/avatar-siswi-berhijab.png" alt="" />
-                    <span>Siswi Berhijab</span><i aria-hidden="true">✓</i>
-                  </button>
-                  <button class="profile-avatar-option" type="button" data-avatar="avatar-siswa-kacamata.png" aria-pressed="false">
-                    <img src="assets/images/avatar-siswa-kacamata.png" alt="" />
-                    <span>Siswa Kacamata</span><i aria-hidden="true">✓</i>
-                  </button>
-                  <button class="profile-avatar-option" type="button" data-avatar="avatar-siswi-pita.png" aria-pressed="false">
-                    <img src="assets/images/avatar-siswi-pita.png" alt="" />
-                    <span>Siswi Pita</span><i aria-hidden="true">✓</i>
-                  </button>
-                </div>
-              </section>
+              </div>
+              <div
+                class="profile-avatar-options"
+                role="group"
+                aria-label="Pilihan avatar siswa"
+              >
+                <button
+                  class="profile-avatar-option is-selected"
+                  type="button"
+                  data-avatar="avatar-siswa-1.png"
+                  aria-pressed="true"
+                >
+                  <img src="assets/images/avatar-siswa-1.png" alt="" />
+                  <span>Siswa</span><i aria-hidden="true">✓</i>
+                </button>
+                <button
+                  class="profile-avatar-option"
+                  type="button"
+                  data-avatar="avatar-siswi-berhijab.png"
+                  aria-pressed="false"
+                >
+                  <img src="assets/images/avatar-siswi-berhijab.png" alt="" />
+                  <span>Siswi Berhijab</span><i aria-hidden="true">✓</i>
+                </button>
+                <button
+                  class="profile-avatar-option"
+                  type="button"
+                  data-avatar="avatar-siswa-kacamata.png"
+                  aria-pressed="false"
+                >
+                  <img src="assets/images/avatar-siswa-kacamata.png" alt="" />
+                  <span>Siswa Kacamata</span><i aria-hidden="true">✓</i>
+                </button>
+                <button
+                  class="profile-avatar-option"
+                  type="button"
+                  data-avatar="avatar-siswi-pita.png"
+                  aria-pressed="false"
+                >
+                  <img src="assets/images/avatar-siswi-pita.png" alt="" />
+                  <span>Siswi Pita</span><i aria-hidden="true">✓</i>
+                </button>
+              </div>
+            </section>
 
-              <section class="profile-form-section profile-identity-section">
-                <div class="profile-section-title">
-                  <span class="profile-section-icon"><img src="assets/images/icon_materi.png" alt="" /></span>
-                  <div><h3>Identitas Sobat</h3><p>Isi data agar pengalaman belajarmu lebih personal.</p></div>
+            <section class="profile-form-section profile-identity-section">
+              <div class="profile-section-title">
+                <span class="profile-section-icon"
+                  ><img src="assets/images/icon_materi.png" alt=""
+                /></span>
+                <div>
+                  <h3>Identitas Sobat</h3>
+                  <p>Isi data agar pengalaman belajarmu lebih personal.</p>
                 </div>
-                <label class="profile-field profile-field-full">
-                  <span>Nama lengkap <small>(opsional)</small></span>
-                  <input id="profileFullName" name="fullName" type="text" maxlength="70" placeholder="Masukkan nama lengkap" autocomplete="name" />
+              </div>
+              <label class="profile-field profile-field-full">
+                <span>Nama lengkap <small>(opsional)</small></span>
+                <input
+                  id="profileFullName"
+                  name="fullName"
+                  type="text"
+                  maxlength="70"
+                  placeholder="Masukkan nama lengkap"
+                  autocomplete="name"
+                />
+              </label>
+              <div class="profile-field-grid">
+                <label class="profile-field">
+                  <span>Nama panggilan <b>*</b></span>
+                  <input
+                    id="profileNickname"
+                    name="nickname"
+                    type="text"
+                    maxlength="30"
+                    placeholder="Contoh: Riri"
+                    required
+                  />
                 </label>
-                <div class="profile-field-grid">
-                  <label class="profile-field">
-                    <span>Nama panggilan <b>*</b></span>
-                    <input id="profileNickname" name="nickname" type="text" maxlength="30" placeholder="Contoh: Riri" required />
-                  </label>
-                  <label class="profile-field">
-                    <span>Kelas <b>*</b></span>
-                    <select id="profileClass" name="studentClass" required>
-                      <option value="">Pilih kelas</option>
-                      <option value="Kelas VII">Kelas VII</option>
-                      <option value="Kelas VIII">Kelas VIII</option>
-                      <option value="Kelas IX">Kelas IX</option>
-                    </select>
-                  </label>
-                </div>
-                <label class="profile-field profile-field-full">
-                  <span>Asal sekolah <small>(opsional)</small></span>
-                  <input id="profileSchool" name="school" type="text" maxlength="90" placeholder="Nama sekolah" />
+                <label class="profile-field">
+                  <span>Kelas <b>*</b></span>
+                  <select id="profileClass" name="studentClass" required>
+                    <option value="">Pilih kelas</option>
+                    <option value="Kelas VII">Kelas VII</option>
+                    <option value="Kelas VIII">Kelas VIII</option>
+                    <option value="Kelas IX">Kelas IX</option>
+                  </select>
                 </label>
-              </section>
-
-              <section class="profile-form-section profile-journey-section">
-                <div class="profile-section-title">
-                  <span class="profile-section-icon"><img src="assets/images/icon_games.png" alt="" /></span>
-                  <div><h3>Petualangan belajarku</h3><p>Ringkasan aktivitas yang tercatat pada perangkat ini.</p></div>
-                </div>
-                <div class="profile-journey-stats">
-                  <div><span><img src="assets/images/icon_materi.png" alt="" /></span><strong id="profileMaterialCount">0/7</strong><small>Materi dipelajari</small></div>
-                  <div><span><img src="assets/images/icon_latihansoal.png" alt="" /></span><strong id="profileJourneyMission">0</strong><small>Misi selesai</small></div>
-                  <div><span><img src="assets/images/icon_kuis.png" alt="" /></span><strong id="profileJourneyPoints">0</strong><small>Total poin</small></div>
-                </div>
-              </section>
-
-              <div class="student-profile-actions">
-                <p class="profile-save-note" id="profileSaveNote" aria-live="polite">Data profil disimpan di browser perangkat ini.</p>
-                <button class="profile-save-button" type="submit"><span>💾</span> Simpan Profil</button>
               </div>
-            </form>
-          </div>
-        </section>
-      </div>
+              <label class="profile-field profile-field-full">
+                <span>Asal sekolah <small>(opsional)</small></span>
+                <input
+                  id="profileSchool"
+                  name="school"
+                  type="text"
+                  maxlength="90"
+                  placeholder="Nama sekolah"
+                />
+              </label>
+            </section>
+
+            <section class="profile-form-section profile-journey-section">
+              <div class="profile-section-title">
+                <span class="profile-section-icon"
+                  ><img src="assets/images/icon_games.png" alt=""
+                /></span>
+                <div>
+                  <h3>Petualangan belajarku</h3>
+                  <p>Ringkasan aktivitas yang tercatat pada perangkat ini.</p>
+                </div>
+              </div>
+              <div class="profile-journey-stats">
+                <div>
+                  <span><img src="assets/images/icon_materi.png" alt="" /></span
+                  ><strong id="profileMaterialCount">0/7</strong
+                  ><small>Materi dipelajari</small>
+                </div>
+                <div>
+                  <span
+                    ><img
+                      src="assets/images/icon_latihansoal.png"
+                      alt="" /></span
+                  ><strong id="profileJourneyMission">0</strong
+                  ><small>Misi selesai</small>
+                </div>
+                <div>
+                  <span><img src="assets/images/icon_kuis.png" alt="" /></span
+                  ><strong id="profileJourneyPoints">0</strong
+                  ><small>Total poin</small>
+                </div>
+              </div>
+            </section>
+
+            <div class="student-profile-actions">
+              <p
+                class="profile-save-note"
+                id="profileSaveNote"
+                aria-live="polite"
+              >
+                Data profil disimpan di browser perangkat ini.
+              </p>
+              <button class="profile-save-button" type="submit">
+                <span>💾</span> Simpan Profil
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
 
     <div aria-live="polite" class="toast" id="toast" role="status"></div>
     <script src="js/app.js"></script>
+    <script type="module" src="js/auth-role.js"></script>
     <script src="js/profile.js"></script>
     <script src="js/games.js"></script>
     <script src="js/progress.js"></script>

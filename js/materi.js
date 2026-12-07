@@ -53,4 +53,44 @@
       window.setTimeout(filterMateri, 0);
     });
   });
+  // Materi dicatat setelah siswa membuka halaman detail lalu berpindah keluar.
+  // Dengan demikian, sekadar membuka menu daftar materi tidak menambah progres.
+  let pendingMaterial = null;
+  const detailClasses = [
+    "page-kubus", "page-balok", "page-prisma", "page-limas",
+    "page-tabung", "page-kerucut", "page-bola",
+  ];
+  function isMaterialDetailOpen() {
+    return detailClasses.some((className) => document.body.classList.contains(className));
+  }
+  function savePendingMaterial() {
+    if (!pendingMaterial) return;
+    window.recordLearningProgress?.("materi", pendingMaterial);
+    pendingMaterial = null;
+  }
+
+  document.addEventListener("click", (event) => {
+    const origin = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!origin) return;
+
+    const materialCard = origin.closest("[data-materi-topic], [data-material]");
+    if (materialCard) {
+      const topic = materialCard.dataset.materiTopic || materialCard.dataset.material;
+      if (topic) {
+        if (pendingMaterial && isMaterialDetailOpen()) savePendingMaterial();
+        pendingMaterial = topic;
+      }
+      return;
+    }
+
+    const pageButton = origin.closest("[data-page]");
+    if (pageButton && pendingMaterial) {
+      savePendingMaterial();
+    }
+  }, true);
+
+  window.addEventListener("pagehide", () => {
+    if (pendingMaterial && isMaterialDetailOpen()) savePendingMaterial();
+  });
+
 })();

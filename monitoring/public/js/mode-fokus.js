@@ -1,30 +1,48 @@
 import { firebaseConfig } from './firebase-config.js';
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {
-  getAuth, signInWithEmailAndPassword, signInWithCustomToken,
+  getAuth, signInWithEmailAndPassword,
   onAuthStateChanged, signOut
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {
   getFirestore, collection, addDoc, doc, getDoc, getDocs, query,
-  where, updateDoc, setDoc, serverTimestamp
+  where, updateDoc, serverTimestamp, onSnapshot, orderBy, limit
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 
 const $ = (id) => document.getElementById(id);
 const REGION = 'asia-southeast2';
 let app, auth, db, functions, currentUser = null, currentRole = null;
-let joinedSession = null, heartbeatTimer = null, visibilityHandler = null;
-let latestCredential = null;\nlet bulkCredentials = [];\nlet studentMustChangePin = false;
+let joinedSession = null;
+let latestCredential = null;
+let stopSessionsWatch = null, stopReportsWatch = null;
+let stopParticipantsWatch = null, stopActivityWatch = null;
+let selectedMonitorSession = null;
+let latestReports = [];
+let bulkCredentials = [];
 const configured = Boolean(firebaseConfig?.apiKey && firebaseConfig?.projectId);
 
 function message(text, type = 'info') {
   const el = $('message');
   if (!el) return;
-  el.textContent = text;
+
+  // Notifikasi tetap tampil sampai pengguna menutupnya secara manual.
+  el.replaceChildren();
+  const textNode = document.createElement('span');
+  textNode.className = 'message-text';
+  textNode.textContent = text;
+
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'message-close';
+  closeButton.setAttribute('aria-label', 'Tutup notifikasi');
+  closeButton.title = 'Tutup';
+  closeButton.textContent = '×';
+  closeButton.addEventListener('click', () => el.classList.remove('show'));
+
+  el.append(textNode, closeButton);
   el.dataset.type = type;
   el.classList.add('show');
-  clearTimeout(message.timer);
-  message.timer = setTimeout(() => el.classList.remove('show'), 4800);
 }
 function friendlyError(error) {
   const code = error?.code || '';
@@ -56,14 +74,165 @@ function activateTab(panelId) {
 }
 document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.panel)));
 
+
+function stopMonitorDetailWatches() {
+  if (stopParticipantsWatch) stopParticipantsWatch();
+  if (stopActivityWatch) stopActivityWatch();
+  stopParticipantsWatch = null; stopActivityWatch = null;
+}
+function activityLabel(event, payload = {}) {
+  const title = payload.title || payload.material || payload.activityName || '';
+  const labels = {
+    material_opened: 'Membuka materi',
+    video_opened: 'Menonton video',
+    exploration_opened: 'Melakukan eksplorasi 3D',
+    practice_completed: 'Menyelesaikan latihan soal',
+    quiz_completed: 'Menyelesaikan kuis',
+    game_completed: 'Menyelesaikan misi Games',
+    reflection_saved: 'Menyimpan refleksi',
+    page_visible: 'Kembali ke halaman belajar',
+    page_hidden: 'Meninggalkan tab belajar',
+    activity: 'Melakukan aktivitas belajar'
+  };
+  const label = labels[event] || 'Aktivitas belajar';
+  return title ? `${label}: ${title}` : label;
+}
+function participantIsOnline(participant) {
+  const stamp = participant.lastHeartbeat?.toMillis ? participant.lastHeartbeat.toMillis() : 0;
+  return participant.status === 'active' && stamp > 0 && (Date.now() - stamp) < 90000;
+}
+function renderMonitorActivity(participants, logs) {
+  const host = $('monitorActivityList');
+  if (!host) return;
+  const byStudent = new Map();
+  logs.filter(log => log.event !== 'heartbeat').forEach(log => {
+    const id = log.studentId || 'unknown';
+    const previous = byStudent.get(id) || { count: 0, last: null, events: {} };
+    previous.count += 1;
+    previous.events[log.event || 'activity'] = (previous.events[log.event || 'activity'] || 0) + 1;
+    const millis = log.at?.toMillis ? log.at.toMillis() : 0;
+    if (!previous.last || millis > previous.last.millis) previous.last = {
+      millis, event: log.event || 'activity', payload: log.payload || {}
+    };
+    byStudent.set(id, previous);
+  });
+  const participantCount = participants.length;
+  const activeCount = participants.filter(participantIsOnline).length;
+  $('monitorParticipantCount').textContent = String(participantCount);
+  $('monitorEventCount').textContent = String(logs.length);
+  if (!participants.length) {
+    host.innerHTML = '<p class="empty-state">Belum ada siswa yang bergabung pada sesi ini.</p>';
+    return;
+  }
+  host.replaceChildren();
+  participants.forEach(p => {
+    const stat = byStudent.get(p.studentId) || { count: 0, last: null };
+    const row = document.createElement('article'); row.className = 'monitor-activity-row';
+    const details = document.createElement('div');
+    const name = document.createElement('strong'); name.textContent = p.name || 'Siswa';
+    const meta = document.createElement('small');
+    const lastText = stat.last
+      ? `${activityLabel(stat.last.event, stat.last.payload)} · ${new Date(stat.last.millis).toLocaleString('id-ID')}`
+      : 'Belum ada aktivitas materi/penilaian yang tercatat';
+    meta.textContent = `${p.studentClass || '-'} · ${stat.count} aktivitas · Terakhir: ${lastText}`;
+    details.append(name, meta);
+    const status = document.createElement('span'); status.className = 'monitor-status';
+    status.textContent = participantIsOnline(p) ? 'Online' : (p.status === 'left' ? 'Keluar' : 'Tidak aktif');
+    status.classList.toggle('is-offline', !participantIsOnline(p));
+    row.append(details, status); host.append(row);
+  });
+}
+function watchMonitorSession(sessionId, sessionData) {
+  stopMonitorDetailWatches();
+  selectedMonitorSession = sessionId;
+  $('monitorSelectedSession').textContent = `${sessionData.className || 'Kelas'} · ${sessionData.lessonName || 'Materi'} · ${sessionData.status || '—'}`;
+  $('monitorActivityList').innerHTML = '<p class="empty-state">Memuat aktivitas sesi...</p>';
+  const participantsRef = collection(db, 'classSessions', sessionId, 'participants');
+  const logsRef = collection(db, 'classSessions', sessionId, 'activityLogs');
+  let participants = [], logs = [];
+  const render = () => renderMonitorActivity(participants, logs);
+  stopParticipantsWatch = onSnapshot(participantsRef, snap => { participants = snap.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, error => {
+    $('monitorActivityList').textContent = 'Peserta tidak dapat dimuat: ' + friendlyError(error);
+  });
+  stopActivityWatch = onSnapshot(query(logsRef, orderBy('at', 'desc'), limit(200)), snap => {
+    logs = snap.docs.map(d => d.data());
+    render();
+  }, error => {
+    $('monitorActivityList').textContent = 'Aktivitas tidak dapat dimuat: ' + friendlyError(error);
+  });
+}
+function loadTeacherMonitoring() {
+  if (!db || !currentUser || currentRole !== 'teacher') return;
+  if (stopSessionsWatch) stopSessionsWatch();
+  $('monitorSessionList').innerHTML = '<p class="empty-state">Memuat sesi pembelajaran...</p>';
+  const sessionsQuery = query(collection(db, 'classSessions'), where('teacherUid', '==', currentUser.uid));
+  stopSessionsWatch = onSnapshot(sessionsQuery, snap => {
+    const sessions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a,b) => ((b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)));
+    $('monitorActiveCount').textContent = String(sessions.filter(s => s.status === 'active').length);
+    if (!sessions.length) {
+      $('monitorSessionList').innerHTML = '<p class="empty-state">Belum ada sesi. Buat sesi belajar terlebih dahulu.</p>';
+      $('monitorParticipantCount').textContent = '0'; $('monitorEventCount').textContent = '0';
+      stopMonitorDetailWatches(); selectedMonitorSession = null;
+      return;
+    }
+    const host = $('monitorSessionList'); host.replaceChildren();
+    sessions.forEach(session => {
+      const button = document.createElement('button'); button.type = 'button';
+      button.className = 'monitor-session-button' + (session.id === selectedMonitorSession ? ' selected' : '');
+      const title = document.createElement('strong'); title.textContent = `${session.className || 'Kelas'} · ${session.lessonName || 'Materi'}`;
+      const meta = document.createElement('small');
+      meta.textContent = `${session.code || '-'} · ${session.durationMinutes || '-'} menit · ${session.status || '—'}`;
+      button.append(title, meta);
+      button.addEventListener('click', () => {
+        host.querySelectorAll('.monitor-session-button').forEach(el => el.classList.remove('selected'));
+        button.classList.add('selected'); watchMonitorSession(session.id, session);
+      });
+      host.append(button);
+    });
+    const selected = sessions.find(s => s.id === selectedMonitorSession) || sessions[0];
+    const selectedButton = [...host.children].find((_,i) => sessions[i]?.id === selected.id);
+    selectedButton?.classList.add('selected');
+    if (selected.id !== selectedMonitorSession) watchMonitorSession(selected.id, selected);
+  }, error => {
+    $('monitorSessionList').textContent = 'Sesi tidak dapat dimuat: ' + friendlyError(error);
+  });
+}
+function loadTeacherReports() {
+  if (!db || !currentUser || currentRole !== 'teacher') return;
+  if (stopReportsWatch) stopReportsWatch();
+  $('reportList').innerHTML = '<p class="empty-state">Memuat laporan...</p>';
+  const reportsQuery = query(collection(db, 'sessionReports'), where('teacherUid', '==', currentUser.uid));
+  stopReportsWatch = onSnapshot(reportsQuery, snap => {
+    latestReports = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a,b) => ((b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)));
+    const host = $('reportList'); host.replaceChildren();
+    if (!latestReports.length) {
+      host.innerHTML = '<p class="empty-state">Belum ada laporan. Laporan diproses setelah sesi berakhir dan peserta memiliki catatan keikutsertaan.</p>';
+      return;
+    }
+    latestReports.forEach(report => {
+      const row = document.createElement('article'); row.className = 'report-row';
+      const details = document.createElement('div');
+      const title = document.createElement('strong'); title.textContent = report.studentName || report.studentId || 'Laporan siswa';
+      const meta = document.createElement('small'); meta.textContent = `Sesi: ${report.sessionId || '-'} · ${report.status || 'diproses'}`;
+      details.append(title, meta);
+      const state = document.createElement('span'); state.className = 'monitor-status'; state.textContent = report.status || '—';
+      row.append(details,state); host.append(row);
+    });
+  }, error => { $('reportList').textContent = 'Laporan tidak dapat dimuat: ' + friendlyError(error); });
+}
+
 if (configured) {
-  app = initializeApp(firebaseConfig);
+  app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = getFirestore(app);
   functions = getFunctions(app, REGION);
   onAuthStateChanged(auth, async user => {
     currentUser = user;
     if (!user) {
+      [stopSessionsWatch, stopReportsWatch].forEach(stop => { if (stop) stop(); });
+      stopSessionsWatch = stopReportsWatch = null; stopMonitorDetailWatches();
       currentRole = null;
       $('teacherControls').hidden = true;
       $('teacherWelcome').hidden = true;
@@ -78,7 +247,9 @@ if (configured) {
         currentRole = 'student';
         $('teacherControls').hidden = true;
         $('teacherLogin').hidden = false;
-        $('teacherLogout').hidden = true;
+        $('teacherLogout').hidden = false;
+        $('teacherWelcome').hidden = false;
+        $('teacherWelcome').textContent = 'Sesi siswa sedang aktif. Masuk dengan akun guru untuk beralih, atau pilih Keluar.';
         return;
       }
       // Jangan tampilkan kendali hanya karena ada sesi Authentication.
@@ -92,6 +263,7 @@ if (configured) {
         $('teacherWelcome').hidden = false;
         $('teacherWelcome').textContent = `Berhasil masuk sebagai ${profile.name || user.displayName || user.email}.`;
         await loadStudents();
+        loadTeacherMonitoring(); loadTeacherReports();
       } else if (user.isAnonymous) {
         currentRole = 'anonymous';
       } else {
@@ -130,11 +302,13 @@ $('teacherLogin').addEventListener('click', async () => {
 });
 $('teacherLogout').addEventListener('click', async () => {
   await signOut(auth);
+  [stopSessionsWatch, stopReportsWatch].forEach(stop => { if (stop) stop(); });
+  stopSessionsWatch = stopReportsWatch = null; stopMonitorDetailWatches();
   message('Kamu sudah keluar dari akun guru.');
 });
 
-const createStudentAccount = httpsCallable(functions, 'createStudentAccount');
-const resetStudentPin = httpsCallable(functions, 'resetStudentPin');
+const createStudentAccount = (...args) => { if (!functions) throw new Error('Firebase belum dikonfigurasi.'); return httpsCallable(functions, 'createStudentAccount')(...args); };
+const resetStudentPin = (...args) => { if (!functions) throw new Error('Firebase belum dikonfigurasi.'); return httpsCallable(functions, 'resetStudentPin')(...args); };
 async function createOneStudent(row) {
   const result = await createStudentAccount({
     name: String(row.name || '').trim(),
@@ -186,7 +360,7 @@ $('downloadTemplate').addEventListener('click', () => {
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Daftar Siswa');
   XLSX.writeFile(wb, 'Template_Akun_Siswa_BangunRuangAR.xlsx');
 });
-$('importStudents').addEventListener('click', async () => {
+if ($('importStudents')) $('importStudents').addEventListener('click', async () => {
   if (currentRole !== 'teacher') return message('Login sebagai guru terlebih dahulu.', 'warning');
   const file = $('studentFile').files?.[0];
   if (!file) return message('Pilih file Excel atau CSV terlebih dahulu.', 'warning');
@@ -265,43 +439,13 @@ async function loadStudents() {
   } catch (error) { list.innerHTML = '<p class="empty-state">Daftar siswa tidak dapat dimuat: ' + friendlyError(error) + '</p>'; }
 }
 $('refreshStudents').addEventListener('click', loadStudents);
-
-// Siswa masuk dengan kode + PIN, lalu memperoleh Firebase Custom Token.
-$('studentLogin').addEventListener('click', async () => {
-  const code = $('studentCode').value.trim().toUpperCase();
-  const pin = $('studentPin').value.trim();
-  if (!/^BR[A-Z0-9]{5}$/.test(code) || !/^\d{6}$/.test(pin)) return message('Masukkan kode siswa dan PIN yang benar (6 angka).', 'warning');
-  const button = $('studentLogin'); setBusy(button, true, 'Memverifikasi...');
-  try {
-    const loginStudent = httpsCallable(functions, 'loginStudentWithCode');
-    const result = await loginStudent({ code, pin });
-    await signInWithCustomToken(auth, result.data.token);
-    studentMustChangePin = !!result.data.student.mustChangePin;
-    $('studentJoinArea').hidden = studentMustChangePin;
-    $('changePinArea').hidden = !studentMustChangePin;
-    $('studentWelcomeName').textContent = `Halo, ${result.data.student.name}!`;
-    $('studentWelcomeClass').textContent = result.data.student.studentClass || 'Sobat Geometri';
-    $('studentPin').value = '';
-    message(studentMustChangePin ? 'Login berhasil. Silakan ganti PIN awal sebelum melanjutkan.' : 'Login siswa berhasil. Masukkan kode sesi dari guru.', 'success');
-  } catch (error) { message('Login siswa gagal: ' + friendlyError(error), 'error'); }
-  finally { setBusy(button, false); }
+$('refreshMonitoring')?.addEventListener('click', loadTeacherMonitoring);
+$('refreshReports')?.addEventListener('click', loadTeacherReports);
+$('openSessionControls')?.addEventListener('click', () => {
+  activateTab('sessionsPanel');
+  document.querySelector('.session-preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
-$('changeStudentPin').addEventListener('click', async () => {
-  const pin = $('newStudentPin').value.trim();
-  const confirmPin = $('confirmStudentPin').value.trim();
-  if (!/^\\d{6}$/.test(pin)) return message('PIN baru harus terdiri dari enam angka.', 'warning');
-  if (pin !== confirmPin) return message('Konfirmasi PIN belum sama.', 'warning');
-  try {
-    const changePin = httpsCallable(functions, 'changeStudentPin');
-    await changePin({ pin });
-    studentMustChangePin = false;
-    $('changePinArea').hidden = true;
-    $('studentJoinArea').hidden = false;
-    $('newStudentPin').value = ''; $('confirmStudentPin').value = '';
-    message('PIN berhasil diganti. Sekarang masukkan kode sesi dari guru.', 'success');
-  } catch (error) { message('Gagal mengganti PIN: ' + friendlyError(error), 'error'); }
-});
 
 $('downloadCredentials').addEventListener('click', () => {
   if (!window.XLSX || !bulkCredentials.length) return message('Tidak ada daftar kredensial untuk diunduh.', 'warning');
@@ -346,57 +490,17 @@ $('endSession').addEventListener('click', async () => {
   } catch (error) { message('Gagal mengakhiri sesi: ' + friendlyError(error), 'error'); }
 });
 
-$('joinSession').addEventListener('click', async () => {
-  if (!auth.currentUser || auth.currentUser.isAnonymous) return message('Login siswa terlebih dahulu menggunakan kode dan PIN.', 'warning');
-  const code = $('joinCode').value.trim().toUpperCase();
-  if (!code) return message('Masukkan kode sesi dari guru.', 'warning');
-  try {
-    const q = query(collection(db, 'classSessions'), where('code', '==', code), where('status', 'in', ['created', 'active']));
-    const snap = await getDocs(q);
-    if (snap.empty) return message('Kode sesi tidak ditemukan atau sudah berakhir.', 'warning');
-    const session = snap.docs[0];
-    joinedSession = session.id;
-    $('studentStatus').hidden = false;
-    $('studentStatus').textContent = `Sesi ditemukan: ${session.data().className || 'Kelas'} · ${session.data().lessonName || 'Pembelajaran'}. Tunggu guru memulai sesi.`;
-    $('focusInstructions').hidden = false;
-    message('Kode sesi valid. Baca instruksi perangkat.', 'success');
-  } catch (error) { message('Tidak dapat bergabung: ' + friendlyError(error), 'error'); }
-});
-$('focusConfirmed').addEventListener('change', event => $('confirmReady').disabled = !event.target.checked);
-$('confirmReady').addEventListener('click', async () => {
-  if (!joinedSession || !auth.currentUser || auth.currentUser.isAnonymous) return message('Login siswa dan pilih sesi terlebih dahulu.', 'warning');
-  try {
-    const sessionSnap = await getDoc(doc(db, 'classSessions', joinedSession));
-    if (!sessionSnap.exists() || sessionSnap.data().status !== 'active') return message('Guru belum memulai sesi. Tunggu instruksi guru.', 'warning');
-    const studentId = auth.currentUser.uid;
-    const studentSnap = await getDoc(doc(db, 'students', studentId));
-    if (!studentSnap.exists() || studentSnap.data().active !== true) return message('Profil akun siswa tidak ditemukan atau tidak aktif.', 'error');
-    const student = studentSnap.data();
-    await setDoc(doc(db, 'classSessions', joinedSession, 'participants', studentId), {
-      studentId, name: student.name, studentClass: student.studentClass,
-      status: 'active', joinedAt: serverTimestamp(), lastHeartbeat: serverTimestamp(), visibility: document.visibilityState
-    }, { merge: true });
-    sessionStorage.setItem('br_active_session_id', joinedSession);
-    $('focusInstructions').hidden = true; $('activeSession').hidden = false;
-    $('activeSessionInfo').textContent = `${sessionSnap.data().lessonName} · ${sessionSnap.data().durationMinutes} menit`;
-    heartbeatTimer = setInterval(() => sendHeartbeat(joinedSession, studentId), 30000);
-    visibilityHandler = () => logVisibility(joinedSession, studentId);
-    document.addEventListener('visibilitychange', visibilityHandler);
-    message('Kamu sudah bergabung. Selamat belajar!', 'success');
-  } catch (error) { message('Gagal mengonfirmasi kesiapan: ' + friendlyError(error), 'error'); }
-});
-async function sendHeartbeat(sessionId, studentId) {
-  try {
-    $('connectionState').textContent = 'Terhubung · ' + new Date().toLocaleTimeString('id-ID');
-    await addDoc(collection(db, 'classSessions', sessionId, 'activityLogs'), { studentId, event: 'heartbeat', visibility: document.visibilityState, at: serverTimestamp() });
-  } catch { $('connectionState').textContent = 'Koneksi terganggu'; }
-}
-async function logVisibility(sessionId, studentId) {
-  try {
-    await addDoc(collection(db, 'classSessions', sessionId, 'activityLogs'), { studentId, event: document.visibilityState === 'visible' ? 'page_visible' : 'page_hidden', visibility: document.visibilityState, at: serverTimestamp() });
-  } catch { /* tidak menyimpulkan aplikasi yang dibuka */ }
-}
-window.addEventListener('beforeunload', () => {
-  if (heartbeatTimer) clearInterval(heartbeatTimer);
-  if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler);
+$('exportReports')?.addEventListener('click', () => {
+  if (!latestReports.length) return message('Belum ada data laporan untuk diunduh.', 'warning');
+  const columns = ['Nama Siswa','UID Siswa','ID Sesi','Status','Jumlah Aktivitas','Ringkasan Aktivitas'];
+  const escapeCsv = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
+  const rows = latestReports.map(report => [
+    report.studentName || '', report.studentId || '', report.sessionId || '',
+    report.status || '', report.totalEvents ?? '', JSON.stringify(report.activitySummary || {})
+  ]);
+  const csv = '\uFEFF' + [columns, ...rows].map(row => row.map(escapeCsv).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  const link = document.createElement('a'); link.href = url;
+  link.download = 'Laporan_Aktivitas_BangunRuangAR.csv'; link.click();
+  URL.revokeObjectURL(url);
 });

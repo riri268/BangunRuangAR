@@ -1,56 +1,18 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#dff4ff"><title>Kelola Akun Siswa | BangunRuangAR</title>
-  <link rel="stylesheet" href="css/kelola-siswa.css">
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11a9e9">
+  <meta http-equiv="refresh" content="0; url=kendali-guru.html">
+  <title>Kelola Akun Siswa | BangunRuangAR</title>
+  <script>
+    // Halaman lama dipertahankan sebagai pengarah agar bookmark/link lama tetap berfungsi.
+    window.location.replace(new URL('kendali-guru.html', window.location.href).href);
+  </script>
 </head>
 <body>
-  <main class="wrap">
-    <header class="top"><a href="../../index.html" class="back">← Kembali ke BangunRuangAR</a><span class="tag">Ruang Guru</span></header>
-    <section class="hero"><div class="hero-icon">📚</div><div><p class="eyebrow">BANGUNRUANGAR · PENGELOLAAN SISWA</p><h1>Kelola Akun Siswa</h1><p>Buat akun secara manual atau unggah daftar siswa dari Excel.</p></div></section>
-
-    <section class="card" id="loginCard">
-      <h2>Masuk sebagai guru</h2><p class="muted">Gunakan akun guru Firebase yang sudah terdaftar dan telah diberi peran teacher.</p>
-      <form id="loginForm" class="form two">
-        <label>Email guru<input id="email" type="email" autocomplete="username" required placeholder="guru@sekolah.sch.id"></label>
-        <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Password akun guru"></label>
-        <button class="primary full" type="submit">Masuk ke Kelola Siswa</button>
-      </form>
-    </section>
-
-    <section id="appPanel" hidden>
-      <div class="welcome card"><div><span class="eyebrow">DASHBOARD GURU</span><h2 id="teacherLabel">Selamat datang, Guru!</h2><p class="muted">Akun siswa yang dibuat akan terhubung dengan akun guru ini.</p></div><button id="logout" class="secondary">Keluar</button></div>
-      <div class="tabs"><button class="tab active" data-tab="manual">Tambah manual</button><button class="tab" data-tab="excel">Unggah Excel</button><button class="tab" data-tab="roster">Daftar siswa</button></div>
-
-      <section class="card tab-panel active" id="manualPanel">
-        <h2>Tambah satu siswa</h2><p class="muted">Kode siswa dan PIN awal 6 angka dibuat otomatis oleh sistem.</p>
-        <form id="manualForm" class="form two">
-          <label>Nama lengkap siswa<input id="studentName" maxlength="80" required placeholder="Nama lengkap"></label>
-          <label>Kelas<input id="studentClass" maxlength="40" required placeholder="Contoh: VIII A"></label>
-          <label>Sekolah (opsional)<input id="school" maxlength="100" placeholder="Nama sekolah"></label>
-          <label>ID kelas (opsional)<input id="classId" maxlength="80" placeholder="ID kelas di sistem"></label>
-          <button class="primary full" type="submit">Buat akun siswa</button>
-        </form>
-      </section>
-
-      <section class="card tab-panel" id="excelPanel" hidden>
-        <h2>Unggah daftar dari Excel</h2><p class="muted">Gunakan kolom <b>nama</b> dan <b>kelas</b>. Kolom <b>sekolah</b> dan <b>classId</b> bersifat opsional. Setiap baris valid akan dibuat sebagai akun siswa terpisah.</p>
-        <div class="upload-actions"><button id="downloadTemplate" class="secondary">Unduh template Excel</button><label class="file-button">Pilih file Excel<input id="excelFile" type="file" accept=".xlsx,.xls,.csv"></label></div>
-        <div id="fileInfo" class="muted small">Belum ada file dipilih.</div>
-        <button id="importExcel" class="primary" disabled>Proses dan buat akun</button>
-        <p class="hint">Unggah satu kelas atau kelompok kecil terlebih dahulu. Jangan unggah data sensitif selain yang diperlukan.</p>
-      </section>
-
-      <section class="card tab-panel" id="rosterPanel" hidden>
-        <div class="section-head"><div><h2>Daftar siswa yang dikelola</h2><p class="muted">Akun hanya ditampilkan untuk siswa yang dibuat oleh guru ini.</p></div><button id="refreshRoster" class="secondary">Muat ulang</button></div>
-        <div id="roster" class="roster"><p class="muted">Silakan muat daftar siswa.</p></div>
-      </section>
-      <section class="card result-card" id="resultCard" hidden><div class="section-head"><h2>Informasi akun berhasil dibuat</h2><span class="status">Simpan sekarang</span></div><p class="muted">PIN hanya ditampilkan saat akun dibuat atau direset. Berikan informasi login kepada siswa secara pribadi.</p><div id="credentialResults"></div><div class="upload-actions"><button id="copyResults" class="secondary">Salin informasi akun</button><button id="downloadCredentials" class="secondary">Unduh Excel akun siswa</button></div></section>
-    </section>
-    <div id="notice" class="notice" role="status" aria-live="polite"></div>
-    <footer>BangunRuangAR · Data akun siswa dikelola oleh guru yang berwenang.</footer>
-  </main>
-  <script type="module" src="js/kelola-siswa.js"></script>
-</body></html>
+  <p>Pengelolaan akun siswa sekarang tersedia di halaman Kendali Guru.</p>
+  <p><a href="kendali-guru.html">Buka Kendali Guru</a></p>
+</body>
+</html>

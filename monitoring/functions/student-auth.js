@@ -18,7 +18,7 @@ async function requireTeacher(request) {
   return { uid: request.auth.uid, profile: snap.data() };
 }
 function cleanText(value, max = 100) {
-  return String(value || '').trim().replace(/\\s+/g, ' ').slice(0, max);
+  return String(value || '').trim().replace(/\s+/g, ' ').slice(0, max);
 }
 function makeCode() {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -95,7 +95,7 @@ exports.resetStudentPin = onCall({ region: REGION }, async (request) => {
 exports.loginStudentWithCode = onCall({ region: REGION }, async (request) => {
   const code = cleanText(request.data?.code, 16).toUpperCase();
   const pin = String(request.data?.pin || '');
-  if (!/^BR[A-Z0-9]{5}$/.test(code) || !/^\\d{6}$/.test(pin)) {
+  if (!/^BR[A-Z0-9]{5}$/.test(code) || !/^\d{6}$/.test(pin)) {
     throw new HttpsError('invalid-argument', 'Kode siswa atau PIN tidak valid.');
   }
   const codeRef = db.doc(`studentCodes/${code}`);
@@ -141,7 +141,7 @@ exports.changeStudentPin = onCall({ region: REGION }, async (request) => {
     throw new HttpsError('unauthenticated', 'Silakan login sebagai siswa.');
   }
   const pin = String(request.data?.pin || '');
-  if (!/^\\d{6}$/.test(pin)) throw new HttpsError('invalid-argument', 'PIN harus terdiri dari enam angka.');
+  if (!/^\d{6}$/.test(pin)) throw new HttpsError('invalid-argument', 'PIN harus terdiri dari enam angka.');
   const studentRef = db.doc(`students/${request.auth.uid}`);
   const studentSnap = await studentRef.get();
   if (!studentSnap.exists || studentSnap.data().active !== true) {

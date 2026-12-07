@@ -832,6 +832,11 @@
     workspace.hidden = true;
     resultPanel.hidden = false;
     const points = Math.round((score / questions.length) * 100);
+    window.recordLearningProgress?.("latihan", "latihan", null, {
+      score: points,
+      total: questions.length,
+      topics: [...new Set(questions.map((q) => q.topic))],
+    });
     $("resultScore").textContent = `${points}`;
     const goal = $("latihanGoal")?.value.trim();
     $("resultSummary").textContent =

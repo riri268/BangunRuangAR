@@ -444,6 +444,12 @@
     applyQuizMascots();
     const maxScore = questions.length * 20;
     const percent = Math.round((score / maxScore) * 100);
+    window.recordLearningProgress?.(
+      "kuis",
+      selectedType,
+      selectedType === "materi" ? topicSelect.value : null,
+      { score: percent, points: score, total: questions.length },
+    );
     $("kuisScore").textContent = score;
     $("kuisResultTitle").textContent =
       percent >= 80

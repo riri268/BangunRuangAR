@@ -3244,3 +3244,44 @@ body.dark .topbar .search-box kbd { background:#344365; border-color:#46577c; co
 body.dark .topbar .search-box kbd b { color:#edf2ff; }
 body.dark .topbar .search-box input::placeholder { color:#bac6e4; }
 @media(prefers-reduced-motion:reduce){.topbar .search-box,.topbar .round-action,.topbar .theme-toggle,.topbar .profile-pill{transition:none;}}
+
+
+/* ==========================================================
+   INTEGRASI MODE FOKUS & KENDALI GURU KE LAYOUT UTAMA
+   Sidebar kiri BangunRuangAR tetap menjadi navigasi utama.
+   ========================================================== */
+.monitoring-view {
+  display: none;
+  width: 100%;
+  min-height: 72vh;
+  margin: 0;
+  padding: 0;
+}
+.monitoring-view:not(.app-page-hidden) {
+  display: block;
+}
+.monitoring-frame {
+  display: block;
+  width: 100%;
+  min-height: 720px;
+  height: 900px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  overflow: hidden;
+}
+body.page-monitoring .main-content {
+  padding-bottom: 12px;
+}
+body.page-monitoring .topbar {
+  margin-bottom: 4px;
+}
+body.page-monitoring .monitoring-view {
+  min-height: calc(100vh - 95px);
+}
+@media (max-width: 900px) {
+  .monitoring-frame { border-radius: 20px; }
+}
+@media (max-width: 600px) {
+  .monitoring-frame { min-height: 760px; border-radius: 16px; }
+}

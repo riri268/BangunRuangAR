@@ -41,7 +41,12 @@ exports.sendSessionReports = onDocumentUpdated({
     const reportRef = db.collection('sessionReports').doc(reportId);
     const existing = await reportRef.get();
     if (existing.exists && existing.data().status === 'sent') continue;
-    await reportRef.set({sessionId, studentId:p.studentId, status:'sending', createdAt:FieldValue.serverTimestamp()}, {merge:true});
+    await reportRef.set({
+      sessionId, studentId:p.studentId, studentName:p.name || 'Siswa',
+      teacherUid:after.teacherUid, className:after.className || '',
+      lessonName:after.lessonName || '', status:'sending',
+      createdAt:FieldValue.serverTimestamp()
+    }, {merge:true});
     const logsSnap = await db.collection('classSessions').doc(sessionId).collection('activityLogs').where('studentId','==',p.studentId).get();
     const logs = logsSnap.docs.map(d=>d.data());
     const activitySummary = logs.reduce((acc,log)=>{acc[log.event]=(acc[log.event]||0)+1;return acc;},{});
@@ -60,7 +65,10 @@ exports.sendSessionReports = onDocumentUpdated({
     ].join('\n');
     try {
       await transporter.sendMail({from:MAIL_FROM.value(),to:to.join(','),subject,text});
-      await reportRef.set({status:'sent',sentAt:FieldValue.serverTimestamp(),recipients:to}, {merge:true});
+      await reportRef.set({
+        status:'sent', sentAt:FieldValue.serverTimestamp(), recipients:to,
+        totalEvents:logs.length, activitySummary
+      }, {merge:true});
     } catch (error) {
       await reportRef.set({status:'failed',error:String(error.message)}, {merge:true});
       throw error;
