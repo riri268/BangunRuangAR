@@ -158,8 +158,14 @@ function navigateToPage(pageName) {
 
   // Muat halaman monitoring sekali saja di dalam area konten utama.
   const monitoringFrame = target.querySelector?.("iframe.monitoring-frame");
-  if (monitoringFrame && !monitoringFrame.src) {
-    monitoringFrame.src = monitoringFrame.dataset.src;
+  if (monitoringFrame && !monitoringFrame.getAttribute("src")) {
+    const source = monitoringFrame.dataset.src;
+    if (source) {
+      monitoringFrame.loading = "eager";
+      monitoringFrame.src = new URL(source, document.baseURI).href;
+    } else {
+      showToast("Halaman monitoring belum memiliki alamat tujuan.");
+    }
   }
   if (pageName === "Progres Belajar") {
     window.refreshProgressDashboard?.();

@@ -3410,3 +3410,42 @@ body.dark .topbar .theme-toggle b::after {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   MODE FOKUS & KENDALI GURU — iframe responsif
+   Konten iframe dapat digulir pada tablet/ponsel jika lebih
+   tinggi daripada area layar; tidak dipotong oleh scrolling=no.
+   ========================================================= */
+body.page-monitoring .monitoring-view {
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+body.page-monitoring .monitoring-frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 112px);
+  height: calc(100svh - 112px);
+  min-height: 720px;
+  max-height: none;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+}
+@media (max-width: 900px) {
+  body.page-monitoring .monitoring-frame {
+    height: calc(100vh - 100px);
+    height: calc(100svh - 100px);
+    min-height: 680px;
+    border-radius: 18px;
+  }
+}
+@media (max-width: 600px) {
+  body.page-monitoring .monitoring-frame {
+    height: calc(100vh - 82px);
+    height: calc(100svh - 82px);
+    min-height: 660px;
+    border-radius: 14px;
+  }
+}
