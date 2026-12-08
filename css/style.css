@@ -3425,26 +3425,28 @@ body.page-monitoring .monitoring-view {
 body.page-monitoring .monitoring-frame {
   display: block;
   width: 100%;
-  height: calc(100vh - 112px);
-  height: calc(100svh - 112px);
+  /* Tinggi viewport yang stabil; tidak mengikuti scrollHeight dokumen anak. */
+  height: max(720px, calc(100vh - 112px));
+  height: max(720px, calc(100svh - 112px));
   min-height: 720px;
   max-height: none;
   border: 0;
   border-radius: 22px;
   background: transparent;
+  overflow: auto;
 }
 @media (max-width: 900px) {
   body.page-monitoring .monitoring-frame {
-    height: calc(100vh - 100px);
-    height: calc(100svh - 100px);
+    height: max(680px, calc(100vh - 100px));
+    height: max(680px, calc(100svh - 100px));
     min-height: 680px;
     border-radius: 18px;
   }
 }
 @media (max-width: 600px) {
   body.page-monitoring .monitoring-frame {
-    height: calc(100vh - 82px);
-    height: calc(100svh - 82px);
+    height: max(660px, calc(100vh - 82px));
+    height: max(660px, calc(100svh - 82px));
     min-height: 660px;
     border-radius: 14px;
   }

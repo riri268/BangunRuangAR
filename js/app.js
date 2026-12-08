@@ -415,40 +415,8 @@ document.addEventListener("keydown", (event) => {
 });
 
 
-/* Tinggi halaman monitoring mengikuti isi dokumen di dalam iframe.
-   Ini menjaga sidebar utama tetap di luar iframe dan mencegah scroll ganda. */
-function observeMonitoringFrame(frame) {
-  if (!frame || frame.dataset.heightObserver === "ready") return;
-  frame.dataset.heightObserver = "ready";
-  const syncHeight = () => {
-    try {
-      const doc = frame.contentDocument;
-      if (!doc) return;
-      const update = () => {
-        const height = Math.max(
-          doc.documentElement?.scrollHeight || 0,
-          doc.body?.scrollHeight || 0,
-          720
-        );
-        frame.style.height = `${height + 18}px`;
-      };
-      update();
-      if (frame._monitoringResizeObserver) frame._monitoringResizeObserver.disconnect();
-      if (doc.body && "ResizeObserver" in frame.contentWindow) {
-        frame._monitoringResizeObserver = new frame.contentWindow.ResizeObserver(update);
-        frame._monitoringResizeObserver.observe(doc.body);
-      }
-      if (frame._monitoringMutationObserver) frame._monitoringMutationObserver.disconnect();
-      frame._monitoringMutationObserver = new frame.contentWindow.MutationObserver(update);
-      frame._monitoringMutationObserver.observe(doc.body || doc.documentElement, {
-        childList: true, subtree: true, attributes: true, characterData: true
-      });
-      frame.contentWindow.addEventListener("resize", update);
-    } catch (error) {
-      // Fallback: iframe tetap dapat discroll jika browser membatasi pengukuran.
-      frame.style.height = "1100px";
-    }
-  };
-  frame.addEventListener("load", syncHeight);
-}
-document.querySelectorAll("iframe.monitoring-frame").forEach(observeMonitoringFrame);
+/* Iframe monitoring memakai tinggi responsif dari CSS.
+   Jangan ukur lalu menyalin scrollHeight dokumen anak ke tinggi iframe:
+   halaman anak menggunakan viewport units sehingga dapat memicu
+   pembesaran berulang (feedback loop) hingga puluhan ribu piksel.
+   Scroll konten panjang ditangani di dalam iframe. */
