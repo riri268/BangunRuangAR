@@ -127,8 +127,8 @@ function setPageVisibility(view, visible) {
 function navigateToPage(pageName) {
   const role = document.body.dataset.userRole || "loading";
 
-  // Kedua menu tetap terlihat, tetapi hanya portal sesuai peran yang dapat dibuka.
-  // Pengunjung (guest) dapat memilih portal untuk masuk; akun tidak dikenal ditolak.
+  // Guest boleh memilih portal untuk login. Setelah terverifikasi,
+  // setiap akun hanya dapat membuka portal sesuai perannya.
   if (pageName === "Kendali Guru" && role !== "guest" && role !== "teacher") {
     showToast(
       role === "student"
@@ -272,6 +272,33 @@ window.openMaterialDetail = function (viewId, bodyClass) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 window.navigateToPage = navigateToPage;
+
+// Jika status akun berubah ketika pengguna sedang berada di portal yang
+// tidak sesuai, kembalikan ke Beranda. Ini juga menangani logout/pergantian akun.
+window.addEventListener("br-auth-role-change", (event) => {
+  const role = event.detail?.role || "unknown";
+  const teacherPage = pageElements["Kendali Guru"];
+  const studentPage = pageElements["Mode Fokus"];
+
+  const isVisible = (element) =>
+    !!element && !element.classList.contains("app-page-hidden") &&
+    getComputedStyle(element).display !== "none";
+
+  if (role === "student" && isVisible(teacherPage)) {
+    navigateToPage("Beranda");
+    return;
+  }
+
+  if (role === "teacher" && isVisible(studentPage)) {
+    navigateToPage("Beranda");
+    return;
+  }
+
+  if (role === "unknown" &&
+      (isVisible(teacherPage) || isVisible(studentPage))) {
+    navigateToPage("Beranda");
+  }
+});
 
 // Delegasi event: berlaku untuk sidebar, logo, tombol pintasan,
 // tombol kembali, serta tombol yang dibuat secara dinamis.

@@ -15,6 +15,10 @@ const teacherNav = document.getElementById("teacherControlNav");
 document.body.dataset.userRole = "loading";
 document.body.dataset.authReady = "false";
 
+// Hindari kedua menu sempat terlihat sebelum status akun selesai diperiksa.
+if (studentNav) studentNav.hidden = true;
+if (teacherNav) teacherNav.hidden = true;
+
 function setRoleMenuState(element, allowed, message) {
   if (!element) return;
 

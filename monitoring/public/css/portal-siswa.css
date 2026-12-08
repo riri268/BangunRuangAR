@@ -850,3 +850,25 @@ body.student-portal {
   .student-portal .student-illustration { height: 190px; }
   .student-portal .student-illustration img { max-height: 190px; }
 }
+
+
+
+/* ===== Revisi: gunakan background halaman utama di belakang login =====
+   Latar pada dokumen iframe dan kartu luar dibuat transparan.
+   Panel formulir mint, input, tombol, ilustrasi, dan susunan tetap dipertahankan.
+*/
+body.student-portal {
+  background: transparent !important;
+}
+
+.student-portal .student-login-panel {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.student-portal .student-login-content {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
