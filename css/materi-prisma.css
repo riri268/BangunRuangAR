@@ -3284,3 +3284,81 @@ body.page-prisma .formula-example-visual strong {
 body.page-prisma .formula-example-card > p {
   color: #66728c;
 }
+
+
+/* =========================================================
+   STANDAR UKURAN TOMBOL MATERI — acuan Kubus
+   Diseragamkan lintas materi tanpa mengubah warna, ikon, atau fungsi.
+   ========================================================= */
+body.page-prisma .prisma-step-nav .prisma-step {
+  min-height: 54px !important;
+  padding: 7px clamp(8px, .9vw, 14px) !important;
+  border-radius: 999px !important;
+  font-size: clamp(11px, .9vw, 14px) !important;
+  line-height: 1.2 !important;
+  box-sizing: border-box;
+}
+body.page-prisma .prisma-step-nav .prisma-step img {
+  width: 34px !important;
+  height: 34px !important;
+  flex: 0 0 34px !important;
+  object-fit: contain;
+}
+body.page-prisma .prisma-model-controls button {
+  min-height: 44px !important;
+  padding: 9px 15px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  box-sizing: border-box;
+}
+body.page-prisma .prisma-part-tabs button, .prisma-element-tabs button {
+  min-height: 100px !important;
+  padding: 9px 5px !important;
+  border-radius: 17px !important;
+  box-sizing: border-box;
+}
+body.page-prisma .prisma-build-actions button {
+  min-height: 68px !important;
+  padding: 8px 7px !important;
+  border-radius: 19px !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  box-sizing: border-box;
+}
+body.page-prisma .prisma-ar-button, .prisma-back-button {
+  min-height: 44px !important;
+  padding: 9px 16px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  box-sizing: border-box;
+}
+body.page-prisma .formula-answer-options button {
+  min-height: 54px !important;
+  padding: 9px 8px !important;
+  border-radius: 14px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  box-sizing: border-box;
+}
+@media (max-width: 980px) {
+  body.page-prisma .prisma-step-nav .prisma-step { min-height: 52px !important; }
+  body.page-prisma .prisma-model-controls button { min-height: 42px !important; padding: 8px 12px !important; }
+  body.page-prisma .prisma-part-tabs button, .prisma-element-tabs button { min-height: 92px !important; }
+  body.page-prisma .prisma-build-actions button { min-height: 68px !important; }
+  body.page-prisma .prisma-ar-button, .prisma-back-button { min-height: 42px !important; }
+  body.page-prisma .formula-answer-options button { min-height: 52px !important; }
+}
+@media (max-width: 600px) {
+  body.page-prisma .prisma-step-nav .prisma-step { min-height: 48px !important; padding: 6px 7px !important; font-size: 10.5px !important; }
+  body.page-prisma .prisma-step-nav .prisma-step img { width: 29px !important; height: 29px !important; flex-basis: 29px !important; }
+  body.page-prisma .prisma-model-controls button { min-height: 40px !important; padding: 8px 10px !important; font-size: 11px !important; }
+  body.page-prisma .prisma-part-tabs button, .prisma-element-tabs button { min-height: 84px !important; padding: 7px 4px !important; }
+  body.page-prisma .prisma-build-actions button { min-height: 64px !important; padding: 7px 5px !important; font-size: 10px !important; }
+  body.page-prisma .prisma-ar-button, .prisma-back-button { min-height: 40px !important; padding: 8px 12px !important; font-size: 11px !important; }
+  body.page-prisma .formula-answer-options button { min-height: 48px !important; padding: 7px 5px !important; font-size: 10.5px !important; }
+}
+@media (max-width: 380px) {
+  body.page-prisma .prisma-step-nav .prisma-step { padding-inline: 5px !important; font-size: 10px !important; }
+  body.page-prisma .prisma-model-controls button { padding-inline: 8px !important; }
+}
