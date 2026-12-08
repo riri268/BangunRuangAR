@@ -162,7 +162,27 @@ function navigateToPage(pageName) {
     const source = monitoringFrame.dataset.src;
     if (source) {
       monitoringFrame.loading = "eager";
-      monitoringFrame.src = new URL(source, document.baseURI).href;
+
+      // GitHub Pages project sites can be opened without a trailing slash
+      // (for example: /BangunRuangAR). Normalize the project base first so
+      // relative iframe paths stay inside the repository folder.
+      const projectBase = new URL(window.location.href);
+      projectBase.search = "";
+      projectBase.hash = "";
+
+      if (!projectBase.pathname.endsWith("/")) {
+        const lastSegment = projectBase.pathname.split("/").pop() || "";
+        if (lastSegment.includes(".")) {
+          projectBase.pathname = projectBase.pathname.slice(
+            0,
+            projectBase.pathname.lastIndexOf("/") + 1
+          );
+        } else {
+          projectBase.pathname += "/";
+        }
+      }
+
+      monitoringFrame.src = new URL(source, projectBase).href;
     } else {
       showToast("Halaman monitoring belum memiliki alamat tujuan.");
     }
