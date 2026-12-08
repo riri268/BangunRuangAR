@@ -3285,3 +3285,123 @@ body.page-monitoring .monitoring-view {
 @media (max-width: 600px) {
   .monitoring-frame { min-height: 760px; border-radius: 16px; }
 }
+
+
+/* =========================================================
+   POLISH BERANDA — TOGGLE TEMA & ILUSTRASI BUKU
+   Animasi thumb tema mengikuti mode terang/gelap.
+   Ukuran ilustrasi buku diperbesar secara proporsional.
+   ========================================================= */
+.topbar .theme-toggle {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.topbar .theme-toggle b {
+  position: relative;
+  display: block;
+  flex: 0 0 43px;
+  overflow: visible;
+  transition: background .28s ease, box-shadow .28s ease;
+}
+
+.topbar .theme-toggle b::after {
+  right: auto;
+  left: 2px;
+  transform: translateX(0);
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+  will-change: transform;
+}
+
+body.dark .topbar .theme-toggle b {
+  background: linear-gradient(90deg, #5879b8, #405d9a);
+  box-shadow: inset 0 1px 4px rgba(10, 20, 55, .28);
+}
+
+body.dark .topbar .theme-toggle b::after {
+  transform: translateX(16px);
+  box-shadow: 0 2px 6px rgba(12, 24, 58, .35);
+}
+
+.topbar .theme-toggle:active b::after {
+  box-shadow: 0 1px 3px rgba(53, 115, 97, .25);
+}
+
+.topbar .theme-toggle:focus-visible {
+  outline: 3px solid rgba(92, 190, 151, .55);
+  outline-offset: 3px;
+}
+
+/* Buku dibuat lebih penuh pada desktop tanpa memotong ilustrasi. */
+.feature-row .feature-decoration {
+  min-height: clamp(104px, 9vw, 142px) !important;
+}
+
+.feature-row .book-decor {
+  width: min(100%, 198px) !important;
+  height: 100% !important;
+  transform: scale(1.06);
+  transform-origin: center;
+}
+
+/* Laptop dan tablet landscape: tetap seimbang dengan tombol pintasan. */
+@media (max-width: 1250px) and (min-width: 981px) {
+  .feature-row .feature-decoration {
+    min-height: 112px !important;
+  }
+  .feature-row .book-decor {
+    width: min(100%, 166px) !important;
+    transform: scale(1.04);
+  }
+}
+
+/* Tablet portrait: beri ruang sedikit lebih besar pada ilustrasi buku. */
+@media (max-width: 980px) and (min-width: 721px) {
+  .feature-row {
+    grid-template-columns: minmax(0, 1fr) 184px !important;
+  }
+  .feature-row .feature-decoration {
+    min-height: 112px !important;
+  }
+  .feature-row .book-decor {
+    width: min(100%, 148px) !important;
+  }
+}
+
+/* HP: buku tetap terlihat jelas tanpa mempersempit tombol menu cepat. */
+@media (max-width: 720px) {
+  .feature-row {
+    grid-template-columns: minmax(0, 1fr) 104px !important;
+  }
+  .feature-row .feature-decoration {
+    min-height: 96px !important;
+    height: 96px !important;
+  }
+  .feature-row .book-decor {
+    width: min(100%, 100px) !important;
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 390px) {
+  .feature-row {
+    grid-template-columns: minmax(0, 1fr) 86px !important;
+  }
+  .feature-row .feature-decoration {
+    min-height: 84px !important;
+    height: 84px !important;
+  }
+  .feature-row .book-decor {
+    width: min(100%, 84px) !important;
+  }
+}
+
+/* Pastikan animasi tidak mengganggu pengguna yang mengurangi gerakan. */
+@media (prefers-reduced-motion: reduce) {
+  .topbar .theme-toggle b,
+  .topbar .theme-toggle b::after {
+    transition: none !important;
+  }
+}

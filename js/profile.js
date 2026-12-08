@@ -8,7 +8,10 @@
   const modal = document.getElementById("studentProfileModal");
   const opener = document.getElementById("profileButton");
   const form = document.getElementById("studentProfileForm");
-  if (!modal || !opener || !form) return;
+  if (!modal || !opener || !form) {
+    console.error("Profil siswa tidak aktif: markup modal atau form belum tersedia.");
+    return;
+  }
 
   const el = (id) => document.getElementById(id);
   const fields = {
@@ -43,8 +46,10 @@
   function setAvatar(filename) {
     selectedAvatar = AVATARS.has(filename) ? filename : DEFAULT_AVATAR;
     const path = ASSET_ROOT + selectedAvatar;
-    el("profilePreviewAvatar").src = path;
-    el("topbarProfileAvatar").src = path;
+    const previewAvatar = el("profilePreviewAvatar");
+    const topbarAvatar = el("topbarProfileAvatar");
+    if (previewAvatar) previewAvatar.src = path;
+    if (topbarAvatar) topbarAvatar.src = path;
     avatarChoices.forEach((button) => {
       const active = button.dataset.avatar === selectedAvatar;
       button.classList.toggle("is-selected", active);
@@ -52,8 +57,10 @@
     });
   }
   function updatePreview() {
-    el("profilePreviewName").textContent = fields.nickname.value.trim() || "Sobat Baru";
-    el("profilePreviewClass").textContent = fields.studentClass.value || "Siswa BangunRuang";
+    const previewName = el("profilePreviewName");
+    const previewClass = el("profilePreviewClass");
+    if (previewName) previewName.textContent = fields.nickname.value.trim() || "Sobat Baru";
+    if (previewClass) previewClass.textContent = fields.studentClass.value || "Siswa BangunRuang";
   }
   function applyProfile(profile) {
     fields.fullName.value = profile.fullName;
@@ -127,14 +134,14 @@
   // Dipanggil modul progres/games saat data aktivitas sudah tersedia.
   window.updateStudentProfileStats = ({materials, missions, points} = {}) => {
     const number = (value) => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
-    if (materials !== undefined) el("profileMaterialCount").textContent = `${Math.min(7,number(materials))}/7`;
+    if (materials !== undefined && el("profileMaterialCount")) el("profileMaterialCount").textContent = `${Math.min(7,number(materials))}/7`;
     if (missions !== undefined) {
-      el("profileMissionCount").textContent = String(number(missions));
-      el("profileJourneyMission").textContent = String(number(missions));
+      if (el("profileMissionCount")) el("profileMissionCount").textContent = String(number(missions));
+      if (el("profileJourneyMission")) el("profileJourneyMission").textContent = String(number(missions));
     }
     if (points !== undefined) {
-      el("profilePointCount").textContent = String(number(points));
-      el("profileJourneyPoints").textContent = String(number(points));
+      if (el("profilePointCount")) el("profilePointCount").textContent = String(number(points));
+      if (el("profileJourneyPoints")) el("profileJourneyPoints").textContent = String(number(points));
     }
   };
   applyProfile(profileOrDefault());

@@ -308,8 +308,23 @@ if (searchInput) {
 }
 
 const themeToggle = document.getElementById("themeToggle");
+
+function syncThemeToggleState() {
+  if (!themeToggle) return;
+  const isDark = document.body.classList.contains("dark");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap",
+  );
+}
+
+// Sinkronkan status awal, termasuk ketika halaman dimuat dalam mode gelap.
+syncThemeToggleState();
+
 themeToggle?.addEventListener("click", () => {
   document.body.classList.toggle("dark");
+  syncThemeToggleState();
   showToast(
     document.body.classList.contains("dark")
       ? "Mode gelap diaktifkan."
