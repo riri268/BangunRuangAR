@@ -853,22 +853,25 @@ body.student-portal {
 
 
 
-/* ===== Revisi: gunakan background halaman utama di belakang login =====
-   Latar pada dokumen iframe dan kartu luar dibuat transparan.
-   Panel formulir mint, input, tombol, ilustrasi, dan susunan tetap dipertahankan.
+/* ===== Revisi: latar halaman transparan, kartu login putih tetap utuh =====
+   Background dokumen iframe dibuat transparan agar background utama website
+   tetap terlihat. Kartu putih besar di belakang judul, ilustrasi, dan form
+   tetap dipertahankan sesuai desain login yang disepakati.
 */
 body.student-portal {
   background: transparent !important;
 }
 
+/* Kartu utama putih: jangan dibuat transparan. */
 .student-portal .student-login-panel {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.99), rgba(250,249,255,.98)) !important;
+  border: 5px solid rgba(255,255,255,.96) !important;
+  box-shadow: 0 20px 45px rgba(49,91,132,.14) !important;
 }
 
+/* Area isi tetap putih lembut di dalam kartu utama. */
 .student-portal .student-login-content {
-  background: transparent !important;
+  background: linear-gradient(120deg, #ffffff 0%, #fcfbff 100%) !important;
   border: 0 !important;
   box-shadow: none !important;
 }
