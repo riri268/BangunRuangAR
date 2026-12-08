@@ -44,7 +44,8 @@ function explainError(error) {
   return raw.replace(/^FirebaseError:\s*/, '') || 'Terjadi kesalahan. Coba kembali.';
 }
 function showSignedIn(student) {
-  $('studentLoginForm').hidden = true;
+  $('studentLoginPanel').hidden = true;
+  $('studentFlowPanel').hidden = false;
   $('studentLogout').hidden = false;
   $('studentWelcomeName').textContent = `Halo, ${student.name || 'Sobat Geometri'}!`;
   $('studentWelcomeClass').textContent = student.studentClass || 'Sobat Geometri';
@@ -57,7 +58,11 @@ if (!firebaseConfig?.apiKey || !firebaseConfig?.projectId) {
   app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   auth = getAuth(app); db = getFirestore(app); functions = getFunctions(app, REGION);
   onAuthStateChanged(auth, async user => {
-    if (!user) { $('studentLoginForm').hidden = false; return; }
+    if (!user) {
+      $('studentLoginPanel').hidden = false;
+      $('studentFlowPanel').hidden = true;
+      return;
+    }
     try {
       const token = await user.getIdTokenResult();
       // Sesi guru dapat aktif pada halaman utama yang sama. Jangan mengakhiri
@@ -65,7 +70,8 @@ if (!firebaseConfig?.apiKey || !firebaseConfig?.projectId) {
       if (token.claims.role !== 'student') {
         // Form login tetap ditampilkan. signInWithCustomToken akan mengganti
         // sesi Authentication yang sedang aktif menjadi sesi siswa.
-        $('studentLoginForm').hidden = false;
+        $('studentLoginPanel').hidden = false;
+        $('studentFlowPanel').hidden = true;
         $('studentLogout').hidden = true;
         $('changePinArea').hidden = true;
         $('studentJoinArea').hidden = true;
@@ -128,7 +134,8 @@ $('studentLogout').addEventListener('click', async () => {
     joinedSession = null;
     sessionStorage.removeItem('br_active_session_id');
     await signOut(auth);
-    $('studentLoginForm').hidden = false;
+    $('studentLoginPanel').hidden = false;
+    $('studentFlowPanel').hidden = true;
     $('studentLogout').hidden = true;
     $('changePinArea').hidden = true;
     $('studentJoinArea').hidden = true;
