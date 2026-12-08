@@ -1107,7 +1107,23 @@
         return;
       }
       const mb = e.target.closest("[data-mode]");
-      if (mb) openMission(state.selectedIsland || "kubus", mb.dataset.mode);
+      if (mb) {
+        const selectedIsland = state.selectedIsland || "kubus";
+        // Pulau Kubus memakai halaman permainan fullscreen tersendiri.
+        // Pulau lain tetap menggunakan alur modal lama tanpa perubahan.
+        if (selectedIsland === "kubus") {
+          const modeMap = {
+            spatial: "explore",
+            constructor: "challenge",
+            net: "challenge",
+            architect: "create",
+          };
+          const gameMode = modeMap[mb.dataset.mode] || "challenge";
+          window.location.href = `games/kubus/index.html?mode=${gameMode}`;
+          return;
+        }
+        openMission(selectedIsland, mb.dataset.mode);
+      }
     });
     $("#gamesSaveGoals")?.addEventListener("click", () => {
       state.goals = $$("[data-game-goal]:checked").map((x) => x.value);

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#83ddf4">
+  <title>Pulau Balok — Block Architect | BangunRuang Adventure</title>
+  <link rel="stylesheet" href="balok.css">
+  <link rel="stylesheet" href="balok-3d.css">
+</head>
+<body class="balok-game-page">
+  <div class="sky-decor sky-cloud cloud-one" aria-hidden="true"></div>
+  <div class="sky-decor sky-cloud cloud-two" aria-hidden="true"></div>
+  <div class="sky-decor sky-cloud cloud-three" aria-hidden="true"></div>
+  <div class="floating-island island-left" aria-hidden="true"><span></span></div>
+  <div class="floating-island island-right" aria-hidden="true"><span></span></div>
+
+  <div class="game-shell">
+    <header class="game-header">
+      <div class="header-left">
+        <a class="home-button" href="../../index.html" aria-label="Kembali ke BangunRuang Adventure"><img src="../../assets/images/games/balok-ui/icon_beranda.png" alt=""></a>
+        <div class="brand-chip"><span class="brand-gamepad" aria-hidden="true"><img src="../../assets/images/games/balok-ui/icon_games.png" alt=""></span><span>BangunRuang <b>Adventure</b></span></div>
+      </div>
+
+      <div class="island-heading">
+        <span class="island-prism-icon" aria-hidden="true"><img src="../../assets/images/games/balok-ui/balok.png" alt=""></span>
+        <div><small>PETUALANGAN GEOMETRI</small><h1>Pulau Balok</h1></div>
+      </div>
+
+      <div class="header-right">
+        <div class="star-counter" aria-label="Bintang terkumpul"><span>⭐</span><strong id="balokStarCount">0</strong><small>bintang</small></div>
+        <div class="student-avatar"><img src="../../assets/images/avatar-siswa-1.png" alt="Avatar siswa"></div>
+      </div>
+    </header>
+
+    <nav class="mission-tabs" aria-label="Jenis petualangan">
+      <button class="mission-tab tab-explore is-active" type="button" data-mode="explore" aria-pressed="true">
+        <span class="tab-icon"><img src="../../assets/images/games/balok-ui/02_clipboard.png" alt=""></span><span><b>Explore</b><small>Jelajahi</small></span>
+      </button>
+      <button class="mission-tab tab-challenge is-locked" type="button" data-mode="challenge" aria-disabled="true" title="Selesaikan Explore untuk membuka Challenge">
+        <span class="tab-icon"><img src="../../assets/images/games/balok-ui/06_gamepad.png" alt=""></span><span><b>Challenge</b><small>Terkunci 🔒</small></span>
+      </button>
+      <button class="mission-tab tab-create is-locked" type="button" data-mode="create" aria-disabled="true" title="Mode Create akan tersedia pada tahap pengembangan berikutnya">
+        <span class="tab-icon"><img src="../../assets/images/games/balok-ui/03_layers.png" alt=""></span><span><b>Create</b><small>Segera hadir</small></span>
+      </button>
+    </nav>
+
+    <main class="game-layout">
+      <aside class="mission-panel">
+        <div class="mission-ribbon" id="balokMissionLabel">EXPLORE · LEVEL 1</div>
+        <div class="mission-title-row">
+          <span class="flag-icon">🚩</span>
+          <div><p class="eyebrow">MISI HARI INI</p><h2 id="balokMissionTitle">Kenali Berbagai Balok</h2></div>
+        </div>
+        <p class="mission-description" id="balokMissionDescription">Jelajahi balok dengan ukuran berbeda. Amati panjang, lebar, dan tinggi melalui berbagai sudut pandang.</p>
+
+        <div class="mission-steps" id="balokMissionSteps" aria-live="polite">
+          <b>Tujuan: mengenal bentuk dan ukuran balok</b>
+          <ol>
+            <li>Pilih balok dari persediaan.</li>
+            <li>Amati perbedaan ukuran balok.</li>
+            <li>Perhatikan sisi depan, samping, dan atas.</li>
+            <li>Bandingkan panjang, lebar, dan tinggi.</li>
+          </ol>
+        </div>
+
+        <div class="target-card">
+          <div class="target-card-heading"><span id="balokTargetHeading">MODEL PENGAMATAN</span><span class="target-spark">✦</span></div>
+          <div class="target-art" id="balokTargetArt" aria-label="Ilustrasi balok dengan ukuran berbeda">
+            <div class="target-prism prism-short"><i></i><b></b><em></em></div>
+            <div class="target-prism prism-medium"><i></i><b></b><em></em></div>
+            <div class="target-prism prism-long"><i></i><b></b><em></em></div>
+          </div>
+          <p class="target-caption" id="balokTargetCaption">Amati perbedaan proporsi setiap balok.</p>
+          <button class="target-toggle" type="button" id="balokTargetToggle" aria-pressed="true">👁 Sembunyikan model</button>
+        </div>
+
+        <div class="mission-progress">
+          <div><span>Progres eksplorasi</span><b id="balokProgressText">0 dari 3 ukuran</b></div>
+          <div class="progress-track"><span id="balokProgressBar"></span></div>
+        </div>
+
+        <button class="hint-button" type="button" id="balokHintButton"><span>💡</span><b>Petunjuk</b><span class="hint-question">?</span></button>
+        <div class="hint-message" id="balokHintMessage" hidden>Bandingkan balok yang pendek, sedang, dan panjang. Ukurannya dapat berbeda meskipun semuanya memiliki bentuk balok.</div>
+
+        <div class="robot-tip">
+          <img src="../../assets/images/ic_robot.png" alt="Robot pemandu">
+          <p><b>Halo, Arsitek Cilik!</b><br>Mari amati balok dan rancang bangunan hebat!</p>
+        </div>
+      </aside>
+
+      <section class="workshop-panel" aria-label="Area konstruksi balok">
+        <div class="workshop-topline">
+          <div class="workshop-title"><span class="workshop-dot"></span><div><b>AREA ARSITEKTUR</b><small>Rancang bangunan menggunakan balok</small></div></div>
+          <div class="camera-status"><span>◉</span> Kamera bebas</div>
+        </div>
+
+        <div class="workshop-scene workshop-scene-3d" id="balokWorkshopScene">
+          <canvas id="balok3DCanvas" aria-label="Dunia 3D Pulau Balok. Geser untuk memutar kamera dan gunakan scroll untuk memperbesar."></canvas>
+          <div class="scene-3d-hud">
+            <span class="scene-hud-pill"><i></i> DUNIA 3D AKTIF</span>
+            <span class="scene-hud-help"><img src="../../assets/images/games/balok-ui/10_move.png" alt=""> Geser untuk memutar · Scroll untuk zoom</span>
+          </div>
+          <div class="camera-tools" aria-label="Kontrol kamera">
+            <button type="button" class="camera-tool" data-camera="rotate"><img src="../../assets/images/games/balok-ui/11_refresh.png" alt=""><small>Putar</small></button>
+            <button type="button" class="camera-tool" data-camera="home"><img src="../../assets/images/games/balok-ui/icon_beranda.png" alt=""><small>Awal</small></button>
+            <button type="button" class="camera-tool" data-camera="zoom-in"><img src="../../assets/images/games/balok-ui/08_zoom_in.png" alt=""><small>Zoom +</small></button>
+            <button type="button" class="camera-tool" data-camera="zoom-out"><img src="../../assets/images/games/balok-ui/09_zoom_out.png" alt=""><small>Zoom −</small></button>
+          </div>
+          <div class="object-tools" aria-label="Alat objek terpilih">
+            <button type="button" id="balokRotateObject" disabled><img src="../../assets/images/games/balok-ui/11_refresh.png" alt=""> Rotasi 90°</button>
+            <button type="button" id="balokDeleteObject" disabled><span aria-hidden="true">✕</span> Hapus</button>
+          </div>
+          <div class="scene-helper" id="balokSceneHelper">Seret balok dari persediaan ke platform. Balok dapat dipindahkan dan diputar.</div>
+          <div class="scene-loading" id="balokSceneLoading"><b>Menyiapkan Pulau Balok...</b><span>Dunia arsitektur 3D sedang dimuat.</span></div>
+        </div>
+
+        <div class="workspace-footer">
+          <div class="level-selector"><span class="level-label">LEVEL</span>
+            <button type="button" class="level-dot current" data-challenge-level="1" aria-label="Challenge Level 1 aktif">1</button>
+            <button type="button" class="level-dot locked" data-challenge-level="2" disabled aria-label="Challenge Level 2 terkunci" title="Selesaikan Level 1">🔒</button>
+          </div>
+          <div class="edit-tools">
+            <button type="button" class="edit-button reset" id="balokResetButton"><span>↻</span>Ulangi</button>
+            <button type="button" class="edit-button undo" id="balokUndoButton" disabled><span>↶</span>Undo</button>
+            <button type="button" class="edit-button redo" id="balokRedoButton" disabled><span>↷</span>Redo</button>
+          </div>
+          <button type="button" class="finish-button" id="balokFinishButton" disabled>Selesai <span>✓</span></button>
+        </div>
+      </section>
+
+      <aside class="inventory-panel">
+        <div class="inventory-heading">
+          <span class="inventory-prism-icon" aria-hidden="true"><img src="../../assets/images/games/balok-ui/balok.png" alt=""></span>
+          <div><h2>Persediaan Balok</h2><small>Pilih ukuran untuk membangun</small></div>
+        </div>
+        <div class="inventory-count"><span>Jumlah tersedia</span><b id="balokInventoryCount">12 balok</b></div>
+        <div class="inventory-legend"><span><i class="dot-small"></i>Kecil</span><span><i class="dot-medium"></i>Sedang</span><span><i class="dot-long"></i>Panjang</span><span><i class="dot-large"></i>Besar</span></div>
+        <div class="inventory-grid" id="balokInventoryGrid" aria-label="Persediaan balok dengan berbagai ukuran">
+          <button class="inventory-block size-small color-purple" type="button" data-block="small" aria-label="Balok kecil 1"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-medium color-blue" type="button" data-block="medium" aria-label="Balok sedang 1"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-long color-pink" type="button" data-block="long" aria-label="Balok panjang 1"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-large color-yellow" type="button" data-block="large" aria-label="Balok besar 1"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-small color-green" type="button" data-block="small" aria-label="Balok kecil 2"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-medium color-orange" type="button" data-block="medium" aria-label="Balok sedang 2"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-long color-purple" type="button" data-block="long" aria-label="Balok panjang 2"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-large color-blue" type="button" data-block="large" aria-label="Balok besar 2"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-small color-pink" type="button" data-block="small" aria-label="Balok kecil 3"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-medium color-yellow" type="button" data-block="medium" aria-label="Balok sedang 3"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-long color-green" type="button" data-block="long" aria-label="Balok panjang 3"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+          <button class="inventory-block size-large color-orange" type="button" data-block="large" aria-label="Balok besar 3"><span class="mini-prism"><i></i><b></b><em></em></span></button>
+        </div>
+        <div class="inventory-note">✨ Seret balok ke platform untuk mulai membangun. Persediaan berkurang setiap kali balok berhasil diletakkan.</div>
+        <div class="inventory-decoration" aria-hidden="true"><span>✦</span><span>✿</span><span>●</span></div>
+      </aside>
+    </main>
+
+    <footer class="game-footer"><a href="../../index.html">← Kembali ke peta petualangan</a><p>BangunRuang Adventure <span>•</span> Belajar sambil membangun!</p></footer>
+  </div>
+
+  <section class="explore-summary" id="balokExploreSummary" role="dialog" aria-modal="true" aria-labelledby="balokSummaryTitle" aria-hidden="true" hidden>
+    <div class="summary-backdrop" data-summary-close></div>
+    <div class="summary-card" role="document">
+      <button class="summary-close" type="button" id="balokSummaryClose" aria-label="Tutup ringkasan">×</button>
+      <div class="summary-confetti" aria-hidden="true"><span>✦</span><span>✿</span><span>★</span><span>✦</span></div>
+      <div class="summary-award" aria-hidden="true">🏆</div>
+      <p class="summary-eyebrow">MISI EXPLORE SELESAI</p>
+      <h2 id="balokSummaryTitle">Hebat, Arsitek Cilik!</h2>
+      <p class="summary-lead">Kamu berhasil mengenali tiga ukuran balok dan menyelesaikan petualangan Explore.</p>
+      <div class="summary-star-line"><span>⭐</span><strong>+1</strong><small>bintang diperoleh</small></div>
+      <div class="summary-stats" aria-live="polite">
+        <div><b id="balokSummaryBlocks">0</b><span>balok disusun</span></div>
+        <div><b id="balokSummaryColors">0</b><span>warna digunakan</span></div>
+        <div><b id="balokSummaryHeight">0</b><span>satuan tinggi</span></div>
+      </div>
+      <div class="summary-detail">
+        <div><span>Ukuran yang diamati</span><b id="balokSummarySizes">3 dari 3</b></div>
+        <div><span>Persediaan tersisa</span><b id="balokSummaryInventory">12 balok</b></div>
+      </div>
+      <p class="summary-encouragement" id="balokSummaryEncouragement">Terus kembangkan idemu. Setiap susunan adalah karya arsitekturmu!</p>
+      <section class="summary-reflection" id="balokSummaryReflection" hidden aria-label="Refleksi misi">
+        <h3>🧠 Refleksi Arsitek Cilik</h3>
+        <p>Mengapa kedua penyangga perlu diputar sebelum balok panjang dipasang?</p>
+        <p>Bagaimana kamu memastikan balok panjang bertumpu pada kedua penyangga?</p>
+        <small>Pikirkan kembali langkah-langkah yang kamu lakukan saat membangun jembatan.</small>
+      </section>
+      <div class="summary-actions">
+        <button type="button" class="summary-save" id="balokSummarySave">📸 Simpan gambar bangunan</button>
+        <button type="button" class="summary-replay" id="balokSummaryReplay" hidden>↻ Ulangi Misi Jembatan</button>
+        <button type="button" class="summary-done" id="balokSummaryDone">Kembali bermain</button>
+        <a class="summary-map" href="../../index.html">Kembali ke peta petualangan</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="balok-toast" id="balokToast" role="status" aria-live="polite"></div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script src="balok-ui.js"></script>
+  <script type="module" src="balok-3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8edfff">
+  <title>Pulau Kubus — Cube Builder | BangunRuang Adventure</title>
+  <link rel="stylesheet" href="kubus.css">
+</head>
+<body class="cube-game-page">
+  <div class="sky-decor sky-cloud cloud-one"></div>
+  <div class="sky-decor sky-cloud cloud-two"></div>
+  <div class="sky-decor sky-cloud cloud-three"></div>
+  <div class="floating-island island-left" aria-hidden="true"><span></span></div>
+  <div class="floating-island island-right" aria-hidden="true"><span></span></div>
+
+  <div class="game-shell">
+    <header class="game-header">
+      <div class="header-left">
+        <a class="home-button" href="../../index.html" aria-label="Kembali ke BangunRuang Adventure">
+          <span aria-hidden="true">⌂</span>
+        </a>
+        <div class="brand-chip">
+          <span class="brand-gamepad" aria-hidden="true">🎮</span>
+          <span>BangunRuang <b>Adventure</b></span>
+        </div>
+      </div>
+
+      <div class="island-heading">
+        <span class="island-cube-icon"><img src="../../assets/images/games/kubus.png" alt=""></span>
+        <div>
+          <small>PETUALANGAN GEOMETRI</small>
+          <h1>Pulau Kubus</h1>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="star-counter" aria-label="Bintang terkumpul">
+          <span>⭐</span><strong id="starCount">0</strong><small>bintang</small>
+        </div>
+        <div class="student-avatar">
+          <img src="../../assets/images/avatar-siswa-1.png" alt="Avatar siswa">
+        </div>
+      </div>
+    </header>
+
+    <nav class="mission-tabs" aria-label="Jenis petualangan">
+      <button class="mission-tab tab-explore" type="button" data-tab="explore">
+        <span class="tab-icon">🔎</span><span><b>Explore</b><small>Jelajahi</small></span>
+      </button>
+      <button class="mission-tab tab-challenge is-active" type="button" data-tab="challenge" aria-pressed="true">
+        <span class="tab-icon">🎯</span><span><b>Challenge</b><small>Tantangan</small></span>
+      </button>
+      <button class="mission-tab tab-create" type="button" data-tab="create">
+        <span class="tab-icon">🎨</span><span><b>Create</b><small>Berkreasi</small></span>
+      </button>
+    </nav>
+
+    <main class="game-layout">
+      <aside class="mission-panel">
+        <div class="mission-ribbon" id="missionLevelLabel">CHALLENGE · LEVEL 2</div>
+        <div class="mission-title-row">
+          <span class="flag-icon">🚩</span>
+          <div>
+            <p class="eyebrow">MISI HARI INI</p>
+            <h2 id="missionTitle">Membangun Tangga Kubus</h2>
+          </div>
+        </div>
+        <p class="mission-description" id="missionDescription">
+          Susun kubus-kubus kecil hingga membentuk tangga seperti model target di bawah ini.
+        </p>
+        <div class="mission-steps" id="missionSteps" aria-live="polite">
+          <b>Langkah permainan</b>
+          <ol><li>Ambil kubus dari persediaan.</li><li>Seret ke area grid.</li><li>Susun hingga membentuk tangga.</li></ol>
+        </div>
+
+        <div class="target-card">
+          <div class="target-card-heading">
+            <span>MODEL TARGET</span>
+            <span class="target-spark">✦</span>
+          </div>
+          <div class="target-art" aria-label="Model target tangga: tiga kubus pada dasar, dua pada tingkat kedua, dan satu pada tingkat paling atas">
+            <div class="target-cube"><i></i><b></b><em></em></div>
+            <div class="target-cube"><i></i><b></b><em></em></div>
+            <div class="target-cube"><i></i><b></b><em></em></div>
+            <div class="target-cube"><i></i><b></b><em></em></div>
+            <div class="target-cube"><i></i><b></b><em></em></div>
+            <div class="target-cube"><i></i><b></b><em></em></div>
+          </div>
+          <p class="target-caption">Amati susunan dari beberapa arah.</p>
+          <button class="target-toggle" type="button" id="targetToggle" aria-pressed="true">👁 Sembunyikan target</button>
+        </div>
+
+        <div class="mission-progress">
+          <div><span>Progres misi</span><b id="missionProgressText">0% selesai</b></div>
+          <div class="progress-track"><span id="missionProgressBar"></span></div>
+        </div>
+
+        <button class="hint-button" type="button" id="hintButton">
+          <span>💡</span><b>Petunjuk</b><span class="hint-question">?</span>
+        </button>
+        <div class="hint-message" id="hintMessage" hidden>
+          Mulailah dari bagian paling bawah. Letakkan kubus berikutnya di atas susunan yang sudah ada.
+        </div>
+
+        <div class="robot-tip">
+          <img src="../../assets/images/ic_robot.png" alt="Robot pemandu">
+          <p><b>Halo, Sobat!</b><br>Yuk, kita bangun sesuatu bersama!</p>
+        </div>
+      </aside>
+
+      <section class="workshop-panel" aria-label="Area konstruksi kubus">
+        <div class="workshop-topline">
+          <div class="workshop-title">
+            <span class="workshop-dot"></span>
+            <div><b>AREA KONSTRUKSI</b><small>Susun kubus di atas grid</small></div>
+          </div>
+          <div class="camera-status"><span>◉</span> Kamera bebas</div>
+        </div>
+
+        <div class="workshop-scene" id="workshopScene">
+          <canvas id="kubus3DCanvas" class="kubus-3d-canvas" tabindex="0" aria-label="Area 3D untuk menyusun kubus"></canvas>
+          <div class="kubus-toast" id="kubusToast" role="status" aria-live="polite"></div>
+          <div class="scene-loading" id="sceneLoading">Menyiapkan dunia kubus…</div>
+          <div class="camera-tools" aria-label="Kontrol kamera">
+            <button type="button" class="camera-tool" data-camera="rotate"><span>⟳</span><small>Putar</small></button>
+            <button type="button" class="camera-tool" data-camera="move"><span>✥</span><small>Geser</small></button>
+            <button type="button" class="camera-tool" data-camera="zoom-in"><span>⌕+</span><small>Zoom +</small></button>
+            <button type="button" class="camera-tool" data-camera="zoom-out"><span>⌕−</span><small>Zoom −</small></button>
+          </div>
+          <div class="scene-helper" id="sceneHelper">Seret kubus dari persediaan ke grid. Geser area kosong untuk memutar kamera.</div>
+        </div>
+
+        <div class="workspace-footer">
+          <div class="level-selector">
+            <span class="level-label">LEVEL</span>
+            <button type="button" class="level-dot completed" data-level="1" aria-label="Level 1">1<span>✓</span></button>
+            <button type="button" class="level-dot current" data-level="2" aria-label="Level 2">2</button>
+            <button type="button" class="level-dot locked" data-level="3" aria-label="Level 3" title="Level 3">🔒</button>
+          </div>
+          <div class="edit-tools">
+            <button type="button" class="edit-button reset" data-action="reset"><span>↻</span>Ulangi</button>
+            <button type="button" class="edit-button delete" data-action="delete"><span>▤</span>Hapus</button>
+            <button type="button" class="edit-button undo" data-action="undo"><span>↶</span>Undo</button>
+            <button type="button" class="edit-button redo" data-action="redo"><span>↷</span>Redo</button>
+          </div>
+          <button type="button" class="finish-button" id="finishButton">Selesai <span>✓</span></button>
+        </div>
+      </section>
+
+      <aside class="inventory-panel">
+        <div class="inventory-heading">
+          <span class="inventory-icon"><img src="../../assets/images/games/kubus.png" alt=""></span>
+          <div><h2>Persediaan Kubus</h2><small>Ambil kubus untuk membangun</small></div>
+        </div>
+        <div class="inventory-count"><span>Jumlah tersedia</span><b id="inventoryCount">12 kubus</b></div>
+        <div class="inventory-grid" id="inventoryGrid" aria-label="Persediaan kubus">
+          <button class="inventory-cube" type="button" aria-label="Kubus 1"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 2"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 3"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 4"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 5"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 6"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 7"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 8"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 9"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 10"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 11"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+          <button class="inventory-cube" type="button" aria-label="Kubus 12"><span class="mini-cube"><i></i><b></b><em></em></span></button>
+        </div>
+        <div class="inventory-note"><span>✨</span> Kubus yang digunakan akan berkurang dari persediaan.</div>
+        <div class="inventory-decoration">
+          <span class="deco-star">✦</span><span class="deco-circle"></span><span class="deco-leaf">✿</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="game-footer">
+      <a href="../../index.html" class="back-map-link"><span>←</span> Kembali ke peta petualangan</a>
+      <p>BangunRuang Adventure <span>•</span> Belajar sambil bermain!</p>
+    </footer>
+  </div>
+
+  <div class="notice-modal" id="stageNotice" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="notice-card">
+      <span class="notice-emoji">🚀</span>
+      <h2 id="noticeTitle">Segera hadir!</h2>
+      <p id="noticeText">Fitur interaksi 3D akan kita aktifkan pada tahap pengembangan berikutnya.</p>
+      <button type="button" id="closeNotice">Mengerti</button>
+    </div>
+  </div>
+  <script src="kubus-ui.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+  <script type="module" src="kubus-3d.js"></script>
+</body>
+</html>
