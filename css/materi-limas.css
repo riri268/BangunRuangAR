@@ -1609,3 +1609,209 @@ body.page-limas .formula-choice-buttons .formula-choice, .formula-answer-options
   body.page-limas .kubus-step-nav .kubus-step { padding-inline: 5px !important; font-size: 10px !important; }
   body.page-limas .kubus-model-controls button { padding-inline: 8px !important; }
 }
+
+/* Navigasi bawah Limas — tombol Kembali sejajar dengan indikator dan panah.
+   Perubahan dibatasi hanya pada halaman Limas. */
+body.page-limas #limasView .kubus-bottom-navigation {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-height: 52px;
+  box-sizing: border-box !important;
+}
+
+body.page-limas #limasView .kubus-bottom-navigation .kubus-back-button {
+  display: inline-flex !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  flex: 0 0 auto !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  margin: 0 auto 0 0 !important;
+  padding: 0 17px !important;
+  border: 2px solid #e8d8ff;
+  border-radius: 999px;
+  color: #6842a5;
+  background: linear-gradient(145deg, #ffffff, #f8f0ff);
+  box-shadow: 0 4px 10px rgba(105, 75, 164, .12), inset 0 1px 0 #fff;
+  font: inherit;
+  font-size: 13px !important;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  z-index: 2;
+}
+
+body.page-limas #limasView .kubus-bottom-navigation .kubus-back-button:hover {
+  transform: translateY(-2px) !important;
+  background: linear-gradient(145deg, #fff, #f1e5ff);
+  box-shadow: 0 6px 13px rgba(105, 75, 164, .17);
+}
+
+body.page-limas #limasView .kubus-bottom-navigation .kubus-back-button:focus-visible {
+  outline: 3px solid #a879ff;
+  outline-offset: 3px;
+}
+
+body.page-limas #limasView .kubus-bottom-navigation .kubus-progress-dots {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 560px) {
+  body.page-limas #limasView .kubus-bottom-navigation .kubus-back-button {
+    min-height: 38px;
+    padding: 0 11px !important;
+    font-size: 11px !important;
+  }
+}
+
+
+/* Revisi terbatas tampilan Amati Bentuk Limas: aksen tombol Titik Sudut
+   dan kotak petunjuk kuning pastel. Tidak memengaruhi materi lain. */
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="vertex"],
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="vertex"]:hover {
+  border: 1.5px solid #f2bd55 !important;
+  background: linear-gradient(145deg, #fffdf7, #fff8e9) !important;
+  box-shadow: 0 3px 9px rgba(224, 165, 57, .13) !important;
+}
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="vertex"].is-active {
+  border: 2px solid #efa92f !important;
+  background: linear-gradient(145deg, #fff8e8, #ffefc9) !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.95), 0 5px 12px rgba(224, 165, 57, .20) !important;
+}
+body.page-limas #limasView .kubus-learning-tip {
+  border: 1px solid #f2d47e !important;
+  background: linear-gradient(105deg, #fff9df, #fff2c9) !important;
+  box-shadow: 0 3px 9px rgba(210, 169, 75, .09);
+}
+
+/* FIX KHUSUS: garis tepi tombol Rusuk (biru) pada tampilan Amati Bentuk Limas.
+   Hanya border tombol Rusuk yang dipulihkan; warna dan gaya tombol lain tetap. */
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="edge"],
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="edge"]:hover {
+  border: 1.5px solid #8bcdf3 !important;
+}
+body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="edge"].is-active {
+  border: 2px solid #48afe8 !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.95), 0 4px 11px rgba(72,175,232,.18) !important;
+}
+
+
+/* FIX FINAL: pastikan tombol Kembali ke Materi Limas selalu tampil.
+   Selector langsung ke ID agar tidak bergantung pada class body yang berubah
+   ketika halaman Limas dibuka; tata letak halaman lain tidak terpengaruh. */
+#limasView .kubus-bottom-navigation {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 54px !important;
+  box-sizing: border-box !important;
+}
+
+#limasView .kubus-bottom-navigation #limasBack {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 42px !important;
+  margin: 0 auto 0 0 !important;
+  padding: 0 16px !important;
+  border: 1.5px solid #dfcffb !important;
+  border-radius: 999px !important;
+  color: #6842a5 !important;
+  background: linear-gradient(145deg, #fff, #f7efff) !important;
+  box-shadow: 0 4px 10px rgba(105, 75, 164, .12) !important;
+  font: inherit !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  z-index: 3 !important;
+}
+
+#limasView .kubus-bottom-navigation .kubus-progress-dots {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+}
+
+#limasView .kubus-bottom-navigation #limasContinue {
+  position: relative !important;
+  z-index: 3 !important;
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+}
+
+@media (max-width: 560px) {
+  #limasView .kubus-bottom-navigation #limasBack {
+    min-height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 10px !important;
+  }
+}
+
+
+/* ============================================================
+   Revisi responsif judul panel Bongkar & Bentuk Limas.
+   Hanya berlaku untuk ribbon "Bagaimana Limas Tersusun?".
+   ============================================================ */
+body.page-limas #limasView .kubus-info-ribbon {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 1vw, 12px);
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+body.page-limas #limasView .kubus-info-ribbon img {
+  width: clamp(30px, 3.2vw, 46px);
+  height: clamp(30px, 3.2vw, 46px);
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+body.page-limas #limasView .kubus-info-ribbon h2 {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(13px, 1.35vw, 20px);
+  line-height: 1.18;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* Hilangkan hanya teks petunjuk yang berada tepat di bawah ribbon Limas. */
+body.page-limas #limasView .kubus-build-info-card > .kubus-build-intro {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  body.page-limas #limasView .kubus-info-ribbon {
+    gap: 7px;
+    padding-inline: clamp(10px, 2.5vw, 16px);
+  }
+  body.page-limas #limasView .kubus-info-ribbon h2 {
+    font-size: clamp(12px, 3.2vw, 17px);
+    line-height: 1.16;
+  }
+}

@@ -112,9 +112,9 @@
     if (next) {
       next.setAttribute(
         "aria-label",
-        isShape ? "Kembali ke Ayo Mengamati" : "Lanjut ke Amati Bentuknya",
+        "Lanjut ke tahap berikutnya",
       );
-      next.textContent = isShape ? "‹" : "➜";
+      next.textContent = "➜";
     }
     const progress = view.querySelector(".kubus-progress-dots");
     if (progress)
@@ -286,7 +286,23 @@
       toast("Selamat datang di petualangan belajar Kubus!");
     }),
   );
-  document.getElementById("kubusBack")?.addEventListener("click", backToMateri);
+  // Tombol kembali ke halaman Materi, mengikuti navigasi pada materi Bola.
+  // Buat otomatis jika markup Kubus belum memilikinya.
+  let backButton = document.getElementById("kubusBack");
+  if (!backButton) {
+    backButton = document.createElement("button");
+    backButton.type = "button";
+    backButton.id = "kubusBack";
+    backButton.className = "kubus-back-button";
+    backButton.textContent = "‹ Kembali ke Materi";
+    const bottomNavigation = view.querySelector(".kubus-bottom-navigation");
+    if (bottomNavigation) {
+      bottomNavigation.appendChild(backButton);
+    } else if (observeView) {
+      observeView.insertAdjacentElement("afterend", backButton);
+    }
+  }
+  backButton?.addEventListener("click", backToMateri);
   document.getElementById("kubusContinue")?.addEventListener("click", () => {
     const current =
       buildView && !buildView.hidden

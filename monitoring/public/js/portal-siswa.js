@@ -175,10 +175,30 @@ $('confirmReady').addEventListener('click', async () => {
     const uid = auth.currentUser.uid, studentSnap = await getDoc(doc(db, 'students', uid));
     if (!studentSnap.exists() || studentSnap.data().active !== true) return notify('Profil siswa tidak aktif.', 'error');
     const student = studentSnap.data();
-    await setDoc(doc(db, 'classSessions', joinedSession, 'participants', uid), {
-      studentId: uid, name: student.name, studentClass: student.studentClass,
-      status: 'active', joinedAt: serverTimestamp(), lastHeartbeat: serverTimestamp(), visibility: document.visibilityState
-    }, { merge: true });
+    const participantRef = doc(db, 'classSessions', joinedSession, 'participants', uid);
+    const participantSnap = await getDoc(participantRef);
+    const participantUpdate = {
+      status: 'active',
+      lastHeartbeat: serverTimestamp(),
+      visibility: document.visibilityState
+    };
+
+    // Dokumen peserta yang sudah ada hanya boleh diperbarui pada field
+    // yang diizinkan Firestore Rules. joinedAt hanya ditulis saat pertama kali.
+    if (participantSnap.exists()) {
+      await updateDoc(participantRef, participantUpdate);
+    } else {
+      await setDoc(participantRef, {
+        studentId: uid,
+        name: student.name,
+        studentClass: student.studentClass,
+        ...participantUpdate,
+        joinedAt: serverTimestamp()
+      });
+    }
+
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler);
     sessionStorage.setItem('br_active_session_id', joinedSession);
     $('focusInstructions').hidden = true; $('activeSession').hidden = false;
     $('activeSessionInfo').textContent = `${sessionSnap.data().lessonName} · ${sessionSnap.data().durationMinutes} menit`;

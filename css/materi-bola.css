@@ -1,69 +1,906 @@
 /* ==========================================================
    MATERI BOLA — modul mandiri, selector dibatasi page-bola
    ========================================================== */
-body.page-bola .dashboard-view, body.page-bola .materi-view,
-body.page-bola .kubus-view, body.page-bola .tabung-view,
-body.page-bola .prisma-view, body.page-bola .balok-view,
-body.page-bola .kerucut-view, body.page-bola .limas-view,
-body.page-bola .explore-view, body.page-bola .video-view,
-body.page-bola .latihan-view, body.page-bola .kuis-view { display:none !important; }
-body.page-bola .bola-view { display:block; }
-body.page-bola .page-bg { background:url("../assets/images/materi/background_materi.png") center/cover fixed no-repeat; }
-.bola-view { display:none; width:100%; padding:0 0 26px; color:#17245f; font-family:Nunito,Arial,sans-serif; }
-.bola-page-shell { width:min(100%,1500px); margin:auto; padding:8px clamp(10px,1.5vw,22px) 20px; }
-.bola-step-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; padding:9px 11px; margin:0 0 14px; border:2px solid rgba(255,255,255,.95); border-radius:28px; background:linear-gradient(105deg,#e9f7ff 0%,#f5edff 35%,#fff0f7 68%,#effff6 100%); box-shadow:0 8px 22px rgba(78,104,180,.16),inset 0 2px 5px rgba(255,255,255,.98); }
-.bola-step { display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; min-height:49px; padding:6px 9px; border:2px solid color-mix(in srgb,var(--step-accent) 24%,white); border-radius:999px; background:linear-gradient(145deg,#fff,var(--step-soft)); color:#20336f; font:900 clamp(10px,.95vw,14px) Nunito,Arial,sans-serif; white-space:nowrap; cursor:pointer; box-shadow:0 4px 10px rgba(76,83,150,.10); transition:transform .18s ease,background .18s ease,box-shadow .18s ease; }
-.bola-step:nth-child(1) { --step-accent:#258fe9; --step-soft:#e2f4ff; }
-.bola-step:nth-child(2) { --step-accent:#19b978; --step-soft:#e2fff1; }
-.bola-step:nth-child(3) { --step-accent:#f0a51c; --step-soft:#fff4d9; }
-.bola-step:nth-child(4) { --step-accent:#e85ba9; --step-soft:#ffe7f4; }
-.bola-step img { width:34px; height:34px; flex:0 0 34px; object-fit:contain; }
-.bola-step:hover { transform:translateY(-2px); box-shadow:0 6px 12px rgba(83,83,160,.14); }
-.bola-step.is-active { color:#fff; border-color:#fff; background:linear-gradient(110deg,var(--step-accent),color-mix(in srgb,var(--step-accent) 72%,#8055f5)); box-shadow:0 5px 0 color-mix(in srgb,var(--step-accent) 25%,white),0 8px 16px color-mix(in srgb,var(--step-accent) 28%,transparent); }
-.bola-step-icon { font-size:25px; line-height:1; }
-.bola-special-icon { color:#8150ff; }
-.bola-sigma { color:#7544f4; font-size:30px; font-weight:1000; line-height:1; }
-.bola-step:not(.is-active) .bola-sigma { color:var(--step-accent); }
-.bola-step.is-active .bola-sigma { color:#fff; }
-.bola-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:stretch; animation:bolaEnter .25s ease both; }
-.bola-panel[hidden] { display:none !important; }
-@keyframes bolaEnter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.bola-column { display:flex; flex-direction:column; gap:14px; min-width:0; }
-.bola-card { min-width:0; padding:clamp(14px,1.5vw,22px); border:2px solid rgba(255,255,255,.95); border-radius:25px; background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(249,241,255,.93)); box-shadow:0 7px 22px rgba(81,82,160,.09); }
-.bola-ribbon { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; margin:0 0 12px; padding:8px 17px 8px 11px; border:2px solid white; border-radius:999px; color:white; background:linear-gradient(105deg,#e85dbb,#6d72f4); box-shadow:0 4px 0 #d9c8ff,0 7px 13px #7556a52b; }
-.bola-ribbon>span { font-size:27px; line-height:1; } .bola-ribbon h1,.bola-ribbon h2 { margin:0; color:inherit; font-size:clamp(16px,1.5vw,23px); font-weight:1000; line-height:1.15; }
-.bola-card p { color:#243875; font-size:14px; font-weight:750; line-height:1.65; }
-.bola-welcome { background:linear-gradient(130deg,#fff0f8,#fff9ed); }
-.bola-welcome-content { display:flex; align-items:center; gap:12px; } .bola-welcome-content img { width:clamp(90px,13vw,155px); max-height:155px; object-fit:contain; }
-.bola-speech { flex:1; padding:17px; border:2px solid #b8d7ff; border-radius:22px; background:#fff; color:#17245f; font-size:clamp(14px,1.15vw,17px); font-weight:850; line-height:1.6; box-shadow:0 4px 12px #6c83b51a; }
-.bola-objective { background:linear-gradient(135deg,#edf8ff,#fff0f8); } .bola-objective>p { margin:0 0 8px 4px; } .bola-objective ul { list-style:none; padding:0; margin:0; display:grid; gap:9px; } .bola-objective li { position:relative; padding-left:34px; color:#17245f; font-size:13.5px; font-weight:800; line-height:1.5; } .bola-objective li:before { content:'✓'; position:absolute; left:0; top:0; width:24px; height:24px; display:grid; place-items:center; border-radius:8px; background:#35cf78; color:white; font-size:17px; box-shadow:0 2px 5px #24a65b55; }
-.bola-observe-card { height:100%; background:linear-gradient(140deg,#f1f9ff,#f9f0ff 65%,#fff6e7); } .bola-lead { margin:0 0 8px; }
-.bola-objects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-items:end; padding:8px 0 14px; } .bola-objects figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:7px; min-width:0; } .bola-objects img { width:100%; height:clamp(100px,14vw,190px); object-fit:contain; filter:drop-shadow(0 7px 6px #53537b24); } .bola-objects figcaption { padding:6px 12px; border-radius:999px; background:white; color:#17245f; font-size:12px; font-weight:900; box-shadow:0 3px 9px #5555a01b; }
-.bola-question { display:flex; align-items:center; gap:12px; padding:12px 14px; border:2px dashed #f28bc6; border-radius:22px; background:#fff8fc; color:#17245f; font-size:14px; line-height:1.45; } .bola-question span { flex:0 0 36px; width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(140deg,#ffbd72,#ff77b9); color:white; font-size:24px; font-weight:1000; } .bola-hint { margin:12px 2px 0; }
-.bola-video-button { align-self:center; padding:13px 28px; border:2px solid white; border-radius:999px; color:white; background:linear-gradient(100deg,#ed67c0,#637ff3); box-shadow:0 5px 0 #d7c7ff; font:1000 15px Nunito,Arial,sans-serif; cursor:pointer; }
-.bola-shape { grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr); } .bola-model-card,.bola-explore-card { min-height:520px; }
-.bola-model-stage,.bola-build-stage { position:relative; overflow:hidden; min-height:390px; border:1px solid #d9e6ff; border-radius:24px; background:radial-gradient(circle at 45% 35%,#fff 0,#f1efff 56%,#e7f5ff 100%); }
-.bola-model-stage model-viewer,.bola-build-stage model-viewer,.bola-formula-model model-viewer { display:block; width:100%; height:390px; --poster-color:transparent; background:transparent; }
-.bola-model-caption { position:absolute; left:50%; bottom:13px; transform:translateX(-50%); width:max-content; max-width:92%; padding:9px 15px; border-radius:999px; background:#fff; color:#34467d; font-size:11px; font-weight:900; text-align:center; box-shadow:0 4px 14px #4444a01a; }
-.bola-model-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin-top:12px; } .bola-model-controls button { padding:9px 16px; border:1px solid #e2d7ff; border-radius:999px; background:#fff; color:#5834a7; font-weight:900; cursor:pointer; }
-.bola-explore-card { background:linear-gradient(145deg,#fff,#f3efff); } .bola-explore-card>p { margin:0 0 12px; }
-.bola-part-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .bola-part-grid button { min-height:84px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; border:1.5px solid #e5dfff; border-radius:18px; background:#fff; color:#263777; font:900 13px Nunito,Arial,sans-serif; cursor:pointer; } .bola-part-grid button b { font-size:26px; line-height:1; color:#dc59aa; } .bola-part-grid button:nth-child(2) b{color:#329de7}.bola-part-grid button:nth-child(3) b{color:#efa72e}.bola-part-grid button:nth-child(4) b{color:#24b98c}.bola-part-grid button.is-active { border:2px solid #e85bb4; background:#fff0f8; box-shadow:0 4px 12px #d95da522; }
-.bola-info-box { margin-top:13px; padding:17px; border:1px solid #e5d8ff; border-radius:20px; background:linear-gradient(120deg,#f9edff,#eaf5ff); } .bola-info-kicker { color:#9751d9; font-size:10px; font-weight:1000; letter-spacing:1px; } .bola-info-box h3 { margin:6px 0; color:#243875; font-size:20px; } .bola-info-box p { margin:0; font-size:13px; }
-.bola-note { margin-top:13px; padding:13px; border:1px dashed #f3b65a; border-radius:17px; background:#fff9ec; color:#6c4c22; font-size:12px; font-weight:850; line-height:1.55; }
-.bola-build { grid-template-columns:minmax(0,1.35fr) minmax(280px,.7fr); } .bola-build-main { background:linear-gradient(140deg,#fff,#f4efff); } .bola-build-stage { min-height:400px; } .bola-build-stage model-viewer { height:400px; } .bola-build-label { position:absolute; bottom:13px; left:50%; transform:translateX(-50%); padding:8px 17px; border-radius:999px; background:white; font-size:12px; font-weight:900; white-space:nowrap; box-shadow:0 4px 12px #5553; }
-.bola-build-actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; } .bola-build-actions button { min-height:65px; border:1.5px solid #e5dfff; border-radius:16px; background:#fff; color:#273978; font:900 12px Nunito,Arial,sans-serif; cursor:pointer; } .bola-build-actions button.is-active { border-color:#ec70bc; background:#ffedf7; color:#c33d91; }
-.bola-sequence { display:flex; align-items:center; justify-content:space-around; gap:6px; margin-top:14px; padding:14px 8px; border-radius:18px; background:#f7f3ff; } .bola-sequence div { display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; color:#283979; font-size:11px; } .bola-sequence div span { font-size:32px; } .bola-sequence i { color:#a36ae7; font-style:normal; font-size:20px; }
-.bola-build-aside { background:linear-gradient(145deg,#fff,#f3f0ff); } .bola-build-aside h3 { margin:18px 0 8px; color:#263777; font-size:23px; }
-.bola-formula { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); } .bola-formula-left,.bola-formula-right { display:flex; flex-direction:column; gap:13px; min-width:0; } .bola-formula-intro { background:linear-gradient(120deg,#fff0f8,#eef5ff); } .bola-formula-model .bola-model-stage { min-height:380px; } .bola-formula-model model-viewer { height:370px; } .bola-formula-model>p { margin-bottom:0; } .bola-radius-tag { position:absolute; right:14px; top:14px; padding:7px 13px; border-radius:999px; background:#ffe28c; color:#59441b; font-weight:1000; }
-.bola-calculator { background:linear-gradient(145deg,#fff,#f0f6ff); } .bola-formula-tabs { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:10px 0; } .bola-formula-tabs button { padding:12px 8px; border:1.5px solid #e1d8ff; border-radius:15px; background:white; color:#273979; font:900 13px Nunito,Arial,sans-serif; cursor:pointer; } .bola-formula-tabs button.is-active { border-color:#e85bb4; background:#ffedf7; color:#bf438e; }
-.bola-equations { display:grid; grid-template-columns:1fr 1fr; gap:9px; } .bola-equations div { display:flex; flex-direction:column; align-items:center; gap:8px; padding:13px 7px; border:1px dashed #e3b5e1; border-radius:16px; background:#fff7fd; text-align:center; } .bola-equations div+div { border-color:#b7dafa; background:#f2f9ff; } .bola-equations small { color:#46558a; font-size:10px; font-weight:900; } .bola-equations strong { color:#6539b8; font-size:clamp(17px,1.7vw,25px); font-weight:1000; }
-.bola-range-label { display:flex; justify-content:space-between; gap:8px; margin-top:14px; color:#283979; font-size:13px; font-weight:900; } .bola-range-label strong { color:#7b4bd1; } #bolaRadiusRange { width:100%; accent-color:#9259ed; cursor:pointer; } .bola-number-wrap { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#34467d; font-size:12px; font-weight:850; } .bola-number-wrap input { width:100px; padding:8px 10px; border:1px solid #ded5fa; border-radius:10px; color:#253775; font:900 13px Nunito,Arial,sans-serif; }
-.bola-results { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px; } .bola-results div { display:flex; flex-direction:column; gap:7px; padding:13px 8px; border:1px solid #d9caff; border-radius:15px; background:#f6edff; text-align:center; } .bola-results div+div { border-color:#ffdc9b; background:#fff6e5; } .bola-results small { color:#47578c; font-size:11px; font-weight:900; } .bola-results strong { color:#6e3fbd; font-size:clamp(16px,1.5vw,22px); font-weight:1000; } .bola-results div+div strong { color:#b87912; } .bola-calc-note { margin:8px 0 0; font-size:11px !important; color:#69749e !important; }
-.bola-example { background:linear-gradient(120deg,#fff8e9,#fff0f8); } .bola-example .bola-ribbon { margin-bottom:6px; }
-.bola-bottom-nav { display:flex; justify-content:center; align-items:center; position:relative; min-height:58px; margin-top:9px; } .bola-progress { display:flex; gap:9px; } .bola-progress span { width:14px; height:14px; border-radius:50%; background:#c9c1f4; } .bola-progress span.is-active { background:#7546f2; } #bolaNext { position:absolute; right:0; width:52px; height:52px; border:2px solid white; border-radius:50%; color:white; background:linear-gradient(140deg,#ef65c0,#7858ef); font-size:28px; cursor:pointer; box-shadow:0 4px 0 #d9c6ff; } .bola-back { margin-top:3px; padding:8px 14px; border:1px solid #e0d6ff; border-radius:999px; background:#fff; color:#5941a1; font-weight:900; cursor:pointer; }
-@media(max-width:900px){.bola-panel,.bola-shape,.bola-build,.bola-formula{grid-template-columns:1fr}.bola-model-card,.bola-explore-card{min-height:0}.bola-model-stage,.bola-build-stage{min-height:330px}.bola-model-stage model-viewer,.bola-build-stage model-viewer{height:330px}.bola-formula-model model-viewer{height:310px}}
-@media(max-width:600px){.bola-page-shell{padding:5px 8px 18px}.bola-step-nav{gap:4px;padding:6px;border-radius:19px}.bola-step{min-height:57px;flex-direction:column;gap:3px;padding:5px 2px;font-size:9px;white-space:normal;text-align:center}.bola-step-icon{font-size:20px}.bola-step img{width:29px;height:29px;flex-basis:29px}.bola-sigma{font-size:25px}.bola-card{padding:12px;border-radius:19px}.bola-ribbon{padding:7px 12px 7px 8px}.bola-ribbon>span{font-size:22px}.bola-ribbon h1,.bola-ribbon h2{font-size:15px}.bola-welcome-content img{width:90px}.bola-speech{padding:11px;font-size:12px}.bola-objective li{font-size:12px}.bola-objects img{height:105px}.bola-objects figcaption{font-size:10px;padding:5px 8px}.bola-model-stage,.bola-build-stage{min-height:280px}.bola-model-stage model-viewer,.bola-build-stage model-viewer{height:280px}.bola-model-caption{font-size:9px}.bola-build-actions{grid-template-columns:repeat(2,1fr)}.bola-sequence{gap:2px}.bola-sequence div{font-size:9px}.bola-sequence div span{font-size:25px}.bola-equations strong{font-size:18px}.bola-results strong{font-size:16px}#bolaNext{width:44px;height:44px;font-size:24px}}
-
+body.page-bola .dashboard-view,
+body.page-bola .materi-view,
+body.page-bola .kubus-view,
+body.page-bola .tabung-view,
+body.page-bola .prisma-view,
+body.page-bola .balok-view,
+body.page-bola .kerucut-view,
+body.page-bola .limas-view,
+body.page-bola .explore-view,
+body.page-bola .video-view,
+body.page-bola .latihan-view,
+body.page-bola .kuis-view {
+  display: none !important;
+}
+body.page-bola .bola-view {
+  display: block;
+}
+body.page-bola .page-bg {
+  background: url("../assets/images/materi/background_materi.png") center/cover
+    fixed no-repeat;
+}
+.bola-view {
+  display: none;
+  width: 100%;
+  padding: 0 0 26px;
+  color: #17245f;
+  font-family: Nunito, Arial, sans-serif;
+}
+.bola-page-shell {
+  width: min(100%, 1500px);
+  margin: auto;
+  padding: 8px clamp(10px, 1.5vw, 22px) 20px;
+}
+.bola-step-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  padding: 9px 11px;
+  margin: 0 0 14px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  background: linear-gradient(
+    105deg,
+    #e9f7ff 0%,
+    #f5edff 35%,
+    #fff0f7 68%,
+    #effff6 100%
+  );
+  box-shadow:
+    0 8px 22px rgba(78, 104, 180, 0.16),
+    inset 0 2px 5px rgba(255, 255, 255, 0.98);
+}
+.bola-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 49px;
+  padding: 6px 9px;
+  border: 2px solid color-mix(in srgb, var(--step-accent) 24%, white);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff, var(--step-soft));
+  color: #20336f;
+  font:
+    900 clamp(10px, 0.95vw, 14px) Nunito,
+    Arial,
+    sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(76, 83, 150, 0.1);
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.bola-step:nth-child(1) {
+  --step-accent: #258fe9;
+  --step-soft: #e2f4ff;
+}
+.bola-step:nth-child(2) {
+  --step-accent: #19b978;
+  --step-soft: #e2fff1;
+}
+.bola-step:nth-child(3) {
+  --step-accent: #f0a51c;
+  --step-soft: #fff4d9;
+}
+.bola-step:nth-child(4) {
+  --step-accent: #e85ba9;
+  --step-soft: #ffe7f4;
+}
+.bola-step img {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  object-fit: contain;
+}
+.bola-step:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(83, 83, 160, 0.14);
+}
+.bola-step.is-active {
+  color: #fff;
+  border-color: #fff;
+  background: linear-gradient(
+    110deg,
+    var(--step-accent),
+    color-mix(in srgb, var(--step-accent) 72%, #8055f5)
+  );
+  box-shadow:
+    0 5px 0 color-mix(in srgb, var(--step-accent) 25%, white),
+    0 8px 16px color-mix(in srgb, var(--step-accent) 28%, transparent);
+}
+.bola-step-icon {
+  font-size: 25px;
+  line-height: 1;
+}
+.bola-special-icon {
+  color: #8150ff;
+}
+.bola-sigma {
+  color: #7544f4;
+  font-size: 30px;
+  font-weight: 1000;
+  line-height: 1;
+}
+.bola-step:not(.is-active) .bola-sigma {
+  color: var(--step-accent);
+}
+.bola-step.is-active .bola-sigma {
+  color: #fff;
+}
+.bola-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  animation: bolaEnter 0.25s ease both;
+}
+.bola-panel[hidden] {
+  display: none !important;
+}
+@keyframes bolaEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bola-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.bola-card {
+  min-width: 0;
+  padding: clamp(14px, 1.5vw, 22px);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(249, 241, 255, 0.93)
+  );
+  box-shadow: 0 7px 22px rgba(81, 82, 160, 0.09);
+}
+.bola-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 8px 17px 8px 11px;
+  border: 2px solid white;
+  border-radius: 999px;
+  color: white;
+  background: linear-gradient(105deg, #e85dbb, #6d72f4);
+  box-shadow:
+    0 4px 0 #d9c8ff,
+    0 7px 13px #7556a52b;
+}
+.bola-ribbon > span {
+  font-size: 27px;
+  line-height: 1;
+}
+.bola-ribbon h1,
+.bola-ribbon h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(16px, 1.5vw, 23px);
+  font-weight: 1000;
+  line-height: 1.15;
+}
+.bola-card p {
+  color: #243875;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.65;
+}
+.bola-welcome {
+  background: linear-gradient(130deg, #fff0f8, #fff9ed);
+}
+.bola-welcome-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bola-welcome-content img {
+  width: clamp(90px, 13vw, 155px);
+  max-height: 155px;
+  object-fit: contain;
+}
+.bola-speech {
+  flex: 1;
+  padding: 17px;
+  border: 2px solid #b8d7ff;
+  border-radius: 22px;
+  background: #fff;
+  color: #17245f;
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 850;
+  line-height: 1.6;
+  box-shadow: 0 4px 12px #6c83b51a;
+}
+.bola-objective {
+  background: linear-gradient(135deg, #edf8ff, #fff0f8);
+}
+.bola-objective > p {
+  margin: 0 0 8px 4px;
+}
+.bola-objective ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+.bola-objective li {
+  position: relative;
+  padding-left: 34px;
+  color: #17245f;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.bola-objective li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #35cf78;
+  color: white;
+  font-size: 17px;
+  box-shadow: 0 2px 5px #24a65b55;
+}
+.bola-observe-card {
+  height: 100%;
+  background: linear-gradient(140deg, #f1f9ff, #f9f0ff 65%, #fff6e7);
+}
+.bola-lead {
+  margin: 0 0 8px;
+}
+.bola-objects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  padding: 8px 0 14px;
+}
+.bola-objects figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.bola-objects img {
+  width: 100%;
+  height: clamp(100px, 14vw, 190px);
+  object-fit: contain;
+  filter: drop-shadow(0 7px 6px #53537b24);
+}
+.bola-objects figcaption {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: white;
+  color: #17245f;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 3px 9px #5555a01b;
+}
+.bola-question {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 2px dashed #f28bc6;
+  border-radius: 22px;
+  background: #fff8fc;
+  color: #17245f;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.bola-question span {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #ffbd72, #ff77b9);
+  color: white;
+  font-size: 24px;
+  font-weight: 1000;
+}
+.bola-hint {
+  margin: 12px 2px 0;
+}
+.bola-video-button {
+  align-self: center;
+  padding: 13px 28px;
+  border: 2px solid white;
+  border-radius: 999px;
+  color: white;
+  background: linear-gradient(100deg, #ed67c0, #637ff3);
+  box-shadow: 0 5px 0 #d7c7ff;
+  font:
+    1000 15px Nunito,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+.bola-shape {
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.8fr);
+}
+.bola-model-card,
+.bola-explore-card {
+  min-height: 520px;
+}
+.bola-model-stage,
+.bola-build-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 390px;
+  border: 1px solid #d9e6ff;
+  border-radius: 24px;
+  background: radial-gradient(
+    circle at 45% 35%,
+    #fff 0,
+    #f1efff 56%,
+    #e7f5ff 100%
+  );
+}
+.bola-model-stage model-viewer,
+.bola-build-stage model-viewer,
+.bola-formula-model model-viewer {
+  display: block;
+  width: 100%;
+  height: 390px;
+  --poster-color: transparent;
+  background: transparent;
+}
+.bola-model-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 13px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92%;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #fff;
+  color: #34467d;
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 0 4px 14px #4444a01a;
+}
+.bola-model-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+.bola-model-controls button {
+  padding: 9px 16px;
+  border: 1px solid #e2d7ff;
+  border-radius: 999px;
+  background: #fff;
+  color: #5834a7;
+  font-weight: 900;
+  cursor: pointer;
+}
+.bola-explore-card {
+  background: linear-gradient(145deg, #fff, #f3efff);
+}
+.bola-explore-card > p {
+  margin: 0 0 12px;
+}
+.bola-part-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.bola-part-grid button {
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1.5px solid #e5dfff;
+  border-radius: 18px;
+  background: #fff;
+  color: #263777;
+  font:
+    900 13px Nunito,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+.bola-part-grid button b {
+  font-size: 26px;
+  line-height: 1;
+  color: #dc59aa;
+}
+.bola-part-grid button:nth-child(2) b {
+  color: #329de7;
+}
+.bola-part-grid button:nth-child(3) b {
+  color: #efa72e;
+}
+.bola-part-grid button:nth-child(4) b {
+  color: #24b98c;
+}
+.bola-part-grid button.is-active {
+  border: 2px solid #e85bb4;
+  background: #fff0f8;
+  box-shadow: 0 4px 12px #d95da522;
+}
+.bola-info-box {
+  margin-top: 13px;
+  padding: 17px;
+  border: 1px solid #e5d8ff;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #f9edff, #eaf5ff);
+}
+.bola-info-kicker {
+  color: #9751d9;
+  font-size: 10px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
+.bola-info-box h3 {
+  margin: 6px 0;
+  color: #243875;
+  font-size: 20px;
+}
+.bola-info-box p {
+  margin: 0;
+  font-size: 13px;
+}
+.bola-note {
+  margin-top: 13px;
+  padding: 13px;
+  border: 1px dashed #f3b65a;
+  border-radius: 17px;
+  background: #fff9ec;
+  color: #6c4c22;
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.55;
+}
+.bola-build {
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.7fr);
+}
+.bola-build-main {
+  background: linear-gradient(140deg, #fff, #f4efff);
+}
+.bola-build-stage {
+  min-height: 400px;
+}
+.bola-build-stage model-viewer {
+  height: 400px;
+}
+.bola-build-label {
+  position: absolute;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 17px;
+  border-radius: 999px;
+  background: white;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px #5553;
+}
+.bola-build-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.bola-build-actions button {
+  min-height: 65px;
+  border: 1.5px solid #e5dfff;
+  border-radius: 16px;
+  background: #fff;
+  color: #273978;
+  font:
+    900 12px Nunito,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+.bola-build-actions button.is-active {
+  border-color: #ec70bc;
+  background: #ffedf7;
+  color: #c33d91;
+}
+.bola-sequence {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 14px 8px;
+  border-radius: 18px;
+  background: #f7f3ff;
+}
+.bola-sequence div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  color: #283979;
+  font-size: 11px;
+}
+.bola-sequence div span {
+  font-size: 32px;
+}
+.bola-sequence i {
+  color: #a36ae7;
+  font-style: normal;
+  font-size: 20px;
+}
+.bola-build-aside {
+  background: linear-gradient(145deg, #fff, #f3f0ff);
+}
+.bola-build-aside h3 {
+  margin: 18px 0 8px;
+  color: #263777;
+  font-size: 23px;
+}
+.bola-formula {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.bola-formula-left,
+.bola-formula-right {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+.bola-formula-intro {
+  background: linear-gradient(120deg, #fff0f8, #eef5ff);
+}
+.bola-formula-model .bola-model-stage {
+  min-height: 380px;
+}
+.bola-formula-model model-viewer {
+  height: 370px;
+}
+.bola-formula-model > p {
+  margin-bottom: 0;
+}
+.bola-radius-tag {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #ffe28c;
+  color: #59441b;
+  font-weight: 1000;
+}
+.bola-calculator {
+  background: linear-gradient(145deg, #fff, #f0f6ff);
+}
+.bola-formula-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 10px 0;
+}
+.bola-formula-tabs button {
+  padding: 12px 8px;
+  border: 1.5px solid #e1d8ff;
+  border-radius: 15px;
+  background: white;
+  color: #273979;
+  font:
+    900 13px Nunito,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+.bola-formula-tabs button.is-active {
+  border-color: #e85bb4;
+  background: #ffedf7;
+  color: #bf438e;
+}
+.bola-equations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.bola-equations div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 7px;
+  border: 1px dashed #e3b5e1;
+  border-radius: 16px;
+  background: #fff7fd;
+  text-align: center;
+}
+.bola-equations div + div {
+  border-color: #b7dafa;
+  background: #f2f9ff;
+}
+.bola-equations small {
+  color: #46558a;
+  font-size: 10px;
+  font-weight: 900;
+}
+.bola-equations strong {
+  color: #6539b8;
+  font-size: clamp(17px, 1.7vw, 25px);
+  font-weight: 1000;
+}
+.bola-range-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  color: #283979;
+  font-size: 13px;
+  font-weight: 900;
+}
+.bola-range-label strong {
+  color: #7b4bd1;
+}
+#bolaRadiusRange {
+  width: 100%;
+  accent-color: #9259ed;
+  cursor: pointer;
+}
+.bola-number-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #34467d;
+  font-size: 12px;
+  font-weight: 850;
+}
+.bola-number-wrap input {
+  width: 100px;
+  padding: 8px 10px;
+  border: 1px solid #ded5fa;
+  border-radius: 10px;
+  color: #253775;
+  font:
+    900 13px Nunito,
+    Arial,
+    sans-serif;
+}
+.bola-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 12px;
+}
+.bola-results div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 8px;
+  border: 1px solid #d9caff;
+  border-radius: 15px;
+  background: #f6edff;
+  text-align: center;
+}
+.bola-results div + div {
+  border-color: #ffdc9b;
+  background: #fff6e5;
+}
+.bola-results small {
+  color: #47578c;
+  font-size: 11px;
+  font-weight: 900;
+}
+.bola-results strong {
+  color: #6e3fbd;
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 1000;
+}
+.bola-results div + div strong {
+  color: #b87912;
+}
+.bola-calc-note {
+  margin: 8px 0 0;
+  font-size: 11px !important;
+  color: #69749e !important;
+}
+.bola-example {
+  background: linear-gradient(120deg, #fff8e9, #fff0f8);
+}
+.bola-example .bola-ribbon {
+  margin-bottom: 6px;
+}
+.bola-bottom-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 58px;
+  margin-top: 9px;
+}
+.bola-progress {
+  display: flex;
+  gap: 9px;
+}
+.bola-progress span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c9c1f4;
+}
+.bola-progress span.is-active {
+  background: #7546f2;
+}
+#bolaNext {
+  position: absolute;
+  right: 0;
+  width: 52px;
+  height: 52px;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(140deg, #ef65c0, #7858ef);
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #d9c6ff;
+}
+.bola-back {
+  margin-top: 3px;
+  padding: 8px 14px;
+  border: 1px solid #e0d6ff;
+  border-radius: 999px;
+  background: #fff;
+  color: #5941a1;
+  font-weight: 900;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .bola-panel,
+  .bola-shape,
+  .bola-build,
+  .bola-formula {
+    grid-template-columns: 1fr;
+  }
+  .bola-model-card,
+  .bola-explore-card {
+    min-height: 0;
+  }
+  .bola-model-stage,
+  .bola-build-stage {
+    min-height: 330px;
+  }
+  .bola-model-stage model-viewer,
+  .bola-build-stage model-viewer {
+    height: 330px;
+  }
+  .bola-formula-model model-viewer {
+    height: 310px;
+  }
+}
+@media (max-width: 600px) {
+  .bola-page-shell {
+    padding: 5px 8px 18px;
+  }
+  .bola-step-nav {
+    gap: 4px;
+    padding: 6px;
+    border-radius: 19px;
+  }
+  .bola-step {
+    min-height: 57px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 2px;
+    font-size: 9px;
+    white-space: normal;
+    text-align: center;
+  }
+  .bola-step-icon {
+    font-size: 20px;
+  }
+  .bola-step img {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+  }
+  .bola-sigma {
+    font-size: 25px;
+  }
+  .bola-card {
+    padding: 12px;
+    border-radius: 19px;
+  }
+  .bola-ribbon {
+    padding: 7px 12px 7px 8px;
+  }
+  .bola-ribbon > span {
+    font-size: 22px;
+  }
+  .bola-ribbon h1,
+  .bola-ribbon h2 {
+    font-size: 15px;
+  }
+  .bola-welcome-content img {
+    width: 90px;
+  }
+  .bola-speech {
+    padding: 11px;
+    font-size: 12px;
+  }
+  .bola-objective li {
+    font-size: 12px;
+  }
+  .bola-objects img {
+    height: 105px;
+  }
+  .bola-objects figcaption {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+  .bola-model-stage,
+  .bola-build-stage {
+    min-height: 280px;
+  }
+  .bola-model-stage model-viewer,
+  .bola-build-stage model-viewer {
+    height: 280px;
+  }
+  .bola-model-caption {
+    font-size: 9px;
+  }
+  .bola-build-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bola-sequence {
+    gap: 2px;
+  }
+  .bola-sequence div {
+    font-size: 9px;
+  }
+  .bola-sequence div span {
+    font-size: 25px;
+  }
+  .bola-equations strong {
+    font-size: 18px;
+  }
+  .bola-results strong {
+    font-size: 16px;
+  }
+  #bolaNext {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+  }
+}
 
 /* Tombol Bongkar & Bentuk Bola — mengikuti sistem warna dan ikon materi Kubus */
 .bola-build-actions {
@@ -87,13 +924,20 @@ body.page-bola .page-bg { background:url("../assets/images/materi/background_mat
   color: #344274;
   background: linear-gradient(150deg, #fff, #f8f5ff);
   box-shadow: 0 4px 11px rgba(93, 79, 153, 0.08);
-  font: 900 12px Nunito, Arial, sans-serif;
+  font:
+    900 12px Nunito,
+    Arial,
+    sans-serif;
   cursor: pointer;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
 }
 .bola-build-actions button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 16px rgba(93, 79, 153, .13);
+  box-shadow: 0 8px 16px rgba(93, 79, 153, 0.13);
 }
 .bola-build-action-icon {
   width: 34px;
@@ -104,77 +948,186 @@ body.page-bola .page-bg { background:url("../assets/images/materi/background_mat
   border-radius: 12px;
   font-size: 20px;
   line-height: 1;
-  box-shadow: 0 3px 8px rgba(70, 70, 120, .12);
+  box-shadow: 0 3px 8px rgba(70, 70, 120, 0.12);
 }
-.bola-build-actions .bola-build-action-pink { border-color: #ffc5e2; background: linear-gradient(145deg, #fff3fa, #ffe2f1); color: #a63878; }
-.bola-build-action-pink .bola-build-action-icon { background: linear-gradient(145deg, #ffb7dc, #f477b8); }
-.bola-build-actions .bola-build-action-blue { border-color: #bde7ff; background: linear-gradient(145deg, #f0fbff, #ddf3ff); color: #176b9e; }
-.bola-build-action-blue .bola-build-action-icon { background: linear-gradient(145deg, #9ce0ff, #54b8f0); }
-.bola-build-actions .bola-build-action-yellow { border-color: #ffe2a3; background: linear-gradient(145deg, #fffaf0, #fff0ce); color: #94610b; }
-.bola-build-action-yellow .bola-build-action-icon { background: linear-gradient(145deg, #ffe08c, #ffc34b); }
-.bola-build-actions .bola-build-action-green { border-color: #b9efdc; background: linear-gradient(145deg, #f0fff8, #dcf8eb); color: #197b61; }
-.bola-build-action-green .bola-build-action-icon { background: linear-gradient(145deg, #a5eed2, #57cda6); }
-.bola-build-actions button.is-active { transform: translateY(-2px); box-shadow: 0 0 0 2px #fff, 0 5px 14px rgba(89, 77, 145, .16); }
-.bola-build-actions .bola-build-action-pink.is-active { border-color: #f18abd; background: #ffe5f2; }
-.bola-build-actions .bola-build-action-blue.is-active { border-color: #69c4f2; background: #e0f5ff; }
-.bola-build-actions .bola-build-action-yellow.is-active { border-color: #f4c15b; background: #fff2d3; }
-.bola-build-actions .bola-build-action-green.is-active { border-color: #69d5b0; background: #e1faef; }
+.bola-build-actions .bola-build-action-pink {
+  border-color: #ffc5e2;
+  background: linear-gradient(145deg, #fff3fa, #ffe2f1);
+  color: #a63878;
+}
+.bola-build-action-pink .bola-build-action-icon {
+  background: linear-gradient(145deg, #ffb7dc, #f477b8);
+}
+.bola-build-actions .bola-build-action-blue {
+  border-color: #bde7ff;
+  background: linear-gradient(145deg, #f0fbff, #ddf3ff);
+  color: #176b9e;
+}
+.bola-build-action-blue .bola-build-action-icon {
+  background: linear-gradient(145deg, #9ce0ff, #54b8f0);
+}
+.bola-build-actions .bola-build-action-yellow {
+  border-color: #ffe2a3;
+  background: linear-gradient(145deg, #fffaf0, #fff0ce);
+  color: #94610b;
+}
+.bola-build-action-yellow .bola-build-action-icon {
+  background: linear-gradient(145deg, #ffe08c, #ffc34b);
+}
+.bola-build-actions .bola-build-action-green {
+  border-color: #b9efdc;
+  background: linear-gradient(145deg, #f0fff8, #dcf8eb);
+  color: #197b61;
+}
+.bola-build-action-green .bola-build-action-icon {
+  background: linear-gradient(145deg, #a5eed2, #57cda6);
+}
+.bola-build-actions button.is-active {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 5px 14px rgba(89, 77, 145, 0.16);
+}
+.bola-build-actions .bola-build-action-pink.is-active {
+  border-color: #f18abd;
+  background: #ffe5f2;
+}
+.bola-build-actions .bola-build-action-blue.is-active {
+  border-color: #69c4f2;
+  background: #e0f5ff;
+}
+.bola-build-actions .bola-build-action-yellow.is-active {
+  border-color: #f4c15b;
+  background: #fff2d3;
+}
+.bola-build-actions .bola-build-action-green.is-active {
+  border-color: #69d5b0;
+  background: #e1faef;
+}
 @media (max-width: 600px) {
-  .bola-build-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .bola-build-actions button { min-height: 68px; font-size: 11px; }
+  .bola-build-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .bola-build-actions button {
+    min-height: 68px;
+    font-size: 11px;
+  }
 }
-
 
 /* ===== Bola: warna tombol terhubung dengan sorotan model ===== */
-.bola-part-grid button{
-  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
-  min-height:88px;
+.bola-part-grid button {
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+  min-height: 88px;
 }
-.bola-part-grid button b{
-  width:34px;height:34px;display:grid;place-items:center;
-  border-radius:11px;font-size:22px;line-height:1;
-  background:#fff;box-shadow:0 2px 7px #34447718;
+.bola-part-grid button b {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 22px;
+  line-height: 1;
+  background: #fff;
+  box-shadow: 0 2px 7px #34447718;
 }
-.bola-part-grid button[data-bola-part="center"]{
-  background:#FFF0F7;border-color:#F4B4D5;
+.bola-part-grid button[data-bola-part="center"] {
+  background: #fff0f7;
+  border-color: #f4b4d5;
 }
-.bola-part-grid button[data-bola-part="center"] b{color:#E83F9B;background:#FFD5E9}
-.bola-part-grid button[data-bola-part="center"].is-active{
-  background:#FFE0EF;border:2px solid #E83F9B;box-shadow:0 5px 15px #E83F9B2B;
+.bola-part-grid button[data-bola-part="center"] b {
+  color: #e83f9b;
+  background: #ffd5e9;
 }
-.bola-part-grid button[data-bola-part="radius"]{
-  background:#EDF7FF;border-color:#B7DDF8;
+.bola-part-grid button[data-bola-part="center"].is-active {
+  background: #ffe0ef;
+  border: 2px solid #e83f9b;
+  box-shadow: 0 5px 15px #e83f9b2b;
 }
-.bola-part-grid button[data-bola-part="radius"] b{color:#258BD5;background:#D5EDFF}
-.bola-part-grid button[data-bola-part="radius"].is-active{
-  background:#DDF0FF;border:2px solid #258BD5;box-shadow:0 5px 15px #258BD52B;
+.bola-part-grid button[data-bola-part="radius"] {
+  background: #edf7ff;
+  border-color: #b7ddf8;
 }
-.bola-part-grid button[data-bola-part="diameter"]{
-  background:#FFF7E5;border-color:#F4D28A;
+.bola-part-grid button[data-bola-part="radius"] b {
+  color: #258bd5;
+  background: #d5edff;
 }
-.bola-part-grid button[data-bola-part="diameter"] b{color:#D99216;background:#FFE9B7}
-.bola-part-grid button[data-bola-part="diameter"].is-active{
-  background:#FFEDC5;border:2px solid #E5A32B;box-shadow:0 5px 15px #E5A32B30;
+.bola-part-grid button[data-bola-part="radius"].is-active {
+  background: #ddf0ff;
+  border: 2px solid #258bd5;
+  box-shadow: 0 5px 15px #258bd52b;
 }
-.bola-part-grid button[data-bola-part="surface"]{
-  background:#EAF9F3;border-color:#B8E8D5;
+.bola-part-grid button[data-bola-part="diameter"] {
+  background: #fff7e5;
+  border-color: #f4d28a;
 }
-.bola-part-grid button[data-bola-part="surface"] b{color:#159B72;background:#CFF2E4}
-.bola-part-grid button[data-bola-part="surface"].is-active{
-  background:#D6F5E8;border:2px solid #20A77D;box-shadow:0 5px 15px #20A77D2B;
+.bola-part-grid button[data-bola-part="diameter"] b {
+  color: #d99216;
+  background: #ffe9b7;
 }
-.bola-part-grid button.is-active{transform:translateY(-1px)}
-.bola-model-stage{transition:border-color .2s ease,box-shadow .2s ease}
-.bola-explore-card .bola-info-box{transition:border-color .2s ease,background .2s ease}
-.bola-explore-card.part-center .bola-info-box{border-color:#F1B4D4;background:linear-gradient(120deg,#FFF0F7,#F8E9F5)}
-.bola-explore-card.part-center .bola-info-kicker{color:#D83D91}
-.bola-explore-card.part-radius .bola-info-box{border-color:#B7DDF8;background:linear-gradient(120deg,#EDF7FF,#E8F2FF)}
-.bola-explore-card.part-radius .bola-info-kicker{color:#258BD5}
-.bola-explore-card.part-diameter .bola-info-box{border-color:#F1D18B;background:linear-gradient(120deg,#FFF8E8,#FFF1D9)}
-.bola-explore-card.part-diameter .bola-info-kicker{color:#C88713}
-.bola-explore-card.part-surface .bola-info-box{border-color:#B8E8D5;background:linear-gradient(120deg,#ECFAF4,#E5F5F1)}
-.bola-explore-card.part-surface .bola-info-kicker{color:#159B72}
-
+.bola-part-grid button[data-bola-part="diameter"].is-active {
+  background: #ffedc5;
+  border: 2px solid #e5a32b;
+  box-shadow: 0 5px 15px #e5a32b30;
+}
+.bola-part-grid button[data-bola-part="surface"] {
+  background: #eaf9f3;
+  border-color: #b8e8d5;
+}
+.bola-part-grid button[data-bola-part="surface"] b {
+  color: #159b72;
+  background: #cff2e4;
+}
+.bola-part-grid button[data-bola-part="surface"].is-active {
+  background: #d6f5e8;
+  border: 2px solid #20a77d;
+  box-shadow: 0 5px 15px #20a77d2b;
+}
+.bola-part-grid button.is-active {
+  transform: translateY(-1px);
+}
+.bola-model-stage {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.bola-explore-card .bola-info-box {
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.bola-explore-card.part-center .bola-info-box {
+  border-color: #f1b4d4;
+  background: linear-gradient(120deg, #fff0f7, #f8e9f5);
+}
+.bola-explore-card.part-center .bola-info-kicker {
+  color: #d83d91;
+}
+.bola-explore-card.part-radius .bola-info-box {
+  border-color: #b7ddf8;
+  background: linear-gradient(120deg, #edf7ff, #e8f2ff);
+}
+.bola-explore-card.part-radius .bola-info-kicker {
+  color: #258bd5;
+}
+.bola-explore-card.part-diameter .bola-info-box {
+  border-color: #f1d18b;
+  background: linear-gradient(120deg, #fff8e8, #fff1d9);
+}
+.bola-explore-card.part-diameter .bola-info-kicker {
+  color: #c88713;
+}
+.bola-explore-card.part-surface .bola-info-box {
+  border-color: #b8e8d5;
+  background: linear-gradient(120deg, #ecfaf4, #e5f5f1);
+}
+.bola-explore-card.part-surface .bola-info-kicker {
+  color: #159b72;
+}
 
 /* ==========================================================
    NAVIGASI TAHAP BOLA — diselaraskan dengan navigasi Kubus
@@ -204,12 +1157,19 @@ body.page-bola .bola-step {
   border-radius: 999px;
   background: linear-gradient(145deg, #ffffff 0%, var(--step-soft) 100%);
   color: #20336f;
-  font: 900 clamp(10px, .95vw, 14px) Nunito, Arial, sans-serif;
+  font:
+    900 clamp(10px, 0.95vw, 14px) Nunito,
+    Arial,
+    sans-serif;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 4px 9px rgba(76, 83, 150, .10);
-  transition: transform .18s ease, background .18s ease,
-              border-color .18s ease, box-shadow .18s ease, color .18s ease;
+  box-shadow: 0 4px 9px rgba(76, 83, 150, 0.1);
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
 }
 
 body.page-bola .bola-step:nth-child(1) {
@@ -238,11 +1198,11 @@ body.page-bola .bola-step img {
 
 body.page-bola .bola-step:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 13px rgba(83, 83, 160, .15);
+  box-shadow: 0 6px 13px rgba(83, 83, 160, 0.15);
 }
 
 body.page-bola .bola-step.is-active {
-  border-color: rgba(255, 255, 255, .98);
+  border-color: rgba(255, 255, 255, 0.98);
   background: linear-gradient(
     110deg,
     var(--step-accent),
@@ -310,40 +1270,45 @@ body.page-bola .bola-video-button img {
   }
 }
 
-
 /* ==========================================================
    PENYELARASAN VISUAL BOLA DENGAN MATERI KUBUS
    Layout, ukuran panel, model 3D, dan interaksi tetap dipertahankan.
    ========================================================== */
 .bola-step-nav {
   background: rgba(245, 242, 255, 0.88);
-  box-shadow: 0 7px 20px rgba(75, 83, 160, 0.16), inset 0 2px 5px rgba(255,255,255,.95);
+  box-shadow:
+    0 7px 20px rgba(75, 83, 160, 0.16),
+    inset 0 2px 5px rgba(255, 255, 255, 0.95);
 }
 .bola-step {
-  border: 1px solid rgba(255,255,255,.95);
-  background: linear-gradient(145deg,#fff,#f2efff);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(145deg, #fff, #f2efff);
   color: #17245f;
-  box-shadow: 0 3px 8px rgba(83,83,160,.08);
+  box-shadow: 0 3px 8px rgba(83, 83, 160, 0.08);
 }
-.bola-step:nth-child(1), .bola-step:nth-child(2),
-.bola-step:nth-child(3), .bola-step:nth-child(4) {
+.bola-step:nth-child(1),
+.bola-step:nth-child(2),
+.bola-step:nth-child(3),
+.bola-step:nth-child(4) {
   --step-accent: #8150ff;
   --step-soft: #f2efff;
 }
 .bola-step.is-active {
   color: #fff;
   border-color: #8150ff;
-  background: linear-gradient(105deg,#9a58ff,#6030e9);
-  box-shadow: 0 5px 12px rgba(112,62,226,.28);
+  background: linear-gradient(105deg, #9a58ff, #6030e9);
+  box-shadow: 0 5px 12px rgba(112, 62, 226, 0.28);
 }
 .bola-ribbon {
   min-height: 47px;
   padding: 5px 22px 5px 9px;
   gap: 10px;
-  border: 2px solid rgba(255,255,255,.95);
+  border: 2px solid rgba(255, 255, 255, 0.95);
   border-radius: 999px;
-  background: linear-gradient(100deg,#a45cff,#6228e9);
-  box-shadow: 0 4px 0 rgba(182,157,255,.55), 0 6px 13px rgba(97,53,214,.2);
+  background: linear-gradient(100deg, #a45cff, #6228e9);
+  box-shadow:
+    0 4px 0 rgba(182, 157, 255, 0.55),
+    0 6px 13px rgba(97, 53, 214, 0.2);
 }
 .bola-ribbon > img {
   width: 55px;
@@ -351,33 +1316,54 @@ body.page-bola .bola-video-button img {
   flex: 0 0 55px;
   object-fit: contain;
   margin: -11px 0 -9px -7px;
-  filter: drop-shadow(0 3px 3px rgba(52,34,120,.16));
+  filter: drop-shadow(0 3px 3px rgba(52, 34, 120, 0.16));
 }
-.bola-ribbon h1, .bola-ribbon h2 {
+.bola-ribbon h1,
+.bola-ribbon h2 {
   color: inherit;
-  font-size: clamp(17px,1.55vw,24px);
+  font-size: clamp(17px, 1.55vw, 24px);
   font-weight: 1000;
   line-height: 1.15;
 }
 .bola-card {
-  border: 2px solid rgba(255,255,255,.98);
-  background: linear-gradient(145deg,rgba(247,239,255,.96),rgba(255,255,255,.95));
-  box-shadow: 0 5px 16px rgba(103,75,178,.09), inset 0 1px 0 #fff;
+  border: 2px solid rgba(255, 255, 255, 0.98);
+  background: linear-gradient(
+    145deg,
+    rgba(247, 239, 255, 0.96),
+    rgba(255, 255, 255, 0.95)
+  );
+  box-shadow:
+    0 5px 16px rgba(103, 75, 178, 0.09),
+    inset 0 1px 0 #fff;
 }
-.bola-welcome { background: linear-gradient(145deg,rgba(247,239,255,.96),rgba(255,255,255,.95)); }
-.bola-objective { background: linear-gradient(145deg,rgba(247,249,255,.98),rgba(255,255,255,.96)); }
+.bola-welcome {
+  background: linear-gradient(
+    145deg,
+    rgba(247, 239, 255, 0.96),
+    rgba(255, 255, 255, 0.95)
+  );
+}
+.bola-objective {
+  background: linear-gradient(
+    145deg,
+    rgba(247, 249, 255, 0.98),
+    rgba(255, 255, 255, 0.96)
+  );
+}
 .bola-objective > p {
   margin: 12px 0 8px 4px;
   color: #18285e;
-  font-size: clamp(12px,1vw,16px);
+  font-size: clamp(12px, 1vw, 16px);
   line-height: 1.5;
   font-weight: 800;
 }
-.bola-objective ul { gap: 7px; }
+.bola-objective ul {
+  gap: 7px;
+}
 .bola-objective li {
   padding-left: 43px;
   color: #17265d;
-  font-size: clamp(12px,1vw,16px);
+  font-size: clamp(12px, 1vw, 16px);
   line-height: 1.45;
   font-weight: 800;
 }
@@ -388,45 +1374,65 @@ body.page-bola .bola-video-button img {
   height: 31px;
   border: 2px solid #fff;
   border-radius: 9px;
-  background: linear-gradient(145deg,#58e875,#0bbd42);
-  box-shadow: 0 3px 6px rgba(20,170,75,.25);
+  background: linear-gradient(145deg, #58e875, #0bbd42);
+  box-shadow: 0 3px 6px rgba(20, 170, 75, 0.25);
   font-size: 23px;
-  text-shadow: 0 1px 2px rgba(0,90,35,.25);
+  text-shadow: 0 1px 2px rgba(0, 90, 35, 0.25);
 }
-.bola-observe-card { background: linear-gradient(145deg,rgba(247,249,255,.98),rgba(255,255,255,.96)); }
+.bola-observe-card {
+  background: linear-gradient(
+    145deg,
+    rgba(247, 249, 255, 0.98),
+    rgba(255, 255, 255, 0.96)
+  );
+}
 .bola-question {
   border-color: #a76aff;
   border-radius: 999px;
   color: #17245e;
-  background: rgba(255,255,255,.9);
-  box-shadow: 0 3px 0 rgba(202,175,255,.45);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 3px 0 rgba(202, 175, 255, 0.45);
 }
 .bola-question span {
   border: 2px solid #fff;
-  background: linear-gradient(145deg,#c08aff,#7027ed);
-  box-shadow: 0 3px 7px rgba(95,51,190,.2);
+  background: linear-gradient(145deg, #c08aff, #7027ed);
+  box-shadow: 0 3px 7px rgba(95, 51, 190, 0.2);
 }
 .bola-video-button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  width: min(100%,390px);
+  width: min(100%, 390px);
   min-height: 62px;
   padding: 7px 24px;
   border: 3px solid #fff;
   border-radius: 999px;
-  background: linear-gradient(100deg,#9b45ff,#5d25ed);
-  box-shadow: 0 5px 0 rgba(174,146,255,.55), 0 8px 17px rgba(88,49,196,.22);
-  font: 1000 clamp(14px,1.3vw,20px) Nunito,Arial,sans-serif;
+  background: linear-gradient(100deg, #9b45ff, #5d25ed);
+  box-shadow:
+    0 5px 0 rgba(174, 146, 255, 0.55),
+    0 8px 17px rgba(88, 49, 196, 0.22);
+  font:
+    1000 clamp(14px, 1.3vw, 20px) Nunito,
+    Arial,
+    sans-serif;
 }
-.bola-video-button img { width: 48px; height: 48px; object-fit: contain; }
-.bola-video-button:hover { transform: translateY(-3px); box-shadow: 0 8px 0 rgba(174,146,255,.55),0 11px 20px rgba(88,49,196,.25); }
+.bola-video-button img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.bola-video-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 0 rgba(174, 146, 255, 0.55),
+    0 11px 20px rgba(88, 49, 196, 0.25);
+}
 .bola-objects figcaption {
   border: 1px solid #e8e5ff;
   color: #17245e;
   background: #fff;
-  box-shadow: 0 3px 7px rgba(72,74,140,.1);
+  box-shadow: 0 3px 7px rgba(72, 74, 140, 0.1);
 }
 .bola-part-grid button.is-active,
 .bola-build-actions button.is-active,
@@ -434,13 +1440,19 @@ body.page-bola .bola-video-button img {
   border-color: #8150ff;
   background: #f3edff;
   color: #6030c9;
-  box-shadow: 0 4px 12px rgba(112,62,226,.14);
+  box-shadow: 0 4px 12px rgba(112, 62, 226, 0.14);
 }
 @media (max-width: 720px) {
-  .bola-ribbon > img { width: 48px; height: 48px; flex-basis: 48px; }
-  .bola-ribbon h1, .bola-ribbon h2 { font-size: clamp(15px,4vw,20px); }
+  .bola-ribbon > img {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+  .bola-ribbon h1,
+  .bola-ribbon h2 {
+    font-size: clamp(15px, 4vw, 20px);
+  }
 }
-
 
 /* ==========================================================
    FINAL POLISH — materi Bola
@@ -460,8 +1472,10 @@ body.page-bola .bola-objective > p {
 
 /* Navigasi empat tahap: warna lebih hidup tetapi tetap pastel */
 body.page-bola .bola-step {
-  border-color: rgba(255,255,255,.98) !important;
-  box-shadow: 0 4px 10px rgba(72,83,155,.13), inset 0 1px 0 #fff !important;
+  border-color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow:
+    0 4px 10px rgba(72, 83, 155, 0.13),
+    inset 0 1px 0 #fff !important;
 }
 body.page-bola .bola-step:nth-child(1) {
   --step-accent: #168ff2;
@@ -480,19 +1494,34 @@ body.page-bola .bola-step:nth-child(4) {
   --step-soft: #ffe0f0;
 }
 body.page-bola .bola-step:not(.is-active) {
-  background: linear-gradient(145deg, #fff 0%, var(--step-soft) 100%) !important;
+  background: linear-gradient(
+    145deg,
+    #fff 0%,
+    var(--step-soft) 100%
+  ) !important;
 }
 body.page-bola .bola-step.is-active {
-  background: linear-gradient(110deg, var(--step-accent), color-mix(in srgb, var(--step-accent) 78%, #7045ed)) !important;
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--step-accent) 28%, white),
-              0 8px 16px color-mix(in srgb, var(--step-accent) 32%, transparent) !important;
+  background: linear-gradient(
+    110deg,
+    var(--step-accent),
+    color-mix(in srgb, var(--step-accent) 78%, #7045ed)
+  ) !important;
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--step-accent) 28%, white),
+    0 8px 16px color-mix(in srgb, var(--step-accent) 32%, transparent) !important;
 }
 
 /* Tombol video pengantar */
 body.page-bola .bola-video-button {
-  background: linear-gradient(100deg, #bd4dff 0%, #713cf4 55%, #397ff2 100%) !important;
-  box-shadow: 0 5px 0 rgba(174,146,255,.62),
-              0 9px 19px rgba(88,49,196,.25) !important;
+  background: linear-gradient(
+    100deg,
+    #bd4dff 0%,
+    #713cf4 55%,
+    #397ff2 100%
+  ) !important;
+  box-shadow:
+    0 5px 0 rgba(174, 146, 255, 0.62),
+    0 9px 19px rgba(88, 49, 196, 0.25) !important;
 }
 body.page-bola .bola-video-button:hover {
   filter: brightness(1.06) saturate(1.08);
@@ -537,28 +1566,40 @@ body.page-bola .bola-build-actions .bola-build-action-pink {
   background: linear-gradient(145deg, #fff0f8, #ffd9ed) !important;
   border-color: #f39bc8 !important;
 }
-body.page-bola .bola-build-actions .bola-build-action-pink .bola-build-action-icon {
+body.page-bola
+  .bola-build-actions
+  .bola-build-action-pink
+  .bola-build-action-icon {
   background: linear-gradient(145deg, #ffb9dc, #f477b8) !important;
 }
 body.page-bola .bola-build-actions .bola-build-action-blue {
   background: linear-gradient(145deg, #effaff, #d4efff) !important;
   border-color: #8ed2f7 !important;
 }
-body.page-bola .bola-build-actions .bola-build-action-blue .bola-build-action-icon {
+body.page-bola
+  .bola-build-actions
+  .bola-build-action-blue
+  .bola-build-action-icon {
   background: linear-gradient(145deg, #a9e5ff, #59bdf2) !important;
 }
 body.page-bola .bola-build-actions .bola-build-action-yellow {
   background: linear-gradient(145deg, #fff9e8, #ffebba) !important;
   border-color: #f2ca69 !important;
 }
-body.page-bola .bola-build-actions .bola-build-action-yellow .bola-build-action-icon {
+body.page-bola
+  .bola-build-actions
+  .bola-build-action-yellow
+  .bola-build-action-icon {
   background: linear-gradient(145deg, #ffe49b, #ffc34c) !important;
 }
 body.page-bola .bola-build-actions .bola-build-action-green {
   background: linear-gradient(145deg, #effff8, #d4f7e8) !important;
   border-color: #8ddfbe !important;
 }
-body.page-bola .bola-build-actions .bola-build-action-green .bola-build-action-icon {
+body.page-bola
+  .bola-build-actions
+  .bola-build-action-green
+  .bola-build-action-icon {
   background: linear-gradient(145deg, #a9f0d3, #5bd1a8) !important;
 }
 
@@ -577,14 +1618,15 @@ body.page-bola .bola-formula-tabs button.is-active {
 /* Tombol navigasi halaman berikutnya dan kembali */
 body.page-bola #bolaNext {
   background: linear-gradient(145deg, #ff75c8, #a34dff 55%, #557cf5) !important;
-  box-shadow: 0 4px 0 rgba(190,157,255,.7),
-              0 7px 15px rgba(106,67,210,.24) !important;
+  box-shadow:
+    0 4px 0 rgba(190, 157, 255, 0.7),
+    0 7px 15px rgba(106, 67, 210, 0.24) !important;
 }
 body.page-bola .bola-back {
   border-color: #c9b5ff !important;
   background: linear-gradient(145deg, #fff, #f1eaff) !important;
   color: #6038bd !important;
-  box-shadow: 0 3px 9px rgba(93,67,160,.10) !important;
+  box-shadow: 0 3px 9px rgba(93, 67, 160, 0.1) !important;
 }
 
 /* Hover/focus: respons lebih jelas dan tetap nyaman dilihat */
@@ -595,10 +1637,9 @@ body.page-bola .bola-build-actions button:focus-visible,
 body.page-bola .bola-formula-tabs button:focus-visible,
 body.page-bola #bolaNext:focus-visible,
 body.page-bola .bola-back:focus-visible {
-  outline: 3px solid rgba(119,83,239,.48) !important;
+  outline: 3px solid rgba(119, 83, 239, 0.48) !important;
   outline-offset: 3px !important;
 }
-
 
 /* ==========================================================
    PENYELARASAN HALAMAN PENGANTAR BOLA DENGAN PATOKAN KUBUS
@@ -608,18 +1649,21 @@ body.page-bola .bola-back:focus-visible {
 
 /* Panel utama menjadi satu bidang besar seperti halaman Kubus */
 body.page-bola .bola-panel:not([hidden]) {
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr) !important;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr) !important;
   align-items: stretch !important;
   gap: 14px !important;
   padding: clamp(12px, 1.35vw, 20px) !important;
-  border: 2px solid rgba(255,255,255,.98) !important;
+  border: 2px solid rgba(255, 255, 255, 0.98) !important;
   border-radius: 28px !important;
-  background: linear-gradient(135deg,
-    rgba(255,255,255,.96) 0%,
-    rgba(247,241,255,.96) 52%,
-    rgba(255,247,235,.94) 100%) !important;
-  box-shadow: 0 8px 24px rgba(83,75,150,.11),
-              inset 0 1px 0 rgba(255,255,255,.98) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(247, 241, 255, 0.96) 52%,
+    rgba(255, 247, 235, 0.94) 100%
+  ) !important;
+  box-shadow:
+    0 8px 24px rgba(83, 75, 150, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
 }
 
 /* Kolom tetap rapi dan mengikuti tinggi panel utama */
@@ -630,20 +1674,17 @@ body.page-bola .bola-panel .bola-column {
 
 /* Kartu kiri: pengantar dan tujuan, seperti susunan halaman Kubus */
 body.page-bola .bola-welcome {
-  background: linear-gradient(135deg,
-    #fff0f8 0%,
-    #fff8f1 100%) !important;
+  background: linear-gradient(135deg, #fff0f8 0%, #fff8f1 100%) !important;
 }
 body.page-bola .bola-objective {
-  background: linear-gradient(135deg,
-    #f0f1ff 0%,
-    #fff0f8 100%) !important;
+  background: linear-gradient(135deg, #f0f1ff 0%, #fff0f8 100%) !important;
 }
 body.page-bola .bola-card {
-  border: 2px solid rgba(255,255,255,.99) !important;
+  border: 2px solid rgba(255, 255, 255, 0.99) !important;
   border-radius: 24px !important;
-  box-shadow: 0 5px 16px rgba(103,75,178,.08),
-              inset 0 1px 0 rgba(255,255,255,.95) !important;
+  box-shadow:
+    0 5px 16px rgba(103, 75, 178, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
 /* Judul kartu memakai gradasi pink-biru seperti patokan Kubus */
@@ -653,9 +1694,15 @@ body.page-bola .bola-ribbon {
   border: 2px solid #fff !important;
   border-radius: 999px !important;
   color: #fff !important;
-  background: linear-gradient(105deg, #ed55b5 0%, #a34ff0 52%, #4c8df4 100%) !important;
-  box-shadow: 0 4px 0 rgba(190,174,255,.55),
-              0 6px 13px rgba(97,75,190,.18) !important;
+  background: linear-gradient(
+    105deg,
+    #ed55b5 0%,
+    #a34ff0 52%,
+    #4c8df4 100%
+  ) !important;
+  box-shadow:
+    0 4px 0 rgba(190, 174, 255, 0.55),
+    0 6px 13px rgba(97, 75, 190, 0.18) !important;
 }
 body.page-bola .bola-ribbon h1,
 body.page-bola .bola-ribbon h2 {
@@ -681,9 +1728,7 @@ body.page-bola .bola-objective li {
 /* Kartu pengamatan kanan: satu panel lembut seperti Kubus */
 body.page-bola .bola-observe-card {
   height: 100% !important;
-  background: linear-gradient(135deg,
-    #f4f0ff 0%,
-    #fff8ed 100%) !important;
+  background: linear-gradient(135deg, #f4f0ff 0%, #fff8ed 100%) !important;
 }
 body.page-bola .bola-observe-card .bola-lead {
   margin: 0 0 8px !important;
@@ -694,7 +1739,7 @@ body.page-bola .bola-objects {
   padding: 10px 2px 14px !important;
 }
 body.page-bola .bola-objects img {
-  filter: drop-shadow(0 7px 7px rgba(75,72,130,.16)) !important;
+  filter: drop-shadow(0 7px 7px rgba(75, 72, 130, 0.16)) !important;
 }
 body.page-bola .bola-objects figcaption {
   border: 1px solid #e9e2ff !important;
@@ -705,8 +1750,8 @@ body.page-bola .bola-objects figcaption {
 /* Pertanyaan pengamatan memakai aksen pink seperti kartu Kubus */
 body.page-bola .bola-question {
   border: 2px dashed #f18ac6 !important;
-  background: rgba(255,255,255,.92) !important;
-  box-shadow: 0 3px 0 rgba(246,190,222,.35) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 3px 0 rgba(246, 190, 222, 0.35) !important;
 }
 body.page-bola .bola-question span {
   background: linear-gradient(145deg, #ff9acb, #e94da5) !important;
@@ -747,17 +1792,21 @@ body.page-bola .bola-step:nth-child(4) {
   --step-soft: #ffe7f4 !important;
 }
 body.page-bola .bola-step:not(.is-active) {
-  border: 2px solid rgba(255,255,255,.98) !important;
+  border: 2px solid rgba(255, 255, 255, 0.98) !important;
   background: linear-gradient(145deg, #fff, var(--step-soft)) !important;
   color: #20336f !important;
 }
 body.page-bola .bola-step.is-active {
   border: 2px solid #fff !important;
   color: #fff !important;
-  background: linear-gradient(110deg, var(--step-accent),
-    color-mix(in srgb, var(--step-accent) 72%, #8055f5)) !important;
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--step-accent) 25%, white),
-              0 7px 14px color-mix(in srgb, var(--step-accent) 26%, transparent) !important;
+  background: linear-gradient(
+    110deg,
+    var(--step-accent),
+    color-mix(in srgb, var(--step-accent) 72%, #8055f5)
+  ) !important;
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--step-accent) 25%, white),
+    0 7px 14px color-mix(in srgb, var(--step-accent) 26%, transparent) !important;
 }
 
 /* Tata letak responsif tetap satu kolom di layar kecil */
@@ -780,8 +1829,6 @@ body.page-bola .bola-step.is-active {
     gap: 5px !important;
   }
 }
-
-
 
 /* ==========================================================
    PENYAMAAN POSISI NAVIGASI ATAS BOLA DENGAN TABUNG/KUBUS
@@ -870,7 +1917,6 @@ body.page-bola .bola-step-nav .bola-step img {
   }
 }
 
-
 /* ==========================================================
    FINAL OVERRIDE — tombol navigasi Bola mengikuti Kubus
    Hanya mengubah wadah navigasi dan susunan empat tombol tahap.
@@ -892,7 +1938,7 @@ body.page-bola .bola-step-nav .bola-step {
   min-height: 49px !important;
   padding: 6px 12px !important;
   gap: 9px !important;
-  border: 2px solid rgba(255,255,255,.98) !important;
+  border: 2px solid rgba(255, 255, 255, 0.98) !important;
   border-radius: 999px !important;
   white-space: nowrap !important;
   text-align: center !important;
@@ -938,8 +1984,6 @@ body.page-bola .bola-step-nav .bola-step img {
   }
 }
 
-
-
 /* ==========================================================
    LABORATORIUM RUMUS BOLA — empat pilihan rumus interaktif.
    Penambahan dibatasi pada halaman Bola.
@@ -955,17 +1999,22 @@ body.page-bola .bola-formula-tabs button {
   padding: 9px 7px;
   border: 1.5px solid #e2d8fa !important;
   border-radius: 15px;
-  background: linear-gradient(145deg,#fff,#f7f2ff) !important;
+  background: linear-gradient(145deg, #fff, #f7f2ff) !important;
   color: #4b4380 !important;
-  font: 900 clamp(10px,.85vw,13px) Nunito,Arial,sans-serif;
+  font:
+    900 clamp(10px, 0.85vw, 13px) Nunito,
+    Arial,
+    sans-serif;
   line-height: 1.25;
-  box-shadow: 0 3px 8px rgba(86,72,145,.07);
+  box-shadow: 0 3px 8px rgba(86, 72, 145, 0.07);
 }
 body.page-bola .bola-formula-tabs button.is-active {
   border-color: #fff !important;
-  background: linear-gradient(110deg,#b95ce8,#7954e8 58%,#4f91ed) !important;
+  background: linear-gradient(110deg, #b95ce8, #7954e8 58%, #4f91ed) !important;
   color: #fff !important;
-  box-shadow: 0 4px 0 rgba(180,155,244,.48),0 7px 13px rgba(103,73,194,.17);
+  box-shadow:
+    0 4px 0 rgba(180, 155, 244, 0.48),
+    0 7px 13px rgba(103, 73, 194, 0.17);
 }
 body.page-bola .bola-equations {
   display: block;
@@ -980,18 +2029,18 @@ body.page-bola .bola-equation-focus {
   padding: 17px 14px;
   border: 1.5px dashed #d9c4f5;
   border-radius: 18px;
-  background: linear-gradient(135deg,#fff5fb,#f1f7ff);
+  background: linear-gradient(135deg, #fff5fb, #f1f7ff);
   text-align: center;
 }
 body.page-bola .bola-equation-focus small {
   color: #7653b6;
   font-size: 11px;
   font-weight: 1000;
-  letter-spacing: .35px;
+  letter-spacing: 0.35px;
 }
 body.page-bola .bola-equation-focus strong {
   color: #633bb3;
-  font-size: clamp(22px,2.1vw,31px);
+  font-size: clamp(22px, 2.1vw, 31px);
   font-weight: 1000;
   line-height: 1.35;
 }
@@ -1008,7 +2057,7 @@ body.page-bola .bola-formula-breakdown {
   padding: 14px;
   border: 1px solid #e2dcf5;
   border-radius: 18px;
-  background: linear-gradient(145deg,#fff,#f7f4ff 55%,#f0f9ff);
+  background: linear-gradient(145deg, #fff, #f7f4ff 55%, #f0f9ff);
 }
 body.page-bola .bola-formula-breakdown h3 {
   margin: 0 0 11px;
@@ -1018,7 +2067,7 @@ body.page-bola .bola-formula-breakdown h3 {
 }
 body.page-bola .bola-breakdown-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 body.page-bola .bola-breakdown-card {
@@ -1044,9 +2093,18 @@ body.page-bola .bola-breakdown-card b {
   font-size: 14px;
   font-weight: 1000;
 }
-body.page-bola .breakdown-radius { background:#fff0f7; border-color:#f3c5df; }
-body.page-bola .breakdown-diameter { background:#edf7ff; border-color:#c2e1f7; }
-body.page-bola .breakdown-pi { background:#fff7e8; border-color:#f1dfb4; }
+body.page-bola .breakdown-radius {
+  background: #fff0f7;
+  border-color: #f3c5df;
+}
+body.page-bola .breakdown-diameter {
+  background: #edf7ff;
+  border-color: #c2e1f7;
+}
+body.page-bola .breakdown-pi {
+  background: #fff7e8;
+  border-color: #f1dfb4;
+}
 body.page-bola .bola-formula-hint {
   margin: 11px 0 0;
   padding: 10px 12px;
@@ -1065,7 +2123,7 @@ body.page-bola .bola-worked-example {
   padding: 12px;
   border: 1px solid #d6e5f5;
   border-radius: 13px;
-  background: linear-gradient(100deg,#fff,#eff8ff);
+  background: linear-gradient(100deg, #fff, #eff8ff);
 }
 body.page-bola .bola-worked-example strong {
   color: #4b5681;
@@ -1083,16 +2141,26 @@ body.page-bola .bola-worked-example b {
   font-weight: 1000;
 }
 @media (max-width: 900px) {
-  body.page-bola .bola-formula-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.page-bola .bola-formula-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 560px) {
-  body.page-bola .bola-formula-tabs { gap: 6px; }
-  body.page-bola .bola-formula-tabs button { min-height: 48px; font-size: 10px; }
-  body.page-bola .bola-breakdown-grid { grid-template-columns: 1fr; }
-  body.page-bola .bola-equation-focus { min-height: 110px; padding: 14px 10px; }
+  body.page-bola .bola-formula-tabs {
+    gap: 6px;
+  }
+  body.page-bola .bola-formula-tabs button {
+    min-height: 48px;
+    font-size: 10px;
+  }
+  body.page-bola .bola-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+  body.page-bola .bola-equation-focus {
+    min-height: 110px;
+    padding: 14px 10px;
+  }
 }
-
-
 
 /* ==========================================================
    LABORATORIUM RUMUS BOLA — mengikuti pola visual Kerucut
@@ -1100,17 +2168,21 @@ body.page-bola .bola-worked-example b {
    ========================================================== */
 body.page-bola .bola-calculator {
   padding: clamp(14px, 1.4vw, 21px);
-  border: 2px solid rgba(255,255,255,.98);
+  border: 2px solid rgba(255, 255, 255, 0.98);
   border-radius: 24px;
-  background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(241,248,255,.96));
-  box-shadow: 0 6px 18px rgba(92,82,160,.09);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.97),
+    rgba(241, 248, 255, 0.96)
+  );
+  box-shadow: 0 6px 18px rgba(92, 82, 160, 0.09);
 }
 body.page-bola .bola-calculator > .bola-ribbon {
   margin-bottom: 8px;
 }
 body.page-bola .bola-formula-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin: 10px 0 12px;
 }
@@ -1125,19 +2197,22 @@ body.page-bola .bola-formula-tabs button {
   padding: 8px 5px;
   border: 1.5px solid #e4dcf5 !important;
   border-radius: 16px;
-  background: linear-gradient(145deg,#fff,#f8f5ff) !important;
+  background: linear-gradient(145deg, #fff, #f8f5ff) !important;
   color: #394879 !important;
-  box-shadow: 0 3px 9px rgba(79,78,143,.07);
-  font-family: Nunito,Arial,sans-serif;
+  box-shadow: 0 3px 9px rgba(79, 78, 143, 0.07);
+  font-family: Nunito, Arial, sans-serif;
   cursor: pointer;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 body.page-bola .bola-formula-tabs button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(79,78,143,.12);
+  box-shadow: 0 6px 12px rgba(79, 78, 143, 0.12);
 }
 body.page-bola .bola-formula-tabs button strong {
-  font-size: clamp(10px,.85vw,13px);
+  font-size: clamp(10px, 0.85vw, 13px);
   line-height: 1.2;
   text-align: center;
 }
@@ -1157,17 +2232,27 @@ body.page-bola .bola-formula-icon {
   color: white;
   font-size: 19px;
   font-weight: 1000;
-  box-shadow: 0 2px 5px rgba(50,50,80,.12);
+  box-shadow: 0 2px 5px rgba(50, 50, 80, 0.12);
 }
-body.page-bola .formula-pink { background: linear-gradient(145deg,#f58fc6,#df5ca8); }
-body.page-bola .formula-yellow { background: linear-gradient(145deg,#f7cf68,#e9a82e); }
-body.page-bola .formula-blue { background: linear-gradient(145deg,#79d0f0,#3c9ecb); }
-body.page-bola .formula-green { background: linear-gradient(145deg,#70d5b4,#36ae8d); }
+body.page-bola .formula-pink {
+  background: linear-gradient(145deg, #f58fc6, #df5ca8);
+}
+body.page-bola .formula-yellow {
+  background: linear-gradient(145deg, #f7cf68, #e9a82e);
+}
+body.page-bola .formula-blue {
+  background: linear-gradient(145deg, #79d0f0, #3c9ecb);
+}
+body.page-bola .formula-green {
+  background: linear-gradient(145deg, #70d5b4, #36ae8d);
+}
 body.page-bola .bola-formula-tabs button.is-active {
   border-color: #a77ae9 !important;
-  background: linear-gradient(145deg,#fff8fd,#f7edff) !important;
+  background: linear-gradient(145deg, #fff8fd, #f7edff) !important;
   color: #6c45b3 !important;
-  box-shadow: 0 0 0 2px rgba(169,125,232,.16), 0 4px 10px rgba(106,75,177,.12);
+  box-shadow:
+    0 0 0 2px rgba(169, 125, 232, 0.16),
+    0 4px 10px rgba(106, 75, 177, 0.12);
 }
 body.page-bola .bola-equations {
   display: block;
@@ -1181,21 +2266,21 @@ body.page-bola .bola-equation-focus {
   padding: 17px 15px 14px;
   border: 1.5px dashed #d9c9ef;
   border-radius: 19px;
-  background: linear-gradient(145deg,#fffaff,#f3f8ff);
+  background: linear-gradient(145deg, #fffaff, #f3f8ff);
   text-align: left;
 }
 body.page-bola .bola-equation-focus > small {
   color: #9664d1;
   font-size: 10px;
   font-weight: 1000;
-  letter-spacing: .8px;
+  letter-spacing: 0.8px;
 }
 body.page-bola .bola-equation-focus > strong {
   color: #57369d;
-  font-size: clamp(23px,2vw,32px);
+  font-size: clamp(23px, 2vw, 32px);
   font-weight: 1000;
   line-height: 1.25;
-  letter-spacing: .2px;
+  letter-spacing: 0.2px;
 }
 body.page-bola .bola-equation-focus > p {
   margin: 0;
@@ -1208,7 +2293,7 @@ body.page-bola .bola-formula-substitution {
   padding: 12px 13px;
   border: 1px solid #dce5f1;
   border-radius: 12px;
-  background: linear-gradient(100deg,#fff,#f3f9ff);
+  background: linear-gradient(100deg, #fff, #f3f9ff);
   color: #34446e;
   font-size: 12px;
   font-weight: 950;
@@ -1229,7 +2314,7 @@ body.page-bola .bola-formula-result span {
 }
 body.page-bola .bola-formula-result strong {
   color: #159879;
-  font-size: clamp(16px,1.35vw,21px);
+  font-size: clamp(16px, 1.35vw, 21px);
   font-weight: 1000;
   text-align: right;
 }
@@ -1238,7 +2323,7 @@ body.page-bola .bola-formula-breakdown {
   padding: 13px;
   border: 1px solid #e1dced;
   border-radius: 17px;
-  background: linear-gradient(145deg,#fff,#f7f9ff);
+  background: linear-gradient(145deg, #fff, #f7f9ff);
 }
 body.page-bola .bola-formula-breakdown h3 {
   margin: 0 0 10px;
@@ -1248,7 +2333,7 @@ body.page-bola .bola-formula-breakdown h3 {
 }
 body.page-bola .bola-breakdown-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
 }
 body.page-bola .bola-breakdown-card {
@@ -1278,9 +2363,18 @@ body.page-bola .bola-breakdown-card b {
   font-weight: 850;
   line-height: 1.35;
 }
-body.page-bola .breakdown-radius { background:#fff1f8; border-color:#f2d1e3; }
-body.page-bola .breakdown-diameter { background:#eef8ff; border-color:#cfe5f3; }
-body.page-bola .breakdown-pi { background:#effbf5; border-color:#ccebdc; }
+body.page-bola .breakdown-radius {
+  background: #fff1f8;
+  border-color: #f2d1e3;
+}
+body.page-bola .breakdown-diameter {
+  background: #eef8ff;
+  border-color: #cfe5f3;
+}
+body.page-bola .breakdown-pi {
+  background: #effbf5;
+  border-color: #ccebdc;
+}
 body.page-bola .bola-formula-hint {
   margin: 9px 0 0;
   padding: 9px 10px;
@@ -1296,31 +2390,55 @@ body.page-bola .bola-calculator .bola-results {
   display: none !important;
 }
 @media (max-width: 1100px) {
-  body.page-bola .bola-formula-tabs button { min-height: 78px; }
+  body.page-bola .bola-formula-tabs button {
+    min-height: 78px;
+  }
 }
 @media (max-width: 900px) {
-  body.page-bola .bola-formula-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  body.page-bola .bola-formula-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 @media (max-width: 600px) {
-  body.page-bola .bola-formula-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
-  body.page-bola .bola-formula-tabs button { min-height: 72px; }
-  body.page-bola .bola-formula-tabs button strong { font-size: 11px; }
-  body.page-bola .bola-equation-focus { padding: 13px 11px; }
-  body.page-bola .bola-equation-focus > strong { font-size: 23px; }
-  body.page-bola .bola-breakdown-grid { grid-template-columns: 1fr; }
-  body.page-bola .bola-breakdown-card { display: grid; grid-template-columns: 1fr auto; align-items: center; }
-  body.page-bola .bola-breakdown-card b { grid-column: 1 / -1; }
-  body.page-bola .bola-formula-result { align-items: flex-start; flex-direction: column; }
+  body.page-bola .bola-formula-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  body.page-bola .bola-formula-tabs button {
+    min-height: 72px;
+  }
+  body.page-bola .bola-formula-tabs button strong {
+    font-size: 11px;
+  }
+  body.page-bola .bola-equation-focus {
+    padding: 13px 11px;
+  }
+  body.page-bola .bola-equation-focus > strong {
+    font-size: 23px;
+  }
+  body.page-bola .bola-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+  body.page-bola .bola-breakdown-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  body.page-bola .bola-breakdown-card b {
+    grid-column: 1 / -1;
+  }
+  body.page-bola .bola-formula-result {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
-
-
 
 /* ==========================================================
    PENYESUAIAN RUMUS BOLA — mengikuti komposisi halaman Kerucut
    Ilustrasi siswi, panel instruksi, dan pecahan bertingkat.
    ========================================================== */
 body.page-bola .bola-formula {
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
   gap: 14px;
 }
@@ -1353,7 +2471,7 @@ body.page-bola .bola-formula-intro-bubble {
   border: 1.5px solid #b8d7ff;
   border-radius: 17px;
   background: #fff;
-  box-shadow: 0 4px 12px rgba(108,131,181,.10);
+  box-shadow: 0 4px 12px rgba(108, 131, 181, 0.1);
 }
 body.page-bola .bola-formula-intro-bubble::before {
   content: "";
@@ -1371,7 +2489,7 @@ body.page-bola .bola-formula-intro-bubble p {
   position: relative;
   margin: 0;
   color: #263875;
-  font-size: clamp(11px, .9vw, 13px);
+  font-size: clamp(11px, 0.9vw, 13px);
   font-weight: 850;
   line-height: 1.55;
 }
@@ -1381,37 +2499,37 @@ body.page-bola .bola-stacked-fraction {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin: 0 .12em;
-  font-size: .68em;
+  margin: 0 0.12em;
+  font-size: 0.68em;
   line-height: 1;
   font-weight: 1000;
 }
 body.page-bola .bola-stacked-fraction > span {
   display: block;
-  padding: 0 .12em;
+  padding: 0 0.12em;
 }
 body.page-bola .bola-stacked-fraction > i {
   display: block;
   width: 100%;
   min-width: 1.05em;
-  margin: .10em 0;
+  margin: 0.1em 0;
   border-top: 1.5px solid currentColor;
 }
 body.page-bola .bola-equation-focus > strong {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .08em;
+  gap: 0.08em;
 }
 body.page-bola .bola-formula-substitution {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .08em;
+  gap: 0.08em;
   text-align: left;
 }
 body.page-bola .bola-equation-divider {
-  margin: 0 .25em;
+  margin: 0 0.25em;
   color: #9b8bbd;
 }
 @media (max-width: 900px) {
@@ -1428,7 +2546,6 @@ body.page-bola .bola-equation-divider {
     padding: 10px 11px;
   }
 }
-
 
 /* ==========================================================
    PENGATURAN UKURAN BOLA — tepat di bawah model 3D
@@ -1506,18 +2623,29 @@ body.page-bola .bola-size-controls .bola-number-wrap input {
   border-radius: 11px;
   background: #fff;
   color: #253775;
-  font: 900 13px Nunito, Arial, sans-serif;
+  font:
+    900 13px Nunito,
+    Arial,
+    sans-serif;
   text-align: center;
 }
 @media (max-width: 900px) {
-  body.page-bola .bola-size-controls { margin-top: 2px; }
+  body.page-bola .bola-size-controls {
+    margin-top: 2px;
+  }
 }
 @media (max-width: 600px) {
-  body.page-bola .bola-size-controls { gap: 8px; padding: 0 2px 6px; }
-  body.page-bola .bola-size-heading { font-size: 14px; }
-  body.page-bola .bola-size-controls .bola-number-wrap input { width: 84px; }
+  body.page-bola .bola-size-controls {
+    gap: 8px;
+    padding: 0 2px 6px;
+  }
+  body.page-bola .bola-size-heading {
+    font-size: 14px;
+  }
+  body.page-bola .bola-size-controls .bola-number-wrap input {
+    width: 84px;
+  }
 }
-
 
 /* ==========================================================
    PENYEMPURNAAN PANEL RUMUS BOLA
@@ -1605,7 +2733,7 @@ body.page-bola #bolaView .bola-example .bola-ribbon img {
   flex: 0 0 46px;
   margin: -7px 0 -7px -4px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 3px rgba(52, 34, 120, .14));
+  filter: drop-shadow(0 2px 3px rgba(52, 34, 120, 0.14));
 }
 
 body.page-bola #bolaView .bola-example .bola-ribbon h2 {
@@ -1626,8 +2754,6 @@ body.page-bola #bolaView .bola-example .bola-ribbon h2 {
   }
 }
 
-
-
 /* ==========================================================
    TATA LETAK LABORATORIUM RUMUS BOLA
    Mengikuti urutan Materi Kerucut: pengantar, model 3D,
@@ -1635,7 +2761,7 @@ body.page-bola #bolaView .bola-example .bola-ribbon h2 {
    ========================================================== */
 body.page-bola #bolaView .bola-formula {
   display: grid;
-  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   align-items: start;
   gap: clamp(14px, 1.35vw, 20px);
   width: 100%;
@@ -1656,19 +2782,19 @@ body.page-bola #bolaView .bola-calculator,
 body.page-bola #bolaView .bola-example {
   min-width: 0;
   margin: 0;
-  border: 1px solid rgba(255,255,255,.98);
+  border: 1px solid rgba(255, 255, 255, 0.98);
   border-radius: 22px;
-  box-shadow: 0 6px 18px rgba(82,91,160,.09);
+  box-shadow: 0 6px 18px rgba(82, 91, 160, 0.09);
 }
 
 body.page-bola #bolaView .bola-formula-intro {
   padding: clamp(13px, 1.25vw, 18px);
-  background: linear-gradient(115deg,#eaf7ff 0%,#f2efff 48%,#fff0f7 100%);
+  background: linear-gradient(115deg, #eaf7ff 0%, #f2efff 48%, #fff0f7 100%);
 }
 
 body.page-bola #bolaView .bola-formula-model {
   padding: clamp(13px, 1.25vw, 18px);
-  background: linear-gradient(145deg,#fff 0%,#eef8ff 58%,#f5efff 100%);
+  background: linear-gradient(145deg, #fff 0%, #eef8ff 58%, #f5efff 100%);
 }
 
 body.page-bola #bolaView .bola-formula-model .bola-model-stage {
@@ -1765,14 +2891,17 @@ body.page-bola #bolaView .bola-size-controls .bola-number-wrap input {
   border-radius: 11px;
   background: #fff;
   color: #253775;
-  font: 900 13px Nunito,Arial,sans-serif;
+  font:
+    900 13px Nunito,
+    Arial,
+    sans-serif;
   text-align: center;
 }
 
 /* Kolom kanan: kartu rumus dan contoh tetap terpisah. */
 body.page-bola #bolaView .bola-calculator {
   padding: clamp(13px, 1.25vw, 18px);
-  background: linear-gradient(145deg,#fff 0%,#f5f0ff 55%,#eef8ff 100%);
+  background: linear-gradient(145deg, #fff 0%, #f5f0ff 55%, #eef8ff 100%);
 }
 
 body.page-bola #bolaView .bola-calculator > .bola-ribbon {
@@ -1781,7 +2910,7 @@ body.page-bola #bolaView .bola-calculator > .bola-ribbon {
 
 body.page-bola #bolaView .bola-example {
   padding: clamp(13px, 1.25vw, 18px);
-  background: linear-gradient(120deg,#fff8e9 0%,#fff0f7 100%);
+  background: linear-gradient(120deg, #fff8e9 0%, #fff0f7 100%);
 }
 
 body.page-bola #bolaView .bola-example .bola-ribbon {
@@ -1807,7 +2936,7 @@ body.page-bola #bolaView .bola-example-visual {
   margin: 8px 0 10px;
   padding: 9px 12px;
   border-radius: 17px;
-  background: linear-gradient(110deg,#fff4d9 0%,#fff0f7 100%);
+  background: linear-gradient(110deg, #fff4d9 0%, #fff0f7 100%);
 }
 
 body.page-bola #bolaView .bola-example-visual img {
@@ -1816,7 +2945,7 @@ body.page-bola #bolaView .bola-example-visual img {
   height: clamp(82px, 9vw, 116px);
   flex: 0 0 auto;
   object-fit: contain;
-  filter: drop-shadow(0 4px 5px rgba(70,65,120,.12));
+  filter: drop-shadow(0 4px 5px rgba(70, 65, 120, 0.12));
 }
 
 body.page-bola #bolaView .bola-example-visual div {
@@ -1853,7 +2982,7 @@ body.page-bola #bolaView .bola-formula-breakdown {
 
 @media (max-width: 900px) {
   body.page-bola #bolaView .bola-formula {
-    grid-template-columns: minmax(0,1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
   body.page-bola #bolaView .bola-formula-left,
   body.page-bola #bolaView .bola-formula-right {
@@ -1897,7 +3026,6 @@ body.page-bola #bolaView .bola-formula-breakdown {
     height: 78px;
   }
 }
-
 
 /* ==========================================================
    KOREKSI AKHIR: pisahkan panel Rumus Bola seperti Kerucut.
@@ -1944,8 +3072,6 @@ body.page-bola #bolaView .bola-formula-right {
   }
 }
 
-
-
 /* ==========================================================
    POLISH — kontrol Atur Ukuran Bola
    Tetap tanpa kartu/background besar; memperjelas hierarki,
@@ -1964,7 +3090,7 @@ body.page-bola #bolaView .bola-size-heading {
   color: #303d78 !important;
   font-size: clamp(16px, 1.2vw, 19px) !important;
   font-weight: 1000 !important;
-  letter-spacing: -.2px;
+  letter-spacing: -0.2px;
 }
 
 body.page-bola #bolaView .bola-size-heading img {
@@ -1972,10 +3098,10 @@ body.page-bola #bolaView .bola-size-heading img {
   height: 40px !important;
   flex: 0 0 40px !important;
   padding: 5px;
-  border: 1px solid rgba(255,255,255,.95);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 13px;
   background: linear-gradient(145deg, #fff8e8, #f1eaff);
-  box-shadow: 0 3px 9px rgba(105, 80, 165, .10);
+  box-shadow: 0 3px 9px rgba(105, 80, 165, 0.1);
   object-fit: contain;
 }
 
@@ -1991,7 +3117,7 @@ body.page-bola #bolaView .bola-size-controls .bola-range-label strong {
   padding: 4px 10px;
   border: 1px solid #e5d8ff;
   border-radius: 999px;
-  background: rgba(255,255,255,.78);
+  background: rgba(255, 255, 255, 0.78);
   color: #7950ce !important;
   font-size: 11px;
   line-height: 1.2;
@@ -2006,7 +3132,7 @@ body.page-bola #bolaView .bola-size-controls #bolaRadiusRange {
 }
 
 body.page-bola #bolaView .bola-size-controls #bolaRadiusRange:focus-visible {
-  outline: 3px solid rgba(146, 89, 237, .22);
+  outline: 3px solid rgba(146, 89, 237, 0.22);
   outline-offset: 4px;
 }
 
@@ -2023,18 +3149,23 @@ body.page-bola #bolaView .bola-size-controls .bola-number-wrap input {
   padding: 7px 12px !important;
   border: 1.5px solid #e2d8f6 !important;
   border-radius: 12px !important;
-  background: rgba(255,255,255,.92) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
   color: #344274 !important;
-  font: 1000 13px Nunito, Arial, sans-serif !important;
+  font:
+    1000 13px Nunito,
+    Arial,
+    sans-serif !important;
   text-align: center !important;
-  box-shadow: 0 2px 7px rgba(87, 75, 145, .06);
-  transition: border-color .18s ease, box-shadow .18s ease;
+  box-shadow: 0 2px 7px rgba(87, 75, 145, 0.06);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 body.page-bola #bolaView .bola-size-controls .bola-number-wrap input:focus {
   outline: none;
   border-color: #a77aef !important;
-  box-shadow: 0 0 0 3px rgba(146, 89, 237, .13);
+  box-shadow: 0 0 0 3px rgba(146, 89, 237, 0.13);
 }
 
 @media (max-width: 600px) {
@@ -2072,10 +3203,17 @@ body.page-bola #bolaView .bola-size-controls {
   width: 100% !important;
   margin: 0 !important;
   padding: clamp(14px, 1.5vw, 20px) !important;
-  border: 1.5px solid rgba(255, 255, 255, .98) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
   border-radius: 20px !important;
-  background: linear-gradient(135deg, rgba(247, 241, 255, .98) 0%, rgba(255, 248, 252, .98) 55%, rgba(240, 248, 255, .98) 100%) !important;
-  box-shadow: 0 5px 16px rgba(103, 75, 178, .08), inset 0 1px 0 rgba(255, 255, 255, .98) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(247, 241, 255, 0.98) 0%,
+    rgba(255, 248, 252, 0.98) 55%,
+    rgba(240, 248, 255, 0.98) 100%
+  ) !important;
+  box-shadow:
+    0 5px 16px rgba(103, 75, 178, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
 }
 
 body.page-bola #bolaView .bola-size-heading {
@@ -2095,10 +3233,10 @@ body.page-bola #bolaView .bola-size-heading img {
   height: 40px !important;
   flex: 0 0 40px !important;
   padding: 4px !important;
-  border: 1px solid rgba(255, 255, 255, .98) !important;
+  border: 1px solid rgba(255, 255, 255, 0.98) !important;
   border-radius: 12px !important;
   background: linear-gradient(145deg, #fff, #f0eaff) !important;
-  box-shadow: 0 3px 8px rgba(105, 80, 165, .10) !important;
+  box-shadow: 0 3px 8px rgba(105, 80, 165, 0.1) !important;
   object-fit: contain !important;
 }
 
@@ -2117,7 +3255,7 @@ body.page-bola #bolaView .bola-size-controls .bola-range-label strong {
   padding: 4px 10px !important;
   border: 1px solid #e5d8ff !important;
   border-radius: 999px !important;
-  background: rgba(255, 255, 255, .88) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
   color: #7950ce !important;
   font-size: 11px !important;
   line-height: 1.2 !important;
@@ -2135,7 +3273,7 @@ body.page-bola #bolaView .bola-size-controls #bolaRadiusRange {
 }
 
 body.page-bola #bolaView .bola-size-controls #bolaRadiusRange:focus-visible {
-  outline: 3px solid rgba(146, 89, 237, .22) !important;
+  outline: 3px solid rgba(146, 89, 237, 0.22) !important;
   outline-offset: 4px !important;
 }
 
@@ -2157,18 +3295,23 @@ body.page-bola #bolaView .bola-size-controls .bola-number-wrap input {
   padding: 7px 12px !important;
   border: 1.5px solid #e2d8f6 !important;
   border-radius: 12px !important;
-  background: rgba(255, 255, 255, .96) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
   color: #344274 !important;
-  font: 1000 13px Nunito, Arial, sans-serif !important;
+  font:
+    1000 13px Nunito,
+    Arial,
+    sans-serif !important;
   text-align: center !important;
-  box-shadow: 0 2px 7px rgba(87, 75, 145, .06) !important;
-  transition: border-color .18s ease, box-shadow .18s ease !important;
+  box-shadow: 0 2px 7px rgba(87, 75, 145, 0.06) !important;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease !important;
 }
 
 body.page-bola #bolaView .bola-size-controls .bola-number-wrap input:focus {
   outline: none !important;
   border-color: #a77aef !important;
-  box-shadow: 0 0 0 3px rgba(146, 89, 237, .13) !important;
+  box-shadow: 0 0 0 3px rgba(146, 89, 237, 0.13) !important;
 }
 
 @media (max-width: 600px) {
@@ -2194,8 +3337,6 @@ body.page-bola #bolaView .bola-size-controls .bola-number-wrap input:focus {
   }
 }
 
-
-
 /* ==========================================================
    PERBAIKAN TATA LETAK RUMUS BOLA
    Pecahan dan pangkat tetap menyatu dalam alur matematika.
@@ -2209,7 +3350,7 @@ body.page-bola .bola-equation-focus > strong {
   font-size: clamp(25px, 2.2vw, 34px) !important;
   font-weight: 1000 !important;
   line-height: 1.5 !important;
-  letter-spacing: .1px !important;
+  letter-spacing: 0.1px !important;
   white-space: normal !important;
   overflow-wrap: normal !important;
 }
@@ -2240,8 +3381,8 @@ body.page-bola .bola-stacked-fraction {
   align-items: center !important;
   justify-content: center !important;
   min-width: 1.05em !important;
-  margin: 0 .12em !important;
-  font-size: .72em !important;
+  margin: 0 0.12em !important;
+  font-size: 0.72em !important;
   line-height: 1 !important;
   font-weight: 1000 !important;
   white-space: nowrap !important;
@@ -2249,7 +3390,7 @@ body.page-bola .bola-stacked-fraction {
 
 body.page-bola .bola-stacked-fraction > span {
   display: block !important;
-  padding: 0 .12em !important;
+  padding: 0 0.12em !important;
   line-height: 1.05 !important;
 }
 
@@ -2257,7 +3398,7 @@ body.page-bola .bola-stacked-fraction > i {
   display: block !important;
   width: 100% !important;
   min-width: 1.05em !important;
-  margin: .12em 0 !important;
+  margin: 0.12em 0 !important;
   border-top: 1.5px solid currentColor !important;
 }
 
@@ -2268,7 +3409,7 @@ body.page-bola .bola-formula-substitution sup {
   position: relative !important;
   vertical-align: super !important;
   top: auto !important;
-  font-size: .62em !important;
+  font-size: 0.62em !important;
   line-height: 0 !important;
 }
 
@@ -2292,16 +3433,15 @@ body.page-bola .bola-breakdown-card .bola-stacked-fraction {
   }
 }
 
-
 /* =========================================================
    STANDAR UKURAN TOMBOL MATERI — acuan Kubus
    Diseragamkan lintas materi tanpa mengubah warna, ikon, atau fungsi.
    ========================================================= */
 body.page-bola .bola-step-nav .bola-step {
   min-height: 54px !important;
-  padding: 7px clamp(8px, .9vw, 14px) !important;
+  padding: 7px clamp(8px, 0.9vw, 14px) !important;
   border-radius: 999px !important;
-  font-size: clamp(11px, .9vw, 14px) !important;
+  font-size: clamp(11px, 0.9vw, 14px) !important;
   line-height: 1.2 !important;
   box-sizing: border-box;
 }
@@ -2333,7 +3473,8 @@ body.page-bola .bola-build-actions button {
   line-height: 1.25 !important;
   box-sizing: border-box;
 }
-body.page-bola .bola-ar-button, .bola-video-button {
+body.page-bola .bola-ar-button,
+.bola-video-button {
   min-height: 44px !important;
   padding: 9px 16px !important;
   border-radius: 999px !important;
@@ -2349,23 +3490,126 @@ body.page-bola .bola-formula-tabs button {
   box-sizing: border-box;
 }
 @media (max-width: 980px) {
-  body.page-bola .bola-step-nav .bola-step { min-height: 52px !important; }
-  body.page-bola .bola-model-controls button { min-height: 42px !important; padding: 8px 12px !important; }
-  body.page-bola .bola-part-grid button { min-height: 92px !important; }
-  body.page-bola .bola-build-actions button { min-height: 68px !important; }
-  body.page-bola .bola-ar-button, .bola-video-button { min-height: 42px !important; }
-  body.page-bola .bola-formula-tabs button { min-height: 52px !important; }
+  body.page-bola .bola-step-nav .bola-step {
+    min-height: 52px !important;
+  }
+  body.page-bola .bola-model-controls button {
+    min-height: 42px !important;
+    padding: 8px 12px !important;
+  }
+  body.page-bola .bola-part-grid button {
+    min-height: 92px !important;
+  }
+  body.page-bola .bola-build-actions button {
+    min-height: 68px !important;
+  }
+  body.page-bola .bola-ar-button,
+  .bola-video-button {
+    min-height: 42px !important;
+  }
+  body.page-bola .bola-formula-tabs button {
+    min-height: 52px !important;
+  }
 }
 @media (max-width: 600px) {
-  body.page-bola .bola-step-nav .bola-step { min-height: 48px !important; padding: 6px 7px !important; font-size: 10.5px !important; }
-  body.page-bola .bola-step-nav .bola-step img { width: 29px !important; height: 29px !important; flex-basis: 29px !important; }
-  body.page-bola .bola-model-controls button { min-height: 40px !important; padding: 8px 10px !important; font-size: 11px !important; }
-  body.page-bola .bola-part-grid button { min-height: 84px !important; padding: 7px 4px !important; }
-  body.page-bola .bola-build-actions button { min-height: 64px !important; padding: 7px 5px !important; font-size: 10px !important; }
-  body.page-bola .bola-ar-button, .bola-video-button { min-height: 40px !important; padding: 8px 12px !important; font-size: 11px !important; }
-  body.page-bola .bola-formula-tabs button { min-height: 48px !important; padding: 7px 5px !important; font-size: 10.5px !important; }
+  body.page-bola .bola-step-nav .bola-step {
+    min-height: 48px !important;
+    padding: 6px 7px !important;
+    font-size: 10.5px !important;
+  }
+  body.page-bola .bola-step-nav .bola-step img {
+    width: 29px !important;
+    height: 29px !important;
+    flex-basis: 29px !important;
+  }
+  body.page-bola .bola-model-controls button {
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+  }
+  body.page-bola .bola-part-grid button {
+    min-height: 84px !important;
+    padding: 7px 4px !important;
+  }
+  body.page-bola .bola-build-actions button {
+    min-height: 64px !important;
+    padding: 7px 5px !important;
+    font-size: 10px !important;
+  }
+  body.page-bola .bola-ar-button,
+  .bola-video-button {
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    font-size: 11px !important;
+  }
+  body.page-bola .bola-formula-tabs button {
+    min-height: 48px !important;
+    padding: 7px 5px !important;
+    font-size: 10.5px !important;
+  }
 }
 @media (max-width: 380px) {
-  body.page-bola .bola-step-nav .bola-step { padding-inline: 5px !important; font-size: 10px !important; }
-  body.page-bola .bola-model-controls button { padding-inline: 8px !important; }
+  body.page-bola .bola-step-nav .bola-step {
+    padding-inline: 5px !important;
+    font-size: 10px !important;
+  }
+  body.page-bola .bola-model-controls button {
+    padding-inline: 8px !important;
+  }
+}
+
+/* ==========================================================
+   WARNA TEPI 4 TOMBOL RUMUS — mengikuti warna masing-masing
+   Hanya mengubah border tombol pada bagian Pilih yang ingin dihitung.
+   ========================================================== */
+body.page-bola .bola-formula-tabs button[data-bola-formula="volume"] {
+  border-color: #f3a6cf !important;
+}
+body.page-bola .bola-formula-tabs button[data-bola-formula="volume"].is-active {
+  border: 2px solid #e85ba9 !important;
+  box-shadow:
+    0 0 0 2px rgba(232, 91, 169, 0.14),
+    0 4px 10px rgba(232, 91, 169, 0.16) !important;
+}
+
+body.page-bola .bola-formula-tabs button[data-bola-formula="area"] {
+  border-color: #f3d58d !important;
+}
+body.page-bola .bola-formula-tabs button[data-bola-formula="area"].is-active {
+  border: 2px solid #e9ad35 !important;
+  box-shadow:
+    0 0 0 2px rgba(233, 173, 53, 0.14),
+    0 4px 10px rgba(233, 173, 53, 0.16) !important;
+}
+
+body.page-bola .bola-formula-tabs button[data-bola-formula="half"] {
+  border-color: #a9dff3 !important;
+}
+body.page-bola .bola-formula-tabs button[data-bola-formula="half"].is-active {
+  border: 2px solid #49afd9 !important;
+  box-shadow:
+    0 0 0 2px rgba(73, 175, 217, 0.14),
+    0 4px 10px rgba(73, 175, 217, 0.16) !important;
+}
+
+body.page-bola .bola-formula-tabs button[data-bola-formula="diameter"] {
+  border-color: #a9e5d1 !important;
+}
+body.page-bola
+  .bola-formula-tabs
+  button[data-bola-formula="diameter"].is-active {
+  border: 2px solid #43b991 !important;
+  box-shadow:
+    0 0 0 2px rgba(67, 185, 145, 0.14),
+    0 4px 10px rgba(67, 185, 145, 0.16) !important;
+}
+
+/* REVISI BACKGROUND PANEL PENGANTAR BOLA — diselaraskan dengan panel Kerucut */
+body.page-bola #bolaView .bola-formula-intro {
+  background: linear-gradient(
+    135deg,
+    #f7f6ff 0%,
+    #f0f5ff 52%,
+    #fff7fb 100%
+  ) !important;
 }
