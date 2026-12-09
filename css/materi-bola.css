@@ -3613,3 +3613,141 @@ body.page-bola #bolaView .bola-formula-intro {
     #fff7fb 100%
   ) !important;
 }
+
+
+/* REVISI TERBATAS MATERI BOLA: empat tombol unsur sejajar dan responsif. */
+body.page-bola #bolaView .bola-part-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  width: 100%;
+}
+
+body.page-bola #bolaView .bola-part-grid button {
+  min-width: 0 !important;
+  min-height: 84px;
+  padding: 8px 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Pada layar sempit, tombol turun menjadi dua kolom agar tetap terbaca. */
+@media (max-width: 680px) {
+  body.page-bola #bolaView .bola-part-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  body.page-bola #bolaView .bola-part-grid button {
+    min-height: 72px;
+    font-size: 12px;
+  }
+}
+
+
+/* ==========================================================
+   REVISI TERBATAS — TAHAP BONGKAR & BENTUK BOLA
+   Menata kartu penjelasan dan navigasi bawah tanpa mengubah
+   tampilan maupun interaksi tahap materi Bola lainnya.
+   ========================================================== */
+body.page-bola #bolaView .bola-build-aside {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  min-width: 0;
+}
+body.page-bola #bolaView .bola-build-info {
+  display: block;
+  margin: 0;
+  padding: clamp(16px, 1.5vw, 22px);
+  border: 1.5px solid #e7defb;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff 0%, #f8f5ff 58%, #fff7f1 100%);
+  box-shadow: 0 4px 13px rgba(103, 75, 178, 0.07);
+}
+body.page-bola #bolaView .bola-build-info-kicker {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #9a70d8;
+  font-size: 10px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
+body.page-bola #bolaView .bola-build-info h3 {
+  margin: 0 0 9px !important;
+  color: #263777 !important;
+  font-size: clamp(20px, 1.6vw, 25px) !important;
+  line-height: 1.2;
+}
+body.page-bola #bolaView .bola-build-info p {
+  margin: 0 !important;
+  color: #536080;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.7;
+}
+body.page-bola #bolaView .bola-build-summary {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 13px;
+  padding: 8px 12px;
+  border: 1px solid #e6dafa;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #f5edff, #fff0f8);
+  color: #7050ad;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+/* Satu baris: kembali — titik progres — panah lanjut */
+body.page-bola #bolaView .bola-bottom-nav {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 12px;
+  min-height: 58px;
+  margin-top: 9px;
+}
+body.page-bola #bolaView .bola-bottom-nav .bola-back {
+  justify-self: start;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+body.page-bola #bolaView .bola-bottom-nav .bola-progress {
+  justify-self: center;
+  align-items: center;
+}
+body.page-bola #bolaView .bola-bottom-nav #bolaNext {
+  position: static !important;
+  justify-self: end;
+  right: auto !important;
+  flex: 0 0 auto;
+}
+@media (max-width: 600px) {
+  body.page-bola #bolaView .bola-bottom-nav {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    column-gap: 6px;
+  }
+  body.page-bola #bolaView .bola-bottom-nav .bola-back {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+  body.page-bola #bolaView .bola-bottom-nav .bola-progress {
+    gap: 6px;
+  }
+  body.page-bola #bolaView .bola-bottom-nav .bola-progress span {
+    width: 10px;
+    height: 10px;
+  }
+  body.page-bola #bolaView .bola-bottom-nav #bolaNext {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+  }
+  body.page-bola #bolaView .bola-build-summary {
+    border-radius: 14px;
+  }
+}

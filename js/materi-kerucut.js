@@ -74,15 +74,31 @@
     showStage("observe");
   }
   function backToMateri() {
+    // Kembali melalui router utama agar daftar Materi benar-benar ditampilkan
+    // kembali setelah seluruh halaman detail disembunyikan oleh openMaterialDetail.
+    if (typeof window.navigateToPage === "function") {
+      window.navigateToPage("Materi");
+      return;
+    }
+
+    // Fallback untuk penggunaan modul tanpa router utama.
     view.classList.add("app-page-hidden");
     view.setAttribute("aria-hidden", "true");
     body.classList.remove("page-kerucut");
     body.classList.add("page-materi");
+    const materiView = document.getElementById("materiView")
+      || document.querySelector(".materi-view, #materiPage, [data-page-view=\"Materi\"]");
+    if (materiView) {
+      materiView.classList.remove("app-page-hidden");
+      materiView.removeAttribute("aria-hidden");
+      materiView.style.removeProperty("display");
+    }
     document.querySelectorAll(".nav-link").forEach((link) =>
       link.classList.toggle("active", link.dataset.page === "Materi"),
     );
     const main = document.querySelector(".main-content");
     if (main) main.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function showStage(stage) {
     const isShape = stage === "shape";
@@ -99,8 +115,8 @@
     dots.forEach((dot, index) => dot.classList.toggle("active", index === activeIndex));
     const next = document.getElementById("kerucutContinue");
     if (next) {
-      next.setAttribute("aria-label", isShape ? "Kembali ke Ayo Mengamati" : "Lanjut ke tahap berikutnya");
-      next.textContent = isShape ? "‹" : "➜";
+      next.setAttribute("aria-label", "Lanjut ke tahap berikutnya");
+      next.textContent = "➜";
     }
     const progress = view.querySelector(".kerucut-progress-dots");
     if (progress) progress.setAttribute("aria-label", `Tahap ${activeIndex + 1} dari 4`);
@@ -132,7 +148,14 @@
       : activeMode === "edge"
         ? "1 rusuk lengkung pada batas alas dan selimut"
         : "1 titik puncak pada kerucut";
-    if (kicker) kicker.textContent = `SOROTAN ${info.color.toUpperCase()}`;
+    if (kicker) {
+      const highlightLabel = activeMode === "face"
+        ? "SOROTAN PINK DAN BIRU"
+        : activeMode === "edge"
+          ? "SOROTAN BIRU"
+          : "SOROTAN OREN";
+      kicker.textContent = highlightLabel;
+    }
   }
   function chooseMode(mode) {
     if (!modes[mode]) return;

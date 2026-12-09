@@ -56,7 +56,7 @@
   });
 
   const parts = {
-    bases: {title:"Alas dan Tutup",desc:"Tabung memiliki dua sisi datar berbentuk lingkaran yang sama besar dan sejajar, yaitu alas dan tutup.",fact:"2 sisi datar berbentuk lingkaran",kicker:"SOROTAN MERAH MUDA",model:"tabung_materi_alas_tutup.glb"},
+    bases: {title:"Alas dan Tutup",desc:"Tabung memiliki dua sisi datar berbentuk lingkaran yang sama besar dan sejajar, yaitu alas dan tutup.",fact:"2 sisi datar berbentuk lingkaran",kicker:"SOROTAN BIRU DAN OREN",model:"tabung_materi_alas_tutup.glb"},
     side: {title:"Selimut Tabung",desc:"Selimut merupakan sisi lengkung yang menghubungkan alas dan tutup. Jika dibuka, bentuknya menjadi persegi panjang.",fact:"1 sisi lengkung",kicker:"SOROTAN PINK",model:"tabung_materi_sisi.glb"},
     edge: {title:"Rusuk Lengkung",desc:"Tabung mempunyai dua rusuk lengkung, yaitu lingkaran pada pertemuan selimut dengan alas dan tutup.",fact:"2 rusuk lengkung",kicker:"SOROTAN BIRU",model:"tabung_materi_rusuk.glb"}
   };

@@ -2742,3 +2742,465 @@ body.page-tabung .tabung-formula-choice button {
   body.page-tabung .tabung-step-nav .tabung-step { padding-inline: 5px !important; font-size: 10px !important; }
   body.page-tabung .tabung-model-controls button { padding-inline: 8px !important; }
 }
+
+
+/* =========================================================
+   PENYESUAIAN POSISI NAVIGASI BAWAH TABUNG
+   Tombol kembali, titik progres, dan panah berada dalam satu baris.
+   Perubahan dibatasi pada halaman Tabung.
+   ========================================================= */
+body.page-tabung .tabung-bottom-navigation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 72px;
+}
+
+body.page-tabung .tabung-back-button {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-height: 44px;
+  margin: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+body.page-tabung .tabung-back-button:hover {
+  transform: translateY(calc(-50% - 1px));
+}
+
+@media (max-width: 560px) {
+  body.page-tabung .tabung-bottom-navigation {
+    min-height: 54px;
+    padding: 0 56px;
+  }
+  body.page-tabung .tabung-back-button {
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================================
+   PENYEMPURNAAN PANEL JELAJAHI BAGIAN TABUNG
+   Menghapus instruksi di samping judul model, merapikan teks,
+   dan menyelaraskan warna border tombol aktif dengan ikon.
+   ========================================================= */
+body.page-tabung .tabung-model-heading > p {
+  display: none !important;
+}
+
+body.page-tabung .tabung-parts-card .tabung-explore-intro {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 2px 1px 10px;
+  color: #53618e;
+  font-size: clamp(9px, .72vw, 11px);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.page-tabung .tabung-part-buttons button {
+  min-width: 0;
+  overflow: hidden;
+}
+body.page-tabung .tabung-part-buttons button > span:not(.tabung-part-icon),
+body.page-tabung .tabung-part-buttons button small {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Border tombol aktif mengikuti warna unsur pada ikon masing-masing. */
+body.page-tabung .tabung-part-buttons button.is-active[data-tabung-part="bases"] {
+  border: 2px solid #f49a18 !important;
+  box-shadow: 0 5px 12px rgba(244,154,24,.22);
+}
+body.page-tabung .tabung-part-buttons button.is-active[data-tabung-part="side"] {
+  border: 2px solid #ed3999 !important;
+  box-shadow: 0 5px 12px rgba(237,57,153,.20);
+}
+body.page-tabung .tabung-part-buttons button.is-active[data-tabung-part="edge"] {
+  border: 2px solid #2389e8 !important;
+  box-shadow: 0 5px 12px rgba(35,137,232,.20);
+}
+
+@media (max-width: 600px) {
+  body.page-tabung .tabung-parts-card .tabung-explore-intro {
+    font-size: 9px;
+    margin-bottom: 8px;
+  }
+  body.page-tabung .tabung-part-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  body.page-tabung .tabung-part-buttons button {
+    padding-inline: 3px;
+  }
+  body.page-tabung .tabung-part-buttons button > span:not(.tabung-part-icon) {
+    font-size: 9px;
+  }
+  body.page-tabung .tabung-part-buttons button small {
+    font-size: 8px;
+  }
+}
+
+/* FINAL FIX — tombol unsur Tabung tidak berubah menjadi ungu saat dipilih.
+   Warna asli tombol dan ikon dipertahankan; status aktif ditandai border saja. */
+body.page-tabung .tabung-part-buttons button.is-active {
+  color: #293a79 !important;
+  background: linear-gradient(145deg, #fff, #f7f4ff) !important;
+  transform: none;
+}
+body.page-tabung .tabung-part-buttons button.is-active .tabung-part-icon {
+  border-color: #fff !important;
+  color: #fff !important;
+}
+body.page-tabung .tabung-part-buttons button.is-active .bases-icon {
+  background: linear-gradient(145deg, #ffbd55, #f49a18) !important;
+}
+body.page-tabung .tabung-part-buttons button.is-active .side-icon {
+  background: linear-gradient(145deg, #ff83c8, #ed3999) !important;
+}
+body.page-tabung .tabung-part-buttons button.is-active .edge-icon {
+  background: linear-gradient(145deg, #55c5ff, #2389e8) !important;
+}
+
+
+/* PENYESUAIAN TERBATAS — warna panel petunjuk Tabung */
+body.page-tabung .tabung-learning-tip {
+  background: linear-gradient(145deg, #fff9d9, #fff3bd) !important;
+  border: 1px dashed #e9c95d !important;
+  box-shadow: 0 3px 10px rgba(213, 177, 65, .12);
+}
+body.page-tabung .tabung-learning-tip p {
+  color: #5c512b;
+}
+
+/* ============================================================
+   BONGKAR & BENTUK TABUNG — tata letak mengikuti contoh Limas.
+   Hanya mengatur panel build Tabung; panel/tahap lain tetap.
+   ============================================================ */
+body.page-tabung .tabung-build-layout-v2 {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr) !important;
+  align-items: stretch;
+  gap: clamp(14px, 1.35vw, 20px);
+  margin: 0 0 18px;
+}
+
+body.page-tabung .tabung-build-model-card,
+body.page-tabung .tabung-build-info-card {
+  min-width: 0;
+  padding: clamp(13px, 1.35vw, 19px);
+  border: 1px solid rgba(232, 221, 255, .95);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 8px 24px rgba(99, 74, 174, .09);
+}
+
+/* Ribbon dan panggung model: pola yang sama dengan Limas. */
+body.page-tabung .tabung-build-heading {
+  margin: 0 0 12px;
+}
+body.page-tabung .tabung-build-heading > p {
+  display: none !important;
+}
+body.page-tabung .tabung-build-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 5px 18px 5px 9px;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #e44fc0, #5c7cf1);
+  box-shadow: 0 4px 0 rgba(123, 105, 220, .16), 0 6px 13px rgba(105, 94, 190, .12);
+}
+body.page-tabung .tabung-build-ribbon img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  object-fit: contain;
+}
+body.page-tabung .tabung-build-ribbon h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(16px, 1.45vw, 22px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+body.page-tabung .tabung-build-stage-v2 {
+  height: clamp(360px, 36vw, 470px) !important;
+  min-height: 350px !important;
+  border: 1px solid #dce5ff;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 43%, #fff 0%, #f3f3ff 57%, #eaf5ff 100%);
+}
+body.page-tabung .tabung-build-caption {
+  bottom: 13px;
+  max-width: calc(100% - 26px);
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+/* Empat tombol disusun seperti kontrol pada halaman Limas. */
+body.page-tabung .tabung-build-actions-v2 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 11px;
+  padding: 0;
+}
+body.page-tabung .tabung-build-actions-v2 button {
+  min-width: 0;
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 5px;
+  border: 1.5px solid #e6ddff;
+  border-radius: 17px;
+  color: #344274;
+  background: linear-gradient(150deg, #fff, #f8f5ff);
+  box-shadow: 0 4px 11px rgba(93, 79, 153, .08);
+  font: 900 11px Nunito, Arial, sans-serif;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+body.page-tabung .tabung-build-actions-v2 button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 14px rgba(93, 79, 153, .12);
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 11px;
+  font-size: 19px;
+  line-height: 1;
+  box-shadow: 0 3px 8px rgba(70, 70, 120, .12);
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-pink {
+  border-color: #ffc5e2;
+  background: linear-gradient(145deg, #fff3fa, #ffe2f1);
+  color: #a63878;
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-pink .build-action-icon {
+  background: linear-gradient(145deg, #ffb7dc, #f477b8);
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-blue {
+  border-color: #bde7ff;
+  background: linear-gradient(145deg, #f0fbff, #ddf3ff);
+  color: #176b9e;
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-blue .build-action-icon {
+  background: linear-gradient(145deg, #9ce0ff, #54b8f0);
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-yellow {
+  border-color: #ffe2a3;
+  background: linear-gradient(145deg, #fffaf0, #fff0ce);
+  color: #94610b;
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-yellow .build-action-icon {
+  background: linear-gradient(145deg, #ffc4df, #f18abd);
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-green {
+  border-color: #b9efdc;
+  background: linear-gradient(145deg, #f0fff8, #dcf8eb);
+  color: #197b61;
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-green .build-action-icon {
+  background: linear-gradient(145deg, #a5eed2, #57cda6);
+}
+body.page-tabung .tabung-build-actions-v2 button.is-active {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px #fff, 0 5px 14px rgba(89, 77, 145, .16);
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-pink.is-active { border-color: #f18abd; background: #ffe5f2; }
+body.page-tabung .tabung-build-actions-v2 .build-action-blue.is-active { border-color: #69c4f2; background: #e0f5ff; }
+body.page-tabung .tabung-build-actions-v2 .build-action-yellow.is-active { border-color: #f4c15b; background: #fff2d3; }
+body.page-tabung .tabung-build-actions-v2 .build-action-green.is-active { border-color: #69d5b0; background: #e1faef; }
+body.page-tabung .tabung-build-hint {
+  margin: 9px 0 0;
+  padding: 4px 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #68769c;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Panel kanan mengikuti struktur Limas: ribbon, satu kartu isi, tips. */
+body.page-tabung .tabung-build-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: rgba(255, 255, 255, .95);
+}
+body.page-tabung .tabung-build-info-ribbon {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 5px 15px 5px 8px;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #e44fc0, #5c7cf1);
+}
+body.page-tabung .tabung-build-info-ribbon img {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: contain;
+}
+body.page-tabung .tabung-build-info-ribbon h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(13px, 1.2vw, 18px);
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+body.page-tabung .tabung-build-info-intro,
+body.page-tabung .tabung-build-legend {
+  display: none !important;
+}
+body.page-tabung .tabung-build-explain {
+  margin-top: 10px;
+  padding: 17px 16px;
+  border: 1px solid #e2ddff;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #fff, #f7f4ff 58%, #eef6ff);
+}
+body.page-tabung .tabung-build-kicker {
+  margin-bottom: 8px;
+  color: #9b72c7;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+body.page-tabung .tabung-build-explain h2 {
+  margin: 0 0 9px;
+  color: #34458c;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.2;
+}
+body.page-tabung .tabung-build-explain p {
+  margin: 0;
+  color: #52649a;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+body.page-tabung .tabung-build-explain > strong {
+  display: block;
+  margin-top: 13px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: #eee6ff;
+  color: #7651b5;
+  font-size: 10px;
+  font-weight: 1000;
+  text-align: center;
+}
+body.page-tabung .tabung-build-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid #f2d47e;
+  border-radius: 15px;
+  background: linear-gradient(105deg, #fff9df, #fff2c9);
+}
+body.page-tabung .tabung-build-tip > span { flex: 0 0 auto; font-size: 18px; }
+body.page-tabung .tabung-build-tip p {
+  margin: 0;
+  color: #75613c;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  body.page-tabung .tabung-build-layout-v2 { grid-template-columns: minmax(0, 1fr) !important; }
+  body.page-tabung .tabung-build-info-card { min-height: 0; }
+  body.page-tabung .tabung-build-tip { margin-top: 15px; }
+}
+@media (max-width: 600px) {
+  body.page-tabung .tabung-build-model-card,
+  body.page-tabung .tabung-build-info-card { padding: 12px; border-radius: 19px; }
+  body.page-tabung .tabung-build-stage-v2 { height: 330px !important; min-height: 300px !important; border-radius: 18px; }
+  body.page-tabung .tabung-build-ribbon { gap: 6px; padding-right: 12px; }
+  body.page-tabung .tabung-build-ribbon img { width: 34px; height: 34px; flex-basis: 34px; }
+  body.page-tabung .tabung-build-ribbon h1 { font-size: 16px; }
+  body.page-tabung .tabung-build-actions-v2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body.page-tabung .tabung-build-actions-v2 button { min-height: 64px; }
+  body.page-tabung .tabung-build-info-ribbon h2 { font-size: 15px; }
+  body.page-tabung .tabung-build-explain { padding: 14px; }
+}
+
+/* FINAL POSITION FIX — petunjuk tepat di bawah kartu informasi Tabung,
+   bukan menempel di bagian paling bawah panel kanan. */
+body.page-tabung .tabung-build-info-card .tabung-build-tip {
+  margin-top: 14px !important;
+  align-self: stretch;
+  flex: 0 0 auto;
+}
+
+/* FINAL COLOR FIX — tombol Bongkar & Bentuk mempertahankan warna pastel masing-masing.
+   Menghapus efek ungu pada kondisi aktif maupun hover; hanya berlaku untuk empat tombol Tabung. */
+body.page-tabung .tabung-build-actions-v2 button:hover,
+body.page-tabung .tabung-build-actions-v2 button.is-active {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(80, 91, 135, .12);
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-pink:hover,
+body.page-tabung .tabung-build-actions-v2 .build-action-pink.is-active {
+  border: 2px solid #f18abd;
+  background: linear-gradient(145deg, #fff3fa, #ffe2f1);
+  color: #a63878;
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-blue:hover,
+body.page-tabung .tabung-build-actions-v2 .build-action-blue.is-active {
+  border: 2px solid #69c4f2;
+  background: linear-gradient(145deg, #f0fbff, #ddf3ff);
+  color: #176b9e;
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-yellow:hover,
+body.page-tabung .tabung-build-actions-v2 .build-action-yellow.is-active {
+  border: 2px solid #f4c15b;
+  background: linear-gradient(145deg, #fffaf0, #fff0ce);
+  color: #94610b;
+}
+body.page-tabung .tabung-build-actions-v2 .build-action-green:hover,
+body.page-tabung .tabung-build-actions-v2 .build-action-green.is-active {
+  border: 2px solid #69d5b0;
+  background: linear-gradient(145deg, #f0fff8, #dcf8eb);
+  color: #197b61;
+}

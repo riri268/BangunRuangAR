@@ -1422,3 +1422,258 @@ body.page-kerucut .formula-choice-buttons .formula-choice, .formula-answer-optio
   body.page-kerucut .kubus-step-nav .kubus-step { padding-inline: 5px !important; font-size: 10px !important; }
   body.page-kerucut .kubus-model-controls button { padding-inline: 8px !important; }
 }
+
+
+
+/* Navigasi bawah Kerucut: kembali di kiri, titik di tengah, panah di kanan. */
+#kerucutView .kubus-bottom-navigation {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 56px !important;
+  margin-top: 14px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+#kerucutView .kubus-bottom-navigation #kerucutBack {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: max-content !important;
+  min-height: 42px !important;
+  margin: 0 auto 0 0 !important;
+  padding: 0 16px !important;
+  border: 1.5px solid #dfcffb !important;
+  border-radius: 999px !important;
+  color: #6842a5 !important;
+  background: linear-gradient(145deg, #ffffff, #f7efff) !important;
+  box-shadow: 0 4px 10px rgba(105, 75, 164, .12) !important;
+  font: 800 12px Nunito, Arial, sans-serif !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  z-index: 3 !important;
+}
+#kerucutView .kubus-bottom-navigation #kerucutBack:hover {
+  transform: translateY(-2px) !important;
+  background: linear-gradient(145deg, #ffffff, #f1e5ff) !important;
+  box-shadow: 0 6px 13px rgba(105, 75, 164, .17) !important;
+}
+#kerucutView .kubus-bottom-navigation #kerucutBack:focus-visible {
+  outline: 3px solid #a879ff !important;
+  outline-offset: 3px !important;
+}
+#kerucutView .kubus-bottom-navigation .kubus-progress-dots {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+}
+#kerucutView .kubus-bottom-navigation #kerucutContinue {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 0 0 auto !important;
+  z-index: 3 !important;
+}
+#kerucutView .kubus-bottom-navigation #kerucutContinue:hover {
+  transform: translateY(-2px) !important;
+}
+@media (max-width: 560px) {
+  #kerucutView .kubus-bottom-navigation { min-height: 48px !important; }
+  #kerucutView .kubus-bottom-navigation #kerucutBack {
+    min-height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Revisi visual tahap Amati Bentuk Kerucut — hanya untuk halaman Kerucut. */
+body.page-kerucut #kerucutView #kerucutShapeView .kubus-model-heading {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+body.page-kerucut #kerucutView #kerucutShapeView .kubus-model-heading::before,
+body.page-kerucut #kerucutView #kerucutShapeView .kubus-model-heading::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.page-kerucut #kerucutView #kerucutSelectedKicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid #f4bfdc;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #ffe8f4 0%, #e8f5ff 100%);
+  color: #c34d91;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .07em;
+  line-height: 1.35;
+}
+body.page-kerucut #kerucutView [data-active-part="edge"] #kerucutSelectedKicker {
+  border-color: #b9e4fb;
+  background: #e8f6ff;
+  color: #258ed2;
+}
+body.page-kerucut #kerucutView [data-active-part="vertex"] #kerucutSelectedKicker {
+  border-color: #f5d99a;
+  background: #fff4d9;
+  color: #c17b12;
+}
+body.page-kerucut #kerucutView #kerucutShapeView .kubus-learning-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #f3d98b;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #fff9df 0%, #fff0bd 100%);
+  box-shadow: 0 4px 12px rgba(205, 164, 62, .10), inset 0 1px 0 rgba(255,255,255,.9);
+}
+body.page-kerucut #kerucutView #kerucutShapeView .kubus-learning-tip > span {
+  flex: 0 0 auto;
+  font-size: 21px;
+  line-height: 1.25;
+}
+body.page-kerucut #kerucutView #kerucutShapeView .kubus-learning-tip p {
+  margin: 0;
+  color: #665326;
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 850;
+}
+
+
+/* Revisi terbatas panel Bongkar & Bentuk Kerucut: kotak pengingat kuning pastel. */
+body.page-kerucut #kerucutView .kubus-build-info-card > .kerucut-build-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 13px 15px;
+  border: 1px solid #f2d98e;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #fff9df 0%, #fff0bd 100%);
+  box-shadow: 0 4px 12px rgba(205, 164, 62, .10), inset 0 1px 0 rgba(255,255,255,.9);
+}
+body.page-kerucut #kerucutView .kubus-build-info-card > .kerucut-build-tip > span {
+  flex: 0 0 auto;
+  font-size: 21px;
+  line-height: 1.25;
+}
+body.page-kerucut #kerucutView .kubus-build-info-card > .kerucut-build-tip p {
+  margin: 0;
+  color: #665326;
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 850;
+}
+
+/* =========================================================
+   Penyesuaian terbatas: kartu pilihan rumus dan contoh kehidupan.
+   Tidak mengubah halaman atau materi lainnya.
+   ========================================================= */
+body.page-kerucut #kerucutFormulaView .formula-choice.is-active {
+  outline: none !important;
+  border-width: 2px !important;
+  transform: translateY(-1px);
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="volume"].is-active {
+  border-color: #e66caf !important;
+  box-shadow: 0 0 0 2px rgba(230, 108, 175, .16), 0 5px 13px rgba(84, 91, 157, .12) !important;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="base"].is-active {
+  border-color: #e5b64d !important;
+  box-shadow: 0 0 0 2px rgba(229, 182, 77, .18), 0 5px 13px rgba(84, 91, 157, .12) !important;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="lateral"].is-active {
+  border-color: #56b7df !important;
+  box-shadow: 0 0 0 2px rgba(86, 183, 223, .18), 0 5px 13px rgba(84, 91, 157, .12) !important;
+}
+body.page-kerucut #kerucutFormulaView .formula-choice[data-formula-mode="area"].is-active {
+  border-color: #54bd9a !important;
+  box-shadow: 0 0 0 2px rgba(84, 189, 154, .18), 0 5px 13px rgba(84, 91, 157, .12) !important;
+}
+
+/* Contoh topi: ukuran gambar diperkecil dan disejajarkan seperti contoh Tabung. */
+body.page-kerucut #kerucutFormulaView .formula-example-visual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #fff8e8, #fff0f7);
+}
+body.page-kerucut #kerucutFormulaView .formula-example-visual .kerucut-example-image {
+  display: block;
+  flex: 0 0 112px;
+  width: 112px !important;
+  height: 112px !important;
+  max-width: 112px !important;
+  max-height: 112px !important;
+  object-fit: contain;
+}
+body.page-kerucut #kerucutFormulaView .formula-example-visual > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  text-align: left;
+}
+body.page-kerucut #kerucutFormulaView .formula-example-visual > div strong {
+  display: block;
+  margin: 0;
+  text-align: left;
+}
+body.page-kerucut #kerucutFormulaView .formula-example-visual > div small {
+  display: block;
+  line-height: 1.55;
+  text-align: left;
+}
+body.page-kerucut #kerucutFormulaView #kerucutExampleText {
+  margin: 10px 0 0;
+  line-height: 1.6;
+  text-align: left;
+}
+@media (max-width: 560px) {
+  body.page-kerucut #kerucutFormulaView .formula-example-visual {
+    gap: 10px;
+    padding: 9px;
+  }
+  body.page-kerucut #kerucutFormulaView .formula-example-visual .kerucut-example-image {
+    flex-basis: 88px;
+    width: 88px !important;
+    height: 88px !important;
+    max-width: 88px !important;
+    max-height: 88px !important;
+  }
+}

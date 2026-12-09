@@ -26,7 +26,7 @@
     <link href="css/kuis.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/progress.css" rel="stylesheet" />
-    <link href="css/materi-limas.css?v=20261209-3" rel="stylesheet" />
+    <link href="css/materi-limas.css?v=20261209-5" rel="stylesheet" />
     <script
       src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
       type="module"
@@ -1181,7 +1181,6 @@
                 />
                 <h1>Ayo Amati Bentuk Bola!</h1>
               </div>
-              <p>Pilih unsur bola atau sentuh langsung model 3D-nya.</p>
               <div class="bola-model-stage">
                 <model-viewer
                   id="bolaInteractiveModel"
@@ -1253,10 +1252,6 @@
                 <img src="assets/images/materi/icons/04_plus.png" alt="" />
                 <h1>Bongkar &amp; Bentuk Bola!</h1>
               </div>
-              <p>
-                Amati apa yang terjadi ketika bola dipotong melalui bidang yang
-                melewati titik pusat.
-              </p>
               <div class="bola-build-stage">
                 <model-viewer
                   id="bolaBuildModel"
@@ -1334,15 +1329,17 @@
                 />
                 <h2>Apa yang Terjadi?</h2>
               </div>
-              <h3 id="bolaBuildTitle">Bola Utuh</h3>
-              <p id="bolaBuildText">
-                Bola merupakan bangun ruang yang seluruh permukaannya
-                melengkung.
-              </p>
-              <div class="bola-note">
-                Jika bola dipotong oleh bidang yang melalui titik pusatnya,
-                penampang yang terbentuk berupa lingkaran.
-              </div>
+              <article class="bola-build-info" aria-live="polite">
+                <span class="bola-build-info-kicker">BENTUK BOLA</span>
+                <h3 id="bolaBuildTitle">Bola Utuh</h3>
+                <p id="bolaBuildText">
+                  Bola merupakan bangun ruang yang seluruh permukaannya
+                  melengkung.
+                </p>
+                <div class="bola-build-summary">
+                  1 permukaan lengkung · tanpa rusuk · tanpa titik sudut
+                </div>
+              </article>
             </aside>
           </section>
 
@@ -1463,6 +1460,9 @@
           </section>
 
           <div class="bola-bottom-nav">
+            <button class="bola-back" id="bolaBack" type="button">
+              ‹ Kembali ke Materi
+            </button>
             <div class="bola-progress" aria-label="Tahap 1 dari 4">
               <span class="is-active"></span><span></span><span></span
               ><span></span>
@@ -1471,9 +1471,6 @@
               ➜
             </button>
           </div>
-          <button class="bola-back" id="bolaBack" type="button">
-            ‹ Kembali ke Materi
-          </button>
         </div>
       </section>
       <!-- AKHIR MODUL MATERI BOLA -->
@@ -1632,7 +1629,8 @@
               <button
                 class="tabung-video-button"
                 type="button"
-                data-tabung-next="shape"
+                data-tabung-video="tabung"
+                aria-label="Buka video pengantar Tabung"
               >
                 <img
                   alt=""
@@ -1755,7 +1753,7 @@
                 </div>
                 <article class="tabung-selected-info" aria-live="polite">
                   <div class="tabung-selected-kicker" id="tabungPartKicker">
-                    SOROTAN MERAH MUDA
+                    SOROTAN BIRU DAN OREN
                   </div>
                   <h2 id="tabungPartTitle">Alas dan Tutup</h2>
                   <p id="tabungPartDescription">
@@ -2180,6 +2178,9 @@
             </div>
           </main>
           <div class="tabung-bottom-navigation">
+            <button class="tabung-back-button" id="tabungBack" type="button">
+              ‹ Kembali ke Materi
+            </button>
             <div class="tabung-progress-dots" aria-label="Tahap 1 dari 4">
               <span class="active"></span><span></span><span></span
               ><span></span>
@@ -2193,9 +2194,6 @@
               ➜
             </button>
           </div>
-          <button class="tabung-back-button" id="tabungBack" type="button">
-            ‹ Kembali ke Materi
-          </button>
         </div>
       </section>
 
@@ -3679,10 +3677,6 @@
                   />
                   <h1>Ayo Amati Bentuk Kerucut!</h1>
                 </div>
-                <p>
-                  Pilih bagian kerucut untuk melihat sorotannya. Amati alas,
-                  selimut, rusuk lengkung, dan titik puncaknya.
-                </p>
               </header>
               <div class="kubus-interactive-stage">
                 <model-viewer
@@ -3884,10 +3878,6 @@
                 />
                 <h2>Bagaimana Kerucut Tersusun?</h2>
               </div>
-              <p class="kubus-build-intro">
-                Coba tombol animasi untuk melihat hubungan antara kerucut dan
-                jaring-jaringnya.
-              </p>
               <article aria-live="polite" class="kubus-build-detail">
                 <span class="kubus-build-kicker" id="kerucutBuildKicker"
                   >BENTUK AWAL</span
@@ -3901,15 +3891,7 @@
                   2 sisi • 1 rusuk lengkung • 1 titik puncak
                 </div>
               </article>
-              <div class="kubus-build-mini-legend kerucut-build-legend">
-                <div>
-                  <i class="legend-pink"></i><span>Selimut kerucut</span>
-                </div>
-                <div>
-                  <i class="legend-blue"></i><span>Alas lingkaran</span>
-                </div>
-              </div>
-              <div class="kubus-learning-tip">
+              <div class="kubus-learning-tip kerucut-build-tip">
                 <span>🌟</span>
                 <p>
                   Ingat! Jaring-jaring kerucut terdiri atas satu juring
@@ -4133,6 +4115,9 @@
             </aside>
           </main>
           <div class="kubus-bottom-navigation">
+            <button class="kubus-back-button" id="kerucutBack" type="button">
+              ‹ Kembali ke Materi
+            </button>
             <div aria-label="Tahap 1 dari 4" class="kubus-progress-dots">
               <span class="active"></span><span></span><span></span
               ><span></span>
@@ -4146,9 +4131,6 @@
               ➜
             </button>
           </div>
-          <button class="kubus-back-button" id="kerucutBack" type="button">
-            ‹ Kembali ke Materi
-          </button>
         </div>
       </section>
       <section

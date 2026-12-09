@@ -25,12 +25,27 @@
     showStage("observe");
   }
   function backToMateri() {
+    // Sembunyikan subhalaman Limas dan tampilkan kembali daftar materi.
     view.classList.add("app-page-hidden");
-    view.setAttribute("aria-hidden","true");
+    view.setAttribute("aria-hidden", "true");
+    view.style.setProperty("display", "none", "important");
+
+    const materiView = document.getElementById("materiView");
+    if (materiView) {
+      materiView.classList.remove("app-page-hidden");
+      materiView.removeAttribute("aria-hidden");
+      materiView.style.removeProperty("display");
+    }
+
     body.classList.remove("page-limas");
     body.classList.add("page-materi");
-    document.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("active",a.dataset.page==="Materi"));
-    window.scrollTo({top:0,behavior:"smooth"});
+    document.querySelectorAll(".nav-link").forEach(a => {
+      const active = a.dataset.page === "Materi";
+      a.classList.toggle("active", active);
+      if (active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function setModel(mv, src, rotate=true) {
     if (!mv) return;
@@ -55,7 +70,12 @@
     const index=stage==="observe"?0:shape?1:build?2:3;
     dots.forEach((d,i)=>d.classList.toggle("active",i===index));
     const next=document.getElementById("limasContinue");
-    if(next){next.textContent=shape?"‹":"➜";next.setAttribute("aria-label",shape?"Kembali ke Ayo Mengamati":"Lanjut ke tahap berikutnya");}
+    if (next) {
+      // Ikon tetap mengarah ke kanan pada semua tahap; fungsi tombol tetap
+      // mengikuti alur sebelumnya (pada tahap Amati Bentuk kembali ke pengamatan).
+      next.textContent = "➜";
+      next.setAttribute("aria-label", shape ? "Kembali ke Ayo Mengamati" : "Lanjut ke tahap berikutnya");
+    }
     if(shape) setModel(model,modelPaths.face,true);
     if(build) setBuildState("whole");
     if(formula) setModel(formulaModel,modelPaths.base,false);

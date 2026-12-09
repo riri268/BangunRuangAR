@@ -139,6 +139,20 @@
     if (previewControls) previewControls.hidden = true;
   }
 
+  // Tombol video pengantar pada materi Tabung membuka halaman Video
+  // dan langsung memilih video Tabung, tanpa mengubah tahap materi lainnya.
+  document.querySelectorAll('[data-tabung-video="tabung"]').forEach((button) => {
+    button.addEventListener("click", () => {
+      setPlayer("tabung", false);
+      if (typeof window.navigateToPage === "function") {
+        window.navigateToPage("Video");
+      } else {
+        body.classList.remove("page-materi", "page-explorasi3d");
+        body.classList.add("page-video");
+      }
+    });
+  });
+
   playButton?.addEventListener("click", playCurrent);
   previewPlay?.addEventListener("click", playCurrent);
   list

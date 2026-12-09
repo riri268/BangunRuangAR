@@ -1815,3 +1815,45 @@ body.page-limas #limasView .kubus-build-info-card > .kubus-build-intro {
     line-height: 1.16;
   }
 }
+
+/* Revisi khusus: warna garis tepi tiga tombol pilihan rumus Limas.
+   Hanya border yang diubah; latar, ikon, teks, ukuran, dan interaksi tetap. */
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="volume"],
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="volume"]:hover,
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="volume"].is-active {
+  border: 1.5px solid #e879b3 !important;
+}
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="surface"],
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="surface"]:hover,
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="surface"].is-active {
+  border: 1.5px solid #62b5e6 !important;
+}
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"],
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"]:hover,
+body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"].is-active {
+  border: 1.5px solid #59c3a7 !important;
+}
+
+/* FIX NAVIGASI BAWAH LIMAS: tombol panah kanan sejajar dengan tombol kembali
+   dan indikator titik. Reset posisi/rotasi bawaan hanya untuk tombol Limas. */
+#limasView .kubus-bottom-navigation #limasContinue {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+  margin: 0 0 0 auto !important;
+  z-index: 3 !important;
+}
+
+#limasView .kubus-bottom-navigation #limasContinue:hover,
+#limasView .kubus-bottom-navigation #limasContinue:focus-visible {
+  transform: translateY(-2px) !important;
+}
