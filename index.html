@@ -31,7 +31,8 @@
       src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
       type="module"
     ></script>
-  </head>
+      <link rel="stylesheet" href="css/role-access.css" />
+</head>
   <body>
     <div aria-hidden="true" class="page-bg"></div>
     <button aria-label="Buka navigasi" class="mobile-menu" id="mobileMenu">
@@ -72,6 +73,7 @@
         <button
           class="nav-link"
           id="studentModeNav"
+          hidden
           data-page="Mode Fokus"
           data-role-menu="student"
           type="button"
@@ -81,6 +83,7 @@
         <button
           class="nav-link"
           id="teacherControlNav"
+          hidden
           data-page="Kendali Guru"
           data-role-menu="teacher"
           type="button"
@@ -105,6 +108,14 @@
     <main class="main-content">
       <header class="topbar">
         <div class="topbar-spacer"></div>
+        <div class="role-entry-group" id="roleEntryGroup" aria-label="Pilih akses pengguna">
+          <button class="role-entry role-entry-student" id="studentLoginEntry" type="button" hidden>
+            <span aria-hidden="true">🎯</span><span>Mode Fokus</span>
+          </button>
+          <button class="role-entry role-entry-teacher" id="teacherLoginEntry" type="button" hidden>
+            <span aria-hidden="true">👩‍🏫</span><span>Kendali Guru</span>
+          </button>
+        </div>
         <label class="search-box">
           <span class="search-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">
@@ -150,8 +161,8 @@
           class="profile-pill"
           id="profileButton"
           type="button"
-          aria-haspopup="dialog"
-          aria-controls="studentProfileModal"
+          aria-haspopup="true"
+          aria-controls="teacherProfileMenu studentProfileModal"
           aria-expanded="false"
         >
           <span class="profile-avatar"
@@ -166,6 +177,15 @@
               <path d="m5 7.5 5 5 5-5"></path></svg
           ></span>
         </button>
+        <div class="profile-account-menu" id="teacherProfileMenu" role="menu" aria-label="Menu akun guru" hidden>
+          <div class="profile-account-heading">
+            <strong id="teacherMenuName">Akun Guru</strong>
+            <span id="teacherMenuEmail">Guru BangunRuangAR</span>
+          </div>
+          <button class="profile-account-logout" id="teacherLogoutButton" type="button" role="menuitem">
+            <span aria-hidden="true">↪</span> Keluar dari Akun
+          </button>
+        </div>
       </header>
 
       <!-- Monitoring dimuat di area konten utama; sidebar BangunRuangAR tetap terlihat. -->
@@ -6212,7 +6232,10 @@
 
                 <div class="student-profile-actions">
                   <p aria-live="polite" class="profile-save-note" id="profileSaveNote">Data profil disimpan di browser perangkat ini.</p>
-                  <button class="profile-save-button" type="submit">Simpan Profil <span aria-hidden="true">✓</span></button>
+                  <div class="profile-action-buttons">
+                    <button class="profile-logout-button" id="studentLogoutButton" type="button" hidden>Keluar</button>
+                    <button class="profile-save-button" type="submit">Simpan Profil <span aria-hidden="true">✓</span></button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -6223,7 +6246,8 @@
     <div aria-live="polite" class="toast" id="toast" role="status"></div>
     <script src="js/app.js"></script>
     <script type="module" src="js/auth-role.js"></script>
-    <script src="js/profile.js"></script>
+    <script type="module" src="js/profile.js"></script>
+    <script type="module" src="js/profile-access.js"></script>
     <script src="js/progress.js"></script>
     <script src="js/materi.js"></script>
     <script src="js/materi-kubus.js"></script>

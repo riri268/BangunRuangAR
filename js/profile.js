@@ -1,3 +1,8 @@
+import { firebaseConfig } from "../monitoring/public/js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
 /* Profil siswa BangunRuang: data tersimpan lokal di browser. */
 (() => {
   "use strict";
@@ -14,6 +19,23 @@
   }
 
   const el = (id) => document.getElementById(id);
+  const firebaseApp = firebaseConfig?.apiKey
+    ? (getApps().find(item => item.name === "[DEFAULT]") || initializeApp(firebaseConfig))
+    : null;
+  const auth = firebaseApp ? getAuth(firebaseApp) : null;
+  const db = firebaseApp ? getFirestore(firebaseApp) : null;
+  window.BRSaveStudentProfile = async (profile) => {
+    const user = auth?.currentUser;
+    if (!user?.isAnonymous || !db) throw new Error("Sesi siswa Firebase tidak ditemukan.");
+    await updateDoc(doc(db, "students", user.uid), {
+      name: profile.fullName,
+      nickname: profile.nickname,
+      school: profile.school,
+      avatar: profile.avatar,
+      profileComplete: true,
+      updatedAt: serverTimestamp()
+    });
+  };
   const fields = {
     fullName: el("profileFullName"),
     nickname: el("profileNickname"),
@@ -66,6 +88,7 @@
     fields.fullName.value = profile.fullName;
     fields.nickname.value = profile.nickname;
     fields.studentClass.value = profile.studentClass;
+    fields.studentClass.readOnly = document.body.dataset.userRole === "student";
     fields.school.value = profile.school;
     setAvatar(profile.avatar);
     el("topbarProfileName").textContent = profile.nickname ? `Halo, ${profile.nickname}` : "Halo, Sobat!";
@@ -90,7 +113,11 @@
     previousFocus?.focus?.();
   }
 
-  opener.addEventListener("click", openModal);
+  opener.addEventListener("click", () => {
+    // Profil guru memakai menu akun tersendiri; modal ini khusus profil siswa.
+    if (document.body.dataset.userRole === "teacher") return;
+    openModal();
+  });
   avatarChoices.forEach((button) => button.addEventListener("click", () => setAvatar(button.dataset.avatar)));
   [fields.nickname, fields.studentClass].forEach((field) => {
     field.addEventListener("input", updatePreview);
@@ -108,7 +135,7 @@
     }
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const profile = {
@@ -122,9 +149,19 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
       applyProfile(profile);
-      el("profileSaveNote").textContent = "Profil berhasil disimpan ✓";
+      if (document.body.dataset.userRole === "student" && typeof window.BRSaveStudentProfile === "function") {
+        try {
+          await window.BRSaveStudentProfile(profile);
+          el("profileSaveNote").textContent = "Profil berhasil disimpan ke akun siswa ✓";
+        } catch (syncError) {
+          console.warn("Profil tersimpan lokal, tetapi belum tersinkron ke Firebase.", syncError);
+          el("profileSaveNote").textContent = "Profil tersimpan di perangkat. Sinkronisasi akun belum berhasil.";
+        }
+      } else {
+        el("profileSaveNote").textContent = "Data profil disimpan di browser perangkat ini.";
+      }
       window.showToast?.("Profil Sobat BangunRuang berhasil disimpan!");
-      window.setTimeout(closeModal, 450);
+      window.setTimeout(closeModal, 650);
     } catch (error) {
       console.error("Gagal menyimpan profil siswa.", error);
       el("profileSaveNote").textContent = "Penyimpanan browser tidak tersedia.";
@@ -144,5 +181,19 @@
       if (el("profileJourneyPoints")) el("profileJourneyPoints").textContent = String(number(points));
     }
   };
+  window.addEventListener("br-auth-role-change", (event) => {
+    const detail = event.detail || {};
+    const cloud = detail.role === "student" ? detail.profile : null;
+    if (!cloud || cloud.profileComplete !== true) return;
+    const profile = {
+      fullName: cloud.name || "",
+      nickname: cloud.nickname || "",
+      studentClass: cloud.studentClass || "",
+      school: cloud.school || "",
+      avatar: AVATARS.has(cloud.avatar) ? cloud.avatar : DEFAULT_AVATAR
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); } catch {}
+    applyProfile(profile);
+  });
   applyProfile(profileOrDefault());
 })();

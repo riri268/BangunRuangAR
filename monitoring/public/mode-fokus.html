@@ -15,7 +15,7 @@
         <div class="student-heading-icon"><img src="assets/03_Ikon_Grup_Siswa.png" alt=""></div>
         <div class="student-login-copy">
           <h1 id="studentHeading">Masuk sebagai Siswa</h1>
-          <p>Gunakan kode siswa dan PIN yang diberikan oleh guru.</p>
+          <p>Gunakan kode sesi dan satu PIN kelas yang dibagikan oleh guru.</p>
         </div>
         <img class="student-title-art" src="assets/02_Ikon_Buku_Penggaris.png" alt="">
       </div>
@@ -27,11 +27,11 @@
         <div class="student-form-side">
           <form id="studentLoginForm" class="student-form">
             <label>
-              <span class="student-field-label"><img src="assets/04_Ikon_Kartu_Identitas.png" alt="">Kode Siswa</span>
-              <input id="studentCode" maxlength="7" autocomplete="username" placeholder="BRABCDE" required>
+              <span class="student-field-label"><img src="assets/04_Ikon_Kartu_Identitas.png" alt="">Kode Sesi</span>
+              <input id="studentCode" maxlength="8" autocomplete="username" placeholder="BRXXXXXX" required>
             </label>
             <label>
-              <span class="student-field-label"><img src="assets/05_Ikon_Gembok_PIN.png" alt="">PIN 6 Angka</span>
+              <span class="student-field-label"><img src="assets/05_Ikon_Gembok_PIN.png" alt="">PIN Kelas (6 Angka)</span>
               <input id="studentPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="Masukkan PIN 6 angka" required>
             </label>
             <button id="studentLogin" class="student-submit-image" type="submit">
@@ -48,9 +48,30 @@
         <div class="student-heading-icon"><img src="assets/03_Ikon_Grup_Siswa.png" alt=""></div>
         <div>
           <h1 id="studentFlowTitle">Ruang Siswa</h1>
-          <p>Selamat datang kembali, Sobat Geometri!</p>
+          <p>Lengkapi profilmu untuk mulai belajar bersama kelas.</p>
         </div>
       </div>
+
+      <section id="studentProfileArea" class="subcard student-subcard" hidden>
+        <div class="subcard-title"><span class="mini-icon">✦</span><div><h3>Yuk, lengkapi profilmu!</h3><p>Profil ini akan digunakan untuk mencatat aktivitas belajarmu pada sesi kelas.</p></div></div>
+        <div class="student-profile-form">
+          <div class="field-row">
+            <label>Nama lengkap<input id="profileName" maxlength="80" placeholder="Nama lengkapmu" required></label>
+            <label>Nama panggilan<input id="profileNickname" maxlength="40" placeholder="Contoh: Rara" required></label>
+          </div>
+          <div class="field-row">
+            <label>Kelas<input id="profileClass" maxlength="40" placeholder="Contoh: VIII A" required></label>
+            <label>Sekolah <span class="optional">(opsional)</span><input id="profileSchool" maxlength="100" placeholder="Nama sekolah"></label>
+          </div>
+          <fieldset class="avatar-picker"><legend>Pilih avatar favoritmu</legend>
+            <label><input type="radio" name="studentAvatar" value="avatar-siswa-1.png" checked><img src="../../assets/images/avatar-siswa-1.png" alt="Sobat 1"><span>Sobat 1</span></label>
+            <label><input type="radio" name="studentAvatar" value="avatar-siswi-berhijab.png"><img src="../../assets/images/avatar-siswi-berhijab.png" alt="Sobat 2"><span>Sobat 2</span></label>
+            <label><input type="radio" name="studentAvatar" value="avatar-siswa-kacamata.png"><img src="../../assets/images/avatar-siswa-kacamata.png" alt="Sobat 3"><span>Sobat 3</span></label>
+            <label><input type="radio" name="studentAvatar" value="avatar-siswi-pita.png"><img src="../../assets/images/avatar-siswi-pita.png" alt="Sobat 4"><span>Sobat 4</span></label>
+          </fieldset>
+          <button id="saveStudentProfile" class="btn btn-lilac" type="button">Simpan Profil ✓</button>
+        </div>
+      </section>
 
       <section id="changePinArea" class="subcard student-subcard" hidden>
         <div class="subcard-title"><span class="mini-icon peach">✦</span><div><h3>Buat PIN pribadimu</h3><p>Ganti PIN awal sebelum mulai belajar.</p></div></div>
@@ -66,7 +87,8 @@
           <span class="welcome-avatar"><img src="assets/03_Ikon_Grup_Siswa.png" alt=""></span>
           <div><h3 id="studentWelcomeName">Halo, Sobat Geometri!</h3><p id="studentWelcomeClass" class="muted"></p></div>
         </div>
-        <label>Kode sesi dari guru<input id="joinCode" maxlength="12" placeholder="Masukkan kode sesi"></label>
+        <label>Kode sesi dari guru<input id="joinCode" maxlength="8" placeholder="BRXXXXXX"></label>
+        <label>PIN Kelas (6 angka)<input id="joinPin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN kelas"></label>
         <button id="joinSession" class="btn btn-blue" type="button">Gabung sesi belajar <span>→</span></button>
       </section>
 

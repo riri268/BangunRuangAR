@@ -1,7 +1,12 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    function isAnonymous() {
+      return signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
     function userDoc() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid));
     }
@@ -14,10 +19,12 @@ service cloud.firestore {
     function isAdminTeacher() {
       return isTeacher() && userDoc().data.isAdmin == true;
     }
+    function isStudent() {
+      return isAnonymous()
+        && exists(/databases/$(database)/documents/students/$(request.auth.uid));
+    }
     function ownsStudent(studentUid) {
-      return signedIn()
-        && request.auth.uid == studentUid
-        && request.auth.token.role == 'student';
+      return isStudent() && request.auth.uid == studentUid;
     }
     function managesStudent(studentUid) {
       return isTeacher()
@@ -29,78 +36,190 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/classSessions/$(sessionId))
         && get(/databases/$(database)/documents/classSessions/$(sessionId)).data.teacherUid == request.auth.uid;
     }
+    function validVisibility(value) { return value in ['visible', 'hidden']; }
     function activeStudentSession(sessionId) {
       return ownsStudent(request.auth.uid)
         && exists(/databases/$(database)/documents/classSessions/$(sessionId))
-        && get(/databases/$(database)/documents/classSessions/$(sessionId)).data.status == 'active';
+        && get(/databases/$(database)/documents/classSessions/$(sessionId)).data.status == 'active'
+        && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.active == true
+        && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.profileComplete == true
+        && exists(/databases/$(database)/documents/classSessions/$(sessionId)/joinClaims/$(request.auth.uid))
+        && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.teacherUid
+          == get(/databases/$(database)/documents/classSessions/$(sessionId)).data.teacherUid;
     }
 
-    // Peran guru hanya dikelola melalui Firebase Console tepercaya atau Admin SDK.
+    // Akun guru dibuat dan dikelola administrator. Siswa menggunakan Anonymous Auth.
     match /users/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
       allow list, create, update, delete: if false;
     }
 
-    // Profil siswa dibuat melalui Cloud Functions. Siswa hanya boleh memperbarui avatar.
+    // Profil siswa hanya dapat dibuat setelah klaim PIN sesi lolos validasi Rules.
     match /students/{studentUid} {
       allow get: if ownsStudent(studentUid) || managesStudent(studentUid) || isAdminTeacher();
-      allow list: if isTeacher() && resource.data.teacherUid == request.auth.uid;
-      allow create, delete: if false;
+      allow list: if isAdminTeacher() || (isTeacher() && resource.data.teacherUid == request.auth.uid);
+
+      allow create: if isAnonymous()
+        && request.auth.uid == studentUid
+        && request.resource.data.active == true
+        && request.resource.data.profileComplete == false
+        && request.resource.data.name == ''
+        && request.resource.data.nickname == ''
+        && request.resource.data.teacherUid is string
+        && request.resource.data.sessionId is string
+        && exists(/databases/$(database)/documents/classSessions/$(request.resource.data.sessionId))
+        && get(/databases/$(database)/documents/classSessions/$(request.resource.data.sessionId)).data.teacherUid == request.resource.data.teacherUid
+        && request.resource.data.studentClass == get(/databases/$(database)/documents/classSessions/$(request.resource.data.sessionId)).data.className
+        && request.resource.data.keys().hasAll(['teacherUid','sessionId','name','nickname','studentClass','school','avatar','active','profileComplete','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['teacherUid','sessionId','name','nickname','studentClass','school','avatar','active','profileComplete','createdAt','updatedAt'])
+        && existsAfter(/databases/$(database)/documents/classSessions/$(request.resource.data.sessionId)/joinClaims/$(studentUid))
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+
       allow update: if ownsStudent(studentUid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'updatedAt']);
+        && request.resource.data.teacherUid == resource.data.teacherUid
+        && request.resource.data.sessionId == resource.data.sessionId
+        && request.resource.data.active == resource.data.active
+        && request.resource.data.studentClass == resource.data.studentClass
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','nickname','school','avatar','profileComplete','updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() <= 40
+        && request.resource.data.school is string
+        && request.resource.data.school.size() <= 100
+        && request.resource.data.avatar is string
+        && request.resource.data.avatar.size() <= 200
+        && request.resource.data.profileComplete == true
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
     }
 
-    // Hash PIN tidak boleh diakses langsung dari browser.
-    match /studentCodes/{code} {
-      allow read, write: if false;
+    // Kode sesi dapat ditemukan dengan get langsung, tetapi daftar seluruh kode tidak dapat dibaca.
+    // Dokumen ini hanya berisi sessionId dan salt publik, bukan PIN maupun hash PIN.
+    match /sessionCodes/{code} {
+      allow get: if isAnonymous() || isTeacher();
+      allow list, update, delete: if false;
+      allow create: if isTeacher()
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.sessionId is string
+        && request.resource.data.salt is string
+        && request.resource.data.salt.size() == 32
+        && code.matches('^BR[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasAll(['sessionId','teacherUid','salt','createdAt'])
+        && request.resource.data.keys().hasOnly(['sessionId','teacherUid','salt','createdAt'])
+        && request.resource.data.createdAt is timestamp
+        && getAfter(/databases/$(database)/documents/classSessions/$(request.resource.data.sessionId)).data.teacherUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/classSessions/$(request.resource.data.sessionId)).data.code == code;
+    }
+
+    // Rahasia PIN tidak pernah dapat dibaca klien. Rules hanya membandingkan proof.
+    match /sessionSecrets/{sessionId} {
+      allow read, update, delete: if false;
+      allow create: if isTeacher()
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.pinHash is string
+        && request.resource.data.pinHash.size() == 64
+        && request.resource.data.keys().hasAll(['teacherUid','pinHash','createdAt'])
+        && request.resource.data.keys().hasOnly(['teacherUid','pinHash','createdAt'])
+        && request.resource.data.createdAt is timestamp
+        && getAfter(/databases/$(database)/documents/classSessions/$(sessionId)).data.teacherUid == request.auth.uid;
     }
 
     match /classSessions/{sessionId} {
-      allow get, list: if managesSession(sessionId)
-        || (signedIn() && request.auth.token.role == 'student'
-          && resource.data.status in ['created', 'active']);
+      allow get: if managesSession(sessionId)
+        || isAdminTeacher()
+        || (isAnonymous()
+          && exists(/databases/$(database)/documents/sessionCodes/$(resource.data.code))
+          && get(/databases/$(database)/documents/sessionCodes/$(resource.data.code)).data.sessionId == sessionId);
+      allow list: if isAdminTeacher() || (isTeacher() && resource.data.teacherUid == request.auth.uid);
+
       allow create: if isTeacher()
         && request.resource.data.teacherUid == request.auth.uid
         && request.resource.data.status == 'created'
-        && request.resource.data.keys().hasOnly(['teacherUid', 'code', 'className', 'lessonName', 'durationMinutes', 'status', 'createdAt']);
+        && request.resource.data.durationMinutes is int
+        && request.resource.data.durationMinutes >= 5
+        && request.resource.data.durationMinutes <= 240
+        && request.resource.data.code is string
+        && request.resource.data.code.matches('^BR[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasAll(['teacherUid','code','className','lessonName','durationMinutes','status','createdAt'])
+        && request.resource.data.keys().hasOnly(['teacherUid','code','className','lessonName','durationMinutes','status','createdAt'])
+        && request.resource.data.createdAt is timestamp;
+
       allow update: if managesSession(sessionId)
         && request.resource.data.teacherUid == resource.data.teacherUid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'startedAt', 'endedAt', 'reportRequested']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','startedAt','endedAt','reportRequested'])
+        && ((resource.data.status == 'created'
+              && request.resource.data.status == 'active'
+              && request.resource.data.startedAt is timestamp)
+          || (resource.data.status == 'active'
+              && request.resource.data.status == 'ended'
+              && request.resource.data.endedAt is timestamp));
       allow delete: if false;
 
+      match /joinClaims/{studentUid} {
+        allow read, delete: if false;
+        allow create, update: if isAnonymous()
+          && request.auth.uid == studentUid
+          && request.resource.data.pinProof is string
+          && request.resource.data.pinProof.size() == 64
+          && request.resource.data.pinProof == get(/databases/$(database)/documents/sessionSecrets/$(sessionId)).data.pinHash
+          && get(/databases/$(database)/documents/classSessions/$(sessionId)).data.status in ['created','active']
+          && (!exists(/databases/$(database)/documents/students/$(studentUid))
+            || get(/databases/$(database)/documents/students/$(studentUid)).data.teacherUid
+              == get(/databases/$(database)/documents/classSessions/$(sessionId)).data.teacherUid)
+          && request.resource.data.keys().hasAll(['pinProof','createdAt'])
+          && request.resource.data.keys().hasOnly(['pinProof','createdAt'])
+          && request.resource.data.createdAt is timestamp;
+      }
+
       match /participants/{studentUid} {
-        allow read: if managesSession(sessionId) || ownsStudent(studentUid);
+        allow read: if managesSession(sessionId) || isAdminTeacher() || ownsStudent(studentUid);
         allow create: if ownsStudent(studentUid)
           && request.auth.uid == studentUid
           && activeStudentSession(sessionId)
           && request.resource.data.studentId == request.auth.uid
           && request.resource.data.name == get(/databases/$(database)/documents/students/$(studentUid)).data.name
           && request.resource.data.studentClass == get(/databases/$(database)/documents/students/$(studentUid)).data.studentClass
-          && request.resource.data.keys().hasOnly(['studentId', 'name', 'studentClass', 'status', 'joinedAt', 'lastHeartbeat', 'visibility']);
+          && request.resource.data.status == 'active'
+          && request.resource.data.lastHeartbeat is timestamp
+          && request.resource.data.joinedAt is timestamp
+          && validVisibility(request.resource.data.visibility)
+          && request.resource.data.keys().hasAll(['studentId','name','studentClass','status','joinedAt','lastHeartbeat','visibility'])
+          && request.resource.data.keys().hasOnly(['studentId','name','studentClass','status','joinedAt','lastHeartbeat','visibility']);
         allow update: if ownsStudent(studentUid)
-          && request.auth.uid == studentUid
           && activeStudentSession(sessionId)
           && request.resource.data.studentId == resource.data.studentId
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'lastHeartbeat', 'visibility']);
+          && request.resource.data.status in ['active','left']
+          && request.resource.data.lastHeartbeat is timestamp
+          && validVisibility(request.resource.data.visibility)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','lastHeartbeat','visibility']);
         allow delete: if false;
       }
 
       match /activityLogs/{logId} {
-        allow read: if managesSession(sessionId);
+        allow read: if managesSession(sessionId) || isAdminTeacher();
         allow create: if ownsStudent(request.resource.data.studentId)
           && request.resource.data.studentId == request.auth.uid
           && activeStudentSession(sessionId)
+          && exists(/databases/$(database)/documents/classSessions/$(sessionId)/participants/$(request.auth.uid))
+          && get(/databases/$(database)/documents/classSessions/$(sessionId)/participants/$(request.auth.uid)).data.status == 'active'
           && request.resource.data.event is string
-          && request.resource.data.event in ['page_visible', 'page_hidden', 'quiz_completed', 'practice_completed', 'game_completed', 'material_opened', 'video_opened', 'exploration_opened', 'reflection_saved', 'activity']
-          && request.resource.data.keys().hasOnly(['studentId', 'event', 'visibility', 'payload', 'at']);
+          && request.resource.data.event in ['page_visible','page_hidden','quiz_completed','practice_completed','game_completed','material_opened','video_opened','exploration_opened','reflection_saved','activity']
+          && request.resource.data.at is timestamp
+          && (!('visibility' in request.resource.data) || validVisibility(request.resource.data.visibility))
+          && (!('payload' in request.resource.data) || (request.resource.data.payload is map && request.resource.data.payload.keys().hasOnly(['title','material','score','total','points','activityName','page'])))
+          && request.resource.data.keys().hasAll(['studentId','event','at'])
+          && request.resource.data.keys().hasOnly(['studentId','event','visibility','payload','at']);
         allow update, delete: if false;
       }
     }
 
     match /settings/{settingId} {
-      allow read: if isTeacher();
-      allow write: if isAdminTeacher();
+      allow read, write: if isAdminTeacher();
     }
+
+    // Laporan dibaca guru; rekap Spark akan dihasilkan dari participants dan activityLogs di browser.
     match /sessionReports/{reportId} {
       allow read: if isTeacher() && resource.data.teacherUid == request.auth.uid;
       allow write: if false;

@@ -1,30 +1,21 @@
 // Pencatat aktivitas siswa untuk sesi pembelajaran aktif.
 // Modul ini dimuat dari portal siswa dan mengekspos API ke halaman utama
 // (parent) agar modul materi/latihan/kuis/games dapat memanggil track().
-import { firebaseConfig } from './firebase-config.js';
-import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { auth, db, configured } from './firebase-client.js';
+import { collection, addDoc, serverTimestamp, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-const ready = Boolean(firebaseConfig?.apiKey && firebaseConfig?.projectId);
-let auth = null;
-let db = null;
-if (ready) {
-  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-}
+const ready = Boolean(configured && auth && db);
 
 window.BRActivityTracker = {
   async track(payload = {}) {
     if (!ready || !auth || !db) return false;
     const user = auth.currentUser;
-    if (!user || user.isAnonymous) {
-      console.warn('[BangunRuangAR] Aktivitas tidak dikirim: siswa belum login.');
+    if (!user || !user.isAnonymous) {
+      console.warn('[BangunRuangAR] Aktivitas tidak dikirim: akun siswa belum aktif.');
       return false;
     }
-    const token = await user.getIdTokenResult();
-    if (token.claims.role !== 'student') return false;
+    const studentSnap = await getDoc(doc(db, 'students', user.uid));
+    if (!studentSnap.exists() || studentSnap.data().active !== true || studentSnap.data().profileComplete !== true) return false;
     const sessionId = sessionStorage.getItem('br_active_session_id');
     if (!sessionId) return false;
 

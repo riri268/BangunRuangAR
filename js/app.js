@@ -124,12 +124,25 @@ function setPageVisibility(view, visible) {
   }
 }
 
+let teacherLoginEntryRequested = false;
+
+function trackLearningActivity(type, payload = {}) {
+  const tracker = window.BRActivityTracker;
+  if (!tracker || typeof tracker.track !== "function") return;
+  tracker.track({ type, ...payload }).catch((error) => {
+    console.warn("[BangunRuangAR] Aktivitas belum berhasil dikirim:", error);
+  });
+}
+window.trackBangunRuangActivity = trackLearningActivity;
+
 function navigateToPage(pageName) {
   const role = document.body.dataset.userRole || "loading";
 
-  // Guest boleh memilih portal untuk login. Setelah terverifikasi,
-  // setiap akun hanya dapat membuka portal sesuai perannya.
-  if (pageName === "Kendali Guru" && role !== "guest" && role !== "teacher") {
+  // Kendali Guru hanya dapat dibuka oleh guru terverifikasi,
+  // atau oleh guest melalui tautan khusus untuk menampilkan form login.
+  if (pageName === "Kendali Guru" &&
+      role !== "teacher" &&
+      !(["guest", "unknown"].includes(role) && teacherLoginEntryRequested)) {
     showToast(
       role === "student"
         ? "🔒 Kendali Guru hanya tersedia untuk akun guru."
@@ -155,6 +168,11 @@ function navigateToPage(pageName) {
   // Tampilkan hanya halaman tujuan.
   allPageViews.forEach((view) => setPageVisibility(view, false));
   setPageVisibility(target, true);
+  const teacherEntry = document.getElementById("teacherLoginEntry");
+  const studentEntry = document.getElementById("studentLoginEntry");
+  const showGuestAccess = role === "guest" && pageName === "Beranda";
+  if (teacherEntry) teacherEntry.hidden = !(showGuestAccess || (role === "unknown" && pageName === "Beranda"));
+  if (studentEntry) studentEntry.hidden = !showGuestAccess;
 
   // Muat halaman monitoring sekali saja di dalam area konten utama.
   const monitoringFrame = target.querySelector?.("iframe.monitoring-frame");
@@ -203,6 +221,17 @@ function navigateToPage(pageName) {
       kerucutDetailView,
       bolaDetailView,
     ].filter(Boolean).forEach((view) => setPageVisibility(view, false));
+  }
+
+  // Catat pembukaan bagian belajar yang relevan untuk sesi siswa aktif.
+  if (pageName === "Video") {
+    trackLearningActivity("activity", { title: "Membuka halaman video", page: "Video" });
+  } else if (pageName === "Eksplorasi 3D") {
+    trackLearningActivity("exploration_opened", { title: "Eksplorasi 3D" });
+  } else if (pageName === "Kuis") {
+    trackLearningActivity("activity", { title: "Membuka halaman kuis", page: "Kuis" });
+  } else if (pageName === "Latihan Soal") {
+    trackLearningActivity("activity", { title: "Membuka halaman latihan soal", page: "Latihan Soal" });
   }
 
   // Pertahankan class body yang digunakan oleh stylesheet halaman tertentu.
@@ -260,6 +289,15 @@ window.openMaterialDetail = function (viewId, bodyClass) {
   setPageVisibility(view, true);
   document.body.classList.remove(...bodyPageClasses);
   if (bodyClass) document.body.classList.add(bodyClass);
+  const materialNames = {
+    kubusView: "Kubus", balokView: "Balok", prismaView: "Prisma",
+    tabungView: "Tabung", limasView: "Limas", kerucutView: "Kerucut",
+    bolaView: "Bola"
+  };
+  trackLearningActivity("material_opened", {
+    title: materialNames[viewId] || viewId,
+    material: materialNames[viewId] || viewId
+  });
   document.querySelectorAll(".nav-link").forEach((item) => {
     const active = item.dataset.page === "Materi";
     item.classList.toggle("active", active);
@@ -294,10 +332,35 @@ window.addEventListener("br-auth-role-change", (event) => {
     return;
   }
 
-  if (role === "unknown" &&
-      (isVisible(teacherPage) || isVisible(studentPage))) {
+  // Guest yang sedang membuka Mode Fokus tetap berada di sana untuk login siswa.
+  // Akun unknown boleh tetap berada di halaman Kendali Guru agar dapat
+  // mengganti akun ke email guru yang memiliki role teacher.
+  if ((role === "guest" && isVisible(teacherPage)) ||
+      (role === "unknown" && isVisible(studentPage))) {
     navigateToPage("Beranda");
   }
+});
+
+// Tombol akses pada topbar: pengunjung umum memilih jalur guru atau siswa.
+document.getElementById("studentLoginEntry")?.addEventListener("click", () => {
+  const role = document.body.dataset.userRole || "loading";
+  if (role !== "guest") {
+    showToast("Akun yang sedang aktif sudah memiliki akses sesuai perannya.");
+    return;
+  }
+  navigateToPage("Mode Fokus");
+});
+
+// Tombol Kendali Guru menampilkan formulir login untuk pengunjung umum.
+document.getElementById("teacherLoginEntry")?.addEventListener("click", () => {
+  const role = document.body.dataset.userRole || "loading";
+  if (!["guest", "unknown"].includes(role)) {
+    showToast("Akun yang sedang aktif sudah memiliki akses sesuai perannya.");
+    return;
+  }
+  teacherLoginEntryRequested = true;
+  navigateToPage("Kendali Guru");
+  teacherLoginEntryRequested = false;
 });
 
 // Delegasi event: berlaku untuk sidebar, logo, tombol pintasan,

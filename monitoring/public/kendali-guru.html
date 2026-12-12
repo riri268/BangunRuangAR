@@ -1,235 +1,663 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#11a9e9">
-  <title>Kendali Guru | BangunRuangAR</title>
-  <link rel="stylesheet" href="css/mode-fokus.css">
-  <link rel="stylesheet" href="css/kendali-guru.css">
-</head>
-<body class="teacher-dashboard">
-  <main class="teacher-shell">
-    <header class="teacher-banner">
-      <div class="teacher-brand">
-        <span class="brand-icon"><img src="../../assets/images/logo_cube_only.png" alt=""></span>
-        <span class="brand-copy"><strong>BangunRuangAR</strong><small>Area Pengelolaan Guru</small></span>
-      </div>
-
-      <div class="teacher-profile">
-        <span class="profile-icon"><img src="../../assets/images/kendali Guru/Profil_Guru.png" alt=""></span>
-        <span class="profile-copy"><strong id="teacherHeaderName">Halo, Guru!</strong><small>Guru Matematika</small></span>
-      </div>
-
-      <label class="header-chip active-class-chip" for="activeClassSelect">
-        <span class="class-chip-icon" aria-hidden="true">🌟</span>
-        <span class="chip-copy"><small>Kelas Aktif</small>
-          <select id="activeClassSelect" aria-label="Pilih kelas aktif">
-            <option value="">Belum ada kelas</option>
-          </select>
-        </span>
-        <span class="chip-chevron" aria-hidden="true">⌄</span>
-      </label>
-
-      <div class="header-chip year-chip">
-        <img src="../../assets/images/kendali Guru/tahunajaran.png" alt="">
-        <span><small>Tahun Ajaran</small><strong>2026/2027</strong></span>
-      </div>
-    </header>
-
-    <nav class="teacher-tabs" aria-label="Navigasi Kendali Guru">
-      <button class="tab active" data-panel="teacher" type="button"><img src="../../assets/images/kendali Guru/Akun Siswa.png" alt="">Kelola Akun Siswa</button>
-      <button class="tab" data-panel="sessionsPanel" type="button"><img src="../../assets/images/kendali Guru/sesibelajar.png" alt="">Buat Sesi Belajar</button>
-      <button class="tab" data-panel="activityPanel" type="button"><img src="../../assets/images/kendali Guru/pantauaktivitas.png" alt="">Pantau Aktivitas</button>
-      <button class="tab" data-panel="reportPanel" type="button"><img src="../../assets/images/kendali Guru/Clipboard.png" alt="">Laporan</button>
-    </nav>
-
-    <section id="teacher" class="panel active teacher-panel">
-      <div class="teacher-login" id="teacherLoginCard">
-        <div class="login-heading">
-          <span class="login-heading-icon"><img src="../../assets/images/kendali Guru/Profil_Guru.png" alt=""></span>
-          <div><p class="eyebrow">AREA PENGELOLA</p><h1>Selamat datang, Guru!</h1><p class="muted">Masuk menggunakan akun guru yang telah diaktifkan administrator.</p></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11a9e9" />
+    <title>Kendali Guru | BangunRuangAR</title>
+    <link rel="stylesheet" href="css/mode-fokus.css" />
+    <link rel="stylesheet" href="css/kendali-guru.css" />
+  </head>
+  <body class="teacher-dashboard">
+    <main class="teacher-shell">
+      <header class="teacher-banner">
+        <div class="teacher-brand">
+          <span class="brand-icon"
+            ><img src="assets/images/logo_cube_only.png" alt=""
+          /></span>
+          <span class="brand-copy"
+            ><strong>BangunRuangAR</strong
+            ><small>Area Pengelolaan Guru</small></span
+          >
         </div>
-        <div class="login-fields">
-          <label>Email guru<input id="teacherEmail" type="email" autocomplete="username" placeholder="nama@sekolah.sch.id"></label>
-          <label>Password<input id="teacherPassword" type="password" autocomplete="current-password" placeholder="Password akun guru"></label>
-          <div class="login-buttons"><button id="teacherLogin" class="btn btn-blue" type="button">Masuk sebagai guru <span>→</span></button><button id="teacherLogout" class="btn btn-light" type="button" hidden>Keluar</button></div>
-          <p id="teacherWelcome" class="inline-status" hidden></p>
-        </div>
-      </div>
 
-      <div id="teacherControls" hidden>
-        <section class="management-section">
-          <div class="section-title-row">
-            <div class="section-title-icon"><img src="../../assets/images/kendali Guru/iconTambah.png" alt=""></div>
-            <div><p class="eyebrow">PENGELOLAAN KELAS</p><h2>Kelola Akun Siswa</h2><p class="muted">Buat akun satu per satu atau unggah daftar siswa dari Excel.</p></div>
+        <div class="teacher-profile">
+          <span class="profile-icon"
+            ><img src="assets/images/kendali Guru/Profil_Guru.png" alt=""
+          /></span>
+          <span class="profile-copy"
+            ><strong id="teacherHeaderName">Halo, Guru!</strong
+            ><small>Guru Matematika</small></span
+          >
+        </div>
+
+        <label class="header-chip active-class-chip" for="activeClassSelect">
+          <span class="class-chip-icon" aria-hidden="true">🌟</span>
+          <span class="chip-copy"
+            ><small>Kelas Aktif</small>
+            <select id="activeClassSelect" aria-label="Pilih kelas aktif">
+              <option value="">Belum ada kelas</option>
+            </select>
+          </span>
+          <span class="chip-chevron" aria-hidden="true">⌄</span>
+        </label>
+
+        <div class="header-chip year-chip">
+          <img src="assets/images/kendali Guru/tahunajaran.png" alt="" />
+          <span><small>Tahun Ajaran</small><strong>2026/2027</strong></span>
+        </div>
+      </header>
+
+      <nav class="teacher-tabs" aria-label="Navigasi Kendali Guru">
+        <button class="tab active" data-panel="teacher" type="button">
+          <img src="assets/images/kendali Guru/Akun Siswa.png" alt="" />Daftar
+          Siswa
+        </button>
+        <button class="tab" data-panel="sessionsPanel" type="button">
+          <img src="assets/images/kendali Guru/sesibelajar.png" alt="" />Buat
+          Sesi Belajar
+        </button>
+        <button class="tab" data-panel="activityPanel" type="button">
+          <img
+            src="assets/images/kendali Guru/pantauaktivitas.png"
+            alt=""
+          />Pantau Aktivitas
+        </button>
+        <button class="tab" data-panel="reportPanel" type="button">
+          <img src="assets/images/kendali Guru/Clipboard.png" alt="" />Laporan
+        </button>
+      </nav>
+
+      <section id="teacher" class="panel active teacher-panel">
+        <div class="teacher-login" id="teacherLoginCard">
+          <div class="login-heading">
+            <span class="login-heading-icon"
+              ><img src="assets/images/kendali Guru/Profil_Guru.png" alt=""
+            /></span>
+            <div>
+              <p class="eyebrow">AREA PENGELOLA</p>
+              <h1>Selamat datang, Guru!</h1>
+              <p class="muted">
+                Masuk menggunakan akun guru yang telah diaktifkan administrator.
+              </p>
+            </div>
           </div>
-          <div class="management-grid">
-            <article class="subcard manual-card">
-              <div class="subcard-title"><span class="mini-icon"><img src="../../assets/images/kendali Guru/iconTambah.png" alt=""></span><div><h3>Buat Akun Siswa</h3><p>Isi identitas siswa untuk membuat akun baru.</p></div><img class="card-decoration" src="../../assets/images/kendali Guru/Dua_Siswa.png" alt=""></div>
-              <div class="form-stack">
-                <label>Nama Lengkap Siswa<input id="newStudentName" maxlength="80" placeholder="Contoh: Aulia Putri"></label>
-                <div class="field-row"><label>Kelas<input id="newStudentClass" maxlength="40" placeholder="VIII A"></label><label>Sekolah <span class="optional">(opsional)</span><input id="newStudentSchool" maxlength="100" placeholder="Nama sekolah"></label></div>
-                <button id="createStudent" class="btn btn-mint image-button" type="button"><img src="../../assets/images/kendali Guru/Button_Buat_Akun_Siswa.png" alt="Buat Akun Siswa"></button>
+          <div class="login-fields">
+            <label
+              >Email guru<input
+                id="teacherEmail"
+                type="email"
+                autocomplete="username"
+                placeholder="nama@sekolah.sch.id"
+            /></label>
+            <label
+              >Password<input
+                id="teacherPassword"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Password akun guru"
+            /></label>
+            <div class="login-buttons">
+              <button id="teacherLogin" class="btn btn-blue" type="button">
+                Masuk sebagai guru <span>→</span></button
+              ><button
+                id="teacherLogout"
+                class="btn btn-light"
+                type="button"
+                hidden
+              >
+                Keluar
+              </button>
+            </div>
+            <p id="teacherWelcome" class="inline-status" hidden></p>
+          </div>
+        </div>
+
+        <div id="teacherControls" hidden>
+          <section class="management-section">
+            <div class="section-title-row">
+              <div class="section-title-icon">
+                <img src="assets/images/kendali Guru/iconTambah.png" alt="" />
               </div>
-            </article>
-            <article class="subcard excel-card">
-              <div class="subcard-title"><span class="mini-icon peach"><img src="../../assets/images/kendali Guru/Unggah_Cloud.png" alt=""></span><div><h3>Impor dari Excel</h3><p>Unggah daftar siswa secara massal sesuai format.</p></div><img class="card-decoration upload-decoration" src="../../assets/images/kendali Guru/Unggah_Dokumen.png" alt=""></div>
-              <label class="file-picker" for="studentFile">
-                <img src="../../assets/images/kendali Guru/File_XLS.png" alt="">
-                <span class="file-picker-copy">
-                  <strong>Pilih file daftar siswa</strong>
-                  <span class="file-picker-hint">Format yang didukung: Excel (.xlsx, .xls) atau CSV</span>
-                  <span class="file-select-button"><span aria-hidden="true">＋</span> Pilih File Excel</span>
-                </span>
-              </label>
-              <input id="studentFile" class="visually-hidden-file" type="file" accept=".xlsx,.xls,.csv">
-              <p id="fileName" class="file-name" aria-live="polite">Belum ada file dipilih.</p>
-              <div class="excel-import-action"><button id="importStudents" class="btn btn-peach" type="button">Impor dan Buat Akun Siswa</button></div>
-              <div class="excel-actions excel-actions-download"><button id="downloadTemplate" class="image-button download-template-button" type="button"><img src="assets/Button_Unduh_Template_Excel.png" alt="Unduh Template Excel"></button></div>
-            </article>
+              <div>
+                <p class="eyebrow">PENGELOLAAN KELAS</p>
+                <h2>Daftar Siswa</h2>
+                <p class="muted">Tidak perlu membuat akun satu per satu. Nama dan profil siswa akan muncul otomatis setelah mereka masuk menggunakan Kode Sesi dan PIN Kelas.</p>
+              </div>
+            </div>
+            <div class="management-grid" hidden>
+              <article class="subcard manual-card">
+                <div class="subcard-title">
+                  <span class="mini-icon"
+                    ><img
+                      src="assets/images/kendali Guru/iconTambah.png"
+                      alt=""
+                  /></span>
+                  <div>
+                    <h3>Buat Akun Siswa</h3>
+                    <p>Bagian ini tidak diperlukan untuk sesi otomatis. Profil siswa dibuat saat siswa pertama kali masuk.</p>
+                  </div>
+                  <img
+                    class="card-decoration"
+                    src="../../assets/images/kendali Guru/Dua_Siswa.png"
+                    alt=""
+                  />
+                </div>
+                <div class="form-stack">
+                  <label
+                    >Nama Lengkap Siswa<input
+                      id="newStudentName"
+                      maxlength="80"
+                      placeholder="Contoh: Aulia Putri"
+                  /></label>
+                  <div class="field-row">
+                    <label
+                      >Kelas<input
+                        id="newStudentClass"
+                        maxlength="40"
+                        placeholder="VIII A" /></label
+                    ><label
+                      >Sekolah <span class="optional">(opsional)</span
+                      ><input
+                        id="newStudentSchool"
+                        maxlength="100"
+                        placeholder="Nama sekolah"
+                    /></label>
+                  </div>
+                  <button
+                    id="createStudent"
+                    class="btn btn-mint image-button"
+                    type="button"
+                  >
+                    <img
+                      src="assets/images/kendali Guru/Button_Buat_Akun_Siswa.png"
+                      alt="Buat Akun Siswa"
+                    />
+                  </button>
+                </div>
+              </article>
+              <article class="subcard excel-card">
+                <div class="subcard-title">
+                  <span class="mini-icon peach"
+                    ><img
+                      src="assets/images/kendali Guru/Unggah_Cloud.png"
+                      alt=""
+                  /></span>
+                  <div>
+                    <h3>Impor dari Excel</h3>
+                    <p>Impor daftar siswa merupakan fitur pengelolaan terpisah, bukan syarat untuk membuat sesi.</p>
+                  </div>
+                  <img
+                    class="card-decoration upload-decoration"
+                    src="../../assets/images/kendali Guru/Unggah_Dokumen.png"
+                    alt=""
+                  />
+                </div>
+                <label class="file-picker" for="studentFile">
+                  <img src="assets/images/kendali Guru/File_XLS.png" alt="" />
+                  <span class="file-picker-copy">
+                    <strong>Pilih file daftar siswa</strong>
+                    <span class="file-picker-hint"
+                      >Format yang didukung: Excel (.xlsx, .xls) atau CSV</span
+                    >
+                    <span class="file-select-button"
+                      ><span aria-hidden="true">＋</span> Pilih File Excel</span
+                    >
+                  </span>
+                </label>
+                <input
+                  id="studentFile"
+                  class="visually-hidden-file"
+                  type="file"
+                  accept=".xlsx,.xls,.csv"
+                />
+                <p id="fileName" class="file-name" aria-live="polite">
+                  Belum ada file dipilih.
+                </p>
+                <div class="excel-import-action">
+                  <button
+                    id="importStudents"
+                    class="btn btn-peach"
+                    type="button"
+                  >
+                    Impor Daftar Siswa
+                  </button>
+                </div>
+                <div class="excel-actions excel-actions-download">
+                  <button
+                    id="downloadRosterTemplate"
+                    class="image-button download-template-button"
+                    type="button"
+                  >
+                    <img
+                      src="assets/Button_Unduh_Template_Excel.png"
+                      alt="Unduh Template Excel"
+                    />
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="createdCredential" class="credential-card" hidden>
+            <div>
+              <p class="eyebrow">AKUN SISWA BERHASIL DIBUAT</p>
+              <h3 id="credentialName">Nama Siswa</h3>
+              <p class="muted">
+                Sampaikan kode dan PIN ini kepada siswa secara pribadi. PIN
+                hanya ditampilkan saat dibuat.
+              </p>
+            </div>
+            <div class="credential-values">
+              <div>
+                <small>KODE SISWA</small><strong id="credentialCode"></strong>
+              </div>
+              <div>
+                <small>PIN AWAL</small><strong id="credentialPin"></strong>
+              </div>
+            </div>
+            <div class="button-row">
+              <button id="copyCredential" class="btn btn-blue" type="button">
+                Salin informasi akun</button
+              ><button
+                id="downloadCredentials"
+                class="btn btn-light"
+                type="button"
+                hidden
+              >
+                Unduh daftar kode & PIN
+              </button>
+            </div>
+          </section>
+
+          <section class="student-table-card">
+            <div class="list-header">
+              <div class="list-title">
+                <span class="list-icon"
+                  ><img
+                    src="assets/images/kendali Guru/Daftar_Siswa.png"
+                    alt=""
+                /></span>
+                <div>
+                  <p class="eyebrow">DAFTAR AKUN</p>
+                  <h3>Daftar Siswa yang Dikelola</h3>
+                </div>
+              </div>
+              <button
+                id="refreshStudents"
+                class="btn btn-light small"
+                type="button"
+              >
+                ↻ Muat Ulang
+              </button>
+            </div>
+            <div id="studentList" class="student-list">
+              <p class="empty-state">
+                Masuk sebagai guru untuk melihat daftar siswa.
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="sessionsPanel" class="panel secondary-panel">
+        <div class="section-title-row">
+          <div class="section-title-icon">
+            <img src="assets/images/kendali Guru/sesibelajar.png" alt="" />
           </div>
-        </section>
-
-        <section id="createdCredential" class="credential-card" hidden>
-          <div><p class="eyebrow">AKUN SISWA BERHASIL DIBUAT</p><h3 id="credentialName">Nama Siswa</h3><p class="muted">Sampaikan kode dan PIN ini kepada siswa secara pribadi. PIN hanya ditampilkan saat dibuat.</p></div>
-          <div class="credential-values"><div><small>KODE SISWA</small><strong id="credentialCode"></strong></div><div><small>PIN AWAL</small><strong id="credentialPin"></strong></div></div>
-          <div class="button-row"><button id="copyCredential" class="btn btn-blue" type="button">Salin informasi akun</button><button id="downloadCredentials" class="btn btn-light" type="button" hidden>Unduh daftar kode & PIN</button></div>
-        </section>
-
-        <section class="student-table-card">
-          <div class="list-header"><div class="list-title"><span class="list-icon"><img src="../../assets/images/kendali Guru/Daftar_Siswa.png" alt=""></span><div><p class="eyebrow">DAFTAR AKUN</p><h3>Daftar Siswa yang Dikelola</h3></div></div><button id="refreshStudents" class="btn btn-light small" type="button">↻ Muat Ulang</button></div>
-          <div id="studentList" class="student-list"><p class="empty-state">Masuk sebagai guru untuk melihat daftar siswa.</p></div>
-        </section>
-
-
-      </div>
-    </section>
-
-    <section id="sessionsPanel" class="panel secondary-panel">
-      <div class="section-title-row"><div class="section-title-icon"><img src="../../assets/images/kendali Guru/sesibelajar.png" alt=""></div><div><p class="eyebrow">PEMBELAJARAN</p><h2>Buat Sesi Belajar</h2><p class="muted">Atur kelas, materi, dan durasi sesi pembelajaran.</p></div></div>
+          <div>
+            <p class="eyebrow">PEMBELAJARAN</p>
+            <h2>Buat Sesi Belajar</h2>
+            <p class="muted">
+              Atur kelas, materi, dan durasi. Sistem membuat satu Kode Sesi dan satu PIN Kelas untuk seluruh siswa. Sesi yang sudah dibuat dapat dipilih kembali dari menu Pantau Aktivitas.
+            </p>
+          </div>
+        </div>
         <section class="session-preview">
           <div class="subcard session-card">
-            <div class="field-row three"><label>Kelas<input id="className" placeholder="Kelas VIII A"></label><label>Materi<input id="lessonName" placeholder="Bangun Ruang - Kubus"></label><label>Durasi (menit)<input id="duration" type="number" min="5" max="240" value="45"></label></div>
-            <button id="createSession" class="btn btn-blue" type="button">Buat kode sesi <span>→</span></button>
-            <div id="sessionCreated" class="session-code" hidden><small>KODE SESI</small><strong id="sessionCode">—</strong><p id="sessionMeta"></p><div class="button-row"><button id="startSession" class="btn btn-mint" type="button">Mulai pembelajaran & pemantauan</button><button id="endSession" class="btn btn-peach" type="button" hidden>Akhiri pembelajaran & pemantauan</button></div></div>
+            <div class="field-row three">
+              <label
+                >Kelas<input id="className" placeholder="Kelas VIII A" /></label
+              ><label
+                >Materi<input
+                  id="lessonName"
+                  placeholder="Bangun Ruang - Kubus" /></label
+              ><label
+                >Durasi (menit)<input
+                  id="duration"
+                  type="number"
+                  min="5"
+                  max="240"
+                  value="45"
+              /></label>
+            </div>
+            <button id="createSession" class="btn btn-blue" type="button">
+              Buat kode & PIN kelas <span>→</span>
+            </button>
+            <div id="sessionCreated" class="session-code" hidden>
+              <div class="session-credential-pair"><div><small>KODE SESI</small><strong id="sessionCode">—</strong></div><div><small>PIN KELAS (6 ANGKA)</small><strong id="sessionPin">—</strong></div></div>
+              <p id="sessionMeta"></p>
+              <div class="button-row">
+                <button id="copySessionCredentials" class="btn btn-light" type="button">Salin kode & PIN</button>
+                <button id="startSession" class="btn btn-mint" type="button">
+                  Mulai pembelajaran & pemantauan</button
+                ><button
+                  id="endSession"
+                  class="btn btn-peach"
+                  type="button"
+                  hidden
+                >
+                  Akhiri pembelajaran & pemantauan
+                </button>
+              </div>
+            </div>
           </div>
         </section>
-    </section>
-    <section id="activityPanel" class="panel secondary-panel">
-      <div class="section-title-row"><div class="section-title-icon"><img src="../../assets/images/kendali Guru/pantauaktivitas.png" alt=""></div><div><p class="eyebrow">PEMANTAUAN</p><h2>Pantau Aktivitas Siswa</h2><p class="muted">Ringkasan aktivitas akan ditampilkan berdasarkan data sesi yang tercatat.</p></div></div>
-      <div class="monitor-control-strip">
-        <div>
-          <strong id="monitoringControlTitle">Pemantauan melalui sesi belajar</strong>
-          <p class="muted">Buat sesi, lalu mulai pembelajaran untuk mengaktifkan pemantauan siswa yang bergabung.</p>
+      </section>
+      <section id="activityPanel" class="panel secondary-panel">
+        <div class="section-title-row">
+          <div class="section-title-icon">
+            <img src="assets/images/kendali Guru/pantauaktivitas.png" alt="" />
+          </div>
+          <div>
+            <p class="eyebrow">PEMANTAUAN</p>
+            <h2>Pantau Aktivitas Siswa</h2>
+            <p class="muted">
+              Ringkasan aktivitas akan ditampilkan berdasarkan data sesi yang
+              tercatat.
+            </p>
+          </div>
         </div>
-        <button id="openSessionControls" class="btn btn-blue" type="button">Atur sesi & mulai pemantauan</button>
-      </div>
-      <div class="monitor-summary-grid">
-        <article class="monitor-stat"><small>Sesi aktif</small><strong id="monitorActiveCount">0</strong></article>
-        <article class="monitor-stat"><small>Siswa bergabung</small><strong id="monitorParticipantCount">0</strong></article>
-        <article class="monitor-stat"><small>Catatan aktivitas</small><strong id="monitorEventCount">0</strong></article>
-      </div>
-      <div class="monitor-card">
-        <div class="monitor-card-heading"><div><h3>Sesi pembelajaran</h3><p class="muted">Pilih sesi untuk melihat peserta dan aktivitas terbaru.</p></div><button id="refreshMonitoring" class="btn btn-light small" type="button">Muat ulang</button></div>
-        <div id="monitorSessionList" class="monitor-session-list"><p class="empty-state">Masuk sebagai guru untuk memuat sesi.</p></div>
-      </div>
-      <div class="monitor-card">
-        <div class="monitor-card-heading"><div><h3>Aktivitas siswa</h3><p id="monitorSelectedSession" class="muted">Belum ada sesi dipilih.</p></div></div>
-        <div id="monitorActivityList" class="monitor-activity-list"><p class="empty-state">Aktivitas akan muncul saat sesi dipilih.</p></div>
-      </div>
-    </section>
-    <section id="reportPanel" class="panel secondary-panel">
-      <div class="section-title-row"><div class="section-title-icon"><img src="../../assets/images/kendali Guru/Clipboard.png" alt=""></div><div><p class="eyebrow">RINGKASAN PEMBELAJARAN</p><h2>Laporan</h2><p class="muted">Laporan sesi pembelajaran siswa.</p></div></div>
-      <div class="monitor-card">
-        <div class="monitor-card-heading"><div><h3>Riwayat laporan sesi</h3><p class="muted">Status laporan email yang diproses setelah guru mengakhiri sesi.</p></div><div class="button-row"><button id="exportReports" class="btn btn-blue small" type="button">Unduh rekap CSV</button><button id="refreshReports" class="btn btn-light small" type="button">Muat ulang</button></div></div>
-        <div id="reportList" class="report-list"><p class="empty-state">Masuk sebagai guru untuk memuat laporan.</p></div>
-      </div>
-    </section>
+        <div class="monitor-control-strip">
+          <div>
+            <strong id="monitoringControlTitle"
+              >Pemantauan melalui sesi belajar</strong
+            >
+            <p class="muted">
+              Buat sesi, lalu mulai pembelajaran untuk mengaktifkan pemantauan
+              siswa yang bergabung.
+            </p>
+          </div>
+          <button id="openSessionControls" class="btn btn-blue" type="button">
+            Atur sesi & mulai pemantauan
+          </button>
+        </div>
+        <div class="monitor-summary-grid">
+          <article class="monitor-stat">
+            <small>Sesi aktif</small><strong id="monitorActiveCount">0</strong>
+          </article>
+          <article class="monitor-stat">
+            <small>Siswa bergabung</small
+            ><strong id="monitorParticipantCount">0</strong>
+          </article>
+          <article class="monitor-stat">
+            <small>Catatan aktivitas</small
+            ><strong id="monitorEventCount">0</strong>
+          </article>
+        </div>
+        <div class="monitor-card">
+          <div class="monitor-card-heading">
+            <div>
+              <h3>Sesi pembelajaran</h3>
+              <p class="muted">
+                Pilih sesi untuk melihat peserta dan aktivitas terbaru. Klik sesi untuk melanjutkan atau mengakhiri sesi dari panel Buat Sesi Belajar.
+              </p>
+            </div>
+            <button
+              id="refreshMonitoring"
+              class="btn btn-light small"
+              type="button"
+            >
+              Muat ulang
+            </button>
+          </div>
+          <div id="monitorSessionList" class="monitor-session-list">
+            <p class="empty-state">Masuk sebagai guru untuk memuat sesi.</p>
+          </div>
+        </div>
+        <div class="monitor-card">
+          <div class="monitor-card-heading">
+            <div>
+              <h3>Aktivitas siswa</h3>
+              <p id="monitorSelectedSession" class="muted">
+                Belum ada sesi dipilih.
+              </p>
+            </div>
+          </div>
+          <div id="monitorActivityList" class="monitor-activity-list">
+            <p class="empty-state">Aktivitas akan muncul saat sesi dipilih.</p>
+          </div>
+        </div>
+      </section>
+      <section id="reportPanel" class="panel secondary-panel">
+        <div class="section-title-row">
+          <div class="section-title-icon">
+            <img src="assets/images/kendali Guru/Clipboard.png" alt="" />
+          </div>
+          <div>
+            <p class="eyebrow">RINGKASAN PEMBELAJARAN</p>
+            <h2>Laporan</h2>
+            <p class="muted">Laporan sesi pembelajaran siswa.</p>
+          </div>
+        </div>
+        <div class="monitor-card">
+          <div class="monitor-card-heading">
+            <div>
+              <h3>Riwayat laporan sesi</h3>
+              <p class="muted">
+                Rekap per siswa dan per sesi berdasarkan aktivitas yang tercatat. Unduh hasilnya dalam format Excel setelah pembelajaran.
+              </p>
+            </div>
+            <div class="button-row">
+              <button
+                id="downloadTemplate"
+                class="btn btn-light small"
+                type="button"
+              >
+                Unduh Template Excel</button
+              ><button
+                id="exportReports"
+                class="btn btn-blue small"
+                type="button"
+              >
+                Unduh Rekap Excel</button
+              ><button
+                id="refreshReports"
+                class="btn btn-light small"
+                type="button"
+              >
+                Muat ulang
+              </button>
+            </div>
+          </div>
+          <div class="report-summary-grid" aria-live="polite">
+            <article class="report-summary-card report-summary-blue"><small>Siswa tercatat</small><strong id="reportStudentCount">0</strong></article>
+            <article class="report-summary-card report-summary-lilac"><small>Sesi tercatat</small><strong id="reportSessionCount">0</strong></article>
+            <article class="report-summary-card report-summary-mint"><small>Total aktivitas</small><strong id="reportActivityCount">0</strong></article>
+            <article class="report-summary-card report-summary-peach"><small>Total poin</small><strong id="reportPointsCount">0</strong></article>
+          </div>
+          <section class="class-analytics" aria-labelledby="classAnalyticsTitle">
+            <div class="class-analytics-heading">
+              <div>
+                <p class="eyebrow">ANALISIS KELAS</p>
+                <h3 id="classAnalyticsTitle">Gambaran perkembangan kelas</h3>
+                <p class="muted">Ringkasan dihitung dari aktivitas yang benar-benar tercatat pada sesi dan filter yang dipilih.</p>
+              </div>
+              <span class="analytics-live-label">Mengikuti filter laporan</span>
+            </div>
+            <div class="class-analytics-grid">
+              <article class="analytics-card analytics-card-mint">
+                <small>Siswa dengan aktivitas</small>
+                <strong id="analyticsActiveStudents">0</strong>
+                <span id="analyticsActiveHint">Dari 0 siswa tercatat</span>
+              </article>
+              <article class="analytics-card analytics-card-peach">
+                <small>Belum ada aktivitas</small>
+                <strong id="analyticsInactiveStudents">0</strong>
+                <span>Perlu ditinjau guru</span>
+              </article>
+              <article class="analytics-card analytics-card-lilac">
+                <small>Rata-rata aktivitas</small>
+                <strong id="analyticsAverageActivities">0</strong>
+                <span>Catatan per siswa</span>
+              </article>
+            </div>
+            <div class="analytics-detail-grid">
+              <article class="analytics-box">
+                <h4>Aktivitas berdasarkan kategori</h4>
+                <p class="analytics-caption">Jumlah catatan aktivitas, bukan nilai atau persentase penguasaan materi.</p>
+                <div id="analyticsCategoryBars" class="analytics-category-bars">
+                  <p class="empty-state">Belum ada data aktivitas.</p>
+                </div>
+              </article>
+              <article class="analytics-box">
+                <h4>Ringkasan per kelas</h4>
+                <p class="analytics-caption">Jumlah siswa unik, siswa aktif, dan total catatan aktivitas.</p>
+                <div id="analyticsClassBreakdown" class="analytics-class-breakdown">
+                  <p class="empty-state">Belum ada data kelas.</p>
+                </div>
+              </article>
+            </div>
+            <div class="analytics-attention" id="analyticsAttention">
+              <strong>Siswa yang perlu ditinjau</strong>
+              <p class="analytics-caption">Siswa tanpa catatan aktivitas pada data yang sedang ditampilkan.</p>
+              <div id="analyticsInactiveList" class="analytics-inactive-list">
+                <p class="empty-state">Belum ada data siswa.</p>
+              </div>
+            </div>
+          </section>
+          <div class="report-filters">
+            <label for="reportSessionFilter">Tampilkan sesi<select id="reportSessionFilter"><option value="all">Semua sesi</option></select></label>
+            <label for="reportSearch">Cari siswa<input id="reportSearch" type="search" placeholder="Ketik nama siswa atau kelas..." autocomplete="off" /></label>
+            <button id="clearReportFilters" class="btn btn-light small" type="button">Reset filter</button>
+          </div>
+          <p id="reportResultInfo" class="report-result-info" aria-live="polite">Belum ada laporan dimuat.</p>
+          <div id="reportList" class="report-list">
+            <p class="empty-state">Masuk sebagai guru untuk memuat laporan.</p>
+          </div>
+        </div>
+      </section>
 
-    <footer>✦ BangunRuangAR · Belajar geometri dengan menyenangkan</footer>
-    <div id="message" class="message" role="status" aria-live="polite"></div>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script type="module" src="js/mode-fokus.js"></script>
-  <script>
-    document.querySelector('[data-goto-session]')?.addEventListener('click', () => {
-      document.querySelector('[data-panel="teacher"]')?.click();
-      setTimeout(() => document.querySelector('.session-preview')?.scrollIntoView({behavior:'smooth',block:'start'}), 80);
-    });
-    document.querySelectorAll('.teacher-tabs .tab').forEach(button => button.addEventListener('click', () => {
-      document.querySelector('.teacher-shell')?.scrollIntoView({behavior:'smooth',block:'start'});
-    }));
-    const syncTeacherHeader = () => {
-      const controls = document.getElementById('teacherControls');
-      const loginCard = document.getElementById('teacherLoginCard');
-      const welcome = document.getElementById('teacherWelcome');
-      const headerName = document.getElementById('teacherHeaderName');
-      const loggedIn = controls && !controls.hidden;
-      if (loginCard) loginCard.hidden = loggedIn;
-      if (loggedIn && welcome && welcome.textContent && headerName) {
-        const match = welcome.textContent.match(/Berhasil masuk sebagai (.+)\\.?/i);
-        if (match) headerName.textContent = 'Halo, ' + match[1].replace(/\\.$/, '') + '!';
-      }
-    };
-    const teacherObserver = new MutationObserver(syncTeacherHeader);
-    ['teacherControls','teacherWelcome'].forEach(id => {
-      const node = document.getElementById(id);
-      if (node) teacherObserver.observe(node, {attributes:true,childList:true,characterData:true,subtree:true});
-    });
-    syncTeacherHeader();
-
-    // Pilihan kelas header dibangun dari kelas yang muncul pada daftar akun siswa.
-    // Daftar diperbarui kembali setiap kali daftar siswa dimuat/berubah.
-    const activeClassSelect = document.getElementById('activeClassSelect');
-    const studentListForClasses = document.getElementById('studentList');
-    const sessionClassInput = document.getElementById('className');
-
-    const refreshActiveClassOptions = () => {
-      if (!activeClassSelect || !studentListForClasses) return;
-      const previousValue = activeClassSelect.value;
-      const classPattern = /\b(?:VII|VIII|IX|X|7|8|9|10)\s*[A-Z]\b/gi;
-      const found = new Set();
-      studentListForClasses.querySelectorAll('.student-row').forEach(row => {
-        const matches = row.textContent.match(classPattern) || [];
-        matches.forEach(value => found.add(value.replace(/\s+/g, ' ').trim().toUpperCase()));
+      <footer>✦ BangunRuangAR · Belajar geometri dengan menyenangkan</footer>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script type="module" src="js/mode-fokus.js"></script>
+    <script>
+      document
+        .querySelector("[data-goto-session]")
+        ?.addEventListener("click", () => {
+          document.querySelector('[data-panel="teacher"]')?.click();
+          setTimeout(
+            () =>
+              document
+                .querySelector(".session-preview")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+            80,
+          );
+        });
+      document.querySelectorAll(".teacher-tabs .tab").forEach((button) =>
+        button.addEventListener("click", () => {
+          document
+            .querySelector(".teacher-shell")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }),
+      );
+      const syncTeacherHeader = () => {
+        const controls = document.getElementById("teacherControls");
+        const loginCard = document.getElementById("teacherLoginCard");
+        const welcome = document.getElementById("teacherWelcome");
+        const headerName = document.getElementById("teacherHeaderName");
+        const loggedIn = controls && !controls.hidden;
+        if (loginCard) loginCard.hidden = loggedIn;
+        if (loggedIn && welcome && welcome.textContent && headerName) {
+          const match = welcome.textContent.match(
+            /Berhasil masuk sebagai (.+)\\.?/i,
+          );
+          if (match)
+            headerName.textContent =
+              "Halo, " + match[1].replace(/\\.$/, "") + "!";
+        }
+      };
+      const teacherObserver = new MutationObserver(syncTeacherHeader);
+      ["teacherControls", "teacherWelcome"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node)
+          teacherObserver.observe(node, {
+            attributes: true,
+            childList: true,
+            characterData: true,
+            subtree: true,
+          });
       });
-      // Fallback untuk format daftar siswa yang belum memakai .student-row.
-      if (!found.size) {
-        const matches = studentListForClasses.textContent.match(classPattern) || [];
-        matches.forEach(value => found.add(value.replace(/\s+/g, ' ').trim().toUpperCase()));
-      }
-      const classes = [...found].sort((a, b) => a.localeCompare(b, 'id', {numeric:true}));
-      activeClassSelect.replaceChildren();
-      if (!classes.length) {
-        const option = document.createElement('option');
-        option.value = '';
-        option.textContent = 'Belum ada kelas';
-        activeClassSelect.append(option);
-        return;
-      }
-      classes.forEach(className => {
-        const option = document.createElement('option');
-        option.value = className;
-        option.textContent = className;
-        activeClassSelect.append(option);
-      });
-      if (classes.includes(previousValue)) activeClassSelect.value = previousValue;
-      else activeClassSelect.selectedIndex = 0;
-    };
+      syncTeacherHeader();
 
-    activeClassSelect?.addEventListener('change', () => {
-      if (sessionClassInput && activeClassSelect.value) {
-        sessionClassInput.value = activeClassSelect.value;
-      }
-    });
+      // Pilihan kelas header dibangun dari kelas yang muncul pada daftar akun siswa.
+      // Daftar diperbarui kembali setiap kali daftar siswa dimuat/berubah.
+      const activeClassSelect = document.getElementById("activeClassSelect");
+      const studentListForClasses = document.getElementById("studentList");
+      const sessionClassInput = document.getElementById("className");
 
-    if (studentListForClasses) {
-      new MutationObserver(refreshActiveClassOptions).observe(studentListForClasses, {
-        childList: true, subtree: true, characterData: true
+      const refreshActiveClassOptions = () => {
+        if (!activeClassSelect || !studentListForClasses) return;
+        const previousValue = activeClassSelect.value;
+        const classPattern = /\b(?:VII|VIII|IX|X|7|8|9|10)\s*[A-Z]\b/gi;
+        const found = new Set();
+        studentListForClasses
+          .querySelectorAll(".student-row")
+          .forEach((row) => {
+            const matches = row.textContent.match(classPattern) || [];
+            matches.forEach((value) =>
+              found.add(value.replace(/\s+/g, " ").trim().toUpperCase()),
+            );
+          });
+        // Fallback untuk format daftar siswa yang belum memakai .student-row.
+        if (!found.size) {
+          const matches =
+            studentListForClasses.textContent.match(classPattern) || [];
+          matches.forEach((value) =>
+            found.add(value.replace(/\s+/g, " ").trim().toUpperCase()),
+          );
+        }
+        const classes = [...found].sort((a, b) =>
+          a.localeCompare(b, "id", { numeric: true }),
+        );
+        activeClassSelect.replaceChildren();
+        if (!classes.length) {
+          const option = document.createElement("option");
+          option.value = "";
+          option.textContent = "Belum ada kelas";
+          activeClassSelect.append(option);
+          return;
+        }
+        classes.forEach((className) => {
+          const option = document.createElement("option");
+          option.value = className;
+          option.textContent = className;
+          activeClassSelect.append(option);
+        });
+        if (classes.includes(previousValue))
+          activeClassSelect.value = previousValue;
+        else activeClassSelect.selectedIndex = 0;
+      };
+
+      activeClassSelect?.addEventListener("change", () => {
+        if (sessionClassInput && activeClassSelect.value) {
+          sessionClassInput.value = activeClassSelect.value;
+        }
       });
-    }
-    refreshActiveClassOptions();
-  </script>
-</body>
+
+      if (studentListForClasses) {
+        new MutationObserver(refreshActiveClassOptions).observe(
+          studentListForClasses,
+          {
+            childList: true,
+            subtree: true,
+            characterData: true,
+          },
+        );
+      }
+      refreshActiveClassOptions();
+    </script>
+  </body>
 </html>

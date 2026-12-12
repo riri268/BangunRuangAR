@@ -133,6 +133,9 @@
       modestbranding: "1",
     });
     frame.src = `https://www.youtube-nocookie.com/embed/${item.id}?${params.toString()}`;
+    window.trackBangunRuangActivity?.("video_opened", {
+      title: item.title,
+    });
     frame.hidden = false;
     poster.hidden = true;
     playButton.hidden = true;

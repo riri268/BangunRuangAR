@@ -81,6 +81,13 @@
     document.getElementById("statEdges").textContent = data.edges;
     document.getElementById("statVertices").textContent = data.vertices;
 
+    // Catat objek yang benar-benar dipilih siswa selama sesi Mode Fokus aktif.
+    // Event ini hanya mengirim nama objek, bukan data pribadi siswa.
+    window.trackBangunRuangActivity?.("exploration_opened", {
+      title: data.name,
+      activityName: "Memilih model 3D"
+    });
+
     loading.classList.remove("is-hidden");
     viewer.setAttribute("alt", "Model 3D " + data.name);
     viewer.setAttribute("src", modelBase + data.file);

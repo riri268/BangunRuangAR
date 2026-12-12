@@ -1,0 +1,108 @@
+/* =========================================================
+   AKSES PERAN BANGUNRUANGAR
+   Dua tombol akses tampil berdampingan untuk pengunjung umum.
+   Setelah autentikasi, navigasi khusus peran mengambil alih.
+   ========================================================= */
+#studentModeNav[hidden],
+#teacherControlNav[hidden],
+#studentLoginEntry[hidden],
+#teacherLoginEntry[hidden] {
+  display: none !important;
+}
+
+.role-entry-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.role-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 15px;
+  color: #263d70;
+  font: 900 12px/1.15 Nunito, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(73,104,157,.10), inset 0 1px 0 rgba(255,255,255,.8);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.role-entry-student {
+  background: linear-gradient(115deg, #e8fff4, #d9f5ff);
+  border-color: #c9eee3;
+}
+.role-entry-teacher {
+  background: linear-gradient(115deg, #eee8ff, #e0edff);
+  border-color: #dcd5ff;
+}
+.role-entry:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.04);
+  box-shadow: 0 7px 16px rgba(73,104,157,.15);
+}
+.role-entry:focus-visible {
+  outline: 3px solid rgba(67,154,226,.42);
+  outline-offset: 2px;
+}
+.role-entry:active { transform: translateY(0); }
+
+@media (max-width: 1050px) {
+  .role-entry-group { gap: 5px; }
+  .role-entry { min-height: 37px; padding: 7px 9px; font-size: 11px; }
+}
+@media (max-width: 760px) {
+  .role-entry-group { gap: 4px; }
+  .role-entry { min-height: 34px; padding: 6px 8px; gap: 4px; font-size: 10px; border-radius: 12px; }
+}
+@media (max-width: 520px) {
+  .role-entry-group { flex-direction: column; align-items: stretch; gap: 3px; }
+  .role-entry { min-height: 27px; padding: 4px 6px; font-size: 9px; border-radius: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .role-entry { transition: none; }
+}
+
+/* Menu akun guru dan tombol logout siswa; tidak mengubah tata letak dashboard. */
+.topbar { position: relative; }
+.profile-account-menu[hidden] { display: none !important; }
+.profile-account-menu {
+  position: absolute;
+  z-index: 1400;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(260px, calc(100vw - 32px));
+  padding: 12px;
+  border: 1px solid rgba(119, 137, 190, .18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 14px 38px rgba(47, 65, 116, .18);
+}
+.profile-account-heading { display: grid; gap: 4px; padding: 5px 7px 12px; }
+.profile-account-heading strong { color: #263d78; font: 900 13px/1.3 Nunito, sans-serif; }
+.profile-account-heading span { color: #7b86a3; font: 600 11px/1.4 Nunito, sans-serif; overflow-wrap: anywhere; }
+.profile-account-logout, .profile-logout-button {
+  border: 1px solid rgba(226, 93, 111, .2);
+  border-radius: 12px;
+  background: #fff4f4;
+  color: #b83e55;
+  font: 800 12px/1.2 Nunito, sans-serif;
+  cursor: pointer;
+}
+.profile-account-logout { width: 100%; padding: 11px 12px; text-align: left; }
+.profile-account-logout:hover, .profile-logout-button:hover { background: #ffe9ec; }
+.profile-action-buttons { display: flex; align-items: center; gap: 8px; }
+.profile-logout-button { padding: 12px 15px; }
+.profile-logout-button[hidden] { display: none !important; }
+.profile-account-logout:disabled, .profile-logout-button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 680px) {
+  .profile-account-menu { right: 0; }
+  .profile-action-buttons { width: 100%; }
+  .profile-action-buttons .profile-save-button { flex: 1; }
+}

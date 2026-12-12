@@ -450,6 +450,12 @@
       selectedType === "materi" ? topicSelect.value : null,
       { score: percent, points: score, total: questions.length },
     );
+    window.trackBangunRuangActivity?.("quiz_completed", {
+      title: selectedType === "materi" ? topicSelect.value : selectedType,
+      score: percent,
+      points: score,
+      total: questions.length,
+    });
     $("kuisScore").textContent = score;
     $("kuisResultTitle").textContent =
       percent >= 80

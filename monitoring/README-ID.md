@@ -132,3 +132,23 @@ Jenis event yang didukung:
 - `reflection_saved`
 
 Pemanggilan harus dilakukan ketika siswa benar-benar membuka/menyelesaikan aktivitas, bukan hanya saat halaman dimuat. Tracker sesi ini hanya mengirim aktivitas jika siswa login dan telah bergabung pada sesi yang sedang aktif. Untuk pencatatan lintas sesi, diperlukan rancangan koleksi Firestore dan aturan akses tambahan yang terpisah.
+
+## Tahap 2 — penguatan Firebase Authentication dan Firestore Rules
+
+- Callable Functions akun siswa tetap menggunakan region `asia-southeast2`, sama dengan konfigurasi client pada halaman guru dan siswa.
+- Proses login siswa memeriksa ulang hash PIN di dalam transaksi sebelum menerbitkan sesi login. Jika PIN di-reset pada saat login berlangsung, PIN lama ditolak.
+- Firestore Rules memvalidasi durasi dan kode sesi, transisi status sesi, data peserta, timestamp heartbeat, avatar, serta metadata activity log. Hash PIN pada `studentCodes` tetap tidak dapat dibaca/ditulis dari browser.
+- File `public/js/firebase-config.js` dipertahankan; jangan menggantinya dengan konfigurasi contoh.
+
+Pemeriksaan lokal pada paket ini: `node --check functions/student-auth.js` dan `node --check functions/index.js` berhasil. Firestore Rules belum diuji melalui Emulator Suite dan belum di-deploy ke proyek Firebase.
+
+Setelah meninjau perubahan dan menyetujui deployment, jalankan dari folder proyek yang berisi `firebase.json`:
+
+```bash
+cd functions
+npm install
+cd ..
+firebase deploy --only firestore:rules,functions
+```
+
+Deployment Cloud Functions memerlukan paket Firebase Blaze dan dapat menimbulkan biaya. Kegagalan CORS pada browser tidak diselesaikan dengan menambahkan header CORS sembarangan: pastikan callable function sudah berhasil di-deploy ke region `asia-southeast2`, lalu uji ulang.

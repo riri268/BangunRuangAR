@@ -837,6 +837,11 @@
       total: questions.length,
       topics: [...new Set(questions.map((q) => q.topic))],
     });
+    window.trackBangunRuangActivity?.("practice_completed", {
+      title: "Latihan Soal",
+      score: points,
+      total: questions.length,
+    });
     $("resultScore").textContent = `${points}`;
     const goal = $("latihanGoal")?.value.trim();
     $("resultSummary").textContent =

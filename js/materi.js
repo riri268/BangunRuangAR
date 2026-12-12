@@ -66,6 +66,10 @@
   function savePendingMaterial() {
     if (!pendingMaterial) return;
     window.recordLearningProgress?.("materi", pendingMaterial);
+    window.trackBangunRuangActivity?.("material_opened", {
+      title: pendingMaterial,
+      material: pendingMaterial,
+    });
     pendingMaterial = null;
   }
 
