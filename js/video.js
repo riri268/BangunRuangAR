@@ -1,9 +1,10 @@
-/* Halaman Video BangunRuang — pemutaran melalui YouTube embed.
-   Video ditayangkan dari kanal sumber; tidak mengunduh/menyalin MP4.
+/* Halaman Video BangunRuang.
+   Video yang sudah tersedia diputar dari MP4 lokal; materi lain tetap memakai YouTube.
 */
 (() => {
   const body = document.body;
   const frame = document.getElementById("youtubeFrame");
+  const localVideo = document.getElementById("localVideo");
   const poster = document.getElementById("videoPoster");
   const playButton = document.getElementById("videoBigPlay");
   const previewControls = document.getElementById("videoPreviewControls");
@@ -14,6 +15,7 @@
   const caption = document.getElementById("videoScreenCaption");
   const list = document.getElementById("videoList");
   const search = document.getElementById("videoSearch");
+  const openYoutubeButton = document.getElementById("videoOpenYoutube");
   const toast = (message) => {
     if (typeof window.showToast === "function") window.showToast(message);
   };
@@ -22,38 +24,30 @@
     intro: {
       title: "Mengenal Bangun Ruang",
       subtitle: "Video Pembelajaran Matematika • Kelas VII",
-      channel: "SayaBisa",
-      id: "mSoKyLJehYM",
-      start: 0,
+      channel: "Video Lokal BangunRuang",
+      mp4: "assets/images/videomateri/mengenal_bangun_ruang.mp4",
       poster: "assets/images/video/thumbnail_mengenal_bangun_ruang.png",
-      youtube: "https://www.youtube.com/watch?v=mSoKyLJehYM",
     },
     kubus: {
       title: "Mengenal Kubus",
       subtitle: "Sifat, jaring-jaring, dan rumus kubus",
-      channel: "Utak Atik Otak",
-      id: "qjGslpQoex0",
-      start: 135,
+      channel: "Video Lokal BangunRuang",
+      mp4: "assets/images/videomateri/video_materikubus.mp4",
       poster: "assets/images/video/thumbnail_Kubus.png",
-      youtube: "https://www.youtube.com/watch?v=qjGslpQoex0&t=135s",
     },
     balok: {
       title: "Mengenal Balok",
       subtitle: "Sifat, jaring-jaring, dan rumus balok",
-      channel: "Utak Atik Otak",
-      id: "qjGslpQoex0",
-      start: 528,
+      channel: "Video Lokal BangunRuang",
+      mp4: "assets/images/videomateri/video_materibalok.mp4",
       poster: "assets/images/video/thumbnail_balok.png",
-      youtube: "https://www.youtube.com/watch?v=qjGslpQoex0&t=528s",
     },
     prisma: {
       title: "Mengenal Prisma",
       subtitle: "Luas permukaan dan volume prisma",
-      channel: "Latihan Berkarya",
-      id: "7tifdC9KOtQ",
-      start: 0,
+      channel: "Video Lokal BangunRuang",
+      mp4: "assets/images/videomateri/video_materiprisma.mp4",
       poster: "assets/images/video/thumbnail_Prisma.png",
-      youtube: "https://www.youtube.com/watch?v=7tifdC9KOtQ",
     },
     limas: {
       title: "Mengenal Limas",
@@ -92,58 +86,97 @@
       youtube: "https://www.youtube.com/watch?v=GFaObvVkQPI&t=108s",
     },
   };
+
   let currentId = "intro";
   let liked = false;
   let saved = false;
 
+  function stopPlayers() {
+    if (localVideo) {
+      localVideo.pause();
+      localVideo.removeAttribute("src");
+      localVideo.load();
+      localVideo.hidden = true;
+    }
+    if (frame) {
+      frame.removeAttribute("src");
+      frame.hidden = true;
+    }
+  }
+
   function setPlayer(id, autoplay = false) {
     const item = catalog[id];
-    if (!item) return;
+    if (!item || !poster || !playButton) return;
+
     currentId = id;
     title.textContent = item.title;
     subtitle.textContent = item.subtitle;
-    source.textContent = `Sumber: ${item.channel} • YouTube`;
+    source.textContent = `Sumber: ${item.channel}${item.mp4 ? " • MP4 Lokal" : " • YouTube"}`;
     caption.textContent = item.title;
+
     const screen = document.querySelector(".video-screen");
     screen?.classList.toggle("shape-video-screen", id !== "intro");
+    stopPlayers();
+
     poster.src = item.poster;
     poster.alt = `Sampul video ${item.title}`;
     poster.hidden = false;
-    frame.hidden = true;
-    frame.removeAttribute("src");
     playButton.hidden = false;
     if (previewControls) previewControls.hidden = false;
+    if (openYoutubeButton) openYoutubeButton.hidden = Boolean(item.mp4);
+
     document.querySelectorAll(".video-list-item").forEach((button) => {
       const active = button.dataset.videoId === id;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
+
     if (autoplay) playCurrent();
   }
 
-  function playCurrent() {
+  async function playCurrent() {
     const item = catalog[currentId];
     if (!item) return;
+
+    window.trackBangunRuangActivity?.("video_opened", { title: item.title });
+    poster.hidden = true;
+    playButton.hidden = true;
+    if (previewControls) previewControls.hidden = true;
+
+    if (item.mp4) {
+      if (!localVideo) return;
+      if (frame) {
+        frame.removeAttribute("src");
+        frame.hidden = true;
+      }
+      localVideo.src = item.mp4;
+      localVideo.hidden = false;
+      localVideo.load();
+      try {
+        await localVideo.play();
+      } catch (error) {
+        poster.hidden = false;
+        playButton.hidden = false;
+        if (previewControls) previewControls.hidden = false;
+        toast("Video belum dapat diputar. Periksa file MP4 dan lokasi folder videomateri.");
+      }
+      return;
+    }
+
+    if (!frame) return;
     const params = new URLSearchParams({
       autoplay: "1",
       controls: "1",
       rel: "0",
       playsinline: "1",
-      start: String(item.start),
+      start: String(item.start || 0),
       modestbranding: "1",
     });
     frame.src = `https://www.youtube-nocookie.com/embed/${item.id}?${params.toString()}`;
-    window.trackBangunRuangActivity?.("video_opened", {
-      title: item.title,
-    });
     frame.hidden = false;
-    poster.hidden = true;
-    playButton.hidden = true;
-    if (previewControls) previewControls.hidden = true;
   }
 
-  // Tombol video pengantar pada materi Tabung membuka halaman Video
-  // dan langsung memilih video Tabung, tanpa mengubah tahap materi lainnya.
+  // Tombol video Tabung tetap menggunakan sumber YouTube yang lama.
   document.querySelectorAll('[data-tabung-video="tabung"]').forEach((button) => {
     button.addEventListener("click", () => {
       setPlayer("tabung", false);
@@ -158,126 +191,115 @@
 
   playButton?.addEventListener("click", playCurrent);
   previewPlay?.addEventListener("click", playCurrent);
-  list
-    ?.querySelectorAll("[data-video-id]")
-    .forEach((button) =>
-      button.addEventListener("click", () =>
-        setPlayer(button.dataset.videoId, true),
-      ),
-    );
-
-  document.getElementById("videoOpenYoutube")?.addEventListener("click", () => {
-    const item = catalog[currentId];
-    window.open(item.youtube, "_blank", "noopener,noreferrer");
+  list?.querySelectorAll("[data-video-id]").forEach((button) => {
+    button.addEventListener("click", () => setPlayer(button.dataset.videoId, true));
   });
+
+  openYoutubeButton?.addEventListener("click", () => {
+    const item = catalog[currentId];
+    if (item?.youtube) window.open(item.youtube, "_blank", "noopener,noreferrer");
+  });
+
   document.getElementById("videoShare")?.addEventListener("click", async () => {
     const item = catalog[currentId];
+    const shareUrl = item.mp4 ? window.location.href : item.youtube;
     try {
-      if (navigator.share)
+      if (navigator.share) {
         await navigator.share({
           title: item.title,
           text: `Yuk belajar ${item.title} di BangunRuang!`,
-          url: item.youtube,
+          url: shareUrl,
         });
-      else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(item.youtube);
-        toast("Tautan YouTube berhasil disalin.");
-      } else toast("Salin tautan video dari tombol YouTube.");
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        toast("Tautan halaman berhasil disalin.");
+      } else {
+        toast("Gunakan alamat halaman BangunRuang untuk membagikan video lokal.");
+      }
     } catch (_) {
-      /* pengguna membatalkan dialog berbagi */
+      /* Pengguna membatalkan dialog berbagi. */
     }
   });
+
   document.getElementById("videoLike")?.addEventListener("click", (event) => {
     liked = !liked;
     event.currentTarget.classList.toggle("active", liked);
     event.currentTarget.setAttribute("aria-pressed", String(liked));
-    event.currentTarget.innerHTML = liked
-      ? "♥ <span>Disukai</span>"
-      : "♡ <span>Suka</span>";
+    event.currentTarget.innerHTML = liked ? "♥ <span>Disukai</span>" : "♡ <span>Suka</span>";
     toast(liked ? "Video ditandai disukai." : "Tanda suka dibatalkan.");
   });
+
   document.getElementById("videoSave")?.addEventListener("click", (event) => {
     saved = !saved;
     event.currentTarget.classList.toggle("active", saved);
     event.currentTarget.setAttribute("aria-pressed", String(saved));
-    event.currentTarget.innerHTML = saved
-      ? "✓ <span>Disimpan</span>"
-      : "♧ <span>Simpan</span>";
+    event.currentTarget.innerHTML = saved ? "✓ <span>Disimpan</span>" : "♧ <span>Simpan</span>";
     try {
-      const savedItems = JSON.parse(
-        localStorage.getItem("bangunruangSavedVideos") || "[]",
-      );
+      const savedItems = JSON.parse(localStorage.getItem("bangunruangSavedVideos") || "[]");
       const next = saved
         ? [...new Set([...savedItems, currentId])]
         : savedItems.filter((id) => id !== currentId);
       localStorage.setItem("bangunruangSavedVideos", JSON.stringify(next));
     } catch (_) {
-      /* penyimpanan lokal tidak tersedia */
+      /* Penyimpanan lokal tidak tersedia. */
     }
-    toast(
-      saved
-        ? "Video ditambahkan ke daftar simpan."
-        : "Video dihapus dari daftar simpan.",
-    );
+    toast(saved ? "Video ditambahkan ke daftar simpan." : "Video dihapus dari daftar simpan.");
   });
+
   search?.addEventListener("input", () => {
     const query = search.value.trim().toLocaleLowerCase("id");
     let visible = 0;
-    list.querySelectorAll("[data-video-id]").forEach((button) => {
+    list?.querySelectorAll("[data-video-id]").forEach((button) => {
       const item = catalog[button.dataset.videoId];
       const matches = `${item.title} ${item.subtitle} ${item.channel}`
-        .toLocaleLowerCase("id")
-        .includes(query);
+        .toLocaleLowerCase("id").includes(query);
       button.hidden = !matches;
       if (matches) visible++;
     });
-    if (!visible && query)
-      toast("Video tidak ditemukan. Coba kata kunci lain.");
+    if (!visible && query) toast("Video tidak ditemukan. Coba kata kunci lain.");
   });
 
-  document.querySelectorAll('[data-page="Video"]').forEach((button) =>
+  document.querySelectorAll('[data-page="Video"]').forEach((button) => {
     button.addEventListener("click", () => {
       body.classList.remove("page-materi", "page-explorasi3d");
       body.classList.add("page-video");
       if (search) search.value = "";
-      list
-        .querySelectorAll("[data-video-id]")
-        .forEach((item) => (item.hidden = false));
+      list?.querySelectorAll("[data-video-id]").forEach((item) => (item.hidden = false));
       setPlayer(currentId, false);
-    }),
-  );
-  document
-    .querySelectorAll('[data-page]:not([data-page="Video"])')
-    .forEach((button) =>
-      button.addEventListener("click", () => {
-        body.classList.remove("page-video");
-        if (frame) {
-          frame.removeAttribute("src");
-          frame.hidden = true;
-        }
-      }),
-    );
+    });
+  });
+
+  document.querySelectorAll('[data-page]:not([data-page="Video"])').forEach((button) => {
+    button.addEventListener("click", () => {
+      body.classList.remove("page-video");
+      stopPlayers();
+    });
+  });
+
   if (new URLSearchParams(location.search).get("page") === "video") {
     body.classList.add("page-video");
-    document
-      .querySelectorAll(".nav-link")
-      .forEach((link) =>
-        link.classList.toggle("active", link.dataset.page === "Video"),
-      );
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.classList.toggle("active", link.dataset.page === "Video");
+    });
   }
-  // Rapikan thumbnail daftar: ikon bangun ruang berada di tengah
-  // dan label durasi tidak ditampilkan pada setiap kartu.
+
   list?.querySelectorAll(".video-list-item").forEach((button) => {
     const thumb = button.querySelector(".video-thumb");
     if (!thumb) return;
+    if (button.dataset.videoId !== "intro") thumb.classList.add("shape-thumb");
+    thumb.querySelectorAll(".video-duration").forEach((duration) => duration.remove());
+  });
 
-    if (button.dataset.videoId !== "intro") {
-      thumb.classList.add("shape-thumb");
+  // Bersihkan pemutaran saat halaman ditinggalkan.
+  localVideo?.addEventListener("error", () => {
+    if (!localVideo.hidden) {
+      localVideo.pause();
+      localVideo.hidden = true;
+      poster.hidden = false;
+      playButton.hidden = false;
+      if (previewControls) previewControls.hidden = false;
+      toast("File MP4 tidak ditemukan. Pastikan nama file dan folder videomateri sudah benar.");
     }
-
-    thumb.querySelectorAll(".video-duration").forEach((duration) => {
-      duration.remove();
-    });
   });
 
   setPlayer("intro", false);
