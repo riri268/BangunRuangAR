@@ -79,11 +79,9 @@
     bola: {
       title: "Mengenal Bola",
       subtitle: "Sifat, luas permukaan, dan volume bola",
-      channel: "SayaBisa",
-      id: "GFaObvVkQPI",
-      start: 108,
+      channel: "Video Lokal BangunRuang",
+      mp4: "assets/images/videomateri/video_materibola.mp4",
       poster: "assets/images/video/thumbnail_Bola.png",
-      youtube: "https://www.youtube.com/watch?v=GFaObvVkQPI&t=108s",
     },
   };
 
