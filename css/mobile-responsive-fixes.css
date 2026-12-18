@@ -1,9 +1,8 @@
 /* =========================================================
-   BANGUNRUANGAR — MOBILE RESPONSIVE FIX
-   Menggantikan mobile-responsive-fixes.css sebelumnya.
-   Fokus: drawer sidebar selalu di atas konten, tidak tembus,
-   serta Beranda mengalir vertikal pada layar HP.
-   Desktop tidak disentuh.
+   BANGUNRUANGAR — MOBILE RESPONSIVE FIX (REVISI 2)
+   Hanya menimpa tampilan pada layar <= 720px.
+   Tidak mengubah HTML, JavaScript, Firebase, materi,
+   maupun tampilan desktop dan tablet.
    ========================================================= */
 
 @media (max-width: 720px) {
@@ -43,12 +42,7 @@
     overflow-y: auto !important;
     overscroll-behavior: contain;
     opacity: 1 !important;
-    background: linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #fffaff 58%,
-      #f5f0ff 100%
-    ) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fffaff 58%, #f5f0ff 100%) !important;
     border: 2px solid rgba(255, 255, 255, 0.99) !important;
     box-shadow: 12px 12px 34px rgba(45, 59, 111, 0.24) !important;
     backdrop-filter: none !important;
@@ -59,7 +53,6 @@
     transform: translateX(0) !important;
   }
 
-  /* Latar gelap berada di antara halaman dan drawer. */
   body.sidebar-open::before {
     content: "";
     position: fixed;
@@ -98,26 +91,22 @@
     margin-top: auto;
   }
 
-  /* Saat drawer terbuka, elemen sticky tidak boleh berada di atas drawer. */
-  body.sidebar-open .main-content > .topbar,
-  body.sidebar-open .dashboard-view .hero-stage {
-    z-index: 1 !important;
-  }
-
-  /* ---------- TOPBAR ---------- */
+  /* ---------- TOPBAR: PENCARIAN, TEMA, DAN PROFIL ----------
+     Semua kontrol tetap tampil. Pada HP kecil nama profil
+     dipadatkan, bukan menghilangkan tombol profilnya. */
   .main-content > .topbar {
     box-sizing: border-box;
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    width: auto;
-    min-width: 0;
-    max-width: 100%;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
     height: auto !important;
-    min-height: 48px;
+    min-height: 48px !important;
     margin: 0 0 10px 52px !important;
-    padding: 3px 0 5px;
-    gap: 6px;
+    padding: 3px 0 5px !important;
+    gap: 6px !important;
   }
 
   .topbar-spacer {
@@ -126,82 +115,167 @@
 
   .topbar .search-box {
     order: 1;
-    flex: 1 1 80px;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    height: 40px;
-    padding: 0 9px;
-    gap: 6px;
+    display: flex !important;
+    flex: 1 1 105px !important;
+    width: auto !important;
+    min-width: 70px !important;
+    max-width: none !important;
+    height: 40px !important;
+    padding: 0 9px !important;
+    gap: 6px !important;
+    border-radius: 16px !important;
+  }
+
+  .topbar .search-icon,
+  .topbar .search-icon svg {
+    display: grid !important;
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
   }
 
   .topbar .search-box input {
-    min-width: 0;
-    font-size: 11px;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 11px !important;
   }
 
   .topbar .search-box kbd {
-    display: none;
+    display: none !important;
   }
 
   .topbar .notification {
     order: 2;
-    flex: 0 0 38px;
-    width: 38px;
-    height: 40px;
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 40px !important;
   }
 
-  .topbar .theme-toggle {
-    order: 3;
-    flex: 0 0 62px;
-    width: 62px;
-    height: 40px;
-    padding: 4px;
-  }
-
-  .topbar .theme-toggle b {
-    width: 27px;
-    height: 22px;
-  }
-
-  .topbar .theme-toggle b::after {
+  .topbar .notification svg {
     width: 18px;
     height: 18px;
   }
 
+  .topbar .theme-toggle {
+    order: 3;
+    display: flex !important;
+    flex: 0 0 62px !important;
+    width: 62px !important;
+    min-width: 62px !important;
+    height: 40px !important;
+    padding: 4px 5px !important;
+    gap: 3px !important;
+    border-radius: 14px !important;
+  }
+
+  .topbar .theme-toggle > span {
+    display: grid !important;
+    place-items: center;
+    width: 19px !important;
+    height: 22px !important;
+    flex: 0 0 19px !important;
+  }
+
+  .topbar .theme-toggle svg {
+    display: block !important;
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .topbar .theme-toggle b {
+    display: block !important;
+    position: relative;
+    flex: 0 0 29px !important;
+    width: 29px !important;
+    height: 22px !important;
+  }
+
+  .topbar .theme-toggle b::after {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
   .topbar .profile-pill {
     order: 4;
-    flex: 0 0 42px;
-    width: 42px;
-    max-width: 42px;
-    height: 40px;
-    justify-content: center;
-    padding: 3px;
-    gap: 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 145px !important;
+    height: 40px !important;
+    padding: 3px 8px 3px 4px !important;
+    gap: 5px !important;
+    border-radius: 14px !important;
   }
 
   .topbar .profile-avatar {
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
+    display: grid !important;
+    place-items: center;
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
+    border-radius: 10px !important;
   }
 
-  .topbar .profile-name,
+  .topbar .profile-avatar img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  .topbar .profile-name {
+    display: block !important;
+    min-width: 0 !important;
+    max-width: 72px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px !important;
+    line-height: 1.1;
+  }
+
   .topbar .chevron {
-    display: none !important;
+    display: grid !important;
+    place-items: center;
+    width: 13px !important;
+    height: 16px !important;
+    flex: 0 0 13px !important;
   }
 
+  .topbar .chevron svg {
+    display: block !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  /* Tombol Mode Fokus/Kendali Guru turun ke baris berikutnya
+     bila tersedia, tanpa mendorong kontrol utama keluar layar. */
   .topbar .role-entry-group:has(.role-entry:not([hidden])) {
     order: 5;
-    flex: 1 0 100%;
-    width: 100%;
-    justify-content: flex-end;
-    flex-direction: row;
-    gap: 6px;
-    padding: 2px 0;
+    display: flex !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    min-width: 0;
+    justify-content: flex-end !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 6px !important;
+    padding: 2px 0 3px !important;
   }
 
-  /* ---------- BERANDA ---------- */
+  .topbar .role-entry-group .role-entry {
+    min-height: 32px;
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  /* ---------- BERANDA: BANNER DAN KARTU PROGRES ---------- */
   .dashboard-view,
   .dashboard-view > section,
   .hero-stage,
@@ -213,7 +287,6 @@
     max-width: 100%;
   }
 
-  /* Matikan sticky pada panggung banner di HP agar tidak menindih konten. */
   .dashboard-view .hero-stage {
     position: relative !important;
     top: auto !important;
@@ -237,7 +310,7 @@
   .dashboard-view .hero-stage > .hero {
     position: relative !important;
     display: block !important;
-    flex: 0 0 auto;
+    flex: 0 0 auto !important;
     width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
@@ -255,8 +328,8 @@
     object-fit: contain !important;
   }
 
-  /* Kartu progres harus menjadi baris normal di bawah banner,
-     bukan kartu absolut yang menimpa banner atau menu. */
+  /* Kartu progres: judul di atas; lingkaran + jumlah aktivitas
+     di kiri; tombol Lihat Progres di kanan dalam satu baris. */
   .dashboard-view .hero-stage > .hero-progress {
     position: relative !important;
     inset: auto !important;
@@ -266,7 +339,14 @@
     left: auto !important;
     transform: none !important;
     align-self: stretch !important;
-    display: block;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(104px, 0.72fr) !important;
+    grid-template-areas:
+      "title title"
+      "content button" !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    row-gap: 5px !important;
     box-sizing: border-box !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -278,78 +358,139 @@
   }
 
   .hero-progress .progress-title {
-    font-size: 13px;
+    grid-area: title;
+    display: flex !important;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 13px !important;
+  }
+
+  .hero-progress .progress-title img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
   }
 
   .hero-progress .progress-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    padding: 7px 0;
+    grid-area: content;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    min-width: 0;
+    padding: 5px 0 !important;
   }
 
   .hero-progress .progress-ring {
-    width: 58px;
-    height: 58px;
-    flex: 0 0 58px;
-    font-size: 14px;
+    width: 58px !important;
+    height: 58px !important;
+    flex: 0 0 58px !important;
+    font-size: 14px !important;
   }
 
   .hero-progress .progress-ring::before {
-    inset: 6px;
+    inset: 6px !important;
+  }
+
+  .hero-progress .progress-content > div:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
   }
 
   .hero-progress .progress-count {
-    font-size: 19px;
+    font-size: 19px !important;
+    line-height: 1.1;
+    white-space: nowrap;
   }
 
   .hero-progress .progress-content small {
-    font-size: 10px;
+    font-size: 9px !important;
+    line-height: 1.2;
   }
 
   .hero-progress .progress-button {
-    width: 100%;
-    min-width: 0;
-    padding: 8px 10px;
-    font-size: 11px;
+    grid-area: button;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px;
+    margin: 0 !important;
+    padding: 8px 9px !important;
+    font-size: 11px !important;
+    white-space: nowrap;
   }
 
+  /* ---------- MENU CEPAT + BUKU ----------
+     Lima tombol mengisi dua baris, buku menjadi sel keenam:
+     tepat di sebelah kanan tombol Latihan dan Kuis. */
   .feature-row {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    align-items: start;
-    gap: 7px !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    gap: 5px !important;
     margin: 0 0 14px !important;
   }
 
   .feature-row > .quick-links {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    display: contents !important;
+  }
+
+  .feature-row > .quick-links > .quick-card {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
     width: 100% !important;
-    min-width: 0;
-    gap: 4px !important;
+    min-width: 0 !important;
     margin: 0 !important;
+  }
+
+  .feature-row > .quick-links > .quick-card img {
+    display: block !important;
+    width: 100% !important;
+    height: clamp(72px, 22vw, 94px) !important;
+    object-fit: contain !important;
+    object-position: center;
+  }
+
+  .feature-row > .feature-side {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  .feature-row .feature-decoration {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: clamp(72px, 22vw, 94px) !important;
+    min-height: 0 !important;
     padding: 0 !important;
   }
 
-  .feature-row .quick-card {
-    min-width: 0;
-    width: 100%;
+  .feature-row .book-decor {
+    display: block !important;
+    width: min(100%, 112px) !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
   }
 
-  .feature-row .quick-card img {
-    display: block;
-    width: 100%;
-    height: clamp(68px, 19vw, 88px) !important;
-    object-fit: contain;
-  }
-
-  .feature-row .feature-side {
-    min-width: 0;
-    max-width: 100%;
-  }
-
+  /* ---------- BAGIAN MATERI ---------- */
   .materials-section {
     padding: 0 0 10px !important;
   }
@@ -395,7 +536,6 @@
     height: auto;
   }
 
-  /* Hindari elemen halaman lain melebar melewati viewport HP. */
   .main-content img,
   .main-content video,
   .main-content iframe,
@@ -405,6 +545,7 @@
   }
 }
 
+/* HP sangat kecil: kontrol header tetap terlihat dan dapat disentuh. */
 @media (max-width: 390px) {
   .main-content {
     padding-left: 10px !important;
@@ -412,44 +553,93 @@
   }
 
   .main-content > .topbar {
-    margin-left: 49px !important;
-    gap: 5px;
+    margin-left: 48px !important;
+    gap: 4px !important;
   }
 
   .topbar .search-box {
-    flex-basis: 68px;
-    padding-left: 7px;
-    padding-right: 7px;
+    flex: 1 1 76px !important;
+    min-width: 66px !important;
+    padding-left: 7px !important;
+    padding-right: 7px !important;
   }
 
   .topbar .notification {
-    flex-basis: 35px;
-    width: 35px;
+    flex-basis: 34px !important;
+    width: 34px !important;
   }
 
   .topbar .theme-toggle {
-    flex-basis: 57px;
-    width: 57px;
+    flex-basis: 57px !important;
+    width: 57px !important;
+    min-width: 57px !important;
+  }
+
+  .topbar .theme-toggle b {
+    flex-basis: 25px !important;
+    width: 25px !important;
   }
 
   .topbar .profile-pill {
-    flex-basis: 38px;
-    width: 38px;
+    max-width: 88px !important;
+    padding-right: 5px !important;
+    gap: 3px !important;
+  }
+
+  .topbar .profile-avatar {
+    width: 28px !important;
+    height: 28px !important;
+    flex-basis: 28px !important;
+  }
+
+  .topbar .profile-name {
+    max-width: 31px !important;
+    font-size: 9px !important;
+  }
+
+  .topbar .chevron {
+    width: 10px !important;
+    flex-basis: 10px !important;
+  }
+
+  .hero-progress {
+    grid-template-columns: minmax(0, 1fr) minmax(96px, 0.68fr) !important;
+    column-gap: 5px !important;
+    padding: 9px 9px !important;
   }
 
   .hero-progress .progress-content {
-    gap: 12px;
+    gap: 6px !important;
   }
 
-  .feature-row .quick-card img {
-    height: 64px !important;
+  .hero-progress .progress-ring {
+    width: 52px !important;
+    height: 52px !important;
+    flex-basis: 52px !important;
+  }
+
+  .hero-progress .progress-count {
+    font-size: 17px !important;
+  }
+
+  .hero-progress .progress-content small {
+    font-size: 8px !important;
+  }
+
+  .hero-progress .progress-button {
+    min-height: 38px;
+    padding: 7px 5px !important;
+    font-size: 10px !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
   .mobile-menu,
-  .mobile-menu .menu-lines span {
+  .mobile-menu .menu-lines span,
+  .topbar .search-box,
+  .topbar .theme-toggle,
+  .topbar .profile-pill {
     transition: none !important;
   }
 }
