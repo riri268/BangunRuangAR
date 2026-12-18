@@ -1,7 +1,9 @@
 /* =========================================================
-   BANGUNRUANGAR — PERBAIKAN RESPONSIVITAS KHUSUS HP
-   File ini hanya menimpa tampilan pada viewport <= 720px.
-   Tidak mengubah logika JavaScript, Firebase, maupun desktop.
+   BANGUNRUANGAR — MOBILE RESPONSIVE FIX
+   Menggantikan mobile-responsive-fixes.css sebelumnya.
+   Fokus: drawer sidebar selalu di atas konten, tidak tembus,
+   serta Beranda mengalir vertikal pada layar HP.
+   Desktop tidak disentuh.
    ========================================================= */
 
 @media (max-width: 720px) {
@@ -9,52 +11,81 @@
   body {
     width: 100%;
     max-width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
   }
 
   .main-content {
     box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    padding-left: max(12px, env(safe-area-inset-left)) !important;
-    padding-right: max(12px, env(safe-area-inset-right)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    padding: 10px max(12px, env(safe-area-inset-right))
+      24px max(12px, env(safe-area-inset-left)) !important;
   }
 
-  /* Drawer dibuat solid agar konten di belakangnya tidak menerobos. */
+  /* ---------- SIDEBAR DRAWER ---------- */
   .sidebar,
   .sidebar.open {
-    box-sizing: border-box;
-    width: min(270px, calc(100vw - 28px)) !important;
-    max-width: calc(100vw - 28px) !important;
+    position: fixed !important;
+    z-index: 10010 !important;
+    isolation: isolate !important;
+    left: max(10px, env(safe-area-inset-left)) !important;
+    top: max(62px, calc(env(safe-area-inset-top) + 54px)) !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    right: auto !important;
+    width: min(280px, calc(100vw - 20px)) !important;
+    max-width: calc(100vw - 20px) !important;
+    box-sizing: border-box !important;
+    transform: translateX(calc(-100% - 24px)) !important;
+    transition: transform 0.25s ease !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    opacity: 1 !important;
     background: linear-gradient(
       180deg,
       #ffffff 0%,
       #fffaff 58%,
       #f5f0ff 100%
     ) !important;
-    opacity: 1 !important;
+    border: 2px solid rgba(255, 255, 255, 0.99) !important;
+    box-shadow: 12px 12px 34px rgba(45, 59, 111, 0.24) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    box-shadow: 12px 12px 34px rgba(45, 59, 111, .22) !important;
-    isolation: isolate;
   }
 
+  .sidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  /* Latar gelap berada di antara halaman dan drawer. */
   body.sidebar-open::before {
-    z-index: 1000;
-    background: rgba(22, 35, 77, .42) !important;
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10000 !important;
+    display: block;
+    background: rgba(22, 35, 77, 0.48) !important;
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
+    pointer-events: auto;
   }
 
   .mobile-menu {
-    z-index: 1002 !important;
+    display: grid !important;
+    place-items: center;
+    position: fixed !important;
+    z-index: 10020 !important;
     top: max(10px, env(safe-area-inset-top)) !important;
     left: max(10px, env(safe-area-inset-left)) !important;
+    width: 44px !important;
+    height: 44px !important;
   }
 
   .sidebar .main-nav {
     min-width: 0;
+    flex: 0 0 auto;
   }
 
   .sidebar .nav-link {
@@ -67,45 +98,97 @@
     margin-top: auto;
   }
 
-  /* Header boleh membungkus agar akses guru/siswa tidak terdesak. */
+  /* Saat drawer terbuka, elemen sticky tidak boleh berada di atas drawer. */
+  body.sidebar-open .main-content > .topbar,
+  body.sidebar-open .dashboard-view .hero-stage {
+    z-index: 1 !important;
+  }
+
+  /* ---------- TOPBAR ---------- */
   .main-content > .topbar {
     box-sizing: border-box;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     width: auto;
     min-width: 0;
-    height: auto;
+    max-width: 100%;
+    height: auto !important;
     min-height: 48px;
-    margin-left: 54px !important;
+    margin: 0 0 10px 52px !important;
+    padding: 3px 0 5px;
     gap: 6px;
   }
 
   .topbar-spacer {
-    display: none;
+    display: none !important;
   }
 
   .topbar .search-box {
     order: 1;
-    flex: 1 1 92px;
+    flex: 1 1 80px;
     width: auto;
     min-width: 0;
     max-width: none;
+    height: 40px;
+    padding: 0 9px;
+    gap: 6px;
+  }
+
+  .topbar .search-box input {
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  .topbar .search-box kbd {
+    display: none;
   }
 
   .topbar .notification {
     order: 2;
     flex: 0 0 38px;
+    width: 38px;
+    height: 40px;
   }
 
   .topbar .theme-toggle {
     order: 3;
-    flex: 0 0 61px;
+    flex: 0 0 62px;
+    width: 62px;
+    height: 40px;
+    padding: 4px;
+  }
+
+  .topbar .theme-toggle b {
+    width: 27px;
+    height: 22px;
+  }
+
+  .topbar .theme-toggle b::after {
+    width: 18px;
+    height: 18px;
   }
 
   .topbar .profile-pill {
     order: 4;
     flex: 0 0 42px;
+    width: 42px;
+    max-width: 42px;
+    height: 40px;
+    justify-content: center;
+    padding: 3px;
+    gap: 0;
+  }
+
+  .topbar .profile-avatar {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
+
+  .topbar .profile-name,
+  .topbar .chevron {
+    display: none !important;
   }
 
   .topbar .role-entry-group:has(.role-entry:not([hidden])) {
@@ -114,18 +197,11 @@
     width: 100%;
     justify-content: flex-end;
     flex-direction: row;
-    align-items: center;
     gap: 6px;
-    padding: 1px 0 3px;
+    padding: 2px 0;
   }
 
-  .topbar .role-entry-group .role-entry {
-    min-height: 32px;
-    padding: 6px 9px;
-    font-size: 10px;
-  }
-
-  /* Beranda: banner, progres, pintasan, dan materi mengalir vertikal. */
+  /* ---------- BERANDA ---------- */
   .dashboard-view,
   .dashboard-view > section,
   .hero-stage,
@@ -137,61 +213,194 @@
     max-width: 100%;
   }
 
-  .hero-stage {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
+  /* Matikan sticky pada panggung banner di HP agar tidak menindih konten. */
+  .dashboard-view .hero-stage {
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+    isolation: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 0 0 7px !important;
+    margin: 0 0 9px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
-  .hero-stage > .hero {
+  .dashboard-view .hero-stage > .hero {
+    position: relative !important;
+    display: block !important;
     flex: 0 0 auto;
-    width: 100%;
-    min-width: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: hidden;
   }
 
-  .hero-stage > .hero-progress {
+  .dashboard-view .hero-stage > .hero .hero-art {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+  }
+
+  /* Kartu progres harus menjadi baris normal di bawah banner,
+     bukan kartu absolut yang menimpa banner atau menu. */
+  .dashboard-view .hero-stage > .hero-progress {
     position: relative !important;
     inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
     transform: none !important;
+    align-self: stretch !important;
+    display: block;
+    box-sizing: border-box !important;
     width: 100% !important;
-    max-width: 100%;
+    max-width: 100% !important;
+    min-width: 0 !important;
     margin: 0 !important;
-    box-sizing: border-box;
+    padding: 10px 12px !important;
+    border-radius: 18px !important;
+    z-index: auto !important;
+  }
+
+  .hero-progress .progress-title {
+    font-size: 13px;
+  }
+
+  .hero-progress .progress-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 7px 0;
+  }
+
+  .hero-progress .progress-ring {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    font-size: 14px;
+  }
+
+  .hero-progress .progress-ring::before {
+    inset: 6px;
+  }
+
+  .hero-progress .progress-count {
+    font-size: 19px;
+  }
+
+  .hero-progress .progress-content small {
+    font-size: 10px;
+  }
+
+  .hero-progress .progress-button {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 11px;
   }
 
   .feature-row {
-    grid-template-columns: minmax(0, 1fr) minmax(72px, 104px);
-    gap: 5px;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 7px !important;
+    margin: 0 0 14px !important;
   }
 
-  .feature-row .quick-links {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .feature-row > .quick-links {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100% !important;
     min-width: 0;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .feature-row .quick-card,
+  .feature-row .quick-card {
+    min-width: 0;
+    width: 100%;
+  }
+
   .feature-row .quick-card img {
+    display: block;
+    width: 100%;
+    height: clamp(68px, 19vw, 88px) !important;
+    object-fit: contain;
+  }
+
+  .feature-row .feature-side {
     min-width: 0;
     max-width: 100%;
   }
 
+  .materials-section {
+    padding: 0 0 10px !important;
+  }
+
+  .section-heading {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .heading-title {
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .heading-title h2 {
+    font-size: clamp(17px, 5vw, 21px);
+  }
+
+  .heading-title h2::after {
+    max-width: 85%;
+  }
+
+  .see-all {
+    max-width: 100%;
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
   .material-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
     min-width: 0;
   }
 
   .material-card,
   .material-card img {
+    display: block;
+    width: 100%;
     min-width: 0;
     max-width: 100%;
+    height: auto;
   }
 
-  /* Cegah tabel/kartu panjang memaksa seluruh halaman melebar. */
+  /* Hindari elemen halaman lain melebar melewati viewport HP. */
+  .main-content img,
+  .main-content video,
   .main-content iframe,
-  .main-content table,
-  .main-content pre,
-  .main-content .monitoring-frame {
+  .main-content canvas,
+  .main-content model-viewer {
     max-width: 100%;
   }
 }
@@ -203,14 +412,14 @@
   }
 
   .main-content > .topbar {
-    margin-left: 50px !important;
+    margin-left: 49px !important;
     gap: 5px;
   }
 
   .topbar .search-box {
-    flex-basis: 76px;
-    padding-left: 8px;
-    padding-right: 8px;
+    flex-basis: 68px;
+    padding-left: 7px;
+    padding-right: 7px;
   }
 
   .topbar .notification {
@@ -228,7 +437,19 @@
     width: 38px;
   }
 
-  .feature-row {
-    grid-template-columns: minmax(0, 1fr) 82px;
+  .hero-progress .progress-content {
+    gap: 12px;
+  }
+
+  .feature-row .quick-card img {
+    height: 64px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .mobile-menu,
+  .mobile-menu .menu-lines span {
+    transition: none !important;
   }
 }
