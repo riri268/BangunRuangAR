@@ -61,11 +61,9 @@
     tabung: {
       title: "Mengenal Tabung",
       subtitle: "Bangun ruang sisi lengkung dan rumusnya",
-      channel: "SayaBisa",
-      id: "mSoKyLJehYM",
-      start: 211,
+      channel: "Video Lokal BangunRuang",
+      mp4: "assets/images/videomateri/video_materitabung.mp4",
       poster: "assets/images/video/thumbnail_Tabung.png",
-      youtube: "https://www.youtube.com/watch?v=mSoKyLJehYM&t=211s",
     },
     kerucut: {
       title: "Mengenal Kerucut",
