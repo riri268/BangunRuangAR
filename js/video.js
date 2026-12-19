@@ -52,11 +52,9 @@
     limas: {
       title: "Mengenal Limas",
       subtitle: "Volume dan luas permukaan limas",
-      channel: "Latihan Berkarya",
-      id: "Am8IVBwuKGs",
-      start: 0,
+      channel: "Video Lokal BangunRuang",
+      mp4: "assets/images/videomateri/video_materilimas.mp4",
       poster: "assets/images/video/thumbnail_Limas.png",
-      youtube: "https://www.youtube.com/watch?v=Am8IVBwuKGs",
     },
     tabung: {
       title: "Mengenal Tabung",
@@ -68,11 +66,9 @@
     kerucut: {
       title: "Mengenal Kerucut",
       subtitle: "Sifat, luas permukaan, dan volume kerucut",
-      channel: "SayaBisa",
-      id: "GFaObvVkQPI",
-      start: 12,
+      channel: "Video Lokal BangunRuang",
+      mp4: "assets/images/videomateri/video_materikerucut.mp4",
       poster: "assets/images/video/thumbnail_Kerucut.png",
-      youtube: "https://www.youtube.com/watch?v=GFaObvVkQPI&t=12s",
     },
     bola: {
       title: "Mengenal Bola",
