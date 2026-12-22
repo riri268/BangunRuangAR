@@ -2702,35 +2702,14 @@ body.page-prisma .prisma-part-tabs button[data-prisma-part="face"] {
   background: linear-gradient(145deg, #fff, #fbf8ff);
   box-shadow: 0 3px 9px rgba(79, 72, 140, 0.07);
 }
-body.page-prisma .prisma-part-tabs button[data-prisma-part="face"]::after {
-  content: "";
-  position: absolute;
-  left: 17%;
-  right: 17%;
-  bottom: 7px;
-  height: 5px;
-  border-radius: 999px;
-  background: linear-gradient(90deg,
-    #ff91c8 0 16.66%,
-    #b69af8 16.66% 33.33%,
-    #78c9f5 33.33% 50%,
-    #ffe080 50% 66.66%,
-    #8cdeb9 66.66% 83.33%,
-    #ffad91 83.33% 100%);
-  box-shadow: 0 1px 3px rgba(100, 83, 150, 0.14);
-}
+
 body.page-prisma .prisma-part-tabs button[data-prisma-part="face"].is-active {
   border: 2px solid #e78bc5;
   color: #96366f;
   background: linear-gradient(145deg, #fff, #fff7fc);
   box-shadow: 0 5px 12px rgba(219, 111, 177, 0.17);
 }
-body.page-prisma .prisma-part-tabs button[data-prisma-part="face"].is-active::after {
-  left: 13%;
-  right: 13%;
-  bottom: 6px;
-  height: 6px;
-}
+
 body.page-prisma .prisma-part-tabs button[data-prisma-part="face"]:hover {
   border-color: #e9a4d0;
   background: linear-gradient(145deg, #fff, #fff8fc);
@@ -3446,4 +3425,478 @@ body.page-prisma .prisma-build-model-card .prisma-model-heading > p,
 body.page-prisma .prisma-build-info-card .prisma-build-intro,
 body.page-prisma .prisma-build-mini-legend {
   display: none !important;
+}
+
+
+/* LABORATORIUM RUMUS PRISMA — penanda ukuran pada seluruh 9 rusuk */
+body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot {
+  display: block;
+  min-width: 48px;
+  min-height: 25px;
+  width: auto;
+  height: auto;
+  padding: 4px 9px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(37, 54, 104, .24);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 1;
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-side {
+  background: #299dcc;
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-length {
+  background: #e9a927;
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot:not([data-visible]) {
+  opacity: 0;
+}
+body.page-prisma .prisma-length-slider-row { margin-top: 10px; }
+body.page-prisma #prismaLengthRange {
+  flex: 1;
+  min-width: 0;
+  accent-color: #8a55ed;
+  cursor: pointer;
+}
+body.page-prisma .prisma-length-input { flex: 0 0 auto; }
+body.page-prisma .prisma-length-scale { margin-bottom: 2px; }
+@media (max-width: 480px) {
+  body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot {
+    min-width: 42px;
+    min-height: 23px;
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+}
+
+
+/* Prisma Formula — dimensi 3D mengikuti sembilan rusuk model seperti standar Balok. */
+body.page-prisma .prisma-formula-model-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: visible;
+}
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+}
+body.page-prisma .prisma-dimension-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+body.page-prisma .prisma-dimension-line {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px rgba(255,255,255,.9));
+  opacity: 0;
+}
+body.page-prisma .prisma-dimension-line.blue { stroke: #299dcc; }
+body.page-prisma .prisma-dimension-line.yellow { stroke: #e9a927; }
+body.page-prisma #prismaFormulaModel .prisma-dimension-anchor {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot {
+  display: block;
+  min-width: 48px;
+  min-height: 25px;
+  width: auto;
+  height: auto;
+  padding: 4px 9px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(37,54,104,.24);
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  opacity: 1;
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-side { background: #299dcc; }
+body.page-prisma #prismaFormulaModel .prisma-dimension-length { background: #e9a927; }
+@media (max-width: 480px) {
+  body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot {
+    min-width: 42px;
+    min-height: 23px;
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+}
+body.page-prisma .prisma-formula-model-stage {
+  height: clamp(230px, 30vw, 350px);
+  margin-top: 10px;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 50% 58%, #fff 0%, #edf5ff 55%, #e7eaff 100%);
+}
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel {
+  height: 100%;
+  min-height: 0;
+  margin-top: 0;
+  background: transparent;
+  border-radius: inherit;
+}
+@media (max-width: 640px) {
+  body.page-prisma .prisma-formula-model-stage { height: 245px; }
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot:not([data-visible]) {
+  opacity: 1;
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: default;
+}
+
+
+/* FINAL POLISH — Laboratorium Rumus Prisma: jaga model dan anotasi tetap di dalam viewport. */
+body.page-prisma .prisma-formula-model-stage {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: clamp(250px, 30vw, 350px) !important;
+  min-height: 0 !important;
+  margin-top: 10px !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  contain: paint;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 50% 55%, #fff 0%, #edf5ff 58%, #e7eaff 100%);
+}
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border-radius: inherit !important;
+  background: transparent !important;
+  --poster-color: transparent;
+}
+body.page-prisma .prisma-formula-model-stage .prisma-dimension-lines {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+body.page-prisma .prisma-formula-model-stage .prisma-dimension-line {
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1.5px rgba(50,65,110,.2));
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot {
+  min-width: 44px;
+  min-height: 23px;
+  padding: 3px 8px;
+  font-size: 10px;
+  border-width: 2px;
+  box-shadow: 0 2px 6px rgba(37,54,104,.2);
+}
+@media (max-width: 640px) {
+  body.page-prisma .prisma-formula-model-stage { height: 260px !important; }
+  body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot {
+    min-width: 40px;
+    min-height: 22px;
+    padding: 3px 7px;
+    font-size: 9px;
+  }
+}
+
+
+/* FINAL FIX — anotasi rusuk Prisma mengikuti visibilitas/oklusi model 3D. */
+body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot:not([visible]) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+body.page-prisma #prismaFormulaModel .prisma-dimension-hotspot[visible] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.page-prisma .prisma-formula-model-stage .prisma-dimension-line {
+  transition: opacity .12s ease;
+}
+
+
+/* FINAL DIMENSION POLISH — semua rusuk Prisma terlihat seperti anotasi pada Balok. */
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel .prisma-dimension-hotspot:not([visible]) {
+  opacity: var(--prisma-label-opacity, .48) !important;
+  visibility: visible !important;
+}
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel .prisma-dimension-hotspot[visible] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.page-prisma .prisma-formula-model-stage .prisma-dimension-line {
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity .12s ease;
+}
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel .prisma-dimension-hotspot {
+  z-index: 3;
+  letter-spacing: .1px;
+}
+
+
+/* FINAL GARIS UKURAN PRISMA — biru untuk rusuk segitiga, oranye untuk panjang prisma. */
+body.page-prisma .prisma-formula-model-stage .prisma-dimension-line {
+  stroke-width: 4 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  filter:
+    drop-shadow(0 0 2px rgba(255,255,255,.98))
+    drop-shadow(0 1px 2px rgba(35,55,90,.38)) !important;
+}
+body.page-prisma .prisma-formula-model-stage .prisma-dimension-line.blue {
+  stroke: #168fc5 !important;
+}
+body.page-prisma .prisma-formula-model-stage .prisma-dimension-line.orange {
+  stroke: #f0a21a !important;
+}
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel .prisma-dimension-side {
+  background: #168fc5 !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 2px rgba(0,45,75,.45) !important;
+  border: 2px solid #fff !important;
+  box-shadow: 0 2px 7px rgba(13,78,115,.32) !important;
+}
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel .prisma-dimension-length {
+  background: #e99a12 !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 2px rgba(100,55,0,.5) !important;
+  border: 2px solid #fff !important;
+  box-shadow: 0 2px 7px rgba(130,82,10,.32) !important;
+}
+
+/* Kontrol ukuran Prisma diselaraskan dengan tata letak kontrol Balok.
+   Selector dibatasi pada panel Prisma agar materi lain tidak terpengaruh. */
+body.page-prisma .prisma-dimension-control {
+  padding: 16px;
+}
+body.page-prisma .prisma-dimension-control .formula-control-heading {
+  margin-bottom: 12px;
+}
+body.page-prisma .prisma-dimension-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+body.page-prisma .prisma-dimension-name {
+  color: #354779;
+  font-size: 14px;
+  font-weight: 650;
+}
+body.page-prisma .prisma-dimension-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+body.page-prisma .prisma-dimension-slider-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  accent-color: #8a55ed;
+  cursor: pointer;
+}
+body.page-prisma .prisma-dimension-slider-row .formula-number-input {
+  display: flex;
+  flex: 0 0 92px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 7px 9px;
+  border: 1px solid #d7caff;
+  border-radius: 13px;
+  background: #fff;
+  color: #4e3b9d;
+  font-weight: 850;
+}
+body.page-prisma .prisma-dimension-slider-row .formula-number-input input {
+  width: 34px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #263c80;
+  font: inherit;
+  text-align: center;
+  appearance: textfield;
+}
+body.page-prisma .prisma-dimension-slider-row .formula-number-input input::-webkit-outer-spin-button,
+body.page-prisma .prisma-dimension-slider-row .formula-number-input input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+body.page-prisma .prisma-dimension-scale {
+  margin-top: 7px;
+}
+@media (max-width: 560px) {
+  body.page-prisma .prisma-dimension-control { padding: 12px; }
+  body.page-prisma .prisma-dimension-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    margin-top: 10px;
+  }
+  body.page-prisma .prisma-dimension-name { font-size: 13px; }
+  body.page-prisma .prisma-dimension-slider-row .formula-number-input {
+    flex-basis: 82px;
+    min-height: 36px;
+  }
+}
+
+
+/* Navigasi unsur Prisma: keterangan dan aksen warna mengikuti tombol yang dipilih.
+   Tidak mengubah model 3D, bentuk GLB, maupun kontrol eksplorasi. */
+body.page-prisma .prisma-selected-info {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid transparent;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+body.page-prisma .prisma-selected-info::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ef69b4, #9b7bea, #58b9e9, #f3c45b, #70cba4);
+}
+body.page-prisma .prisma-selected-info[data-mode="edge"] {
+  border-top-color: #269dcc;
+  box-shadow: 0 5px 14px rgba(38, 157, 204, .10);
+}
+body.page-prisma .prisma-selected-info[data-mode="edge"]::before {
+  background: linear-gradient(90deg, #36b7e8, #168ac2);
+}
+body.page-prisma .prisma-selected-info[data-mode="vertex"] {
+  border-top-color: #efa52c;
+  box-shadow: 0 5px 14px rgba(239, 165, 44, .10);
+}
+body.page-prisma .prisma-selected-info[data-mode="vertex"]::before {
+  background: linear-gradient(90deg, #ffd16a, #ed9822);
+}
+body.page-prisma .prisma-selected-kicker {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-bottom: 3px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #a34479;
+  background: linear-gradient(90deg, #ffe3f1, #f2e8ff);
+  letter-spacing: .45px;
+  font-size: 10px;
+}
+body.page-prisma .prisma-selected-info[data-mode="edge"] .prisma-selected-kicker {
+  color: #176f9a;
+  background: linear-gradient(90deg, #dff5ff, #eaf3ff);
+}
+body.page-prisma .prisma-selected-info[data-mode="vertex"] .prisma-selected-kicker {
+  color: #986016;
+  background: linear-gradient(90deg, #fff0cc, #ffead8);
+}
+body.page-prisma .prisma-selected-info[data-mode="face"] .prisma-count-pill {
+  color: #8e3d70;
+  background: linear-gradient(90deg, #ffe4f1, #e9e4ff 38%, #def3ff 70%, #fff0cc);
+}
+body.page-prisma .prisma-selected-info[data-mode="edge"] .prisma-count-pill {
+  color: #176f9a;
+  background: #e1f4ff;
+}
+body.page-prisma .prisma-selected-info[data-mode="vertex"] .prisma-count-pill {
+  color: #986016;
+  background: #fff0d2;
+}
+
+/* Revisi ringan kartu informasi Prisma: tanpa garis dekoratif di bagian atas.
+   Pertahankan warna pastel lembut dan warna sorotan tiap unsur. */
+body.page-prisma .prisma-selected-info {
+  border-top: 1px solid #e5dcff;
+  background: linear-gradient(145deg, #f5efff, #fff);
+  box-shadow: none;
+}
+body.page-prisma .prisma-selected-info::before {
+  content: none;
+  display: none;
+}
+body.page-prisma .prisma-selected-info[data-mode="edge"],
+body.page-prisma .prisma-selected-info[data-mode="vertex"] {
+  border-top-color: #e5dcff;
+  box-shadow: none;
+}
+body.page-prisma .prisma-selected-kicker {
+  min-height: 0;
+  margin: 0 0 3px;
+  padding: 0;
+  border-radius: 0;
+  color: #8064b4;
+  background: transparent;
+  letter-spacing: .45px;
+  font-size: 10px;
+}
+body.page-prisma .prisma-selected-info[data-mode="edge"] .prisma-selected-kicker {
+  color: #287fa5;
+  background: transparent;
+}
+body.page-prisma .prisma-selected-info[data-mode="vertex"] .prisma-selected-kicker {
+  color: #a67527;
+  background: transparent;
+}
+body.page-prisma .prisma-selected-info[data-mode="face"] .prisma-count-pill {
+  color: #72549e;
+  background: #eee7fa;
+}
+body.page-prisma .prisma-selected-info[data-mode="edge"] .prisma-count-pill {
+  color: #287fa5;
+  background: #e8f4fa;
+}
+body.page-prisma .prisma-selected-info[data-mode="vertex"] .prisma-count-pill {
+  color: #986f2e;
+  background: #faf1df;
 }

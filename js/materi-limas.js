@@ -83,9 +83,9 @@
   }
   let activeMode="face";
   const modeInfo={
-    face:{label:"Sisi",count:5,color:"warna-warni pastel",description:"Limas segiempat memiliki satu alas berbentuk persegi dan empat sisi tegak berbentuk segitiga.",src:modelPaths.face},
+    face:{label:"Sisi",count:5,color:"warna-warni",description:"Limas segiempat memiliki satu alas berbentuk persegi dan empat sisi tegak berbentuk segitiga.",src:modelPaths.face},
     edge:{label:"Rusuk",count:8,color:"biru",description:"Rusuk adalah ruas garis tempat dua sisi limas bertemu. Limas segiempat memiliki empat rusuk alas dan empat rusuk tegak.",src:modelPaths.edge},
-    vertex:{label:"Titik Sudut",count:5,color:"oranye",description:"Titik sudut adalah titik pertemuan rusuk. Limas segiempat mempunyai empat titik sudut pada alas dan satu titik puncak.",src:modelPaths.vertex}
+    vertex:{label:"Titik Sudut",count:5,color:"oren",description:"Titik sudut adalah titik pertemuan rusuk. Limas segiempat mempunyai empat titik sudut pada alas dan satu titik puncak.",src:modelPaths.vertex}
   };
   function chooseMode(mode){
     if(!modeInfo[mode])return;
@@ -209,22 +209,121 @@
     const initialT=Number(heightInput?.value)||8;
     const initialS=Math.sqrt(initialT*initialT+(initialA/2)**2);
     const row=document.createElement("div");
-    row.className="limas-dimension-row limas-slant-row";
+    row.className="limas-dimension-row limas-slant-row balok-dimension-row";
     row.innerHTML=`
-      <label for="limasSlantRange">Tinggi sisi tegak (s)</label>
-      <input id="limasSlantRange" type="range" min="1" max="30" step="0.01" value="${initialS.toFixed(2)}" aria-label="Pengatur tinggi sisi tegak segitiga dalam cm">
-      <input id="limasSlantInput" type="number" min="1" max="30" step="0.01" value="${initialS.toFixed(2)}" aria-label="Tinggi sisi tegak segitiga dalam cm">
-      <span>cm</span>`;
+      <label class="balok-dimension-name" for="limasSlantRange">Tinggi sisi tegak (s)</label>
+      <div class="balok-dimension-slider-row">
+        <input id="limasSlantRange" type="range" min="1" max="30" step="0.01" value="${initialS.toFixed(2)}" aria-label="Pengatur tinggi sisi tegak segitiga dalam cm">
+        <label class="formula-number-input" for="limasSlantInput">
+          <input id="limasSlantInput" type="number" min="1" max="30" step="0.01" value="${initialS.toFixed(2)}" aria-label="Tinggi sisi tegak segitiga dalam cm">
+          <span>cm</span>
+        </label>
+      </div>`;
     dimensionControl.appendChild(row);
+    const scale=document.createElement("div");
+    scale.className="formula-side-scale limas-dimension-scale";
+    scale.innerHTML='<span>Sisi alas &amp; tinggi: 1–20 cm • tinggi sisi tegak: 1–30 cm</span><span>30 cm</span>';
+    dimensionControl.appendChild(scale);
     const instruction=dimensionControl.querySelector(".formula-control-heading p");
-    if(instruction) instruction.textContent="Atur sisi alas, tinggi tegak, dan tinggi sisi tegak sesuai ukuran yang diketahui.";
-    const note=document.createElement("p");
-    note.className="limas-dimension-help";
-    note.textContent="Gunakan t untuk volume dan s untuk luas sisi segitiga. Nilai s dapat diketahui dari soal atau diatur langsung di sini.";
-    dimensionControl.appendChild(note);
+    if(instruction) instruction.textContent="Geser pengatur atau masukkan ukuran sendiri.";
+// Catatan bantuan di bawah kontrol ukuran dihilangkan sesuai revisi tampilan.
     slantInput=row.querySelector("#limasSlantInput");
     slantRange=row.querySelector("#limasSlantRange");
   }
+  // Visualisasi dimensi 3D mengikuti standar Prisma: garis SVG diproyeksikan
+  // dari hotspot model-viewer sehingga selalu menempel pada geometri saat diputar.
+  const formulaModelDimensions=document.getElementById("limasFormulaModel");
+  let limasDimensionStage=null,limasDimensionSvg=null,limasDimensionResizeObserver=null;
+  // Empat rusuk alas (biru), satu tinggi tegak (oranye), dan empat
+  // tinggi sisi tegak (pink). Satu garis utama tiap kelompok utuh; tiga lainnya putus-putus.
+  // Label hanya ditampilkan pada garis utama agar tampilan tetap rapi.
+  const limasApex=[0,2.2,0];
+  const limasCorners=[[-1.2,0,-1.2],[1.2,0,-1.2],[1.2,0,1.2],[-1.2,0,1.2]];
+  const limasDimensionDefs=[
+    // Semua rusuk alas: garis depan tegas, rusuk samping sedang, rusuk belakang halus.
+    ...limasCorners.map((corner,i)=>({id:`base-${i+1}`,key:"base",color:"blue",depth:i===0?"back":(i===1||i===3?"side":"front"),from:corner,to:limasCorners[(i+1)%4],labelOffset:i===2?[0,-0.04,0.34]:[0,0,0],showLabel:i===2})),
+    // Tinggi tegak ditarik dari pusat alas menuju puncak, bukan ke sudut alas.
+    {id:"height",key:"height",color:"orange",depth:"main",from:[0,0,0],to:limasApex,labelOffset:[0.48,0,0.10],showLabel:true},
+    // Tinggi sisi tegak berada di setiap bidang segitiga: puncak ke titik tengah rusuk alas.
+    ...limasCorners.map((corner,i)=>({id:`slant-${i+1}`,key:"slant",color:"pink",depth:i===2?"front":(i===0?"back":"side"),from:limasApex,to:corner.map((v,k)=>k===1?0:(v+limasCorners[(i+1)%4][k])/2),labelOffset:i===2?[-0.34,0,0.30]:[0,0,0],showLabel:i===2}))
+  ];
+  const limasDimensionEntries={};
+  function setupLimasDimensionOverlay(){
+    const mv=formulaModelDimensions;
+    if(!mv||mv.dataset.dimensionOverlayReady==="true")return;
+    mv.dataset.dimensionOverlayReady="true";
+    mv.removeAttribute("auto-rotate");mv.removeAttribute("auto-rotate-delay");mv.removeAttribute("rotation-per-second");
+    mv.setAttribute("camera-controls","");mv.setAttribute("camera-orbit","35deg 72deg 3.8m");
+    mv.setAttribute("min-camera-orbit","auto 20deg 2.8m");mv.setAttribute("max-camera-orbit","auto 110deg 6m");
+    limasDimensionStage=document.createElement("div");
+    limasDimensionStage.className="limas-formula-model-stage";
+    mv.parentNode.insertBefore(limasDimensionStage,mv);limasDimensionStage.appendChild(mv);
+    const svgNS="http://www.w3.org/2000/svg";
+    limasDimensionSvg=document.createElementNS(svgNS,"svg");
+    limasDimensionSvg.setAttribute("class","limas-dimension-lines");
+    limasDimensionSvg.setAttribute("aria-hidden","true");limasDimensionStage.appendChild(limasDimensionSvg);
+    limasDimensionDefs.forEach(item=>{
+      const start=document.createElement("div");start.slot=`hotspot-limas-${item.id}-start`;start.className="limas-dimension-anchor";start.dataset.normal="0 0 1";
+      const end=document.createElement("div");end.slot=`hotspot-limas-${item.id}-end`;end.className="limas-dimension-anchor";end.dataset.normal="0 0 1";
+      let label=null;
+      if(item.showLabel){
+        label=document.createElement("button");label.type="button";label.slot=`hotspot-limas-${item.id}-label`;
+        label.className=`limas-dimension-hotspot limas-dimension-${item.color}`;label.setAttribute("aria-label",item.key);
+        label.innerHTML="<span>— cm</span>";mv.append(label);
+      }
+      mv.append(start,end);
+      const line=document.createElementNS(svgNS,"line");
+      line.setAttribute("class",`limas-dimension-line ${item.color} ${item.depth||"main"} ${item.id}${item.id==="base-3"||item.id==="slant-3"?" primary":""}`);
+      limasDimensionSvg.appendChild(line);
+      limasDimensionEntries[item.id]={line,start:start.slot,end:end.slot,label,key:item.key};
+    });
+    const project=()=>{
+      if(!mv.isConnected||typeof mv.queryHotspot!=="function")return;
+      const rect=mv.getBoundingClientRect();if(!rect.width||!rect.height)return;
+      limasDimensionSvg.setAttribute("viewBox",`0 0 ${rect.width} ${rect.height}`);
+      limasDimensionSvg.setAttribute("width",String(rect.width));limasDimensionSvg.setAttribute("height",String(rect.height));
+      Object.values(limasDimensionEntries).forEach(entry=>{
+        const a=mv.queryHotspot(entry.start)?.canvasPosition,b=mv.queryHotspot(entry.end)?.canvasPosition;
+        if(!a||!b||!Number.isFinite(a.x)||!Number.isFinite(b.x)){entry.line.style.opacity="0";return;}
+        entry.line.setAttribute("x1",a.x);entry.line.setAttribute("y1",a.y);entry.line.setAttribute("x2",b.x);entry.line.setAttribute("y2",b.y);entry.line.style.opacity="1";
+      });
+    };
+    const schedule=()=>requestAnimationFrame(project);
+    ["load","camera-change","resize","slotchange"].forEach(event=>mv.addEventListener(event,schedule));
+    if(typeof ResizeObserver!=="undefined"){limasDimensionResizeObserver=new ResizeObserver(schedule);limasDimensionResizeObserver.observe(mv);}
+    mv._scheduleLimasDimensionProjection=schedule;schedule();
+  }
+  // Geometri model 3D sengaja dipertahankan pada ukuran/aset aslinya.
+  // Perubahan slider hanya memperbarui angka label dimensi; bentuk limas,
+  // proporsi, warna, dan material GLB tidak diskalakan atau dibuat ulang.
+  function updateLimasDimensionAnchors(a,t,s){
+    const mv=formulaModelDimensions;
+    if(!mv)return;
+    setupLimasDimensionOverlay();
+    limasDimensionDefs.forEach(item=>{
+      const from=item.from;
+      const to=item.to;
+      const mid=from.map((v,i)=>(v+to[i])/2);
+      const labelPos=mid.map((v,i)=>v+item.labelOffset[i]);
+      const start=mv.querySelector(`[slot="hotspot-limas-${item.id}-start"]`);
+      const end=mv.querySelector(`[slot="hotspot-limas-${item.id}-end"]`);
+      const label=mv.querySelector(`[slot="hotspot-limas-${item.id}-label"]`);
+      if(start)start.dataset.position=from.map(v=>v.toFixed(4)).join(" ");
+      if(end)end.dataset.position=to.map(v=>v.toFixed(4)).join(" ");
+      if(label){
+        label.dataset.position=labelPos.map(v=>v.toFixed(4)).join(" ");
+        const span=label.querySelector("span");
+        if(span)span.textContent=`${item.key==="base"?a:item.key==="height"?t:s} cm`;
+      }
+    });
+    mv._scheduleLimasDimensionProjection?.();
+  }
+  function updateLimasDimensions(a,t,s){
+    // Ukuran yang diatur siswa ditampilkan sebagai informasi numerik.
+    // Model 3D tetap memakai file GLB asli dan tidak berubah bentuk/skalanya.
+    updateLimasDimensionAnchors(a,t,s);
+  }
+
   const formulaButtons=view.querySelector(".formula-choice-buttons[aria-label='Pilih jenis perhitungan']");
   if(formulaButtons && !formulaButtons.querySelector('[data-formula-mode="lateral"]')){
     const lateralButton=document.createElement("button");
@@ -309,7 +408,9 @@
     set("limasGuideBase",`${format(baseArea)} cm²`);
     set("limasGuideSlant",`${format(s)} cm`);
     set("limasGuideTriangle",`${format(triangleArea)} cm²`);
-    set("limasGuideNote","Bedakan kedua tinggi: t adalah tinggi tegak dari puncak menuju alas dan digunakan untuk volume. s adalah tinggi pada sisi segitiga dan digunakan untuk luas selimut. Pengayaan: s dapat dicari dengan Teorema Pythagoras jika t dan setengah sisi alas diketahui.");
+    // Sinkronkan garis dimensi dan label yang menempel pada model 3D.
+    updateLimasDimensions(a,t,format(s));
+    set("limasGuideNote","Bedakan ketiga penanda: a adalah panjang sisi persegi pada alas (biru), t adalah tinggi tegak dari puncak menuju pusat alas (oranye), dan s adalah tinggi sisi tegak pada bidang segitiga (merah muda). t digunakan untuk volume, sedangkan s digunakan untuk luas selimut.");
   }
   const sideRange=document.getElementById("limasSideRange"), heightRange=document.getElementById("limasHeightRange");
   function syncDimension(source, target) {
@@ -334,6 +435,7 @@
   [model,formulaModel].forEach(mv=>mv?.addEventListener("load",()=>{
     mv.setAttribute("camera-controls","");
     if(mv===model){mv.setAttribute("auto-rotate","");mv.setAttribute("auto-rotate-delay","0");mv.setAttribute("rotation-per-second","16deg");}
+    else if(mv===formulaModel){mv.removeAttribute("auto-rotate");}
   }));
   // Tangkap kartu Limas sebelum handler umum materi agar tidak hanya menampilkan toast.
   document.querySelectorAll('[data-materi-topic="Limas"], [data-material="Limas"]').forEach(card=>{

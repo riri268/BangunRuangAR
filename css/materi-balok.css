@@ -1336,3 +1336,256 @@ body.page-balok #balokView .kubus-build-info-card .kubus-info-ribbon h2 {
     line-height: 1.2 !important;
   }
 }
+
+
+/* Laboratorium Rumus Balok: garis dan label dimensi 3D.
+   Aturan dibatasi pada model rumus Balok; bagian materi lain tidak terpengaruh. */
+body.page-balok #balokFormulaView .balok-formula-model-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
+  margin-top: 10px;
+  border-radius: 17px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 58%,#fff 0%,#edf5ff 55%,#e7eaff 100%);
+}
+body.page-balok #balokFormulaView #balokFormulaModel {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  background: transparent;
+}
+body.page-balok #balokFormulaView .balok-dimension-lines {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+body.page-balok #balokFormulaView .balok-dimension-line {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px rgba(50,65,110,.22));
+  pointer-events: none;
+}
+body.page-balok #balokFormulaView .balok-dimension-line.pink { stroke: #e64da4; }
+body.page-balok #balokFormulaView .balok-dimension-line.blue { stroke: #279bd1; }
+body.page-balok #balokFormulaView .balok-dimension-line.yellow { stroke: #e9a92e; }
+body.page-balok #balokFormulaView .balok-dimension-anchor {
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+body.page-balok #balokFormulaView .balok-dimension-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 4px 9px;
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(42,55,100,.22);
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+body.page-balok #balokFormulaView .balok-dimension-label.pink { background: #e64da4; }
+body.page-balok #balokFormulaView .balok-dimension-label.blue { background: #279bd1; }
+body.page-balok #balokFormulaView .balok-dimension-label.yellow { background: #e9a92e; }
+
+
+/* Perbaikan final indikator Laboratorium Rumus Balok.
+   Hotspot label berada di koordinat GLB, sedangkan SVG hanya menggambar
+   garis penghubung di atas viewport model-viewer. */
+body.page-balok #balokFormulaView .balok-formula-model-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 10px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 17px;
+}
+body.page-balok #balokFormulaView #balokFormulaModel {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(230px, 30vw, 350px);
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 58%,#fff 0%,#edf5ff 55%,#e7eaff 100%);
+  --poster-color: transparent;
+}
+body.page-balok #balokFormulaView .balok-dimension-lines {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+body.page-balok #balokFormulaView .balok-dimension-line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px rgba(50,65,110,.22));
+  pointer-events: none;
+}
+body.page-balok #balokFormulaView .balok-dimension-line.pink { stroke: #e64da4; }
+body.page-balok #balokFormulaView .balok-dimension-line.blue { stroke: #279bd1; }
+body.page-balok #balokFormulaView .balok-dimension-line.yellow { stroke: #e9a92e; }
+body.page-balok #balokFormulaView .balok-dimension-anchor {
+  display: block;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+body.page-balok #balokFormulaView .balok-dimension-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 4px 9px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(42,55,100,.24);
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+body.page-balok #balokFormulaView .balok-dimension-label.pink { background: #e64da4; }
+body.page-balok #balokFormulaView .balok-dimension-label.blue { background: #279bd1; }
+body.page-balok #balokFormulaView .balok-dimension-label.yellow { background: #e9a92e; }
+
+
+/* Semua 12 rusuk: label ringkas agar tetap terbaca saat beberapa rusuk terlihat. */
+body.page-balok #balokFormulaView .balok-dimension-label {
+  min-width: 43px;
+  padding: 3px 7px;
+  font-size: 10px;
+  letter-spacing: -.1px;
+}
+body.page-balok #balokFormulaView .balok-dimension-line {
+  stroke-width: 3.2;
+}
+
+
+/* Kontrol ukuran Balok mengikuti bahasa visual kontrol sisi Kubus.
+   Selector dibatasi pada panel Balok agar komponen materi lain tetap aman. */
+body.page-balok .balok-dimension-control {
+  padding: 16px;
+}
+body.page-balok .balok-dimension-control .formula-control-heading {
+  margin-bottom: 12px;
+}
+body.page-balok .balok-dimension-row {
+  display: grid;
+  grid-template-columns: minmax(88px, 0.34fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+body.page-balok .balok-dimension-name {
+  color: #354779;
+  font-size: 14px;
+  font-weight: 650;
+}
+body.page-balok .balok-dimension-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+body.page-balok .balok-dimension-slider-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  accent-color: #8a55ed;
+  cursor: pointer;
+}
+body.page-balok .balok-dimension-slider-row .formula-number-input {
+  flex: 0 0 92px;
+  min-height: 40px;
+  justify-content: center;
+  padding: 7px 9px;
+  border: 1px solid #d7caff;
+  border-radius: 13px;
+  background: #fff;
+  color: #4e3b9d;
+  font-weight: 850;
+}
+body.page-balok .balok-dimension-slider-row .formula-number-input input {
+  width: 34px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #263c80;
+  font: inherit;
+  text-align: center;
+  appearance: textfield;
+}
+body.page-balok .balok-dimension-slider-row .formula-number-input input::-webkit-outer-spin-button,
+body.page-balok .balok-dimension-slider-row .formula-number-input input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+body.page-balok .balok-dimension-scale {
+  margin-top: 7px;
+}
+@media (max-width: 560px) {
+  body.page-balok .balok-dimension-control { padding: 12px; }
+  body.page-balok .balok-dimension-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  body.page-balok .balok-dimension-name { font-size: 13px; }
+  body.page-balok .balok-dimension-slider-row .formula-number-input {
+    flex-basis: 82px;
+    min-height: 36px;
+  }
+}
+
+
+/* Final alignment: move the white numeric fields to the far right edge
+   of the Balok control card. Override the older 4-column grid rule. */
+body.page-balok #balokFormulaView .balok-dimension-row {
+  grid-template-columns: minmax(150px, 0.55fr) minmax(0, 1fr) !important;
+  width: 100%;
+}
+body.page-balok #balokFormulaView .balok-dimension-slider-row {
+  width: 100%;
+  min-width: 0;
+}
+body.page-balok #balokFormulaView .balok-dimension-slider-row .formula-number-input {
+  margin-left: auto;
+  flex: 0 0 92px;
+}
+@media (max-width: 560px) {
+  body.page-balok #balokFormulaView .balok-dimension-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.page-balok #balokFormulaView .balok-dimension-slider-row {
+    width: 100%;
+  }
+}

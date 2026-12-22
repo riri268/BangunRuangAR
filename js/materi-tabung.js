@@ -240,8 +240,330 @@
     }
   };
 
+  // Penanda ukuran pada model rumus Tabung.
+  // GLB dipertahankan apa adanya; hanya dua garis ukur yang ditambahkan
+  // sebagai overlay dan diproyeksikan mengikuti kamera, seperti pada Limas.
+  const tabungFormulaModel = $("#tabungFormulaModel");
+  const tabungMeasureEntries = {};
+  let tabungMeasureSvg = null;
+  let tabungMeasureResizeObserver = null;
+  let tabungMeasureFrame = 0;
+  let tabungBoundsRetry = 0;
+
+  const TABUNG_MODEL_FALLBACK = {
+    center: [0, 0, 0],
+    radius: 0.798,
+    halfHeight: 0.9395
+  };
+
+  function setupTabungMeasurementOverlay() {
+    const mv = tabungFormulaModel;
+    if (!mv || mv.dataset.dimensionOverlayReady === "true") return false;
+
+    const stage = mv.closest(".tabung-formula-visual");
+    if (!stage) return false;
+
+    // Model tidak berputar otomatis agar penanda ukuran mudah diamati.
+    // Pengguna tetap dapat memutar dan memperbesar model secara manual.
+    mv.removeAttribute("auto-rotate");
+    mv.removeAttribute("auto-rotate-delay");
+    mv.removeAttribute("rotation-per-second");
+    mv.setAttribute("camera-controls", "");
+    mv.setAttribute("camera-orbit", "35deg 72deg 3.4m");
+    mv.setAttribute("min-camera-orbit", "auto 20deg 2.5m");
+    mv.setAttribute("max-camera-orbit", "auto 110deg 6m");
+
+    // Bersihkan penanda versi sebelumnya agar tidak ada label/titik ganda.
+    mv.querySelectorAll(
+      ".tabung-measure-anchor, .tabung-dimension-anchor, .tabung-dimension-hotspot"
+    ).forEach(node => node.remove());
+    stage.querySelectorAll(
+      ".tabung-measure-overlay, .tabung-measure-label, .tabung-dimension-lines, .tabung-dimension-label"
+    ).forEach(node => node.remove());
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    tabungMeasureSvg = document.createElementNS(svgNS, "svg");
+    tabungMeasureSvg.setAttribute("class", "tabung-dimension-lines");
+    tabungMeasureSvg.setAttribute("aria-hidden", "true");
+    tabungMeasureSvg.setAttribute("preserveAspectRatio", "none");
+    stage.appendChild(tabungMeasureSvg);
+
+    const definitions = [
+      {
+        id: "radius",
+        color: "blue",
+        title: "JARI-JARI (r)",
+        // Garis pada bidang lingkaran alas: dari pusat ke tepi.
+        labelOffset: [-26, -17]
+      },
+      {
+        id: "height",
+        color: "orange",
+        title: "TINGGI (t)",
+        // Garis tegak di sumbu tengah tabung.
+        labelOffset: [40, 0]
+      }
+    ];
+
+    definitions.forEach(item => {
+      const start = document.createElement("span");
+      start.slot = `hotspot-tabung-${item.id}-start`;
+      start.className = "tabung-dimension-anchor";
+      start.dataset.normal = "0 0 1";
+      start.setAttribute("data-visibility-attribute", "visible");
+
+      const end = document.createElement("span");
+      end.slot = `hotspot-tabung-${item.id}-end`;
+      end.className = "tabung-dimension-anchor";
+      end.dataset.normal = "0 0 1";
+      end.setAttribute("data-visibility-attribute", "visible");
+
+      mv.append(start, end);
+
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("class", `tabung-dimension-line ${item.color}`);
+      line.setAttribute("opacity", "0");
+      tabungMeasureSvg.appendChild(line);
+
+      const startDot = document.createElementNS(svgNS, "circle");
+      startDot.setAttribute("class", `tabung-dimension-dot ${item.color}`);
+      startDot.setAttribute("r", "4.2");
+      startDot.setAttribute("opacity", "0");
+      tabungMeasureSvg.appendChild(startDot);
+
+      const endDot = document.createElementNS(svgNS, "circle");
+      endDot.setAttribute("class", `tabung-dimension-dot ${item.color}`);
+      endDot.setAttribute("r", "4.2");
+      endDot.setAttribute("opacity", "0");
+      tabungMeasureSvg.appendChild(endDot);
+
+      const label = document.createElement("div");
+      label.className = `tabung-dimension-label ${item.color}`;
+      label.setAttribute("aria-hidden", "true");
+      label.textContent = `${item.title} · — cm`;
+      stage.appendChild(label);
+
+      tabungMeasureEntries[item.id] = {
+        ...item,
+        startSlot: start.slot,
+        endSlot: end.slot,
+        line,
+        startDot,
+        endDot,
+        label
+      };
+    });
+
+    mv.dataset.dimensionOverlayReady = "true";
+
+    const project = () => {
+      if (!mv.isConnected || !stage.isConnected ||
+          typeof mv.queryHotspot !== "function" || !tabungMeasureSvg) return;
+
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      tabungMeasureSvg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+      tabungMeasureSvg.setAttribute("width", String(rect.width));
+      tabungMeasureSvg.setAttribute("height", String(rect.height));
+
+      Object.values(tabungMeasureEntries).forEach(entry => {
+        const a = mv.queryHotspot(entry.startSlot)?.canvasPosition;
+        const b = mv.queryHotspot(entry.endSlot)?.canvasPosition;
+        const valid = a && b &&
+          Number.isFinite(a.x) && Number.isFinite(a.y) &&
+          Number.isFinite(b.x) && Number.isFinite(b.y);
+
+        if (!valid) {
+          entry.line.setAttribute("opacity", "0");
+          entry.startDot.setAttribute("opacity", "0");
+          entry.endDot.setAttribute("opacity", "0");
+          entry.label.style.opacity = "0";
+          return;
+        }
+
+        entry.line.setAttribute("x1", a.x);
+        entry.line.setAttribute("y1", a.y);
+        entry.line.setAttribute("x2", b.x);
+        entry.line.setAttribute("y2", b.y);
+        entry.line.setAttribute("opacity", "1");
+
+        entry.startDot.setAttribute("cx", a.x);
+        entry.startDot.setAttribute("cy", a.y);
+        entry.startDot.setAttribute("opacity", "1");
+        entry.endDot.setAttribute("cx", b.x);
+        entry.endDot.setAttribute("cy", b.y);
+        entry.endDot.setAttribute("opacity", "1");
+
+        // Label HTML diproyeksikan pada posisi garis, tidak ditumpuk di origin.
+        const rawX = (a.x + b.x) / 2 + entry.labelOffset[0];
+        const rawY = (a.y + b.y) / 2 + entry.labelOffset[1];
+        const halfW = Math.max(44, entry.label.offsetWidth / 2);
+        const halfH = Math.max(14, entry.label.offsetHeight / 2);
+        const x = Math.max(halfW + 5, Math.min(rect.width - halfW - 5, rawX));
+        const y = Math.max(halfH + 5, Math.min(rect.height - halfH - 5, rawY));
+        entry.label.style.left = `${x}px`;
+        entry.label.style.top = `${y}px`;
+        entry.label.style.opacity = "1";
+      });
+    };
+
+    const schedule = () => {
+      cancelAnimationFrame(tabungMeasureFrame);
+      tabungMeasureFrame = requestAnimationFrame(() => {
+        requestAnimationFrame(project);
+      });
+    };
+
+    [
+      "load", "camera-change", "resize", "slotchange",
+      "model-visibility"
+    ].forEach(eventName => mv.addEventListener(eventName, schedule));
+
+    if (typeof ResizeObserver !== "undefined") {
+      tabungMeasureResizeObserver = new ResizeObserver(schedule);
+      tabungMeasureResizeObserver.observe(stage);
+    }
+
+    mv._scheduleTabungDimensionProjection = schedule;
+    schedule();
+    return true;
+  }
+
+  function updateTabungMeasurementAnchors() {
+    const mv = tabungFormulaModel;
+    if (!mv) return;
+
+    if (!setupTabungMeasurementOverlay() &&
+        mv.dataset.dimensionOverlayReady !== "true") return;
+
+    let center = TABUNG_MODEL_FALLBACK.center;
+    let radius = TABUNG_MODEL_FALLBACK.radius;
+    let halfHeight = TABUNG_MODEL_FALLBACK.halfHeight;
+
+    // Ambil ukuran aktual GLB melalui API publik model-viewer.
+    try {
+      if (typeof mv.getBoundingBoxCenter === "function" &&
+          typeof mv.getDimensions === "function") {
+        const c = mv.getBoundingBoxCenter();
+        const d = mv.getDimensions();
+        const read = (value, key, index) =>
+          Number.isFinite(value?.[key]) ? value[key] :
+          (Number.isFinite(value?.[index]) ? value[index] : NaN);
+
+        const cx = read(c, "x", 0);
+        const cy = read(c, "y", 1);
+        const cz = read(c, "z", 2);
+        const sx = read(d, "x", 0);
+        const sy = read(d, "y", 1);
+        const sz = read(d, "z", 2);
+
+        if ([cx, cy, cz, sx, sy, sz].every(Number.isFinite) &&
+            sx > 0 && sy > 0 && sz > 0) {
+          center = [cx, cy, cz];
+          radius = Math.min(sx, sz) / 2;
+          halfHeight = sy / 2;
+          tabungBoundsRetry = 0;
+        } else if (!mv.loaded && tabungBoundsRetry++ < 120) {
+          requestAnimationFrame(updateTabungMeasurementAnchors);
+          return;
+        }
+      }
+    } catch (_) {
+      if (!mv.loaded && tabungBoundsRetry++ < 120) {
+        requestAnimationFrame(updateTabungMeasurementAnchors);
+        return;
+      }
+    }
+
+    const [cx, cy, cz] = center;
+    const topY = cy + halfHeight;
+    const bottomY = cy - halfHeight;
+
+    // Arah garis mengikuti sisi depan kamera agar selalu terlihat saat diputar.
+    let theta = 35 * Math.PI / 180;
+    try {
+      const orbit = mv.getCameraOrbit?.();
+      if (orbit && Number.isFinite(orbit.theta)) theta = orbit.theta;
+    } catch (_) {}
+
+    const frontX = Math.sin(theta);
+    const frontZ = Math.cos(theta);
+
+    // Biru: jari-jari lingkaran alas, dari pusat alas menuju keliling.
+    const radiusStart = [cx, bottomY, cz];
+    const radiusEnd = [
+      cx + frontX * radius * 0.92,
+      bottomY,
+      cz + frontZ * radius * 0.92
+    ];
+
+    // Oren: tinggi tabung, tegak lurus dari pusat alas ke pusat tutup.
+    const heightStart = [cx, bottomY, cz];
+    const heightEnd = [cx, topY, cz];
+
+    const setPosition = (slot, point) => {
+      const anchor = mv.querySelector(`[slot="${slot}"]`);
+      if (anchor) {
+        anchor.dataset.position = point.map(value => Number(value).toFixed(4)).join(" ");
+      }
+    };
+
+    const radiusEntry = tabungMeasureEntries.radius;
+    const heightEntry = tabungMeasureEntries.height;
+    if (!radiusEntry || !heightEntry) return;
+
+    setPosition(radiusEntry.startSlot, radiusStart);
+    setPosition(radiusEntry.endSlot, radiusEnd);
+    setPosition(heightEntry.startSlot, heightStart);
+    setPosition(heightEntry.endSlot, heightEnd);
+
+    const radiusValue = Number($("#tabungRadius")?.value || 7);
+    const heightValue = Number($("#tabungHeight")?.value || 10);
+    radiusEntry.label.textContent = `JARI-JARI (r) · ${radiusValue} cm`;
+    heightEntry.label.textContent = `TINGGI (t) · ${heightValue} cm`;
+
+    mv._scheduleTabungDimensionProjection?.();
+  }
+
+  function updateTabungMeasureLabels(radius, height) {
+    const radiusLabel = tabungMeasureEntries.radius?.label;
+    const heightLabel = tabungMeasureEntries.height?.label;
+    if (radiusLabel) radiusLabel.textContent = `JARI-JARI (r) · ${radius} cm`;
+    if (heightLabel) heightLabel.textContent = `TINGGI (t) · ${height} cm`;
+  }
+
+  if (tabungFormulaModel) {
+    const initialize = () => {
+      setupTabungMeasurementOverlay();
+      updateTabungMeasurementAnchors();
+    };
+
+    tabungFormulaModel.addEventListener("load", initialize);
+    tabungFormulaModel.addEventListener("camera-change", updateTabungMeasurementAnchors);
+    tabungFormulaModel.addEventListener("resize", updateTabungMeasurementAnchors);
+    tabungFormulaModel.addEventListener("slotchange", () =>
+      tabungFormulaModel._scheduleTabungDimensionProjection?.()
+    );
+
+    window.addEventListener("resize", updateTabungMeasurementAnchors);
+    window.addEventListener("tabung:stage", event => {
+      if (event.detail?.stage === "formula") {
+        requestAnimationFrame(() => requestAnimationFrame(initialize));
+      }
+    });
+
+    if (customElements.get("model-viewer")) {
+      initialize();
+      if (tabungFormulaModel.loaded) requestAnimationFrame(initialize);
+    } else {
+      customElements.whenDefined("model-viewer").then(initialize);
+    }
+  }
+
   function updateFormula() {
     const r = Number($("#tabungRadius").value), t = Number($("#tabungHeight").value);
+    updateTabungMeasureLabels(r, t);
     const pi = 22/7;
     const values = {
       volume: pi*r*r*t,

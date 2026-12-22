@@ -504,6 +504,181 @@
   ];
   let formulaMode = "volume";
 
+  // Laboratorium Rumus Balok: indikator ukuran memakai bounding box GLB asli.
+  // Dengan demikian garis dan label selalu menempel pada rusuk model, bukan koordinat tebakan.
+  const balokFormulaModel = document.getElementById("balokFormulaModel");
+  let balokDimensionOverlay = null;
+  function setupBalokFormulaDimensions() {
+    const target = balokFormulaModel;
+    if (!target || target.dataset.dimensionOverlayReady === "true") return;
+    target.dataset.dimensionOverlayReady = "true";
+
+    // Model tidak berputar otomatis. Siswa tetap dapat memutar dengan mouse/touch.
+    target.removeAttribute("auto-rotate");
+    target.removeAttribute("auto-rotate-delay");
+    target.removeAttribute("rotation-per-second");
+    target.setAttribute("camera-controls", "");
+
+    const stage = document.createElement("div");
+    stage.className = "balok-formula-model-stage";
+    target.parentNode.insertBefore(stage, target);
+    stage.appendChild(target);
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", "balok-dimension-lines");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("preserveAspectRatio", "none");
+    stage.appendChild(svg);
+
+    /*
+      Semua 12 rusuk dibuat sebagai indikator:
+      4 rusuk panjang (X/pink), 4 rusuk lebar (Z/biru),
+      dan 4 rusuk tinggi (Y/kuning).
+      Koordinat mengikuti geometri model GLB yang sudah dianalisis.
+      Setiap rusuk memiliki label nilai dimensinya sendiri; hotspot dengan
+      data-visibility-attribute hanya tampil saat titiknya terlihat kamera.
+    */
+    const specs = [];
+    const X = 1.275, Y = 0.775, Z = 0.675;
+    let edgeNumber = 0;
+
+    // Empat rusuk sejajar sumbu X = panjang.
+    for (const sy of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        edgeNumber += 1;
+        specs.push({
+          key: "Length", short: `p${edgeNumber}`, color: "pink",
+          a: [-X, sy * Y, sz * Z],
+          b: [ X, sy * Y, sz * Z],
+          label: [0, sy * (Y + 0.105), sz * (Z + 0.105)],
+          normal: `0 ${sy} ${sz}`
+        });
+      }
+    }
+
+    // Empat rusuk sejajar sumbu Z = lebar.
+    edgeNumber = 0;
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        edgeNumber += 1;
+        specs.push({
+          key: "Width", short: `l${edgeNumber}`, color: "blue",
+          a: [sx * X, sy * Y, -Z],
+          b: [sx * X, sy * Y,  Z],
+          label: [sx * (X + 0.105), sy * (Y + 0.105), 0],
+          normal: `${sx} ${sy} 0`
+        });
+      }
+    }
+
+    // Empat rusuk sejajar sumbu Y = tinggi.
+    edgeNumber = 0;
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        edgeNumber += 1;
+        specs.push({
+          key: "Height", short: `t${edgeNumber}`, color: "yellow",
+          a: [sx * X, -Y, sz * Z],
+          b: [sx * X,  Y, sz * Z],
+          label: [sx * (X + 0.105), 0, sz * (Z + 0.105)],
+          normal: `${sx} 0 ${sz}`
+        });
+      }
+    }
+
+    const lines = {};
+    specs.forEach((item) => {
+      const makeHotspot = (slotName, className, position, normal) => {
+        const el = document.createElement("div");
+        el.setAttribute("slot", slotName);
+        el.className = className;
+        el.setAttribute("data-position", position.join(" "));
+        if (normal) el.setAttribute("data-normal", normal);
+        el.setAttribute("data-visibility-attribute", "visible");
+        el.setAttribute("aria-hidden", "true");
+        target.appendChild(el);
+        return el;
+      };
+
+      const startName = `hotspot-${item.short}-start`;
+      const endName = `hotspot-${item.short}-end`;
+      const labelName = `hotspot-${item.short}-label`;
+      const start = makeHotspot(startName, "balok-dimension-anchor", item.a);
+      const end = makeHotspot(endName, "balok-dimension-anchor", item.b);
+      const label = makeHotspot(
+        labelName,
+        `balok-dimension-label ${item.color}`,
+        item.label,
+        item.normal
+      );
+      // Isi teks label tetap berada pada hotspot 3D sehingga ikut berputar
+      // bersama model, bukan ditempel di tengah bidang layar.
+      label.removeAttribute("aria-hidden");
+      label.setAttribute("data-visibility-attribute", "visible");
+      label.innerHTML = `<span>— cm</span>`;
+
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("class", `balok-dimension-line ${item.color}`);
+      svg.appendChild(line);
+      lines[item.short] = { ...item, startName, endName, start, end, label, line };
+    });
+
+    function projectLines() {
+      if (!target.isConnected || typeof target.queryHotspot !== "function") return;
+      const rect = target.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+      svg.setAttribute("width", String(rect.width));
+      svg.setAttribute("height", String(rect.height));
+
+      Object.values(lines).forEach((entry) => {
+        const a = target.queryHotspot(entry.startName)?.canvasPosition;
+        const b = target.queryHotspot(entry.endName)?.canvasPosition;
+        if (!a || !b || !Number.isFinite(a.x) || !Number.isFinite(a.y) ||
+            !Number.isFinite(b.x) || !Number.isFinite(b.y)) {
+          entry.line.style.opacity = "0";
+          return;
+        }
+        entry.line.setAttribute("x1", a.x);
+        entry.line.setAttribute("y1", a.y);
+        entry.line.setAttribute("x2", b.x);
+        entry.line.setAttribute("y2", b.y);
+        entry.line.style.opacity = "1";
+      });
+    }
+
+    const scheduleProjection = () => requestAnimationFrame(projectLines);
+    const initialize = () => {
+      // Tunggu model-viewer selesai memuat GLB dan mendaftarkan seluruh hotspot.
+      requestAnimationFrame(() => requestAnimationFrame(scheduleProjection));
+    };
+
+    target.addEventListener("load", initialize);
+    target.addEventListener("camera-change", scheduleProjection);
+    target.addEventListener("resize", scheduleProjection);
+    target.addEventListener("model-visibility", scheduleProjection);
+    target.addEventListener("slotchange", scheduleProjection);
+    if (typeof ResizeObserver !== "undefined") {
+      const resizeObserver = new ResizeObserver(scheduleProjection);
+      resizeObserver.observe(target);
+    }
+
+    balokDimensionOverlay = { lines, scheduleProjection, initialize };
+    if (target.loaded) initialize();
+  }
+
+  function updateBalokDimensionLabels(values) {
+    if (!balokFormulaModel) return;
+    setupBalokFormulaDimensions();
+    if (!balokDimensionOverlay) return;
+    Object.values(balokDimensionOverlay.lines).forEach((entry) => {
+      const span = entry.label.querySelector("span");
+      if (span) span.textContent = `${values[entry.key]} cm`;
+    });
+    balokDimensionOverlay.scheduleProjection();
+  }
+
   // Tambahkan pilihan Panjang Kerangka tanpa perlu mengubah struktur HTML lama.
   const formulaChoiceGroup = view.querySelector(".formula-choice-buttons");
   const formulaExampleCard = view.querySelector(".formula-example-card");
@@ -583,6 +758,7 @@
       values[key] = value;
     });
     const p = values.Length, l = values.Width, t = values.Height;
+    updateBalokDimensionLabels(values);
     const volume = p * l * t;
     const area = 2 * (p * l + p * t + l * t);
     const frame = 4 * (p + l + t);

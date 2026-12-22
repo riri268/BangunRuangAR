@@ -3108,3 +3108,97 @@ body.page-kubus #kubusFormulaView .formula-example-visual small {
     font-size: 16px !important;
   }
 }
+
+
+/* LABORATORIUM RUMUS — model kubus bersih dengan rotasi otomatis dan kontrol manual. */
+body.page-kubus .kubus-dimension-stage {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 17px;
+  isolation: isolate;
+}
+body.page-kubus #kubusFormulaModel {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(230px, 30vw, 350px);
+  margin-top: 0;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 50% 58%, #fff 0%, #edf5ff 55%, #e7eaff 100%);
+  --poster-color: transparent;
+}
+body.page-kubus .formula-hint {
+  color: #65739e;
+  font-size: 11px;
+  font-weight: 750;
+}
+@media (max-width: 640px) {
+  body.page-kubus #kubusFormulaModel { height: 245px; }
+}
+
+
+/* Indikator ukuran rusuk pada model 3D Laboratorium Rumus Kubus.
+   Hotspot memakai koordinat lokal model agar ikut bergerak saat kubus berotasi. */
+#kubusFormulaModel .kubus-measurement-hotspot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 25px;
+  padding: 3px 8px;
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 999px;
+  color: #fff;
+  font: 900 11px/1 Nunito, Arial, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(48,55,100,.22);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+#kubusFormulaModel .kubus-measurement-front {
+  background: #e94eaa;
+}
+#kubusFormulaModel .kubus-measurement-side {
+  background: #249bd5;
+}
+#kubusFormulaModel .kubus-measurement-vertical {
+  background: #e6a82d;
+}
+#kubusFormulaModel .kubus-measurement-hotspot:not([data-visible]) {
+  visibility: hidden;
+}
+
+
+/* Garis seluruh 12 rusuk kubus pada Laboratorium Rumus. Koordinat garis
+   dihitung dari proyeksi hotspot model-viewer agar selalu mengikuti rotasi. */
+body.page-kubus .kubus-dimension-stage { position: relative; }
+body.page-kubus #kubusFormulaEdgeLines {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 2; overflow: visible; pointer-events: none;
+}
+body.page-kubus #kubusFormulaEdgeLines line {
+  stroke: rgba(255,255,255,.98); stroke-width: 3.5; stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px rgba(50,65,105,.55));
+}
+body.page-kubus #kubusFormulaEdgeLines line.axis-front { stroke: #e94eaa; }
+body.page-kubus #kubusFormulaEdgeLines line.axis-side { stroke: #249bd5; }
+body.page-kubus #kubusFormulaEdgeLines line.axis-vertical { stroke: #e6a82d; }
+#kubusFormulaModel .kubus-edge-anchor,
+#kubusFormulaModel .kubus-edge-visibility {
+  display: block; width: 1px; height: 1px; opacity: 0; pointer-events: none;
+}
+#kubusFormulaModel .kubus-measurement-hotspot {
+  z-index: 3; min-width: 42px; min-height: 22px; padding: 3px 7px;
+  font-size: 10px; border-width: 1.5px;
+}
+
+
+/* Revisi: hilangkan garis dekoratif di bawah tombol Sisi Kubus. */
+body.page-kubus .kubus-part-tabs button[data-kubus-part="face"]::after,
+body.page-kubus .kubus-part-tabs button[data-kubus-part="face"].is-active::after {
+  content: none !important;
+  display: none !important;
+}

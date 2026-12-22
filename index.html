@@ -872,22 +872,57 @@
                   >
                   <span class="formula-hint">↻ Seret model untuk memutar</span>
                 </div>
-                <model-viewer
-                  alt="Model 3D kubus untuk mempelajari rumus"
-                  auto-rotate=""
-                  auto-rotate-delay="0"
-                  camera-controls=""
-                  camera-orbit="35deg 72deg 3.4m"
-                  environment-image="neutral"
-                  exposure="1.05"
-                  field-of-view="32deg"
-                  id="kubusFormulaModel"
-                  interaction-prompt="none"
-                  rotation-per-second="12deg"
-                  shadow-intensity="0.7"
-                  src="assets/models/materi/kubus/kubus_materi_lavender.glb"
-                >
-                </model-viewer>
+                <div class="kubus-dimension-stage" id="kubusDimensionStage">
+                  <model-viewer
+                    alt="Model kubus tiga dimensi dengan 12 rusuk berindikator ukuran dan kontrol putar manual"
+                    camera-controls=""
+                    camera-orbit="35deg 72deg 3.4m"
+                    environment-image="neutral"
+                    exposure="1.05"
+                    field-of-view="32deg"
+                    id="kubusFormulaModel"
+                    interaction-prompt="none"
+                    max-camera-orbit="auto 110deg 6m"
+                    min-camera-orbit="auto 20deg 2.2m"
+                    shadow-intensity="0.7"
+                    src="assets/models/materi/kubus/kubus_materi_lavender.glb"
+                    touch-action="pan-y"
+                  >
+                    <span class="kubus-edge-anchor" slot="hotspot-vertex-vmmm" data-position="-1 -1 -1" data-normal="-1 -1 -1" aria-hidden="true"></span>
+                    <span class="kubus-edge-anchor" slot="hotspot-vertex-vmmp" data-position="-1 -1 1" data-normal="-1 -1 1" aria-hidden="true"></span>
+                    <span class="kubus-edge-anchor" slot="hotspot-vertex-vmpm" data-position="-1 1 -1" data-normal="-1 1 -1" aria-hidden="true"></span>
+                    <span class="kubus-edge-anchor" slot="hotspot-vertex-vmpp" data-position="-1 1 1" data-normal="-1 1 1" aria-hidden="true"></span>
+                    <span class="kubus-edge-anchor" slot="hotspot-vertex-vpmm" data-position="1 -1 -1" data-normal="1 -1 -1" aria-hidden="true"></span>
+                    <span class="kubus-edge-anchor" slot="hotspot-vertex-vpmp" data-position="1 -1 1" data-normal="1 -1 1" aria-hidden="true"></span>
+                    <span class="kubus-edge-anchor" slot="hotspot-vertex-vppm" data-position="1 1 -1" data-normal="1 1 -1" aria-hidden="true"></span>
+                    <span class="kubus-edge-anchor" slot="hotspot-vertex-vppp" data-position="1 1 1" data-normal="1 1 1" aria-hidden="true"></span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-01" data-position="0.0 -1.0 -1.0" data-normal="0 -1 -1" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-front" slot="hotspot-label-01" data-position="0.0 -1.0 -1.0" data-normal="0 -1 -1" data-visibility-attribute="visible" data-kubus-measurement="edge-01" aria-label="Panjang rusuk 1 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-02" data-position="0.0 -1.0 1.0" data-normal="0 -1 1" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-front" slot="hotspot-label-02" data-position="0.0 -1.0 1.0" data-normal="0 -1 1" data-visibility-attribute="visible" data-kubus-measurement="edge-02" aria-label="Panjang rusuk 2 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-03" data-position="0.0 1.0 -1.0" data-normal="0 1 -1" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-front" slot="hotspot-label-03" data-position="0.0 1.0 -1.0" data-normal="0 1 -1" data-visibility-attribute="visible" data-kubus-measurement="edge-03" aria-label="Panjang rusuk 3 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-04" data-position="0.0 1.0 1.0" data-normal="0 1 1" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-front" slot="hotspot-label-04" data-position="0.0 1.0 1.0" data-normal="0 1 1" data-visibility-attribute="visible" data-kubus-measurement="edge-04" aria-label="Panjang rusuk 4 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-05" data-position="-1.0 0.0 -1.0" data-normal="-1 0 -1" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-side" slot="hotspot-label-05" data-position="-1.0 0.0 -1.0" data-normal="-1 0 -1" data-visibility-attribute="visible" data-kubus-measurement="edge-05" aria-label="Panjang rusuk 5 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-06" data-position="-1.0 0.0 1.0" data-normal="-1 0 1" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-side" slot="hotspot-label-06" data-position="-1.0 0.0 1.0" data-normal="-1 0 1" data-visibility-attribute="visible" data-kubus-measurement="edge-06" aria-label="Panjang rusuk 6 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-07" data-position="1.0 0.0 -1.0" data-normal="1 0 -1" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-side" slot="hotspot-label-07" data-position="1.0 0.0 -1.0" data-normal="1 0 -1" data-visibility-attribute="visible" data-kubus-measurement="edge-07" aria-label="Panjang rusuk 7 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-08" data-position="1.0 0.0 1.0" data-normal="1 0 1" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-side" slot="hotspot-label-08" data-position="1.0 0.0 1.0" data-normal="1 0 1" data-visibility-attribute="visible" data-kubus-measurement="edge-08" aria-label="Panjang rusuk 8 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-09" data-position="-1.0 -1.0 0.0" data-normal="-1 -1 0" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-vertical" slot="hotspot-label-09" data-position="-1.0 -1.0 0.0" data-normal="-1 -1 0" data-visibility-attribute="visible" data-kubus-measurement="edge-09" aria-label="Panjang rusuk 9 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-10" data-position="-1.0 1.0 0.0" data-normal="-1 1 0" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-vertical" slot="hotspot-label-10" data-position="-1.0 1.0 0.0" data-normal="-1 1 0" data-visibility-attribute="visible" data-kubus-measurement="edge-10" aria-label="Panjang rusuk 10 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-11" data-position="1.0 -1.0 0.0" data-normal="1 -1 0" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-vertical" slot="hotspot-label-11" data-position="1.0 -1.0 0.0" data-normal="1 -1 0" data-visibility-attribute="visible" data-kubus-measurement="edge-11" aria-label="Panjang rusuk 11 4 cm">4 cm</span>
+                    <span class="kubus-edge-visibility" slot="hotspot-edge-12" data-position="1.0 1.0 0.0" data-normal="1 1 0" data-visibility-attribute="visible" aria-hidden="true"></span>
+                    <span class="kubus-measurement-hotspot kubus-measurement-vertical" slot="hotspot-label-12" data-position="1.0 1.0 0.0" data-normal="1 1 0" data-visibility-attribute="visible" data-kubus-measurement="edge-12" aria-label="Panjang rusuk 12 4 cm">4 cm</span>
+                  </model-viewer>
+                  <svg class="kubus-edge-lines" id="kubusFormulaEdgeLines" aria-hidden="true" focusable="false"></svg>
+                </div>
                 <div class="formula-model-caption">
                   <span class="formula-dot pink"></span
                   ><span class="formula-dot blue"></span
@@ -1208,7 +1243,6 @@
                   src="assets/models/materi/bola/bola_materi.glb"
                   alt="Model tiga dimensi bola"
                   camera-controls
-                  auto-rotate
                   shadow-intensity="0.7"
                   exposure="1"
                   interaction-prompt="none"
@@ -1279,7 +1313,6 @@
                   src="assets/models/materi/bola/bola_materi_penampang.glb"
                   alt="Visualisasi penampang bola"
                   camera-controls
-                  auto-rotate
                   shadow-intensity="0.65"
                   interaction-prompt="none"
                   environment-image="neutral"
@@ -1384,24 +1417,51 @@
                 </p>
               </article>
               <article class="bola-card bola-formula-model">
+                <div class="bola-formula-model-head">
+                  <span><img src="assets/images/materi/bola/06_jari_jari.png" alt="" aria-hidden="true"> LABORATORIUM RUMUS</span>
+                  <small>↻ Seret model untuk memutar</small>
+                </div>
                 <div class="bola-model-stage">
                   <model-viewer
                     id="bolaFormulaModel"
                     src="assets/models/materi/bola/bola_materi.glb"
-                    alt="Model bola untuk perhitungan"
+                    alt="Model 3D bola semi-transparan dengan titik pusat, jari-jari, dan diameter"
                     camera-controls
-                    auto-rotate
+                    disable-pan
+                    camera-target="0m 0m 0m"
+                    camera-orbit="0deg 75deg 6.4m"
+                    min-camera-orbit="auto 10deg 2.2m"
+                    max-camera-orbit="auto 170deg 14m"
+                    field-of-view="35deg"
                     shadow-intensity="0.65"
+                    exposure="1.05"
                     interaction-prompt="none"
                     environment-image="neutral"
-                  ></model-viewer
-                  ><span class="bola-radius-tag" id="bolaRadiusTag"
-                    >r = 4 cm</span
                   >
+                    <span class="bola-measure-anchor" slot="hotspot-measure-center" data-position="0m 0m 0m" aria-hidden="true"></span>
+                    <span class="bola-measure-anchor" slot="hotspot-measure-radius" data-position="0.7m 0m 0.7m" aria-hidden="true"></span>
+                    <span class="bola-measure-anchor" slot="hotspot-measure-diameter-a" data-position="-1m 0m 0m" aria-hidden="true"></span>
+                    <span class="bola-measure-anchor" slot="hotspot-measure-diameter-b" data-position="1m 0m 0m" aria-hidden="true"></span>
+                  </model-viewer>
+<svg class="bola-measure-overlay" id="bolaMeasureOverlay" aria-hidden="true">
+                    <line id="bolaDiameterLine" class="bola-measure-line is-diameter" x1="0" y1="0" x2="0" y2="0"></line>
+                    <line id="bolaRadiusLine" class="bola-measure-line is-radius" x1="0" y1="0" x2="0" y2="0"></line>
+                    <circle id="bolaCenterDot" class="bola-measure-dot is-center" r="5" cx="0" cy="0"></circle>
+                    <circle id="bolaRadiusDot" class="bola-measure-dot is-radius" r="4" cx="0" cy="0"></circle>
+                    <circle id="bolaDiameterDotA" class="bola-measure-dot is-diameter" r="4" cx="0" cy="0"></circle>
+                    <circle id="bolaDiameterDotB" class="bola-measure-dot is-diameter" r="4" cx="0" cy="0"></circle>
+                  </svg>
+                  <div class="bola-measure-label is-center" id="bolaCenterLabel">O · Titik pusat</div>
+                  <div class="bola-measure-label is-radius" id="bolaRadiusMeasureLabel">r = 4 cm</div>
+                  <div class="bola-measure-label is-diameter" id="bolaDiameterMeasureLabel">d = 8 cm</div>
+
                 </div>
-                <p>
-                  Jari-jari bola ditunjukkan dari titik pusat menuju permukaan.
-                </p>
+                <div class="bola-model-legend" aria-label="Keterangan warna unsur bola">
+                  <span><i class="is-center"></i><b>O</b> Titik pusat</span>
+                  <span><i class="is-radius"></i><b>r</b> Jari-jari</span>
+                  <span><i class="is-diameter"></i><b>d</b> Diameter</span>
+                </div>
+                <p class="bola-model-caption-text">Bola memiliki satu titik pusat. Jari-jari menghubungkan pusat ke permukaan, sedangkan diameter melewati pusat dan menghubungkan dua titik pada permukaan.</p>
               </article>
             </div>
             <div class="bola-formula-right">
@@ -1988,21 +2048,37 @@
                       >↻ Seret model untuk memutar</span
                     >
                   </div>
-                  <model-viewer
-                    id="tabungFormulaModel"
-                    src="assets/models/materi/tabung/tabung_materi_lavender.glb"
-                    alt="Model 3D tabung berwarna pastel"
-                    auto-rotate
-                    auto-rotate-delay="0"
-                    rotation-per-second="12deg"
-                    camera-controls
-                    camera-orbit="35deg 72deg 3.4m"
-                    field-of-view="32deg"
-                    environment-image="neutral"
-                    exposure="1.05"
-                    shadow-intensity="0.7"
-                    interaction-prompt="none"
-                  ></model-viewer>
+                  <div class="tabung-formula-visual" aria-label="Model tabung dengan penunjuk ukuran">
+                    <model-viewer
+                      id="tabungFormulaModel"
+                      src="assets/models/materi/tabung/tabung_materi_lavender.glb"
+                      alt="Model 3D tabung dengan penunjuk jari-jari dan tinggi"
+                      auto-rotate
+                      auto-rotate-delay="0"
+                      camera-controls
+                      camera-orbit="35deg 72deg 3.4m"
+                      field-of-view="32deg"
+                      environment-image="neutral"
+                      exposure="1.05"
+                      shadow-intensity="0.7"
+                      interaction-prompt="none"
+                    >
+                      <span slot="hotspot-radius-start" class="tabung-measure-anchor" data-position="0m 0m 0m" aria-hidden="true"></span>
+                      <span slot="hotspot-radius-end" class="tabung-measure-anchor" data-position="0m 0m 0m" aria-hidden="true"></span>
+                      <span slot="hotspot-height-start" class="tabung-measure-anchor" data-position="0m 0m 0m" aria-hidden="true"></span>
+                      <span slot="hotspot-height-end" class="tabung-measure-anchor" data-position="0m 0m 0m" aria-hidden="true"></span>
+                    </model-viewer>
+                    <svg class="tabung-measure-overlay" aria-hidden="true" preserveAspectRatio="none">
+                      <line id="tabungRadiusGuide" class="tabung-radius-guide" x1="0" y1="0" x2="0" y2="0"></line>
+                      <circle id="tabungRadiusStartDot" class="tabung-radius-dot" cx="0" cy="0" r="4"></circle>
+                      <circle id="tabungRadiusEndDot" class="tabung-radius-dot" cx="0" cy="0" r="4"></circle>
+                      <line id="tabungHeightGuide" class="tabung-height-guide" x1="0" y1="0" x2="0" y2="0"></line>
+                      <circle id="tabungHeightStartDot" class="tabung-height-dot" cx="0" cy="0" r="4"></circle>
+                      <circle id="tabungHeightEndDot" class="tabung-height-dot" cx="0" cy="0" r="4"></circle>
+                    </svg>
+                    <div id="tabungRadiusGuideLabel" class="tabung-measure-label is-radius">JARI-JARI (r) · 7 cm</div>
+                    <div id="tabungHeightGuideLabel" class="tabung-measure-label is-height">TINGGI (t) · 10 cm</div>
+                  </div>
                   <div class="formula-model-caption">
                     <span class="formula-dot pink"></span
                     ><span class="formula-dot blue"></span
@@ -2024,34 +2100,22 @@
                       <p>Geser pengatur untuk mengubah ukuran tabung.</p>
                     </div>
                   </div>
-                  <div class="formula-slider-row tabung-formula-slider">
-                    <div class="tabung-slider-field">
-                      <label for="tabungRadius"
-                        >Jari-jari (r)
-                        <strong id="tabungRadiusValue">7 cm</strong></label
-                      ><input
-                        id="tabungRadius"
-                        type="range"
-                        min="1"
-                        max="20"
-                        value="7"
-                      />
+                  <div class="formula-slider-row tabung-formula-slider tabung-dimension-list">
+                    <div class="tabung-dimension-row">
+                      <label for="tabungRadius">Jari-jari (r)</label>
+                      <input id="tabungRadius" type="range" min="1" max="20" value="7"
+                        aria-label="Atur jari-jari tabung, 1 sampai 20 sentimeter" />
+                      <output class="tabung-dimension-value" id="tabungRadiusValue" for="tabungRadius">7 cm</output>
                     </div>
-                    <div class="tabung-slider-field">
-                      <label for="tabungHeight"
-                        >Tinggi (t)
-                        <strong id="tabungHeightValue">10 cm</strong></label
-                      ><input
-                        id="tabungHeight"
-                        type="range"
-                        min="1"
-                        max="30"
-                        value="10"
-                      />
+                    <div class="tabung-dimension-row">
+                      <label for="tabungHeight">Tinggi (t)</label>
+                      <input id="tabungHeight" type="range" min="1" max="30" value="10"
+                        aria-label="Atur tinggi tabung, 1 sampai 30 sentimeter" />
+                      <output class="tabung-dimension-value" id="tabungHeightValue" for="tabungHeight">10 cm</output>
                     </div>
                   </div>
                   <div class="tabung-formula-scale">
-                    <span>Jari-jari: 1–20 cm</span><span>Tinggi: 1–30 cm</span>
+                    <span>Ukuran: jari-jari 1–20 cm · tinggi 1–30 cm</span><span>30 cm</span>
                   </div>
                 </div>
               </section>
@@ -2678,8 +2742,6 @@
                 </div>
                 <model-viewer
                   alt="Model 3D prisma untuk mempelajari rumus"
-                  auto-rotate=""
-                  auto-rotate-delay="0"
                   camera-controls=""
                   camera-orbit="35deg 72deg 3.4m"
                   environment-image="neutral"
@@ -2687,11 +2749,10 @@
                   field-of-view="32deg"
                   id="prismaFormulaModel"
                   interaction-prompt="none"
-                  rotation-per-second="12deg"
                   shadow-intensity="0.7"
                   src="assets/models/materi/prisma/01_prisma_utuh_pastel.glb"
                 >
-                </model-viewer>
+</model-viewer>
                 <div class="formula-model-caption">
                   <span class="formula-dot pink"></span
                   ><span class="formula-dot blue"></span
@@ -2702,7 +2763,7 @@
                   >
                 </div>
               </div>
-              <div class="formula-side-control">
+              <div class="formula-side-control prisma-dimension-control">
                 <div class="formula-control-heading">
                   <img
                     alt=""
@@ -2710,52 +2771,32 @@
                   />
                   <div>
                     <h2>Atur Ukuran Prisma</h2>
-                    <p>Atur sisi alas segitiga sama sisi dan panjang prisma.</p>
+                    <p>Geser pengatur atau masukkan ukuran sendiri.</p>
                   </div>
                 </div>
-                <div class="formula-slider-row">
-                  <input
-                    aria-label="Panjang sisi prisma"
-                    id="prismaSideRange"
-                    max="20"
-                    min="1"
-                    step="1"
-                    type="range"
-                    value="4"
-                  />
-                  <label class="formula-number-input"
-                    ><input
-                      aria-label="Nilai panjang sisi"
-                      id="prismaSideInput"
-                      max="20"
-                      min="1"
-                      step="1"
-                      type="number"
-                      value="4"
-                    /><span>cm</span></label
-                  >
-                </div>
-                <div class="formula-side-scale">
-                  <span>Sisi alas: 1–20 cm</span><span>20 cm</span>
-                </div>
-                <div class="formula-control-heading prisma-length-heading">
-                  <div>
-                    <h2>Panjang prisma</h2>
-                    <p>Masukkan panjang prisma dalam sentimeter.</p>
+                <div class="prisma-dimension-row">
+                  <label class="prisma-dimension-name" for="prismaSideRange">Sisi alas (a)</label>
+                  <div class="prisma-dimension-slider-row">
+                    <input id="prismaSideRange" max="20" min="1" step="1" type="range" value="4" />
+                    <label class="formula-number-input" for="prismaSideInput">
+                      <input aria-label="Nilai panjang sisi alas prisma dalam cm" id="prismaSideInput" max="20" min="1" step="1" type="number" value="4" />
+                      <span>cm</span>
+                    </label>
                   </div>
                 </div>
-                <label class="formula-number-input prisma-length-input">
-                  <input
-                    aria-label="Panjang prisma"
-                    id="prismaLengthInput"
-                    type="number"
-                    min="1"
-                    max="20"
-                    step="1"
-                    value="8"
-                  />
-                  <span>cm</span>
-                </label>
+                <div class="prisma-dimension-row">
+                  <label class="prisma-dimension-name" for="prismaLengthRange">Panjang prisma (t)</label>
+                  <div class="prisma-dimension-slider-row">
+                    <input id="prismaLengthRange" max="20" min="1" step="1" type="range" value="8" />
+                    <label class="formula-number-input" for="prismaLengthInput">
+                      <input aria-label="Panjang prisma dalam cm" id="prismaLengthInput" max="20" min="1" step="1" type="number" value="8" />
+                      <span>cm</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="formula-side-scale prisma-dimension-scale">
+                  <span>Ukuran: 1–20 cm</span><span>20 cm</span>
+                </div>
               </div>
             </section>
             <aside class="formula-result-column">
@@ -3334,8 +3375,6 @@
                 </div>
                 <model-viewer
                   alt="Model 3D balok untuk mempelajari rumus"
-                  auto-rotate=""
-                  auto-rotate-delay="0"
                   camera-controls=""
                   camera-orbit="35deg 72deg 3.4m"
                   environment-image="neutral"
@@ -3343,11 +3382,15 @@
                   field-of-view="32deg"
                   id="balokFormulaModel"
                   interaction-prompt="none"
-                  rotation-per-second="12deg"
                   shadow-intensity="0.7"
                   src="assets/models/materi/balok/01_balok_utuh_pastel.glb"
                 >
                 </model-viewer>
+                <div class="limas-model-legend" aria-label="Keterangan warna ukuran limas">
+                  <span class="limas-legend-item"><i class="limas-legend-swatch base"></i><b>a</b> Sisi alas</span>
+                  <span class="limas-legend-item"><i class="limas-legend-swatch height"></i><b>t</b> Tinggi tegak</span>
+                  <span class="limas-legend-item"><i class="limas-legend-swatch slant"></i><b>s</b> Tinggi sisi tegak</span>
+                </div>
                 <div class="formula-model-caption">
                   <span class="formula-dot pink"></span
                   ><span class="formula-dot blue"></span
@@ -3370,55 +3413,37 @@
                   </div>
                 </div>
                 <div class="balok-dimension-row">
-                  <label for="balokLengthRange">Panjang (p)</label
-                  ><input
-                    id="balokLengthRange"
-                    max="20"
-                    min="1"
-                    type="range"
-                    value="8"
-                  /><input
-                    aria-label="Panjang balok dalam cm"
-                    id="balokLengthInput"
-                    max="20"
-                    min="1"
-                    type="number"
-                    value="8"
-                  /><span>cm</span>
+                  <label class="balok-dimension-name" for="balokLengthRange">Panjang (p)</label>
+                  <div class="balok-dimension-slider-row">
+                    <input id="balokLengthRange" max="20" min="1" step="1" type="range" value="8" />
+                    <label class="formula-number-input" for="balokLengthInput">
+                      <input aria-label="Panjang balok dalam cm" id="balokLengthInput" max="20" min="1" step="1" type="number" value="8" />
+                      <span>cm</span>
+                    </label>
+                  </div>
                 </div>
                 <div class="balok-dimension-row">
-                  <label for="balokWidthRange">Lebar (l)</label
-                  ><input
-                    id="balokWidthRange"
-                    max="20"
-                    min="1"
-                    type="range"
-                    value="3"
-                  /><input
-                    aria-label="Lebar balok dalam cm"
-                    id="balokWidthInput"
-                    max="20"
-                    min="1"
-                    type="number"
-                    value="3"
-                  /><span>cm</span>
+                  <label class="balok-dimension-name" for="balokWidthRange">Lebar (l)</label>
+                  <div class="balok-dimension-slider-row">
+                    <input id="balokWidthRange" max="20" min="1" step="1" type="range" value="3" />
+                    <label class="formula-number-input" for="balokWidthInput">
+                      <input aria-label="Lebar balok dalam cm" id="balokWidthInput" max="20" min="1" step="1" type="number" value="3" />
+                      <span>cm</span>
+                    </label>
+                  </div>
                 </div>
                 <div class="balok-dimension-row">
-                  <label for="balokHeightRange">Tinggi (t)</label
-                  ><input
-                    id="balokHeightRange"
-                    max="20"
-                    min="1"
-                    type="range"
-                    value="4"
-                  /><input
-                    aria-label="Tinggi balok dalam cm"
-                    id="balokHeightInput"
-                    max="20"
-                    min="1"
-                    type="number"
-                    value="4"
-                  /><span>cm</span>
+                  <label class="balok-dimension-name" for="balokHeightRange">Tinggi (t)</label>
+                  <div class="balok-dimension-slider-row">
+                    <input id="balokHeightRange" max="20" min="1" step="1" type="range" value="4" />
+                    <label class="formula-number-input" for="balokHeightInput">
+                      <input aria-label="Tinggi balok dalam cm" id="balokHeightInput" max="20" min="1" step="1" type="number" value="4" />
+                      <span>cm</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="formula-side-scale balok-dimension-scale">
+                  <span>Ukuran: 1–20 cm</span><span>20 cm</span>
                 </div>
               </div>
             </section>
@@ -3961,30 +3986,56 @@
                   >
                   <span class="formula-hint">↻ Seret model untuk memutar</span>
                 </div>
-                <model-viewer
-                  alt="Model 3D kerucut untuk mempelajari rumus"
-                  auto-rotate=""
-                  auto-rotate-delay="0"
-                  camera-controls=""
-                  camera-orbit="35deg 72deg 3.4m"
-                  environment-image="neutral"
-                  exposure="1.05"
-                  field-of-view="32deg"
-                  id="kerucutFormulaModel"
-                  interaction-prompt="none"
-                  rotation-per-second="12deg"
-                  shadow-intensity="0.7"
-                  src="assets/models/materi/kerucut/01_kerucut_utuh_pastel.glb"
-                >
-                </model-viewer>
+                <div class="cone-model-stage">
+                  <model-viewer
+                    alt="Model 3D kerucut dengan penanda jari-jari, tinggi, dan garis pelukis"
+                    camera-controls=""
+                    camera-orbit="35deg 72deg 3.4m"
+                    environment-image="neutral"
+                    exposure="1.05"
+                    field-of-view="32deg"
+                    id="kerucutFormulaModel"
+                    interaction-prompt="none"
+                    shadow-intensity="0.7"
+                    src="assets/models/materi/kerucut/01_kerucut_utuh_pastel.glb"
+                  >
+                    <!-- Titik jangkar 3D: garis dan label diproyeksikan agar tidak bertumpuk. -->
+                    <span class="cone-measure-anchor" slot="hotspot-measure-apex" data-position="0m 1m 0m" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-center" data-position="0m -0.835m 0m" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-edge" data-position="0.92m -0.835m 0m" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-0" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-1" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-2" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-3" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-4" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-5" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-6" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-7" aria-hidden="true"></span>
+                    <span class="cone-measure-anchor" slot="hotspot-measure-back-8" aria-hidden="true"></span>
+                  </model-viewer>
+                  <svg class="cone-measure-overlay" id="kerucutMeasureOverlay" aria-hidden="true">
+                    <polyline id="kerucutBackRim" class="cone-measure-line is-hidden-rim" points=""></polyline>
+                    <line id="kerucutHeightLine" class="cone-measure-line is-height" x1="0" y1="0" x2="0" y2="0"></line>
+                    <line id="kerucutRadiusLine" class="cone-measure-line is-radius" x1="0" y1="0" x2="0" y2="0"></line>
+                    <line id="kerucutSlantLine" class="cone-measure-line is-slant" x1="0" y1="0" x2="0" y2="0"></line>
+                    <circle id="kerucutApexDot" class="cone-measure-dot is-slant" r="4" cx="0" cy="0"></circle>
+                    <circle id="kerucutCenterDot" class="cone-measure-dot is-height" r="4" cx="0" cy="0"></circle>
+                    <circle id="kerucutEdgeDot" class="cone-measure-dot is-radius" r="4" cx="0" cy="0"></circle>
+                  </svg>
+                  <div class="cone-measure-label is-slant" id="kerucutSlantLabel">s = <b id="kerucutModelSlant">13</b> cm</div>
+                  <div class="cone-measure-label is-height" id="kerucutHeightLabel">t = <b id="kerucutModelHeight">12</b> cm</div>
+                  <div class="cone-measure-label is-radius" id="kerucutRadiusLabel">r = <b id="kerucutModelRadius">7</b> cm</div>
+                </div>
+                <div class="limas-model-legend cone-model-legend" aria-label="Keterangan warna ukuran kerucut">
+                  <span class="limas-legend-item"><i class="limas-legend-swatch base"></i><b>r</b> Jari-jari</span>
+                  <span class="limas-legend-item"><i class="limas-legend-swatch height"></i><b>t</b> Tinggi tegak</span>
+                  <span class="limas-legend-item"><i class="limas-legend-swatch slant"></i><b>s</b> Garis pelukis</span>
+                </div>
                 <div class="formula-model-caption">
                   <span class="formula-dot pink"></span
                   ><span class="formula-dot blue"></span
                   ><span class="formula-dot yellow"></span>
-                  <strong
-                    >Kerucut memiliki jari-jari alas, tinggi, dan garis
-                    pelukis.</strong
-                  >
+                  <strong>Kerucut memiliki jari-jari alas, tinggi tegak, dan garis pelukis.</strong>
                 </div>
               </div>
               <div class="formula-side-control kerucut-dimension-control">
@@ -3999,46 +4050,31 @@
                   </div>
                 </div>
                 <div class="kerucut-dimension-row">
-                  <label for="kerucutRadiusRange">Jari-jari (r)</label>
-                  <input
-                    id="kerucutRadiusRange"
-                    max="20"
-                    min="1"
-                    type="range"
-                    value="7"
-                  />
-                  <input
-                    aria-label="Jari-jari kerucut dalam cm"
-                    id="kerucutRadiusInput"
-                    max="20"
-                    min="1"
-                    type="number"
-                    value="7"
-                  />
-                  <span>cm</span>
+                  <label class="kerucut-dimension-name" for="kerucutRadiusRange">Jari-jari (r)</label>
+                  <div class="kerucut-dimension-slider-row">
+                    <input id="kerucutRadiusRange" max="20" min="1" step="1" type="range" value="7" />
+                    <label class="formula-number-input" for="kerucutRadiusInput">
+                      <input aria-label="Jari-jari kerucut dalam cm" id="kerucutRadiusInput" max="20" min="1" step="1" type="number" value="7" />
+                      <span>cm</span>
+                    </label>
+                  </div>
                 </div>
                 <div class="kerucut-dimension-row">
-                  <label for="kerucutHeightRange">Tinggi (t)</label>
-                  <input
-                    id="kerucutHeightRange"
-                    max="20"
-                    min="1"
-                    type="range"
-                    value="12"
-                  />
-                  <input
-                    aria-label="Tinggi kerucut dalam cm"
-                    id="kerucutHeightInput"
-                    max="20"
-                    min="1"
-                    type="number"
-                    value="12"
-                  />
-                  <span>cm</span>
+                  <label class="kerucut-dimension-name" for="kerucutHeightRange">Tinggi (t)</label>
+                  <div class="kerucut-dimension-slider-row">
+                    <input id="kerucutHeightRange" max="20" min="1" step="1" type="range" value="12" />
+                    <label class="formula-number-input" for="kerucutHeightInput">
+                      <input aria-label="Tinggi kerucut dalam cm" id="kerucutHeightInput" max="20" min="1" step="1" type="number" value="12" />
+                      <span>cm</span>
+                    </label>
+                  </div>
                 </div>
                 <div class="kerucut-slant-readout" aria-live="polite">
-                  Garis pelukis (s) = √(r² + t²):
+                  <span>Garis pelukis (s) = √(r² + t²):</span>
                   <strong id="kerucutSlantValue">13 cm</strong>
+                </div>
+                <div class="formula-side-scale kerucut-dimension-scale">
+                  <span>Ukuran: 1–20 cm</span><span>20 cm</span>
                 </div>
               </div>
             </section>
@@ -4397,7 +4433,7 @@
               </div>
               <article aria-live="polite" class="kubus-selected-info">
                 <div class="kubus-selected-kicker" id="limasSelectedKicker">
-                  BAGIAN YANG DIPILIH
+                  SOROTAN WARNA-WARNI
                 </div>
                 <h2 id="limasSelectedTitle">Sisi Limas Segiempat</h2>
                 <p id="limasSelectedText">
@@ -4613,9 +4649,7 @@
                   <span class="formula-hint">↻ Seret model untuk memutar</span>
                 </div>
                 <model-viewer
-                  alt="Model 3D limas untuk mempelajari rumus"
-                  auto-rotate=""
-                  auto-rotate-delay="0"
+                  alt="Model 3D limas segiempat dengan penanda sisi alas, tinggi tegak, dan tinggi sisi tegak"
                   camera-controls=""
                   camera-orbit="35deg 72deg 3.4m"
                   environment-image="neutral"
@@ -4623,7 +4657,6 @@
                   field-of-view="32deg"
                   id="limasFormulaModel"
                   interaction-prompt="none"
-                  rotation-per-second="12deg"
                   shadow-intensity="0.7"
                   src="assets/models/materi/limas/01_limas_segiempat_utuh_pastel.glb"
                 >
@@ -4649,39 +4682,25 @@
                     <p>Geser pengatur atau masukkan ukuran sendiri.</p>
                   </div>
                 </div>
-                <div class="limas-dimension-row">
-                  <label for="limasSideRange">Sisi alas (a)</label
-                  ><input
-                    id="limasSideRange"
-                    max="20"
-                    min="1"
-                    type="range"
-                    value="6"
-                  /><input
-                    aria-label="Panjang sisi alas persegi dalam cm"
-                    id="limasSideInput"
-                    max="20"
-                    min="1"
-                    type="number"
-                    value="6"
-                  /><span>cm</span>
+                <div class="limas-dimension-row balok-dimension-row">
+                  <label class="balok-dimension-name" for="limasSideRange">Sisi alas (a)</label>
+                  <div class="balok-dimension-slider-row">
+                    <input id="limasSideRange" max="20" min="1" step="1" type="range" value="6" />
+                    <label class="formula-number-input" for="limasSideInput">
+                      <input aria-label="Panjang sisi alas persegi dalam cm" id="limasSideInput" max="20" min="1" step="1" type="number" value="6" />
+                      <span>cm</span>
+                    </label>
+                  </div>
                 </div>
-                <div class="limas-dimension-row">
-                  <label for="limasHeightRange">Tinggi (t)</label
-                  ><input
-                    id="limasHeightRange"
-                    max="20"
-                    min="1"
-                    type="range"
-                    value="8"
-                  /><input
-                    aria-label="Tinggi limas dalam cm"
-                    id="limasHeightInput"
-                    max="20"
-                    min="1"
-                    type="number"
-                    value="8"
-                  /><span>cm</span>
+                <div class="limas-dimension-row balok-dimension-row">
+                  <label class="balok-dimension-name" for="limasHeightRange">Tinggi (t)</label>
+                  <div class="balok-dimension-slider-row">
+                    <input id="limasHeightRange" max="20" min="1" step="1" type="range" value="8" />
+                    <label class="formula-number-input" for="limasHeightInput">
+                      <input aria-label="Tinggi limas dalam cm" id="limasHeightInput" max="20" min="1" step="1" type="number" value="8" />
+                      <span>cm</span>
+                    </label>
+                  </div>
                 </div>
               </div>
             </section>

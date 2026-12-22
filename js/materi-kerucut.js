@@ -346,6 +346,183 @@
     return Math.min(20, Math.max(1, Number(value) || 1));
   }
 
+  // Hotspot model-viewer memakai koordinat lokal model sehingga label ukuran
+  // ikut bergerak ketika siswa memutar kerucut dengan mouse.
+  const formulaModel = document.getElementById("kerucutFormulaModel");
+  function updateConeModelGeometry(radius, height, slant) {
+    if (!formulaModel) return;
+    // Model GLB dasar menggunakan ukuran awal r=7 dan t=12.
+    formulaModel.setAttribute("scale", `${radius / 7} ${height / 12} ${radius / 7}`);
+    const radiusLabel = document.getElementById("kerucutModelRadius");
+    const heightLabel = document.getElementById("kerucutModelHeight");
+    const slantLabel = document.getElementById("kerucutModelSlant");
+    if (radiusLabel) radiusLabel.textContent = format(radius);
+    if (heightLabel) heightLabel.textContent = format(height);
+    if (slantLabel) slantLabel.textContent = format(slant);
+
+    const placeHotspots = () => {
+      if (typeof formulaModel.getDimensions !== "function" || typeof formulaModel.getBoundingBoxCenter !== "function") return;
+      const size = formulaModel.getDimensions();
+      const center = formulaModel.getBoundingBoxCenter();
+      if (!size || !center) return;
+      const dx = Number(size.x) || 1;
+      const dy = Number(size.y) || 1;
+      const dz = Number(size.z) || 1;
+      const cx = Number(center.x) || 0;
+      const cy = Number(center.y) || 0;
+      const cz = Number(center.z) || 0;
+      const baseY = cy - dy / 2;
+      const apexY = cy + dy / 2;
+      const edgeX = cx + dx / 2;
+      const midX = (cx + edgeX) / 2;
+      const midY = (baseY + apexY) / 2;
+      const setPoint = (slot, x, y, z) => {
+        const point = formulaModel.querySelector(`[slot="${slot}"]`);
+        if (point) point.setAttribute("data-position", `${x}m ${y}m ${z}m`);
+      };
+      // Label ukuran tidak lagi ditempel sebagai hotspot bawaan; posisinya
+      // dihitung dari proyeksi garis agar tidak saling menumpuk.
+    };
+    if (formulaModel.loaded) {
+      requestAnimationFrame(() => {
+        placeHotspots();
+        requestAnimationFrame(() => updateConeMeasureOverlay());
+      });
+    }
+  }
+  formulaModel?.addEventListener("load", () => {
+    const radius = Number(document.getElementById("kerucutRadiusInput")?.value || 7);
+    const height = Number(document.getElementById("kerucutHeightInput")?.value || 12);
+    updateConeModelGeometry(radius, height, Math.hypot(radius, height));
+    requestAnimationFrame(updateConeMeasureOverlay);
+  });
+
+  // Garis dan label ukuran diproyeksikan dari jangkar 3D.
+  // Posisi jari-jari mengikuti arah kamera agar segitiga siku-siku terbaca jelas.
+  const coneMeasureOverlay = document.getElementById("kerucutMeasureOverlay");
+  const coneMeasureLabels = {
+    slant: document.getElementById("kerucutSlantLabel"),
+    height: document.getElementById("kerucutHeightLabel"),
+    radius: document.getElementById("kerucutRadiusLabel")
+  };
+
+  function updateConeMeasureOverlay() {
+    if (!formulaModel || !coneMeasureOverlay || !formulaModel.loaded) return;
+    const rect = coneMeasureOverlay.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    coneMeasureOverlay.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+
+    const dimensions = formulaModel.getDimensions?.();
+    const boundsCenter = formulaModel.getBoundingBoxCenter?.();
+    if (!dimensions || !boundsCenter) return;
+
+    const dx = Number(dimensions.x) || 1;
+    const dy = Number(dimensions.y) || 1;
+    const dz = Number(dimensions.z) || 1;
+    const cx = Number(boundsCenter.x) || 0;
+    const cy = Number(boundsCenter.y) || 0;
+    const cz = Number(boundsCenter.z) || 0;
+    const baseY = cy - dy / 2;
+    const apexY = cy + dy / 2;
+    const radius = Math.min(dx, dz) / 2;
+
+    let theta = 35 * Math.PI / 180;
+    try {
+      const orbit = formulaModel.getCameraOrbit?.();
+      if (orbit && Number.isFinite(orbit.theta)) theta = orbit.theta;
+    } catch (_) {}
+
+    const setAnchor = (slot, x, y, z) => {
+      const anchor = formulaModel.querySelector(`[slot="${slot}"]`);
+      if (anchor) anchor.setAttribute("data-position", `${x}m ${y}m ${z}m`);
+    };
+
+    const edgeX = cx + radius * Math.sin(theta);
+    const edgeZ = cz + radius * Math.cos(theta);
+    setAnchor("hotspot-measure-apex", cx, apexY, cz);
+    setAnchor("hotspot-measure-center", cx, baseY, cz);
+    setAnchor("hotspot-measure-edge", edgeX, baseY, edgeZ);
+
+    // Bagian belakang lingkaran alas dibuat putus-putus sebagai garis tersembunyi.
+    const backPoints = [];
+    const backCount = 9;
+    for (let i = 0; i < backCount; i++) {
+      const angle = theta + Math.PI / 2 + (Math.PI * i / (backCount - 1));
+      const x = cx + radius * Math.sin(angle);
+      const z = cz + radius * Math.cos(angle);
+      const slot = `hotspot-measure-back-${i}`;
+      setAnchor(slot, x, baseY, z);
+      backPoints.push(slot);
+    }
+
+    const project = (slot) => {
+      const anchor = formulaModel.querySelector(`[slot="${slot}"]`);
+      if (!anchor) return null;
+      const box = anchor.getBoundingClientRect();
+      if (!box.width && !box.height) return null;
+      return { x: box.left + box.width / 2 - rect.left, y: box.top + box.height / 2 - rect.top };
+    };
+
+    // Beri satu frame agar model-viewer memperbarui proyeksi setelah posisi anchor berubah.
+    requestAnimationFrame(() => {
+      const apex = project("hotspot-measure-apex");
+      const center = project("hotspot-measure-center");
+      const edge = project("hotspot-measure-edge");
+      if (!apex || !center || !edge) return;
+
+      const draw = (id, a, b) => {
+        const line = document.getElementById(id);
+        if (!line) return;
+        line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
+        line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
+      };
+      const dot = (id, p) => {
+        const node = document.getElementById(id);
+        if (!node) return;
+        node.setAttribute("cx", p.x); node.setAttribute("cy", p.y);
+      };
+      const placeLabel = (node, point, dx, dy) => {
+        if (!node) return;
+        node.style.left = `${point.x + dx}px`;
+        node.style.top = `${point.y + dy}px`;
+      };
+      const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+      draw("kerucutHeightLine", apex, center);
+      draw("kerucutRadiusLine", center, edge);
+      draw("kerucutSlantLine", apex, edge);
+      dot("kerucutApexDot", apex);
+      dot("kerucutCenterDot", center);
+      dot("kerucutEdgeDot", edge);
+
+      const back = backPoints.map(project).filter(Boolean);
+      const backRim = document.getElementById("kerucutBackRim");
+      if (backRim && back.length) {
+        backRim.setAttribute("points", back.map(p => `${p.x},${p.y}`).join(" "));
+      }
+
+      // Label sengaja diberi jarak berbeda dari garis dan satu sama lain.
+      placeLabel(coneMeasureLabels.slant, midpoint(apex, edge), 34, -22);
+      placeLabel(coneMeasureLabels.height, midpoint(apex, center), -78, -12);
+      placeLabel(coneMeasureLabels.radius, midpoint(center, edge), -18, 20);
+    });
+  }
+
+  let coneMeasureFrame = 0;
+  const scheduleConeMeasureUpdate = () => {
+    if (coneMeasureFrame) cancelAnimationFrame(coneMeasureFrame);
+    coneMeasureFrame = requestAnimationFrame(() => {
+      coneMeasureFrame = 0;
+      updateConeMeasureOverlay();
+    });
+  };
+  ["camera-change", "load", "model-visibility"].forEach((eventName) => {
+    formulaModel?.addEventListener(eventName, scheduleConeMeasureUpdate);
+  });
+  if (typeof ResizeObserver !== "undefined" && coneMeasureOverlay) {
+    new ResizeObserver(scheduleConeMeasureUpdate).observe(coneMeasureOverlay);
+  }
+
   const formulaModes = {
     volume: {
       kicker: "RUMUS VOLUME",
@@ -432,6 +609,7 @@
     const r = values.Radius;
     const t = values.Height;
     const s = Math.sqrt(r * r + t * t);
+    updateConeModelGeometry(r, t, s);
     const base = Math.PI * r * r;
     const lateral = Math.PI * r * s;
     const volume = base * t / 3;

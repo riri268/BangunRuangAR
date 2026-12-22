@@ -652,23 +652,17 @@ body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="face"].is-ac
   box-shadow: 0 3px 9px rgba(95, 79, 145, .10) !important;
 }
 
+/* Aksen garis dekoratif di bawah tombol Sisi dihilangkan agar tab bersih. */
 body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="face"]::after {
-  content: "";
-  position: absolute;
-  left: 9px;
-  right: 9px;
-  bottom: 4px;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    #ff91c8 0% 16.66%,
-    #a98bfa 16.66% 33.33%,
-    #70c7f5 33.33% 50%,
-    #ffd16e 50% 66.66%,
-    #83ddb5 66.66% 83.33%,
-    #ff9b83 83.33% 100%
-  );
+  content: none !important;
+  display: none !important;
+}
+
+/* Keterangan warna sorotan ditampilkan kembali di atas judul informasi.
+   Menggunakan gaya dasar kubus-selected-kicker agar konsisten dengan materi Balok. */
+body.page-limas #limasView #limasSelectedKicker {
+  display: block !important;
+  margin-bottom: 5px;
 }
 
 body.page-limas #limasView .kubus-part-tabs button[data-kubus-part="face"].is-active {
@@ -1856,4 +1850,344 @@ body.page-limas #limasFormulaView .formula-choice[data-formula-mode="lateral"].i
 #limasView .kubus-bottom-navigation #limasContinue:hover,
 #limasView .kubus-bottom-navigation #limasContinue:focus-visible {
   transform: translateY(-2px) !important;
+}
+
+
+/* Penanda ukuran 3D Limas: hotspot menempel pada koordinat model sehingga
+   tetap mengikuti bentuk ketika siswa memutar model. Warna membedakan a, t, dan s. */
+body.page-limas #limasFormulaModel {
+  --poster-color: transparent;
+  touch-action: pan-y;
+}
+body.page-limas #limasFormulaModel .limas-model-hotspot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 76px;
+  max-width: 142px;
+  padding: 6px 10px;
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 12px;
+  color: #fff;
+  font: inherit;
+  line-height: 1.12;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(31,48,93,.25), 0 0 0 1px rgba(38,53,95,.12);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+body.page-limas #limasFormulaModel .limas-hotspot-title {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .035em;
+}
+body.page-limas #limasFormulaModel .limas-model-hotspot strong {
+  font-size: 12px;
+  font-weight: 950;
+}
+body.page-limas #limasFormulaModel .limas-hotspot-base { background: #1598c8; }
+body.page-limas #limasFormulaModel .limas-hotspot-height { background: #e5a21b; }
+body.page-limas #limasFormulaModel .limas-hotspot-slant { background: #d94391; }
+@media (max-width: 680px) {
+  body.page-limas #limasFormulaModel .limas-model-hotspot {
+    min-width: 64px;
+    padding: 5px 7px;
+    border-radius: 10px;
+  }
+  body.page-limas #limasFormulaModel .limas-hotspot-title { font-size: 8px; }
+  body.page-limas #limasFormulaModel .limas-model-hotspot strong { font-size: 10px; }
+}
+
+body.page-limas #limasView .limas-model-legend {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px 16px;
+  margin:8px 2px 2px;
+  color:#43558d;
+  font-size:clamp(10px,.86vw,12px);
+  font-weight:800;
+}
+body.page-limas #limasView .limas-legend-item { display:inline-flex; align-items:center; gap:5px; }
+body.page-limas #limasView .limas-legend-item b { color:#24366f; font-weight:950; }
+body.page-limas #limasView .limas-legend-swatch { width:9px; height:9px; border-radius:50%; box-shadow:0 1px 3px rgba(25,35,75,.2); }
+body.page-limas #limasView .limas-legend-swatch.base { background:#1598c8; }
+body.page-limas #limasView .limas-legend-swatch.height { background:#e5a21b; }
+body.page-limas #limasView .limas-legend-swatch.slant { background:#d94391; }
+@media (max-width:420px) {
+  body.page-limas #limasView .limas-model-legend { justify-content:flex-start; gap:6px 10px; }
+}
+
+
+/* LABORATORIUM RUMUS LIMAS — garis dimensi mengikuti geometri model seperti Prisma. */
+body.page-limas .limas-formula-model-stage {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: clamp(250px, 30vw, 350px) !important;
+  min-height: 0 !important;
+  margin-top: 10px !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  contain: paint;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 50% 55%, #fff 0%, #edf5ff 58%, #e7eaff 100%);
+}
+body.page-limas .limas-formula-model-stage #limasFormulaModel {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border-radius: inherit !important;
+  background: transparent !important;
+  --poster-color: transparent;
+}
+body.page-limas .limas-formula-model-stage .limas-dimension-lines {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+body.page-limas .limas-formula-model-stage .limas-dimension-line {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 1.4px rgba(50,65,110,.20));
+  opacity: 0;
+}
+/* Satu garis utama per ukuran tampil utuh; tiga garis pengulangan putus-putus.
+   Warna kategori tetap konsisten: biru = sisi alas, oranye = tinggi limas,
+   merah muda = tinggi sisi tegak. */
+body.page-limas .limas-formula-model-stage .limas-dimension-line.blue,
+body.page-limas .limas-formula-model-stage .limas-dimension-line.pink {
+  stroke-width: 2.8;
+  opacity: .94;
+  stroke-dasharray: 5 5;
+  filter: drop-shadow(0 1px 1.6px rgba(35,55,95,.28));
+}
+body.page-limas .limas-formula-model-stage .limas-dimension-line.blue.primary,
+body.page-limas .limas-formula-model-stage .limas-dimension-line.pink.primary {
+  stroke-width: 3.8;
+  opacity: 1;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 1px 2px rgba(35,55,95,.34));
+}
+body.page-limas .limas-formula-model-stage .limas-dimension-line.orange {
+  stroke-width: 3.8;
+  opacity: 1;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 1px 2px rgba(35,55,95,.30));
+}
+body.page-limas .limas-formula-model-stage .limas-dimension-line.blue { stroke: #078fca; }
+body.page-limas .limas-formula-model-stage .limas-dimension-line.orange { stroke: #e5a000; }
+body.page-limas .limas-formula-model-stage .limas-dimension-line.pink { stroke: #dc328f; }
+body.page-limas #limasFormulaModel .limas-dimension-anchor {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+body.page-limas #limasFormulaModel .limas-dimension-hotspot {
+  display: block;
+  min-width: 42px;
+  min-height: 22px;
+  width: auto;
+  height: auto;
+  padding: 3px 7px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(37,54,104,.22);
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  cursor: default;
+  opacity: 1;
+  appearance: none;
+  -webkit-appearance: none;
+}
+body.page-limas #limasFormulaModel .limas-dimension-blue { background: #168fbe; }
+body.page-limas #limasFormulaModel .limas-dimension-orange { background: #df9a13; }
+body.page-limas #limasFormulaModel .limas-dimension-pink { background: #d93691; }
+body.page-limas #limasFormulaModel .limas-dimension-hotspot { z-index: 5; }
+@media (max-width: 640px) {
+  body.page-limas .limas-formula-model-stage { height: 260px !important; }
+  body.page-limas #limasFormulaModel .limas-dimension-hotspot {
+    min-width: 40px; min-height: 22px; padding: 3px 7px; font-size: 9px;
+  }
+}
+
+/* ============================================================
+   KONTROL UKURAN LIMAS — TATA LETAK DISELARASKAN DENGAN BALOK
+   Perubahan dibatasi pada panel Atur Ukuran Limas Segiempat.
+   ============================================================ */
+body.page-limas #limasView .limas-dimension-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.page-limas #limasView .limas-dimension-control .limas-dimension-row,
+body.page-limas #limasView .limas-dimension-control .balok-dimension-row {
+  display: grid;
+  grid-template-columns: minmax(145px, .72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 22px);
+  min-width: 0;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body.page-limas #limasView .limas-dimension-control .balok-dimension-name {
+  display: block;
+  min-width: 0;
+  color: #354574;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+body.page-limas #limasView .limas-dimension-control .balok-dimension-slider-row {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 92px;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+body.page-limas #limasView .limas-dimension-control .balok-dimension-slider-row input[type="range"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: #8750e8;
+  cursor: pointer;
+}
+body.page-limas #limasView .limas-dimension-control .formula-number-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  width: 92px;
+  min-width: 92px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid #d9d2ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(81, 75, 137, .045);
+  color: #354574;
+  font-size: 14px;
+  font-weight: 850;
+}
+body.page-limas #limasView .limas-dimension-control .formula-number-input input[type="number"] {
+  width: 42px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #263d78;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+body.page-limas #limasView .limas-dimension-control .formula-number-input input[type="number"]::-webkit-inner-spin-button,
+body.page-limas #limasView .limas-dimension-control .formula-number-input input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+body.page-limas #limasView .limas-dimension-control .formula-number-input span {
+  flex: 0 0 auto;
+  color: #354574;
+  font-size: 13px;
+  font-weight: 850;
+}
+body.page-limas #limasView .limas-dimension-control .limas-slant-row {
+  margin-top: 1px;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body.page-limas #limasView .limas-dimension-control .limas-slant-row .balok-dimension-name {
+  color: #354574;
+}
+body.page-limas #limasView .limas-dimension-control .limas-dimension-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 2px 2px;
+  color: #858ba8;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+body.page-limas #limasView .limas-dimension-control .limas-dimension-help {
+  margin: 1px 0 0;
+  padding: 8px 11px;
+  border-left: 3px solid #9274df;
+  border-radius: 0 9px 9px 0;
+  background: linear-gradient(100deg, #f4f0ff, #eef8ff);
+  color: #68708f;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  body.page-limas #limasView .limas-dimension-control .limas-dimension-row,
+  body.page-limas #limasView .limas-dimension-control .balok-dimension-row {
+    grid-template-columns: minmax(92px, .72fr) minmax(0, 1.28fr);
+    gap: 9px;
+  }
+  body.page-limas #limasView .limas-dimension-control .balok-dimension-name {
+    font-size: 12px;
+  }
+  body.page-limas #limasView .limas-dimension-control .balok-dimension-slider-row {
+    grid-template-columns: minmax(55px, 1fr) 78px;
+    gap: 8px;
+  }
+  body.page-limas #limasView .limas-dimension-control .formula-number-input {
+    width: 78px;
+    min-width: 78px;
+    min-height: 37px;
+    padding: 0 8px;
+    border-radius: 12px;
+  }
+  body.page-limas #limasView .limas-dimension-control .formula-number-input input[type="number"] {
+    width: 34px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  body.page-limas #limasView .limas-dimension-control .limas-dimension-row,
+  body.page-limas #limasView .limas-dimension-control .balok-dimension-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  body.page-limas #limasView .limas-dimension-control .balok-dimension-slider-row {
+    grid-template-columns: minmax(0, 1fr) 78px;
+  }
 }

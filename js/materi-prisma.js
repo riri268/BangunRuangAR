@@ -4,12 +4,36 @@
  if(!view || view.dataset.prismaBound==='true') return; view.dataset.prismaBound='true';
  const model=view.querySelector('#prismaInteractiveModel');
  const paths={base:'assets/models/materi/prisma/01_prisma_utuh_pastel.glb',face:'assets/models/materi/prisma/02_prisma_sisi_pastel.glb',edge:'assets/models/materi/prisma/03_prisma_rusuk_pastel.glb',vertex:'assets/models/materi/prisma/04_prisma_titik_sudut_pastel.glb',net:'assets/models/materi/prisma/05_jaring_jaring_prisma_pastel.glb'};
- const modes={face:{label:'Sisi',count:5,color:'kuning dan oranye',description:'Prisma segitiga memiliki 5 sisi: 2 sisi segitiga sebagai alas dan tutup, serta 3 sisi tegak berbentuk persegi panjang.'},edge:{label:'Rusuk',count:9,color:'biru',description:'Prisma segitiga memiliki 9 rusuk: 3 rusuk pada alas, 3 pada tutup, dan 3 rusuk tegak penghubung.'},vertex:{label:'Titik Sudut',count:6,color:'oranye',description:'Prisma segitiga memiliki 6 titik sudut: 3 pada alas dan 3 pada tutup.'}};
+ const modes={
+  face:{label:'Sisi',count:5,kicker:'SOROTAN WARNA-WARNI • SISI',description:'Prisma segitiga memiliki 5 sisi yang terdiri atas 2 sisi berbentuk segitiga (alas dan tutup) serta 3 sisi tegak berbentuk persegi panjang.' ,countText:'5 sisi: 2 segitiga + 3 persegi panjang'},
+  edge:{label:'Rusuk',count:9,kicker:'SOROTAN BIRU • RUSUK',description:'Prisma segitiga memiliki 9 rusuk: 3 rusuk pada sisi alas, 3 rusuk pada sisi tutup, dan 3 rusuk tegak yang menghubungkan kedua segitiga.' ,countText:'9 rusuk: 6 rusuk segitiga + 3 rusuk penghubung'},
+  vertex:{label:'Titik Sudut',count:6,kicker:'SOROTAN ORANYE • TITIK SUDUT',description:'Prisma segitiga memiliki 6 titik sudut: 3 titik sudut pada segitiga alas dan 3 titik sudut pada segitiga tutup.' ,countText:'6 titik sudut: 3 di alas + 3 di tutup'}
+ };
  let activeMode='face', zoom=3.4;
  const observe=view.querySelector('.prisma-observe-layout'), shape=view.querySelector('#prismaShapeView'), build=view.querySelector('#prismaBuildView'), formula=view.querySelector('#prismaFormulaView');
  const buttons=[...view.querySelectorAll('[data-prisma-step]')], dots=[...view.querySelectorAll('.prisma-progress-dots span')];
  function stage(s){const map={observe,shape,build,formula}; Object.entries(map).forEach(([k,e])=>{if(e)e.hidden=k!==s}); buttons.forEach(b=>b.classList.toggle('is-active',b.dataset.prismaStep===s)); dots.forEach((d,i)=>d.classList.toggle('active',i===({observe:0,shape:1,build:2,formula:3}[s]))); const p=view.querySelector('.prisma-progress-dots'); if(p)p.setAttribute('aria-label',`Tahap ${{observe:1,shape:2,build:3,formula:4}[s]} dari 4`); if(s==='shape'&&model){model.src=paths[activeMode]||paths.base; model.setAttribute('camera-controls',''); model.setAttribute('auto-rotate','');} view.scrollIntoView({behavior:'smooth',block:'start'}); }
- function selection(mode){if(!modes[mode])return;activeMode=mode;view.querySelectorAll('[data-prisma-part]').forEach(b=>{let on=b.dataset.prismaPart===mode;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on))}); if(model){model.src=paths[mode];model.setAttribute('camera-controls','');} const m=modes[mode]; const title=view.querySelector('#prismaSelectedTitle'),text=view.querySelector('#prismaSelectedText'),count=view.querySelector('#prismaSelectedCount'),kick=view.querySelector('#prismaSelectedKicker'); if(title)title.textContent=`${m.label} Prisma`;if(text)text.textContent=m.description;if(count)count.textContent=`Jumlah: ${m.count} ${m.label.toLowerCase()}`;if(kick)kick.textContent=`SOROTAN ${m.color.toUpperCase()}`; }
+ function selection(mode){
+  if(!modes[mode])return;
+  activeMode=mode;
+  view.querySelectorAll('[data-prisma-part]').forEach(b=>{
+   const on=b.dataset.prismaPart===mode;
+   b.classList.toggle('is-active',on);
+   b.setAttribute('aria-pressed',String(on));
+  });
+  if(model){model.src=paths[mode];model.setAttribute('camera-controls','');}
+  const m=modes[mode];
+  const info=view.querySelector('.prisma-selected-info');
+  const title=view.querySelector('#prismaSelectedTitle');
+  const text=view.querySelector('#prismaSelectedText');
+  const count=view.querySelector('#prismaSelectedCount');
+  const kick=view.querySelector('#prismaSelectedKicker');
+  if(info){info.dataset.mode=mode;info.setAttribute('aria-label',`Informasi ${m.label} Prisma`);}
+  if(title)title.textContent=`${m.label} Prisma`;
+  if(text)text.textContent=m.description;
+  if(count)count.textContent=m.countText;
+  if(kick)kick.textContent=m.kicker;
+ }
  buttons.forEach(b=>b.addEventListener('click',()=>stage(b.dataset.prismaStep)));
  view.querySelectorAll('[data-prisma-part]').forEach(b=>b.addEventListener('click',()=>selection(b.dataset.prismaPart)));
  view.querySelectorAll('[data-prisma-zoom]').forEach(b=>b.addEventListener('click',()=>{if(!model)return;const a=b.dataset.prismaZoom;if(a==='reset')zoom=3.4;else zoom=Math.max(2.2,Math.min(6,zoom*(a==='in'?.82:1.22)));model.setAttribute('camera-orbit',`35deg 72deg ${zoom.toFixed(2)}m`)}));
@@ -157,6 +181,127 @@
 
  // Rumus interaktif: alas segitiga sama sisi (sisi a) dan panjang prisma (t).
  const range=view.querySelector('#prismaSideRange'), input=view.querySelector('#prismaSideInput');
+ const lengthRange=view.querySelector('#prismaLengthRange'), lengthInput=view.querySelector('#prismaLengthInput');
+ const formulaModel=view.querySelector('#prismaFormulaModel');
+ const clampDimension=value=>Math.max(1,Math.min(20,Math.round(Number(value)||1)));
+ // Indikator ukuran ditempelkan pada geometri GLB asli.
+ // Bentuk, proporsi, dan skala model TIDAK diubah saat nilai kontrol berubah.
+ // Koordinat rusuk mengikuti model asli: alas segitiga pada Y=-1.2,
+ // tutup segitiga pada Y=+1.2, dengan panjang prisma tetap 2.4 unit.
+ const prismPoints={
+   A0:[-1,-1.2,-0.866], B0:[1,-1.2,-0.866], C0:[0,-1.2,0.866],
+   A1:[-1,1.2,-0.866],  B1:[1,1.2,-0.866],  C1:[0,1.2,0.866]
+ };
+ const edgeDefinitions=[
+   // Enam rusuk alas/tutup segitiga sama sisi (a) dan tiga rusuk tegak (t).
+   // Titik label berada sedikit di luar rusuk agar tidak menutupi bidang prisma.
+   {id:'base-ab',key:'side',color:'blue',from:'A0',to:'B0',label:[0,-1.34,-0.88]},
+   {id:'base-bc',key:'side',color:'blue',from:'B0',to:'C0',label:[0.62,-1.22,0.12]},
+   {id:'base-ca',key:'side',color:'blue',from:'C0',to:'A0',label:[-0.62,-1.22,0.12]},
+   {id:'top-ab',key:'side',color:'blue',from:'A1',to:'B1',label:[0,1.34,-0.88]},
+   {id:'top-bc',key:'side',color:'blue',from:'B1',to:'C1',label:[0.62,1.22,0.12]},
+   {id:'top-ca',key:'side',color:'blue',from:'C1',to:'A1',label:[-0.62,1.22,0.12]},
+   {id:'length-a',key:'length',color:'orange',from:'A0',to:'A1',label:[-1.16,0,-0.98]},
+   {id:'length-b',key:'length',color:'orange',from:'B0',to:'B1',label:[1.16,0,-0.98]},
+   {id:'length-c',key:'length',color:'orange',from:'C0',to:'C1',label:[0,0,1.10]}
+ ];
+ const dimensionLines={};
+ let dimensionStage=null, dimensionSvg=null, dimensionResizeObserver=null;
+ function setupPrismaDimensionOverlay(){
+   if(!formulaModel||formulaModel.dataset.dimensionOverlayReady==='true')return;
+   formulaModel.dataset.dimensionOverlayReady='true';
+   // Hentikan rotasi otomatis; siswa tetap dapat memutar model dengan mouse.
+   formulaModel.removeAttribute('auto-rotate');
+   formulaModel.removeAttribute('auto-rotate-delay');
+   formulaModel.removeAttribute('rotation-per-second');
+   formulaModel.setAttribute('camera-controls','');
+   formulaModel.setAttribute('camera-orbit','35deg 72deg 4.2m');
+   formulaModel.setAttribute('min-camera-orbit','auto 20deg 3.2m');
+   formulaModel.setAttribute('max-camera-orbit','auto 110deg 6.5m');
+   dimensionStage=document.createElement('div');
+   dimensionStage.className='prisma-formula-model-stage';
+   formulaModel.parentNode.insertBefore(dimensionStage,formulaModel);
+   dimensionStage.appendChild(formulaModel);
+   const svgNS='http://www.w3.org/2000/svg';
+   dimensionSvg=document.createElementNS(svgNS,'svg');
+   dimensionSvg.setAttribute('class','prisma-dimension-lines');
+   dimensionSvg.setAttribute('aria-hidden','true');
+   dimensionSvg.setAttribute('preserveAspectRatio','none');
+   dimensionStage.appendChild(dimensionSvg);
+   edgeDefinitions.forEach(item=>{
+     const start=document.createElement('div');
+     start.slot=`hotspot-prisma-${item.id}-start`;
+     start.className='prisma-dimension-anchor';
+     start.dataset.position=prismPoints[item.from].join(' ');
+     start.setAttribute('data-visibility-attribute','visible');
+     const end=document.createElement('div');
+     end.slot=`hotspot-prisma-${item.id}-end`;
+     end.className='prisma-dimension-anchor';
+     end.dataset.position=prismPoints[item.to].join(' ');
+     end.setAttribute('data-visibility-attribute','visible');
+     const label=document.createElement('div');
+     label.slot=`hotspot-prisma-${item.id}-label`;
+     label.className=`prisma-dimension-hotspot prisma-dimension-${item.key==='side'?'side':'length'}`;
+     label.dataset.position=item.label.join(' ');
+     // Label tetap terbaca pada rusuk belakang; opasitasnya diatur dari visibilitas anchor.
+     label.innerHTML='<span>— cm</span>';
+     formulaModel.append(start,end,label);
+     const line=document.createElementNS(svgNS,'line');
+     line.setAttribute('class',`prisma-dimension-line ${item.color}`);
+     dimensionSvg.appendChild(line);
+     dimensionLines[item.id]={line,start:start.slot,end:end.slot,label,key:item.key};
+   });
+   const project=()=>{
+     if(!formulaModel.isConnected||typeof formulaModel.queryHotspot!=='function')return;
+     const rect=formulaModel.getBoundingClientRect();
+     if(!rect.width||!rect.height)return;
+     dimensionSvg.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
+     dimensionSvg.setAttribute('width',String(rect.width));
+     dimensionSvg.setAttribute('height',String(rect.height));
+     Object.values(dimensionLines).forEach(entry=>{
+       const startHotspot=formulaModel.querySelector(`[slot="${entry.start}"]`);
+       const endHotspot=formulaModel.querySelector(`[slot="${entry.end}"]`);
+       const endpointsVisible=startHotspot?.hasAttribute('visible')&&endHotspot?.hasAttribute('visible');
+       const a=formulaModel.queryHotspot(entry.start)?.canvasPosition;
+       const b=formulaModel.queryHotspot(entry.end)?.canvasPosition;
+       // Proyeksikan semua sembilan rusuk, termasuk rusuk di sisi belakang.
+       // Rusuk belakang dibuat lebih lembut, bukan dihilangkan, agar struktur utuh terbaca.
+       if(!a||!b||!Number.isFinite(a.x)||!Number.isFinite(a.y)||!Number.isFinite(b.x)||!Number.isFinite(b.y)){
+         entry.line.style.opacity='0';
+         entry.label.style.setProperty('--prisma-label-opacity','0');
+         return;
+       }
+       entry.line.setAttribute('x1',a.x);entry.line.setAttribute('y1',a.y);
+       entry.line.setAttribute('x2',b.x);entry.line.setAttribute('y2',b.y);
+       // Semua rusuk memakai intensitas garis yang seragam; rusuk belakang
+       // tetap sedikit lebih lembut agar kedalaman prisma mudah dibaca.
+       const strength=endpointsVisible?'.98':'.88';
+       entry.line.style.opacity=strength;
+       entry.label.style.setProperty('--prisma-label-opacity',endpointsVisible?'1':'.88');
+     });
+   };
+   const schedule=()=>requestAnimationFrame(project);
+   formulaModel.addEventListener('load',schedule);
+   formulaModel.addEventListener('camera-change',schedule);
+   formulaModel.addEventListener('resize',schedule);
+   formulaModel.addEventListener('slotchange',schedule);
+   if(typeof ResizeObserver!=='undefined'){
+     dimensionResizeObserver=new ResizeObserver(schedule);
+     dimensionResizeObserver.observe(formulaModel);
+   }
+   formulaModel._schedulePrismaDimensionProjection=schedule;
+   schedule();
+ }
+ function updatePrismaDimensions(a,t){
+   setupPrismaDimensionOverlay();
+   // Nilai label mengikuti kontrol; koordinat dan geometri GLB tetap.
+   edgeDefinitions.forEach(item=>{
+     const label=formulaModel.querySelector(`[slot="hotspot-prisma-${item.id}-label"]`);
+     const span=label?.querySelector('span');
+     if(span)span.textContent=`${item.key==='side'?a:t} cm`;
+   });
+   formulaModel?._schedulePrismaDimensionProjection?.();
+ }
  let formulaMode='volume';
  const choiceGroup=view.querySelector('.formula-choice-buttons');
  // Tambahkan pilihan Luas Selimut tanpa perlu mengubah struktur HTML utama.
@@ -181,8 +326,9 @@
  if(exampleTitle) exampleTitle.textContent='Tenda prisma segitiga';
  function calc(v){
    const a=Math.max(1,Math.min(20,Number(v)||4));
-   const t=Math.max(1,Math.min(20,Number(view.querySelector('#prismaLengthInput')?.value)||8));
-   if(range)range.value=a;if(input)input.value=a;
+   const t=clampDimension(lengthInput?.value||8);
+   if(range)range.value=a;if(input)input.value=a;if(lengthRange)lengthRange.value=t;if(lengthInput)lengthInput.value=t;
+   updatePrismaDimensions(a,t);
    const area=Math.sqrt(3)/4*a*a, per=3*a, vol=area*t, lateral=per*t, lp=2*area+lateral;
    const put=(id,val)=>{const e=view.querySelector(id);if(e)e.textContent=val;};
    const isV=formulaMode==='volume', isLateral=formulaMode==='lateral';
@@ -227,7 +373,8 @@
  }
  range?.addEventListener('input',()=>calc(range.value));
  input?.addEventListener('input',()=>calc(input.value));
- view.querySelector('#prismaLengthInput')?.addEventListener('input',()=>calc(input?.value||4));
+ lengthRange?.addEventListener('input',()=>{if(lengthInput)lengthInput.value=lengthRange.value;calc(input?.value||4);});
+ lengthInput?.addEventListener('input',()=>{const value=clampDimension(lengthInput.value);if(lengthRange)lengthRange.value=value;calc(input?.value||4);});
  view.querySelectorAll('[data-formula-mode]').forEach(b=>b.addEventListener('click',()=>{
    formulaMode=b.dataset.formulaMode;
    view.querySelectorAll('[data-formula-mode]').forEach(x=>{

@@ -78,7 +78,7 @@
       explore?.classList.toggle(`part-${name}`,name===part);
     });
     if(model && model.getAttribute('src')!==paths[part]) model.setAttribute('src',paths[part]);
-    model?.setAttribute('auto-rotate','');
+    model?.removeAttribute('auto-rotate');
   }
   function activateBuild(mode) {
     if(!buildInfo[mode])return; activeBuild=mode;
@@ -256,30 +256,165 @@
       </section>`);
   }
 
-  // Letakkan pengaturan jari-jari tepat di bawah model 3D, seperti alur materi Kerucut.
-  // Elemen input asli dipindahkan (bukan dibuat ulang) agar seluruh listener dan ID tetap sama.
-  const formulaModel = view.querySelector('.bola-formula-model');
-  const formulaLeft = view.querySelector('.bola-formula-left');
+  // Garis geometri pada model formula mengikuti proyeksi titik jangkar 3D,
+  // memakai pola overlay yang sama dengan Laboratorium Rumus Kerucut.
+  const formulaModel = view.querySelector('#bolaFormulaModel');
+  const measureOverlay = view.querySelector('#bolaMeasureOverlay');
+  const measureLabels = {
+    center: view.querySelector('#bolaCenterLabel'),
+    radius: view.querySelector('#bolaRadiusMeasureLabel'),
+    diameter: view.querySelector('#bolaDiameterMeasureLabel')
+  };
+
+  function updateBolaMeasureOverlay() {
+    if (!formulaModel?.loaded || !measureOverlay) return;
+    const rect = measureOverlay.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    measureOverlay.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+    const dimensions = formulaModel.getDimensions?.();
+    const center = formulaModel.getBoundingBoxCenter?.();
+    if (!dimensions || !center) return;
+    const radius = Math.min(Number(dimensions.x)||2, Number(dimensions.y)||2, Number(dimensions.z)||2) / 2;
+    const cx = Number(center.x)||0, cy = Number(center.y)||0, cz = Number(center.z)||0;
+    let theta = 35 * Math.PI / 180;
+    try {
+      const orbit = formulaModel.getCameraOrbit?.();
+      if (orbit && Number.isFinite(orbit.theta)) theta = orbit.theta;
+    } catch (_) {}
+    const ux = Math.sin(theta), uz = Math.cos(theta);
+    const setAnchor = (slot, x, y, z) => {
+      const anchor = formulaModel.querySelector(`[slot="${slot}"]`);
+      if (anchor) anchor.setAttribute('data-position', `${x}m ${y}m ${z}m`);
+    };
+    const positive = {x:cx+radius*ux,y:cy,z:cz+radius*uz};
+    const negative = {x:cx-radius*ux,y:cy,z:cz-radius*uz};
+    setAnchor('hotspot-measure-center',cx,cy,cz);
+    setAnchor('hotspot-measure-radius',positive.x,positive.y,positive.z);
+    setAnchor('hotspot-measure-diameter-a',negative.x,negative.y,negative.z);
+    setAnchor('hotspot-measure-diameter-b',positive.x,positive.y,positive.z);
+
+    const project = slot => {
+      const anchor = formulaModel.querySelector(`[slot="${slot}"]`);
+      if (!anchor) return null;
+      const box = anchor.getBoundingClientRect();
+      if (!box.width && !box.height) return null;
+      return {x:box.left+box.width/2-rect.left,y:box.top+box.height/2-rect.top};
+    };
+    requestAnimationFrame(() => {
+      const c=project('hotspot-measure-center');
+      const r=project('hotspot-measure-radius');
+      const a=project('hotspot-measure-diameter-a');
+      const b=project('hotspot-measure-diameter-b');
+      if (!c||!r||!a||!b) return;
+      const line=(id,p1,p2)=>{
+        const el=view.querySelector(`#${id}`); if(!el)return;
+        el.setAttribute('x1',p1.x);el.setAttribute('y1',p1.y);
+        el.setAttribute('x2',p2.x);el.setAttribute('y2',p2.y);
+      };
+      const dot=(id,p)=>{
+        const el=view.querySelector(`#${id}`);if(!el)return;
+        el.setAttribute('cx',p.x);el.setAttribute('cy',p.y);
+      };
+      const mid=(p1,p2)=>({x:(p1.x+p2.x)/2,y:(p1.y+p2.y)/2});
+      const along=(p1,p2,t)=>({x:p1.x+(p2.x-p1.x)*t,y:p1.y+(p2.y-p1.y)*t});
+      const place=(el,p,dx,dy)=>{
+        if(!el)return;el.style.left=`${p.x+dx}px`;el.style.top=`${p.y+dy}px`;
+      };
+      line('bolaDiameterLine',a,b);
+      line('bolaRadiusLine',c,r);
+      dot('bolaCenterDot',c);dot('bolaRadiusDot',r);
+      dot('bolaDiameterDotA',a);dot('bolaDiameterDotB',b);
+      // Titik pusat, jari-jari, dan diameter memakai zona label berbeda.
+      place(measureLabels.center,c,0,-42);
+      place(measureLabels.radius,mid(c,r),20,22);
+      place(measureLabels.diameter,along(a,c,0.58),-24,18);
+    });
+  }
+  let measureFrame = 0;
+  const scheduleBolaMeasureUpdate = () => {
+    if (measureFrame) cancelAnimationFrame(measureFrame);
+    measureFrame = requestAnimationFrame(() => {
+      measureFrame = 0;
+      updateBolaMeasureOverlay();
+    });
+  };
+  ['camera-change','load','model-visibility','resize'].forEach(eventName =>
+    formulaModel?.addEventListener(eventName,scheduleBolaMeasureUpdate)
+  );
+  if (typeof ResizeObserver !== 'undefined' && measureOverlay) {
+    new ResizeObserver(scheduleBolaMeasureUpdate).observe(measureOverlay);
+  }
+  // Panel ukuran bola mengikuti pola Atur Ukuran Limas:
+  // judul, kemudian baris parameter dengan slider dan input cm sejajar.
+  // Elemen input asli dipindahkan agar ID dan sinkronisasi perhitungan tetap utuh.
+  const formulaModelCard = view.querySelector('.bola-formula-model');
   const radiusLabel = view.querySelector('.bola-range-label');
   const radiusRange = view.querySelector('#bolaRadiusRange');
   const radiusNumber = view.querySelector('.bola-number-wrap');
-  if (formulaModel && formulaLeft && radiusLabel && radiusRange && radiusNumber) {
+  if (formulaModelCard && radiusLabel && radiusRange && radiusNumber) {
     let sizeControls = view.querySelector('.bola-size-controls');
     if (!sizeControls) {
       sizeControls = document.createElement('section');
-      sizeControls.className = 'bola-size-controls';
+      sizeControls.className = 'bola-size-controls limas-dimension-control';
       sizeControls.setAttribute('aria-label', 'Pengaturan ukuran bola');
       sizeControls.innerHTML = `
-        <div class="bola-size-heading">
-          <img src="assets/images/materi/bola/06_jari_jari.png"
-            alt="" aria-hidden="true">
-          <strong>Atur Ukuran Bola</strong>
-        </div>`;
-      formulaModel.insertAdjacentElement('afterend', sizeControls);
+        <div class="formula-control-heading bola-size-heading">
+          <img src="assets/images/materi/bola/06_jari_jari.png" alt="" aria-hidden="true">
+          <div>
+            <h2>Atur Ukuran Bola</h2>
+            <p>Geser pengatur atau masukkan ukuran sendiri.</p>
+          </div>
+        </div>
+        <div class="limas-dimension-row balok-dimension-row bola-dimension-row">
+          <label class="balok-dimension-name" for="bolaRadiusRange">Jari-jari (r)</label>
+          <div class="balok-dimension-slider-row" id="bolaRadiusSliderRow"></div>
+        </div>
+        <div class="limas-dimension-row balok-dimension-row bola-dimension-row">
+          <label class="balok-dimension-name" for="bolaDiameterRange">Diameter (d)</label>
+          <div class="balok-dimension-slider-row" id="bolaDiameterSliderRow"></div>
+        </div>
+        <p class="bola-dimension-note">Diameter selalu dua kali jari-jari (d = 2 × r).</p>`;
+      formulaModelCard.insertAdjacentElement('afterend', sizeControls);
     }
-    const radiusCaption = radiusLabel.querySelector('span');
-    if (radiusCaption) radiusCaption.textContent = 'Jari-jari (r)';
-    sizeControls.append(radiusLabel, radiusRange, radiusNumber);
+
+    const radiusInput = radiusNumber.querySelector('input');
+    const radiusNumberWrap = document.createElement('label');
+    radiusNumberWrap.className = 'formula-number-input';
+    radiusNumberWrap.htmlFor = 'bolaRadiusInput';
+    radiusNumberWrap.append(radiusInput, Object.assign(document.createElement('span'), {textContent:'cm'}));
+    sizeControls.querySelector('#bolaRadiusSliderRow').append(radiusRange, radiusNumberWrap);
+
+    // Simpan node nilai lama untuk sinkronisasi perhitungan, tetapi sembunyikan
+    // seluruh label lama agar tidak muncul sebagai teks tambahan di bawah panel.
+    radiusLabel.hidden = true;
+    radiusLabel.setAttribute('aria-hidden', 'true');
+    sizeControls.appendChild(radiusLabel);
+
+    // Slider dan input diameter dibuat langsung di baris parameter yang sama
+    // dengan jari-jari, bukan di dalam kartu bersarang yang mengubah lebarnya.
+    const diameterRange = document.createElement('input');
+    diameterRange.id = 'bolaDiameterRange';
+    diameterRange.type = 'range';
+    diameterRange.min = '2';
+    diameterRange.max = '30';
+    diameterRange.step = '1';
+    diameterRange.value = '8';
+    diameterRange.setAttribute('aria-label', 'Atur diameter bola');
+
+    const diameterInputWrap = document.createElement('label');
+    diameterInputWrap.className = 'formula-number-input';
+    diameterInputWrap.htmlFor = 'bolaDiameterInput';
+    const diameterInput = document.createElement('input');
+    diameterInput.id = 'bolaDiameterInput';
+    diameterInput.type = 'number';
+    diameterInput.min = '2';
+    diameterInput.max = '30';
+    diameterInput.step = '1';
+    diameterInput.value = '8';
+    const diameterUnit = document.createElement('span');
+    diameterUnit.textContent = 'cm';
+    diameterInputWrap.append(diameterInput, diameterUnit);
+    sizeControls.querySelector('#bolaDiameterSliderRow').append(diameterRange, diameterInputWrap);
   }
 
   function updateCalculation(value) {
@@ -294,6 +429,12 @@
     const input = view.querySelector('#bolaRadiusInput');
     if (range) range.value = String(r);
     if (input) input.value = String(r);
+    const diameterRange = view.querySelector('#bolaDiameterRange');
+    const diameterInput = view.querySelector('#bolaDiameterInput');
+    const diameterValue = view.querySelector('#bolaDiameterValue');
+    if (diameterRange) diameterRange.value = String(diameter);
+    if (diameterInput) diameterInput.value = String(diameter);
+    if (diameterValue) diameterValue.textContent = `${format(diameter, r % 1 ? 1 : 0)} cm`;
 
     const radiusValue = view.querySelector('#bolaRadiusValue');
     const radiusTag = view.querySelector('#bolaRadiusTag');
@@ -301,6 +442,10 @@
     const areaResult = view.querySelector('#bolaAreaResult');
     if (radiusValue) radiusValue.textContent = `${radiusText} cm`;
     if (radiusTag) radiusTag.textContent = `r = ${radiusText} cm`;
+    const radiusMeasureLabel = view.querySelector('#bolaRadiusMeasureLabel');
+    const diameterMeasureLabel = view.querySelector('#bolaDiameterMeasureLabel');
+    if (radiusMeasureLabel) radiusMeasureLabel.textContent = `r = ${radiusText} cm`;
+    if (diameterMeasureLabel) diameterMeasureLabel.textContent = `d = ${format(diameter, r % 1 ? 1 : 0)} cm`;
     if (volumeResult) volumeResult.textContent = `${format(volume, 1)} cm³`;
     if (areaResult) areaResult.textContent = `${format(area, 1)} cm²`;
 
@@ -370,6 +515,7 @@
 
     const note = view.querySelector('#bolaCalculationNote');
     if (note) note.textContent = `Dengan jari-jari ${radiusText} cm, diameter bola adalah ${format(diameter, r % 1 ? 1 : 0)} cm. Hasil di atas mengikuti rumus yang dipilih.`;
+    scheduleBolaMeasureUpdate();
   }
 
   stepButtons.forEach(b=>b.addEventListener('click',()=>showStage(b.dataset.bolaStep)));
@@ -383,6 +529,10 @@
   }));
   view.querySelector('#bolaRadiusRange')?.addEventListener('input',e=>updateCalculation(e.target.value));
   view.querySelector('#bolaRadiusInput')?.addEventListener('input',e=>{if(e.target.value!=='')updateCalculation(e.target.value);});
+  view.querySelector('#bolaDiameterRange')?.addEventListener('input',e=>updateCalculation(Number(e.target.value)/2));
+  view.querySelector('#bolaDiameterInput')?.addEventListener('input',e=>{
+    if(e.target.value!=='') updateCalculation(Math.max(2,Math.min(30,Number(e.target.value)||2))/2);
+  });
   view.querySelectorAll('[data-bola-formula]').forEach(b=>b.addEventListener('click',()=>{
     activeFormula=b.dataset.bolaFormula;
     view.querySelectorAll('[data-bola-formula]').forEach(x=>{
@@ -396,6 +546,7 @@
   view.querySelector('#bolaBack')?.addEventListener('click',backToMateri);
   view.querySelector('#bolaVideoButton')?.addEventListener('click',()=>{const videoLink=document.querySelector('[data-page="Video"]');if(videoLink)videoLink.click();else toast('Video pengantar Bola belum ditautkan.');});
   document.querySelectorAll('[data-materi-topic="Bola"],[data-material="Bola"]').forEach(b=>b.addEventListener('click',openBola));
+  formulaModel?.addEventListener('load', scheduleBolaMeasureUpdate);
   updateCalculation(4);
   window.openBolaMaterial=openBola;
 })();

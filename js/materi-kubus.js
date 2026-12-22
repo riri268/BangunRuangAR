@@ -23,7 +23,7 @@
     face: {
       label: "Sisi",
       count: 6,
-      color: "merah muda",
+      color: "warna-warni",
       description:
         "Sisi kubus berbentuk persegi. Semua sisinya memiliki bentuk dan ukuran yang sama.",
       prefix: "Sisi_",
@@ -39,7 +39,7 @@
     vertex: {
       label: "Titik Sudut",
       count: 8,
-      color: "oranye",
+      color: "oren",
       description:
         "Titik sudut adalah titik pertemuan tiga rusuk kubus. Kubus mempunyai delapan titik sudut.",
       prefix: "Titik_Sudut_",
@@ -92,6 +92,11 @@
     if (shapeView) shapeView.hidden = !isShape;
     if (buildView) buildView.hidden = !isBuild;
     if (formulaView) formulaView.hidden = !isFormula;
+    if (isFormula) {
+      requestAnimationFrame(() => {
+        updateFormula(sideInput?.value || 4);
+      });
+    }
     stepButtons.forEach((button) =>
       button.classList.toggle("is-active", button.dataset.kubusStep === stage),
     );
@@ -517,10 +522,33 @@
   const formulaButtons = [...view.querySelectorAll("[data-formula-mode]")];
   let formulaMode = "volume";
 
+  const formulaModel = document.getElementById("kubusFormulaModel");
+  const measurementHotspots = formulaModel
+    ? [...formulaModel.querySelectorAll("[data-kubus-measurement]")]
+    : [];
+
   function updateFormula(rawValue) {
     const side = Math.min(20, Math.max(1, Number(rawValue) || 1));
     if (sideRange) sideRange.value = String(side);
     if (sideInput) sideInput.value = String(side);
+    // Ukuran visual GLB dibuat tetap untuk seluruh rentang slider 1–20 cm.
+    // Nilai slider hanya mengubah label dan perhitungan, bukan skala model/kamera.
+    // Dengan begitu kubus tetap berada di tengah dan tidak membesar hingga terpotong.
+    if (formulaModel) {
+      formulaModel.setAttribute("scale", "1 1 1");
+      formulaModel.removeAttribute("auto-rotate");
+      formulaModel.removeAttribute("auto-rotate-delay");
+      formulaModel.removeAttribute("rotation-per-second");
+      formulaModel.setAttribute("camera-controls", "");
+      requestAnimationFrame(drawKubusEdges);
+    }
+    measurementHotspots.forEach((hotspot) => {
+      hotspot.textContent = `${side} cm`;
+      hotspot.setAttribute(
+        "aria-label",
+        `Panjang sisi ${hotspot.dataset.kubusMeasurement} ${side} cm`,
+      );
+    });
 
     const square = side * side;
     const volume = square * side;
@@ -574,6 +602,85 @@
         : `Kotak memiliki 12 rusuk yang sama panjang. Total panjang seluruh rusuknya adalah 12 × ${side} = ${frame.toLocaleString("id-ID")} cm.`;
   }
 
+  formulaModel?.addEventListener("load", () => {
+    formulaModel.removeAttribute("auto-rotate");
+    formulaModel.removeAttribute("auto-rotate-delay");
+    formulaModel.removeAttribute("rotation-per-second");
+    formulaModel.setAttribute("camera-controls", "");
+    requestAnimationFrame(drawKubusEdges);
+  });
+
+  // Proyeksikan 12 rusuk dari delapan titik sudut model ke SVG overlay.
+  // Hotspot visibility dari model-viewer menyembunyikan rusuk yang tertutup.
+  const edgeSvg = document.getElementById("kubusFormulaEdgeLines");
+  const edgeDefinitions = [["vmmm", "vpmm", "edge-01", "front"], ["vmmp", "vpmp", "edge-02", "front"], ["vmpm", "vppm", "edge-03", "front"], ["vmpp", "vppp", "edge-04", "front"], ["vmmm", "vmpm", "edge-05", "side"], ["vmmp", "vmpp", "edge-06", "side"], ["vpmm", "vppm", "edge-07", "side"], ["vpmp", "vppp", "edge-08", "side"], ["vmmm", "vmmp", "edge-09", "vertical"], ["vmpm", "vmpp", "edge-10", "vertical"], ["vpmm", "vpmp", "edge-11", "vertical"], ["vppm", "vppp", "edge-12", "vertical"]];
+  function drawKubusEdges() {
+    if (!formulaModel || !edgeSvg || !formulaModel.queryHotspot) return;
+    const stage = document.getElementById("kubusDimensionStage");
+    if (!stage) return;
+    const stageRect = stage.getBoundingClientRect();
+    const modelRect = formulaModel.getBoundingClientRect();
+    if (!stageRect.width || !stageRect.height) return;
+    edgeSvg.setAttribute("viewBox", `0 0 ${stageRect.width} ${stageRect.height}`);
+    edgeSvg.setAttribute("width", String(stageRect.width));
+    edgeSvg.setAttribute("height", String(stageRect.height));
+    const ns = "http://www.w3.org/2000/svg";
+    const lines = [];
+    edgeDefinitions.forEach(([from, to, edgeName, axisColor], index) => {
+      const visibility = formulaModel.querySelector(`[slot="hotspot-${edgeName}"]`);
+      if (!visibility || !visibility.hasAttribute("data-visible")) return;
+      const a = formulaModel.queryHotspot(`hotspot-vertex-${from}`);
+      const b = formulaModel.queryHotspot(`hotspot-vertex-${to}`);
+      if (!a?.canvasPosition || !b?.canvasPosition) return;
+      const x1 = a.canvasPosition.x + modelRect.left - stageRect.left;
+      const y1 = a.canvasPosition.y + modelRect.top - stageRect.top;
+      const x2 = b.canvasPosition.x + modelRect.left - stageRect.left;
+      const y2 = b.canvasPosition.y + modelRect.top - stageRect.top;
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", String(x1)); line.setAttribute("y1", String(y1));
+      line.setAttribute("x2", String(x2)); line.setAttribute("y2", String(y2));
+      line.setAttribute("class", `axis-${axisColor}`);
+      lines.push(line);
+    });
+    edgeSvg.replaceChildren(...lines);
+  }
+  // Transparansi lembut khusus model Laboratorium Rumus Kubus.
+  // Warna asli tiap sisi dipertahankan; hanya nilai alpha yang diturunkan
+  // agar bidang belakang sedikit terlihat tanpa mengurangi ketegasan bentuk.
+  function applyKubusFormulaTransparency() {
+    const materials = formulaModel?.model?.materials;
+    if (!materials || !materials.length) return;
+
+    materials.forEach((material) => {
+      const pbr = material?.pbrMetallicRoughness;
+      if (!pbr || typeof pbr.setBaseColorFactor !== "function") return;
+
+      const baseColor = pbr.baseColorFactor;
+      if (!baseColor || baseColor.length < 3) return;
+
+      pbr.setBaseColorFactor([
+        baseColor[0],
+        baseColor[1],
+        baseColor[2],
+        0.74,
+      ]);
+
+      if (typeof material.setAlphaMode === "function") {
+        material.setAlphaMode("BLEND");
+      }
+    });
+  }
+
+  formulaModel?.addEventListener("load", applyKubusFormulaTransparency);
+  if (formulaModel?.loaded) applyKubusFormulaTransparency();
+
+  formulaModel?.addEventListener("camera-change", drawKubusEdges);
+  formulaModel?.addEventListener("load", drawKubusEdges);
+  window.addEventListener("resize", drawKubusEdges);
+  if (window.ResizeObserver && formulaModel) {
+    const edgeResizeObserver = new ResizeObserver(drawKubusEdges);
+    edgeResizeObserver.observe(formulaModel);
+  }
   sideRange?.addEventListener("input", () => updateFormula(sideRange.value));
   sideInput?.addEventListener("input", () => updateFormula(sideInput.value));
   formulaButtons.forEach((button) => button.addEventListener("click", () => {

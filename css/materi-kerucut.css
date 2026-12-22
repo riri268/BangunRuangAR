@@ -1677,3 +1677,303 @@ body.page-kerucut #kerucutFormulaView #kerucutExampleText {
     max-height: 88px !important;
   }
 }
+
+/* =========================================================
+   Laboratorium Rumus Kerucut — diselaraskan dengan komposisi
+   Laboratorium Rumus Limas. Semua selector tetap terisolasi.
+   ========================================================= */
+body.page-kerucut #kerucutFormulaView .formula-model-card,
+body.page-kerucut #kerucutFormulaView .formula-side-control {
+  border: 1px solid rgba(211,220,255,.95);
+  border-radius: 22px;
+  box-shadow: 0 7px 20px rgba(77,91,160,.10);
+}
+body.page-kerucut #kerucutFormulaView .formula-model-card {
+  padding: 16px;
+  background: linear-gradient(145deg,#fff,#eef8ff 58%,#f4efff);
+}
+body.page-kerucut #kerucutFormulaView .formula-side-control {
+  padding: 16px;
+  background: linear-gradient(145deg,#fffaf0,#fff2f8 55%,#eff8ff);
+}
+body.page-kerucut #kerucutFormulaView .cone-model-stage {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 50% 58%,#fff 0%,#edf5ff 55%,#e7eaff 100%);
+  isolation: isolate;
+}
+body.page-kerucut #kerucutFormulaView #kerucutFormulaModel {
+  display: block;
+  width: 100%;
+  height: clamp(270px,31vw,370px);
+  margin: 0;
+  border-radius: 17px;
+  background: transparent;
+  --poster-color: transparent;
+}
+body.page-kerucut #kerucutFormulaView .cone-hotspot {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  outline: none;
+}
+body.page-kerucut #kerucutFormulaView .cone-hotspot span {
+  position: absolute;
+  left: 9px;
+  top: -17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: max-content;
+  max-width: 120px;
+  padding: 5px 9px;
+  border: 2px solid rgba(255,255,255,.96);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px rgba(47,62,115,.20);
+}
+body.page-kerucut #kerucutFormulaView .cone-hotspot-radius span { background:#249fd1; }
+body.page-kerucut #kerucutFormulaView .cone-hotspot-height span { background:#e9b23b; color:#fff; }
+body.page-kerucut #kerucutFormulaView .cone-hotspot-slant span { background:#d94f9c; }
+body.page-kerucut #kerucutFormulaView .cone-model-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  margin: 9px 0 2px;
+  padding: 0;
+}
+body.page-kerucut #kerucutFormulaView .cone-model-legend .limas-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #43517d;
+  font-size: 11px;
+  font-weight: 800;
+}
+body.page-kerucut #kerucutFormulaView .cone-model-legend .limas-legend-swatch.base { background:#249fd1; }
+body.page-kerucut #kerucutFormulaView .cone-model-legend .limas-legend-swatch.height { background:#e9b23b; }
+body.page-kerucut #kerucutFormulaView .cone-model-legend .limas-legend-swatch.slant { background:#d94f9c; }
+body.page-kerucut #kerucutFormulaView .formula-model-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: #43517d;
+  font-size: 12px;
+  line-height: 1.45;
+}
+body.page-kerucut #kerucutFormulaView .formula-control-heading {
+  margin-bottom: 13px;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-row {
+  display: grid;
+  grid-template-columns: minmax(105px,.72fr) minmax(0,1.55fr);
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-name {
+  color: #293b78;
+  font-size: 13px;
+  font-weight: 900;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-slider-row {
+  display: grid;
+  grid-template-columns: minmax(80px,1fr) 100px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-slider-row input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  accent-color: #9655e9;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-slider-row .formula-number-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid #d9d6ee;
+  border-radius: 11px;
+  background: #fff;
+  color: #68718f;
+  font-size: 11px;
+  font-weight: 800;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-slider-row input[type="number"] {
+  width: 43px;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #26366f;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-slider-row input[type="number"]::-webkit-inner-spin-button,
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-slider-row input[type="number"]::-webkit-outer-spin-button { appearance:none; margin:0; }
+body.page-kerucut #kerucutFormulaView .kerucut-slant-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 13px;
+  padding: 10px 13px;
+  border: 1px dashed #c9a5ff;
+  border-radius: 14px;
+  background: #f8f1ff;
+  color: #6041a8;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-slant-readout strong {
+  color: #d94f9c;
+  font-size: 15px;
+}
+body.page-kerucut #kerucutFormulaView .kerucut-dimension-scale {
+  display:flex;
+  justify-content:space-between;
+  margin-top:8px;
+  color:#8991ad;
+  font-size:10px;
+  font-weight:700;
+}
+@media (max-width:760px) {
+  body.page-kerucut #kerucutFormulaView .cone-model-stage #kerucutFormulaModel { height:clamp(250px,65vw,340px); }
+  body.page-kerucut #kerucutFormulaView .kerucut-dimension-row { grid-template-columns:1fr; gap:6px; }
+  body.page-kerucut #kerucutFormulaView .kerucut-dimension-slider-row { grid-template-columns:minmax(70px,1fr) 88px; }
+}
+@media (max-width:390px) {
+  body.page-kerucut #kerucutFormulaView .cone-model-legend { gap:7px 10px; }
+  body.page-kerucut #kerucutFormulaView .cone-model-legend .limas-legend-item { font-size:10px; }
+}
+body.page-kerucut #kerucutFormulaView .cone-hotspot::after {
+  content:"";
+  position:absolute;
+  left:-5px;
+  top:-5px;
+  width:10px;
+  height:10px;
+  border:2px solid #fff;
+  border-radius:50%;
+  box-shadow:0 2px 6px rgba(45,55,100,.24);
+}
+body.page-kerucut #kerucutFormulaView .cone-hotspot-radius::after { background:#249fd1; }
+body.page-kerucut #kerucutFormulaView .cone-hotspot-height::after { background:#e9b23b; }
+body.page-kerucut #kerucutFormulaView .cone-hotspot-slant::after { background:#d94f9c; }
+body.page-kerucut #kerucutFormulaView .cone-hotspot span::before {
+  content:"";
+  position:absolute;
+  right:100%;
+  top:50%;
+  width:10px;
+  height:2px;
+  transform:translateY(-50%);
+  background:currentColor;
+  opacity:.85;
+}
+
+
+/* Garis ukuran kerucut diproyeksikan dari hotspot 3D sehingga mengikuti rotasi. */
+body.page-kerucut #kerucutFormulaView .cone-model-stage { position: relative; }
+body.page-kerucut #kerucutFormulaView .cone-measure-overlay {
+  position:absolute; inset:0; z-index:4; width:100%; height:100%;
+  overflow:visible; pointer-events:none;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-anchor {
+  display:block; width:1px; height:1px; padding:0; border:0;
+  opacity:0; pointer-events:none;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-line {
+  fill:none; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
+  vector-effect:non-scaling-stroke; filter:drop-shadow(0 1px 2px rgba(40,55,100,.25));
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-line.is-height {
+  stroke:#f0b72f; stroke-dasharray:7 4;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-line.is-radius { stroke:#20a6d8; }
+body.page-kerucut #kerucutFormulaView .cone-measure-line.is-slant {
+  stroke:#d94f9c; stroke-width:3.8;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-dot {
+  stroke:#fff; stroke-width:1.8; filter:drop-shadow(0 1px 2px rgba(40,55,100,.25));
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-dot.is-height { fill:#f0b72f; }
+body.page-kerucut #kerucutFormulaView .cone-measure-dot.is-radius { fill:#20a6d8; }
+body.page-kerucut #kerucutFormulaView .cone-measure-dot.is-slant { fill:#d94f9c; }
+
+
+/* Penyempurnaan anotasi geometri kerucut: label terpisah dan garis tersembunyi. */
+body.page-kerucut #kerucutFormulaView .cone-model-stage { position: relative; }
+body.page-kerucut #kerucutFormulaView .cone-measure-overlay {
+  position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-anchor {
+  display: block; width: 2px; height: 2px; padding: 0; border: 0;
+  opacity: 0; pointer-events: none;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-line {
+  fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 2px rgba(40,55,100,.24));
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-line.is-height {
+  stroke: #efb82e; stroke-dasharray: 7 4; stroke-width: 3.5;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-line.is-radius {
+  stroke: #159acb; stroke-width: 3.8;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-line.is-slant {
+  stroke: #d74791; stroke-width: 4;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-line.is-hidden-rim {
+  stroke: #159acb; stroke-width: 2.6; stroke-dasharray: 5 5; opacity: .82;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-dot {
+  stroke: #fff; stroke-width: 2;
+  filter: drop-shadow(0 1px 2px rgba(40,55,100,.25));
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-dot.is-height { fill: #efb82e; }
+body.page-kerucut #kerucutFormulaView .cone-measure-dot.is-radius { fill: #159acb; }
+body.page-kerucut #kerucutFormulaView .cone-measure-dot.is-slant { fill: #d74791; }
+body.page-kerucut #kerucutFormulaView .cone-measure-label {
+  position: absolute; z-index: 7; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 5px 9px; border: 1.5px solid rgba(255,255,255,.96);
+  border-radius: 999px; color: #fff; font-size: 11px; line-height: 1;
+  font-weight: 700; white-space: nowrap;
+  box-shadow: 0 3px 9px rgba(65,55,110,.18);
+  pointer-events: none;
+}
+body.page-kerucut #kerucutFormulaView .cone-measure-label.is-slant { background: #d74791; }
+body.page-kerucut #kerucutFormulaView .cone-measure-label.is-height { background: #e9ad20; }
+body.page-kerucut #kerucutFormulaView .cone-measure-label.is-radius { background: #159acb; }
+@media (max-width: 600px) {
+  body.page-kerucut #kerucutFormulaView .cone-measure-label {
+    font-size: 9px; padding: 4px 7px;
+  }
+}
