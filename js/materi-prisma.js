@@ -193,17 +193,17 @@
    A1:[-1,1.2,-0.866],  B1:[1,1.2,-0.866],  C1:[0,1.2,0.866]
  };
  const edgeDefinitions=[
-   // Enam rusuk alas/tutup segitiga sama sisi (a) dan tiga rusuk tegak (t).
+   // Enam rusuk alas/tutup segitiga sama sisi (a) dan tiga rusuk tegak (t); label cukup satu per jenis.
    // Titik label berada sedikit di luar rusuk agar tidak menutupi bidang prisma.
-   {id:'base-ab',key:'side',color:'blue',from:'A0',to:'B0',label:[0,-1.34,-0.88]},
-   {id:'base-bc',key:'side',color:'blue',from:'B0',to:'C0',label:[0.62,-1.22,0.12]},
-   {id:'base-ca',key:'side',color:'blue',from:'C0',to:'A0',label:[-0.62,-1.22,0.12]},
-   {id:'top-ab',key:'side',color:'blue',from:'A1',to:'B1',label:[0,1.34,-0.88]},
-   {id:'top-bc',key:'side',color:'blue',from:'B1',to:'C1',label:[0.62,1.22,0.12]},
-   {id:'top-ca',key:'side',color:'blue',from:'C1',to:'A1',label:[-0.62,1.22,0.12]},
-   {id:'length-a',key:'length',color:'orange',from:'A0',to:'A1',label:[-1.16,0,-0.98]},
-   {id:'length-b',key:'length',color:'orange',from:'B0',to:'B1',label:[1.16,0,-0.98]},
-   {id:'length-c',key:'length',color:'orange',from:'C0',to:'C1',label:[0,0,1.10]}
+   {id:'base-ab',key:'side',symbol:'a',showLabel:false,color:'blue',from:'A0',to:'B0',label:[0,-1.34,-0.88]},
+   {id:'base-bc',key:'side',symbol:'a',showLabel:false,color:'blue',from:'B0',to:'C0',label:[0.62,-1.22,0.12]},
+   {id:'base-ca',key:'side',symbol:'a',showLabel:false,color:'blue',from:'C0',to:'A0',label:[-0.62,-1.22,0.12]},
+   {id:'top-ab',key:'side',symbol:'a',showLabel:true,color:'blue',from:'A1',to:'B1',label:[0,1.34,-0.88]},
+   {id:'top-bc',key:'side',symbol:'a',showLabel:false,color:'blue',from:'B1',to:'C1',label:[0.62,1.22,0.12]},
+   {id:'top-ca',key:'side',symbol:'a',showLabel:false,color:'blue',from:'C1',to:'A1',label:[-0.62,1.22,0.12]},
+   {id:'length-a',key:'length',symbol:'t',showLabel:true,color:'orange',from:'A0',to:'A1',label:[-1.16,0,-0.98]},
+   {id:'length-b',key:'length',symbol:'t',showLabel:false,color:'orange',from:'B0',to:'B1',label:[1.16,0,-0.98]},
+   {id:'length-c',key:'length',symbol:'t',showLabel:false,color:'orange',from:'C0',to:'C1',label:[0,0,1.10]}
  ];
  const dimensionLines={};
  let dimensionStage=null, dimensionSvg=null, dimensionResizeObserver=null;
@@ -242,9 +242,11 @@
      const label=document.createElement('div');
      label.slot=`hotspot-prisma-${item.id}-label`;
      label.className=`prisma-dimension-hotspot prisma-dimension-${item.key==='side'?'side':'length'}`;
+      // Satu label per jenis ukuran; semua garis rusuk tetap ditampilkan.
+      label.style.display=item.showLabel?'':'none';
      label.dataset.position=item.label.join(' ');
      // Label tetap terbaca pada rusuk belakang; opasitasnya diatur dari visibilitas anchor.
-     label.innerHTML='<span>— cm</span>';
+     label.innerHTML='<span>—</span>'; label.title=`Ukuran ${item.symbol}`;
      formulaModel.append(start,end,label);
      const line=document.createElementNS(svgNS,'line');
      line.setAttribute('class',`prisma-dimension-line ${item.color}`);
@@ -298,7 +300,8 @@
    edgeDefinitions.forEach(item=>{
      const label=formulaModel.querySelector(`[slot="hotspot-prisma-${item.id}-label"]`);
      const span=label?.querySelector('span');
-     if(span)span.textContent=`${item.key==='side'?a:t} cm`;
+     if(span)span.textContent=`${item.symbol} = ${item.key==='side'?a:t} cm`;
+      label.setAttribute('aria-label',`${item.symbol} = ${item.key==='side'?a:t} sentimeter`);
    });
    formulaModel?._schedulePrismaDimensionProjection?.();
  }

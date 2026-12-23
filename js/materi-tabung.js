@@ -245,10 +245,47 @@
   // sebagai overlay dan diproyeksikan mengikuti kamera, seperti pada Limas.
   const tabungFormulaModel = $("#tabungFormulaModel");
   const tabungMeasureEntries = {};
-  let tabungMeasureSvg = null;
+  let tabungMeasureCanvas = null;
+  let tabungMeasureContext = null;
   let tabungMeasureResizeObserver = null;
   let tabungMeasureFrame = 0;
   let tabungBoundsRetry = 0;
+  const tabungOriginalMaterialFactors = new WeakMap();
+  let tabungTransparencyApplied = false;
+
+  // Buat material model semi-transparan melalui API model-viewer.
+  // File GLB tidak disentuh; warna dasar setiap material tetap dipertahankan.
+  function applyTabungModelTransparency() {
+    const mv = tabungFormulaModel;
+    const materials = mv?.model?.materials;
+    if (!materials?.length) return false;
+
+    let applied = 0;
+    materials.forEach(material => {
+      const pbr = material?.pbrMetallicRoughness;
+      if (!pbr || typeof pbr.setBaseColorFactor !== "function") return;
+
+      let original = tabungOriginalMaterialFactors.get(material);
+      if (!original) {
+        const current = pbr.baseColorFactor;
+        original = current && current.length >= 3
+          ? Array.from(current)
+          : [1, 1, 1, 1];
+        tabungOriginalMaterialFactors.set(material, original);
+      }
+
+      // Alpha 0.62: cukup tembus untuk memperlihatkan garis di dalam model,
+      // tetapi warna pink/lavender tetap terlihat tegas.
+      material.setAlphaMode?.("BLEND");
+      pbr.setBaseColorFactor([
+        original[0], original[1], original[2], 0.62
+      ]);
+      applied += 1;
+    });
+
+    tabungTransparencyApplied = applied > 0;
+    return tabungTransparencyApplied;
+  }
 
   const TABUNG_MODEL_FALLBACK = {
     center: [0, 0, 0],
@@ -270,86 +307,70 @@
     mv.removeAttribute("rotation-per-second");
     mv.setAttribute("camera-controls", "");
     mv.setAttribute("camera-orbit", "35deg 72deg 3.4m");
-    mv.setAttribute("min-camera-orbit", "auto 20deg 2.5m");
-    mv.setAttribute("max-camera-orbit", "auto 110deg 6m");
+    // Bebaskan orbit horizontal 360 derajat dan sudut vertikal penuh.
+    // Radius tetap dibatasi agar model tidak terlalu jauh atau menembus kamera.
+    mv.setAttribute("min-camera-orbit", "auto 0deg 2m");
+    mv.setAttribute("max-camera-orbit", "auto 180deg 8m");
 
     // Bersihkan penanda versi sebelumnya agar tidak ada label/titik ganda.
     mv.querySelectorAll(
       ".tabung-measure-anchor, .tabung-dimension-anchor, .tabung-dimension-hotspot"
     ).forEach(node => node.remove());
     stage.querySelectorAll(
-      ".tabung-measure-overlay, .tabung-measure-label, .tabung-dimension-lines, .tabung-dimension-label"
+      ".tabung-measure-overlay, .tabung-measure-label, .tabung-dimension-lines, .tabung-dimension-canvas, .tabung-dimension-label"
     ).forEach(node => node.remove());
 
-    const svgNS = "http://www.w3.org/2000/svg";
-    tabungMeasureSvg = document.createElementNS(svgNS, "svg");
-    tabungMeasureSvg.setAttribute("class", "tabung-dimension-lines");
-    tabungMeasureSvg.setAttribute("aria-hidden", "true");
-    tabungMeasureSvg.setAttribute("preserveAspectRatio", "none");
-    stage.appendChild(tabungMeasureSvg);
+    // Canvas overlay menghindari konflik stacking dan aturan SVG lama.
+    tabungMeasureCanvas = document.createElement("canvas");
+    tabungMeasureCanvas.className = "tabung-dimension-canvas";
+    tabungMeasureCanvas.setAttribute("aria-hidden", "true");
+    stage.appendChild(tabungMeasureCanvas);
+    tabungMeasureContext = tabungMeasureCanvas.getContext("2d");
 
     const definitions = [
       {
         id: "radius",
         color: "blue",
-        title: "JARI-JARI (r)",
+        title: "r",
         // Garis pada bidang lingkaran alas: dari pusat ke tepi.
-        labelOffset: [-26, -17]
+        labelOffset: [-36, -18]
       },
       {
         id: "height",
         color: "orange",
-        title: "TINGGI (t)",
+        title: "t",
         // Garis tegak di sumbu tengah tabung.
-        labelOffset: [40, 0]
+        labelOffset: [48, 0]
       }
     ];
 
     definitions.forEach(item => {
       const start = document.createElement("span");
       start.slot = `hotspot-tabung-${item.id}-start`;
+      start.dataset.name = `tabung-${item.id}-start`;
       start.className = "tabung-dimension-anchor";
       start.dataset.normal = "0 0 1";
       start.setAttribute("data-visibility-attribute", "visible");
 
       const end = document.createElement("span");
       end.slot = `hotspot-tabung-${item.id}-end`;
+      end.dataset.name = `tabung-${item.id}-end`;
       end.className = "tabung-dimension-anchor";
       end.dataset.normal = "0 0 1";
       end.setAttribute("data-visibility-attribute", "visible");
 
       mv.append(start, end);
 
-      const line = document.createElementNS(svgNS, "line");
-      line.setAttribute("class", `tabung-dimension-line ${item.color}`);
-      line.setAttribute("opacity", "0");
-      tabungMeasureSvg.appendChild(line);
-
-      const startDot = document.createElementNS(svgNS, "circle");
-      startDot.setAttribute("class", `tabung-dimension-dot ${item.color}`);
-      startDot.setAttribute("r", "4.2");
-      startDot.setAttribute("opacity", "0");
-      tabungMeasureSvg.appendChild(startDot);
-
-      const endDot = document.createElementNS(svgNS, "circle");
-      endDot.setAttribute("class", `tabung-dimension-dot ${item.color}`);
-      endDot.setAttribute("r", "4.2");
-      endDot.setAttribute("opacity", "0");
-      tabungMeasureSvg.appendChild(endDot);
-
       const label = document.createElement("div");
       label.className = `tabung-dimension-label ${item.color}`;
       label.setAttribute("aria-hidden", "true");
-      label.textContent = `${item.title} · — cm`;
+      label.textContent = `${item.title} = — cm`;
       stage.appendChild(label);
 
       tabungMeasureEntries[item.id] = {
         ...item,
         startSlot: start.slot,
         endSlot: end.slot,
-        line,
-        startDot,
-        endDot,
         label
       };
     });
@@ -358,50 +379,94 @@
 
     const project = () => {
       if (!mv.isConnected || !stage.isConnected ||
-          typeof mv.queryHotspot !== "function" || !tabungMeasureSvg) return;
+          typeof mv.queryHotspot !== "function" || !tabungMeasureCanvas ||
+          !tabungMeasureContext) return;
 
-      const rect = stage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      const width = stage.clientWidth;
+      const height = stage.clientHeight;
+      if (!width || !height) return;
 
-      tabungMeasureSvg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
-      tabungMeasureSvg.setAttribute("width", String(rect.width));
-      tabungMeasureSvg.setAttribute("height", String(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.round(width * dpr);
+      const pixelHeight = Math.round(height * dpr);
+      if (tabungMeasureCanvas.width !== pixelWidth ||
+          tabungMeasureCanvas.height !== pixelHeight) {
+        tabungMeasureCanvas.width = pixelWidth;
+        tabungMeasureCanvas.height = pixelHeight;
+      }
+
+      const ctx = tabungMeasureContext;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      // canvasPosition adalah koordinat layar relatif ke model-viewer.
+      // Overlay menutupi seluruh model-viewer, sehingga koordinat dapat
+      // langsung dipakai tanpa menambahkan offset DOM.
+      const projectHotspot = slotName => {
+        const result = mv.queryHotspot(slotName);
+        const point = result?.canvasPosition;
+        if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) {
+          return null;
+        }
+        return { x: point.x, y: point.y };
+      };
 
       Object.values(tabungMeasureEntries).forEach(entry => {
-        const a = mv.queryHotspot(entry.startSlot)?.canvasPosition;
-        const b = mv.queryHotspot(entry.endSlot)?.canvasPosition;
+        const a = projectHotspot(entry.startSlot);
+        const b = projectHotspot(entry.endSlot);
         const valid = a && b &&
-          Number.isFinite(a.x) && Number.isFinite(a.y) &&
-          Number.isFinite(b.x) && Number.isFinite(b.y);
+          a.x >= -width && a.x <= width * 2 &&
+          b.x >= -width && b.x <= width * 2 &&
+          a.y >= -height && a.y <= height * 2 &&
+          b.y >= -height && b.y <= height * 2;
 
         if (!valid) {
-          entry.line.setAttribute("opacity", "0");
-          entry.startDot.setAttribute("opacity", "0");
-          entry.endDot.setAttribute("opacity", "0");
           entry.label.style.opacity = "0";
           return;
         }
 
-        entry.line.setAttribute("x1", a.x);
-        entry.line.setAttribute("y1", a.y);
-        entry.line.setAttribute("x2", b.x);
-        entry.line.setAttribute("y2", b.y);
-        entry.line.setAttribute("opacity", "1");
+        const color = entry.color === "blue" ? "#21a9d2" : "#efb323";
 
-        entry.startDot.setAttribute("cx", a.x);
-        entry.startDot.setAttribute("cy", a.y);
-        entry.startDot.setAttribute("opacity", "1");
-        entry.endDot.setAttribute("cx", b.x);
-        entry.endDot.setAttribute("cy", b.y);
-        entry.endDot.setAttribute("opacity", "1");
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
 
-        // Label HTML diproyeksikan pada posisi garis, tidak ditumpuk di origin.
+        // Outline putih menjaga garis tetap terbaca pada permukaan pink.
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = "rgba(255,255,255,.98)";
+        ctx.lineWidth = 8;
+        ctx.shadowColor = "rgba(35,55,90,.25)";
+        ctx.shadowBlur = 4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4.5;
+        ctx.shadowColor = "rgba(35,55,90,.30)";
+        ctx.shadowBlur = 3;
+        ctx.stroke();
+
+        [a, b].forEach(point => {
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, 4.3, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "#fff";
+          ctx.stroke();
+        });
+        ctx.restore();
+
         const rawX = (a.x + b.x) / 2 + entry.labelOffset[0];
         const rawY = (a.y + b.y) / 2 + entry.labelOffset[1];
         const halfW = Math.max(44, entry.label.offsetWidth / 2);
         const halfH = Math.max(14, entry.label.offsetHeight / 2);
-        const x = Math.max(halfW + 5, Math.min(rect.width - halfW - 5, rawX));
-        const y = Math.max(halfH + 5, Math.min(rect.height - halfH - 5, rawY));
+        const x = Math.max(halfW + 5, Math.min(width - halfW - 5, rawX));
+        const y = Math.max(halfH + 5, Math.min(height - halfH - 5, rawY));
         entry.label.style.left = `${x}px`;
         entry.label.style.top = `${y}px`;
         entry.label.style.opacity = "1";
@@ -490,22 +555,39 @@
     const frontX = Math.sin(theta);
     const frontZ = Math.cos(theta);
 
-    // Biru: jari-jari lingkaran alas, dari pusat alas menuju keliling.
-    const radiusStart = [cx, bottomY, cz];
+    // Vektor kanan layar: tegak lurus arah pandang pada bidang XZ.
+    // Jika radius diarahkan ke kamera, proyeksinya tampak hampir vertikal
+    // dan bertumpuk dengan tinggi. Arah tegak lurus membuat radius terbaca
+    // menyamping pada bidang lingkaran atas.
+    const screenRightX = Math.cos(theta);
+    const screenRightZ = -Math.sin(theta);
+
+    // Biru: jari-jari dari pusat tutup menuju tepi kanan lingkaran atas.
+    const radiusStart = [cx, topY, cz];
     const radiusEnd = [
-      cx + frontX * radius * 0.92,
-      bottomY,
-      cz + frontZ * radius * 0.92
+      cx + screenRightX * radius * 0.92,
+      topY,
+      cz + screenRightZ * radius * 0.92
     ];
 
     // Oren: tinggi tabung, tegak lurus dari pusat alas ke pusat tutup.
     const heightStart = [cx, bottomY, cz];
     const heightEnd = [cx, topY, cz];
 
-    const setPosition = (slot, point) => {
+    const setPosition = (slot, point, normal = "0m 0m 1m") => {
+      const position = point
+        .map(value => `${Number(value).toFixed(5)}m`)
+        .join(" ");
       const anchor = mv.querySelector(`[slot="${slot}"]`);
       if (anchor) {
-        anchor.dataset.position = point.map(value => Number(value).toFixed(4)).join(" ");
+        anchor.dataset.position = position;
+        anchor.dataset.normal = normal;
+      }
+
+      if (typeof mv.updateHotspot === "function") {
+        try {
+          mv.updateHotspot({ name: slot, position, normal });
+        } catch (_) {}
       }
     };
 
@@ -513,15 +595,17 @@
     const heightEntry = tabungMeasureEntries.height;
     if (!radiusEntry || !heightEntry) return;
 
-    setPosition(radiusEntry.startSlot, radiusStart);
-    setPosition(radiusEntry.endSlot, radiusEnd);
-    setPosition(heightEntry.startSlot, heightStart);
-    setPosition(heightEntry.endSlot, heightEnd);
+    const topNormal = "0m 1m 0m";
+    const frontNormal = `${frontX.toFixed(4)}m 0m ${frontZ.toFixed(4)}m`;
+    setPosition(radiusEntry.startSlot, radiusStart, topNormal);
+    setPosition(radiusEntry.endSlot, radiusEnd, topNormal);
+    setPosition(heightEntry.startSlot, heightStart, frontNormal);
+    setPosition(heightEntry.endSlot, heightEnd, frontNormal);
 
     const radiusValue = Number($("#tabungRadius")?.value || 7);
     const heightValue = Number($("#tabungHeight")?.value || 10);
-    radiusEntry.label.textContent = `JARI-JARI (r) · ${radiusValue} cm`;
-    heightEntry.label.textContent = `TINGGI (t) · ${heightValue} cm`;
+    radiusEntry.label.textContent = `r = ${radiusValue} cm`;
+    heightEntry.label.textContent = `t = ${heightValue} cm`;
 
     mv._scheduleTabungDimensionProjection?.();
   }
@@ -529,22 +613,31 @@
   function updateTabungMeasureLabels(radius, height) {
     const radiusLabel = tabungMeasureEntries.radius?.label;
     const heightLabel = tabungMeasureEntries.height?.label;
-    if (radiusLabel) radiusLabel.textContent = `JARI-JARI (r) · ${radius} cm`;
-    if (heightLabel) heightLabel.textContent = `TINGGI (t) · ${height} cm`;
+    if (radiusLabel) radiusLabel.textContent = `r = ${radius} cm`;
+    if (heightLabel) heightLabel.textContent = `t = ${height} cm`;
   }
 
   if (tabungFormulaModel) {
     const initialize = () => {
       setupTabungMeasurementOverlay();
+      // Model-viewer menyiapkan material setelah GLB selesai dimuat.
+      applyTabungModelTransparency();
       updateTabungMeasurementAnchors();
+      requestAnimationFrame(() => {
+        if (!tabungTransparencyApplied) applyTabungModelTransparency();
+        tabungFormulaModel._scheduleTabungDimensionProjection?.();
+      });
     };
 
     tabungFormulaModel.addEventListener("load", initialize);
     tabungFormulaModel.addEventListener("camera-change", updateTabungMeasurementAnchors);
     tabungFormulaModel.addEventListener("resize", updateTabungMeasurementAnchors);
-    tabungFormulaModel.addEventListener("slotchange", () =>
-      tabungFormulaModel._scheduleTabungDimensionProjection?.()
-    );
+    tabungFormulaModel.addEventListener("slotchange", () => {
+      requestAnimationFrame(() => {
+        updateTabungMeasurementAnchors();
+        tabungFormulaModel._scheduleTabungDimensionProjection?.();
+      });
+    });
 
     window.addEventListener("resize", updateTabungMeasurementAnchors);
     window.addEventListener("tabung:stage", event => {

@@ -1969,18 +1969,10 @@ body.page-limas .limas-formula-model-stage .limas-dimension-line {
   filter: drop-shadow(0 1px 1.4px rgba(50,65,110,.20));
   opacity: 0;
 }
-/* Satu garis utama per ukuran tampil utuh; tiga garis pengulangan putus-putus.
-   Warna kategori tetap konsisten: biru = sisi alas, oranye = tinggi limas,
-   merah muda = tinggi sisi tegak. */
+/* Garis ukuran ditampilkan utuh tanpa garis bantu putus-putus.
+   Biru = sisi alas, oranye = tinggi limas, pink = tinggi sisi tegak. */
 body.page-limas .limas-formula-model-stage .limas-dimension-line.blue,
 body.page-limas .limas-formula-model-stage .limas-dimension-line.pink {
-  stroke-width: 2.8;
-  opacity: .94;
-  stroke-dasharray: 5 5;
-  filter: drop-shadow(0 1px 1.6px rgba(35,55,95,.28));
-}
-body.page-limas .limas-formula-model-stage .limas-dimension-line.blue.primary,
-body.page-limas .limas-formula-model-stage .limas-dimension-line.pink.primary {
   stroke-width: 3.8;
   opacity: 1;
   stroke-dasharray: none;
@@ -2005,11 +1997,11 @@ body.page-limas #limasFormulaModel .limas-dimension-anchor {
 }
 body.page-limas #limasFormulaModel .limas-dimension-hotspot {
   display: block;
-  min-width: 42px;
-  min-height: 22px;
+  min-width: 58px;
+  min-height: 23px;
   width: auto;
   height: auto;
-  padding: 3px 7px;
+  padding: 4px 8px;
   border: 2px solid #fff;
   border-radius: 999px;
   color: #fff;
@@ -2019,7 +2011,8 @@ body.page-limas #limasFormulaModel .limas-dimension-hotspot {
   line-height: 1.1;
   text-align: center;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(37,54,104,.22);
+  box-shadow: 0 2px 7px rgba(37,54,104,.24), inset 0 1px 0 rgba(255,255,255,.35);
+  backdrop-filter: blur(3px);
   transform: translate(-50%,-50%);
   pointer-events: none;
   cursor: default;
@@ -2027,14 +2020,14 @@ body.page-limas #limasFormulaModel .limas-dimension-hotspot {
   appearance: none;
   -webkit-appearance: none;
 }
-body.page-limas #limasFormulaModel .limas-dimension-blue { background: #168fbe; }
-body.page-limas #limasFormulaModel .limas-dimension-orange { background: #df9a13; }
-body.page-limas #limasFormulaModel .limas-dimension-pink { background: #d93691; }
+body.page-limas #limasFormulaModel .limas-dimension-blue { background: rgba(8,143,202,.91); }
+body.page-limas #limasFormulaModel .limas-dimension-orange { background: rgba(229,160,0,.92); }
+body.page-limas #limasFormulaModel .limas-dimension-pink { background: rgba(220,50,143,.92); }
 body.page-limas #limasFormulaModel .limas-dimension-hotspot { z-index: 5; }
 @media (max-width: 640px) {
   body.page-limas .limas-formula-model-stage { height: 260px !important; }
   body.page-limas #limasFormulaModel .limas-dimension-hotspot {
-    min-width: 40px; min-height: 22px; padding: 3px 7px; font-size: 9px;
+    min-width: 54px; min-height: 22px; padding: 3px 7px; font-size: 9px;
   }
 }
 

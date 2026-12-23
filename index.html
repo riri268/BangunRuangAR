@@ -32,6 +32,7 @@
       type="module"
     ></script>
       <link rel="stylesheet" href="css/role-access.css" />
+      <link rel="stylesheet" href="css/rencana-belajar.css" />
       <link rel="stylesheet" href="css/mobile-responsive-fixes.css?v=20261212-1" />
 </head>
   <body>
@@ -246,6 +247,72 @@
               Lihat Progres <span>›</span>
             </button>
           </aside>
+        </section>
+        <section class="learning-plan-card" id="learningPlanSection" aria-labelledby="learningPlanTitle" hidden>
+          <div class="learning-plan-heading">
+            <div>
+              <span class="learning-plan-kicker">LANGKAH AWAL BELAJAR</span>
+              <h2 id="learningPlanTitle">Rencana Belajarku</h2>
+              <p>Yuk, tentukan tujuan dan cara belajarmu untuk sesi ini.</p>
+            </div>
+            <span class="learning-plan-illustration" aria-hidden="true">🎯</span>
+          </div>
+          <div class="learning-plan-saved" id="learningPlanSaved" hidden aria-live="polite"></div>
+          <form id="learningPlanForm" class="learning-plan-form">
+            <fieldset class="learning-plan-field">
+              <legend>1. Materi apa yang ingin kamu pelajari?</legend>
+              <p class="learning-plan-hint">Kamu boleh memilih lebih dari satu.</p>
+              <div class="learning-plan-options learning-plan-materials">
+                <label><input type="checkbox" name="planMaterial" value="Kubus"><span>Kubus</span></label>
+                <label><input type="checkbox" name="planMaterial" value="Balok"><span>Balok</span></label>
+                <label><input type="checkbox" name="planMaterial" value="Prisma"><span>Prisma</span></label>
+                <label><input type="checkbox" name="planMaterial" value="Limas"><span>Limas</span></label>
+                <label><input type="checkbox" name="planMaterial" value="Tabung"><span>Tabung</span></label>
+                <label><input type="checkbox" name="planMaterial" value="Kerucut"><span>Kerucut</span></label>
+                <label><input type="checkbox" name="planMaterial" value="Bola"><span>Bola</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="learning-plan-field">
+              <legend>2. Apa tujuan belajarmu?</legend>
+              <div class="learning-plan-options learning-plan-goals">
+                <label><input type="checkbox" name="planGoal" value="Mengenali unsur dan sifat bangun ruang"><span>Mengenali unsur dan sifat bangun ruang</span></label>
+                <label><input type="checkbox" name="planGoal" value="Memahami jaring-jaring bangun ruang"><span>Memahami jaring-jaring bangun ruang</span></label>
+                <label><input type="checkbox" name="planGoal" value="Memahami luas permukaan"><span>Memahami luas permukaan</span></label>
+                <label><input type="checkbox" name="planGoal" value="Memahami volume"><span>Memahami volume</span></label>
+                <label><input type="checkbox" name="planGoal" value="Menyelesaikan masalah kontekstual"><span>Menyelesaikan masalah kontekstual</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="learning-plan-field">
+              <legend>3. Bagaimana cara kamu belajar?</legend>
+              <p class="learning-plan-hint">Pilih strategi yang ingin kamu gunakan. Urutannya tetap boleh kamu atur sendiri.</p>
+              <div class="learning-plan-options learning-plan-strategies">
+                <label><input type="checkbox" name="planStrategy" value="Membaca materi"><span>📖 Membaca materi</span></label>
+                <label><input type="checkbox" name="planStrategy" value="Menonton video"><span>🎬 Menonton video</span></label>
+                <label><input type="checkbox" name="planStrategy" value="Eksplorasi 3D"><span>🧊 Eksplorasi 3D</span></label>
+                <label><input type="checkbox" name="planStrategy" value="Mengerjakan latihan soal"><span>✏️ Mengerjakan latihan soal</span></label>
+                <label><input type="checkbox" name="planStrategy" value="Mengerjakan kuis"><span>🏆 Mengerjakan kuis</span></label>
+              </div>
+            </fieldset>
+            <div class="learning-plan-bottom-grid">
+              <label class="learning-plan-field">
+                <span class="learning-plan-legend">4. Kapan targetmu menyelesaikan rencana ini?</span>
+                <input id="learningPlanTarget" name="targetAt" type="datetime-local" required>
+              </label>
+              <fieldset class="learning-plan-field">
+                <legend>5. Seberapa yakin kamu sebelum belajar?</legend>
+                <div class="learning-plan-confidence">
+                  <label><input type="radio" name="planConfidence" value="Belum yakin" required><span>Belum yakin</span></label>
+                  <label><input type="radio" name="planConfidence" value="Cukup yakin"><span>Cukup yakin</span></label>
+                  <label><input type="radio" name="planConfidence" value="Sangat yakin"><span>Sangat yakin</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <p class="learning-plan-feedback" id="learningPlanFeedback" role="status" aria-live="polite"></p>
+            <div class="learning-plan-actions">
+              <span>Rencanamu tersimpan untuk sesi belajar ini.</span>
+              <button type="submit" id="saveLearningPlanButton">Simpan Rencana <span aria-hidden="true">✓</span></button>
+            </div>
+          </form>
         </section>
         <section aria-label="Menu cepat dan ilustrasi" class="feature-row">
           <div aria-label="Menu cepat" class="quick-links">
@@ -3149,7 +3216,7 @@
               </div>
               <article aria-live="polite" class="kubus-selected-info">
                 <div class="kubus-selected-kicker" id="balokSelectedKicker">
-                  BAGIAN YANG DIPILIH
+                  SOROTAN WARNA-WARNI
                 </div>
                 <h2 id="balokSelectedTitle">Sisi Balok</h2>
                 <p id="balokSelectedText">
@@ -3386,11 +3453,7 @@
                   src="assets/models/materi/balok/01_balok_utuh_pastel.glb"
                 >
                 </model-viewer>
-                <div class="limas-model-legend" aria-label="Keterangan warna ukuran limas">
-                  <span class="limas-legend-item"><i class="limas-legend-swatch base"></i><b>a</b> Sisi alas</span>
-                  <span class="limas-legend-item"><i class="limas-legend-swatch height"></i><b>t</b> Tinggi tegak</span>
-                  <span class="limas-legend-item"><i class="limas-legend-swatch slant"></i><b>s</b> Tinggi sisi tegak</span>
-                </div>
+                
                 <div class="formula-model-caption">
                   <span class="formula-dot pink"></span
                   ><span class="formula-dot blue"></span
@@ -6262,13 +6325,14 @@
             </div>
           </form>
         </div>
-      </section>
+      </section
 
     <div aria-live="polite" class="toast" id="toast" role="status"></div>
     <script src="js/app.js"></script>
     <script type="module" src="js/auth-role.js"></script>
     <script type="module" src="js/profile.js"></script>
     <script type="module" src="js/profile-access.js"></script>
+    <script type="module" src="js/rencana-belajar.js"></script>
     <script src="js/progress.js"></script>
     <script src="js/materi.js"></script>
     <script src="js/materi-kubus.js"></script>

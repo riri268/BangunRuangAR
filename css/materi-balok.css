@@ -1589,3 +1589,67 @@ body.page-balok #balokFormulaView .balok-dimension-slider-row .formula-number-in
     width: 100%;
   }
 }
+
+
+/* REVISI JELAJAHI BAGIAN BALOK — tombol unsur dengan identitas warna yang jelas.
+   Aturan hanya berlaku pada panel eksplorasi Balok; tidak mengubah materi lain. */
+#balokView .kubus-part-tabs button[data-kubus-part="face"] {
+  color: #8f3f78 !important;
+  background: linear-gradient(145deg, #fffafd 0%, #fff0f8 48%, #f3efff 100%) !important;
+  border: 1.5px solid #e8bfdc !important;
+  box-shadow: 0 3px 11px rgba(184, 103, 159, .12) !important;
+}
+#balokView .kubus-part-tabs button[data-kubus-part="edge"] {
+  color: #176b9e !important;
+  background: linear-gradient(145deg, #fbfeff 0%, #eaf7ff 100%) !important;
+  border: 1.5px solid #b9e1f5 !important;
+  box-shadow: 0 3px 11px rgba(70, 157, 205, .12) !important;
+}
+#balokView .kubus-part-tabs button[data-kubus-part="vertex"] {
+  color: #94600b !important;
+  background: linear-gradient(145deg, #fffefa 0%, #fff5df 100%) !important;
+  border: 1.5px solid #f1d69a !important;
+  box-shadow: 0 3px 11px rgba(221, 170, 72, .13) !important;
+}
+
+/* Active state: clear border emphasis, without changing dimensions or layout. */
+#balokView .kubus-part-tabs button[data-kubus-part="face"].is-active {
+  border-color: #d78cbd !important;
+  box-shadow: 0 0 0 2px rgba(215, 140, 189, .17), 0 4px 12px rgba(184, 103, 159, .15) !important;
+}
+#balokView .kubus-part-tabs button[data-kubus-part="edge"].is-active {
+  border-color: #70b8df !important;
+  box-shadow: 0 0 0 2px rgba(112, 184, 223, .17), 0 4px 12px rgba(70, 157, 205, .15) !important;
+}
+#balokView .kubus-part-tabs button[data-kubus-part="vertex"].is-active {
+  border-color: #e4b84e !important;
+  box-shadow: 0 0 0 2px rgba(228, 184, 78, .18), 0 4px 12px rgba(221, 170, 72, .15) !important;
+}
+
+/* Keep the three icons legible and consistent with their button identity. */
+#balokView .kubus-part-tabs button[data-kubus-part="face"] .kubus-part-icon {
+  color: #d94f9a !important;
+}
+#balokView .kubus-part-tabs button[data-kubus-part="edge"] .kubus-part-icon {
+  color: #278fc9 !important;
+}
+#balokView .kubus-part-tabs button[data-kubus-part="vertex"] .kubus-part-icon {
+  color: #e5a52d !important;
+}
+
+/* Permanent label wording, independent of the selected element. */
+#balokView #balokSelectedKicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 7px;
+  padding: 5px 10px;
+  border: 1px solid #e7d9fb;
+  border-radius: 999px;
+  color: #7650b5;
+  background: linear-gradient(100deg, #f8eaff 0%, #edf5ff 52%, #fff4df 100%);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  line-height: 1.25;
+}

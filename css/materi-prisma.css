@@ -3900,3 +3900,21 @@ body.page-prisma .prisma-selected-info[data-mode="vertex"] .prisma-count-pill {
   color: #986f2e;
   background: #faf1df;
 }
+
+
+/* LABEL SIMBOL DIMENSI PRISMA — a untuk sisi segitiga, t untuk panjang prisma. */
+body.page-prisma .prisma-formula-model-stage #prismaFormulaModel .prisma-dimension-hotspot {
+  min-width: 62px !important;
+  width: auto !important;
+  padding: 4px 8px !important;
+  white-space: nowrap !important;
+  font-size: 10px !important;
+  line-height: 1.15 !important;
+}
+@media (max-width: 640px) {
+  body.page-prisma .prisma-formula-model-stage #prismaFormulaModel .prisma-dimension-hotspot {
+    min-width: 58px !important;
+    padding: 3px 6px !important;
+    font-size: 9px !important;
+  }
+}

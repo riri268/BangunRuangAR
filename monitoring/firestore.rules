@@ -215,6 +215,37 @@ service cloud.firestore {
       }
     }
 
+    // Rencana belajar disimpan satu dokumen per siswa pada setiap sesi kelas.
+    // Siswa hanya dapat membaca/menulis rencananya sendiri; guru pengelola sesi dapat membacanya.
+    match /classSessions/{sessionId}/learningPlans/{studentUid} {
+      allow get: if managesSession(sessionId) || isAdminTeacher() || ownsStudent(studentUid);
+      allow list: if managesSession(sessionId) || isAdminTeacher();
+      allow create, update: if ownsStudent(studentUid)
+        && request.auth.uid == studentUid
+        && activeStudentSession(sessionId)
+        && exists(/databases/$(database)/documents/classSessions/$(sessionId)/participants/$(studentUid))
+        && get(/databases/$(database)/documents/classSessions/$(sessionId)/participants/$(studentUid)).data.status == 'active'
+        && request.resource.data.studentUid == studentUid
+        && request.resource.data.sessionId == sessionId
+        && request.resource.data.studentName is string
+        && request.resource.data.studentClass is string
+        && request.resource.data.materials is list
+        && request.resource.data.materials.size() >= 1
+        && request.resource.data.materials.size() <= 7
+        && request.resource.data.goals is list
+        && request.resource.data.goals.size() >= 1
+        && request.resource.data.strategies is list
+        && request.resource.data.strategies.size() >= 1
+        && request.resource.data.targetAt is string
+        && request.resource.data.confidence in ['Belum yakin','Cukup yakin','Sangat yakin']
+        && request.resource.data.status == 'planned'
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.keys().hasAll(['studentUid','sessionId','studentName','studentClass','materials','goals','strategies','targetAt','confidence','status','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['studentUid','sessionId','studentName','studentClass','materials','goals','strategies','targetAt','confidence','status','createdAt','updatedAt']);
+      allow delete: if false;
+    }
+
     match /settings/{settingId} {
       allow read, write: if isAdminTeacher();
     }

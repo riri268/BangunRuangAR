@@ -234,20 +234,36 @@
   // dari hotspot model-viewer sehingga selalu menempel pada geometri saat diputar.
   const formulaModelDimensions=document.getElementById("limasFormulaModel");
   let limasDimensionStage=null,limasDimensionSvg=null,limasDimensionResizeObserver=null;
-  // Empat rusuk alas (biru), satu tinggi tegak (oranye), dan empat
-  // tinggi sisi tegak (pink). Satu garis utama tiap kelompok utuh; tiga lainnya putus-putus.
-  // Label hanya ditampilkan pada garis utama agar tampilan tetap rapi.
+  // Hanya tiga garis ukuran utama yang ditampilkan agar model tetap bersih:
+  // satu rusuk alas (biru), tinggi tegak (oranye), dan tinggi sisi tegak (pink).
+  // Garis pengulangan pada sisi lain sengaja tidak dibuat.
   const limasApex=[0,2.2,0];
   const limasCorners=[[-1.2,0,-1.2],[1.2,0,-1.2],[1.2,0,1.2],[-1.2,0,1.2]];
   const limasDimensionDefs=[
-    // Semua rusuk alas: garis depan tegas, rusuk samping sedang, rusuk belakang halus.
-    ...limasCorners.map((corner,i)=>({id:`base-${i+1}`,key:"base",color:"blue",depth:i===0?"back":(i===1||i===3?"side":"front"),from:corner,to:limasCorners[(i+1)%4],labelOffset:i===2?[0,-0.04,0.34]:[0,0,0],showLabel:i===2})),
-    // Tinggi tegak ditarik dari pusat alas menuju puncak, bukan ke sudut alas.
-    {id:"height",key:"height",color:"orange",depth:"main",from:[0,0,0],to:limasApex,labelOffset:[0.48,0,0.10],showLabel:true},
-    // Tinggi sisi tegak berada di setiap bidang segitiga: puncak ke titik tengah rusuk alas.
-    ...limasCorners.map((corner,i)=>({id:`slant-${i+1}`,key:"slant",color:"pink",depth:i===2?"front":(i===0?"back":"side"),from:limasApex,to:corner.map((v,k)=>k===1?0:(v+limasCorners[(i+1)%4][k])/2),labelOffset:i===2?[-0.34,0,0.30]:[0,0,0],showLabel:i===2}))
+    // Simbol ukuran ditempelkan pada garis utama dan mengikuti rotasi model.
+    {id:"base-3",key:"base",symbol:"a",color:"blue",depth:"front",from:limasCorners[2],to:limasCorners[3],labelOffset:[0,-0.04,0.34],showLabel:true},
+    {id:"height",key:"height",symbol:"t",color:"orange",depth:"main",from:[0,0,0],to:limasApex,labelOffset:[0.48,0,0.10],showLabel:true},
+    {id:"slant-3",key:"slant",symbol:"s",color:"pink",depth:"front",from:limasApex,to:limasCorners[2].map((v,k)=>k===1?0:(v+limasCorners[3][k])/2),labelOffset:[-0.34,0,0.30],showLabel:true}
   ];
   const limasDimensionEntries={};
+  // Material GLB dibuat semi-transparan tanpa mengubah warna aslinya.
+  // Faktor warna RGB disimpan sekali; hanya kanal alpha yang diturunkan.
+  const limasOriginalMaterialColors=new WeakMap();
+  function applyLimasModelTransparency(){
+    const mv=formulaModelDimensions;
+    if(!mv?.model?.materials?.length)return;
+    mv.model.materials.forEach(material=>{
+      const pbr=material.pbrMetallicRoughness;
+      if(!pbr)return;
+      if(!limasOriginalMaterialColors.has(material)){
+        const factor=pbr.baseColorFactor;
+        limasOriginalMaterialColors.set(material,Array.isArray(factor)?factor.slice():[1,1,1,1]);
+      }
+      const original=limasOriginalMaterialColors.get(material);
+      material.setAlphaMode?.("BLEND");
+      pbr.setBaseColorFactor?.([original[0],original[1],original[2],0.76]);
+    });
+  }
   function setupLimasDimensionOverlay(){
     const mv=formulaModelDimensions;
     if(!mv||mv.dataset.dimensionOverlayReady==="true")return;
@@ -269,7 +285,7 @@
       if(item.showLabel){
         label=document.createElement("button");label.type="button";label.slot=`hotspot-limas-${item.id}-label`;
         label.className=`limas-dimension-hotspot limas-dimension-${item.color}`;label.setAttribute("aria-label",item.key);
-        label.innerHTML="<span>— cm</span>";mv.append(label);
+        label.innerHTML="<span>—</span>";label.title=`Ukuran ${item.symbol}`;mv.append(label);
       }
       mv.append(start,end);
       const line=document.createElementNS(svgNS,"line");
@@ -313,7 +329,8 @@
       if(label){
         label.dataset.position=labelPos.map(v=>v.toFixed(4)).join(" ");
         const span=label.querySelector("span");
-        if(span)span.textContent=`${item.key==="base"?a:item.key==="height"?t:s} cm`;
+        if(span)span.textContent=`${item.symbol} = ${item.key==="base"?a:item.key==="height"?t:s} cm`;
+        label.setAttribute("aria-label",`${item.symbol} = ${item.key==="base"?a:item.key==="height"?t:s} sentimeter`);
       }
     });
     mv._scheduleLimasDimensionProjection?.();

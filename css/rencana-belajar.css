@@ -1,0 +1,147 @@
+/* Rencana Belajarku — dashboard siswa */
+.learning-plan-card {
+  margin: 24px 0 28px;
+  padding: clamp(20px, 2.5vw, 30px);
+  border: 1px solid rgba(126, 174, 218, .28);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(240,249,255,.96) 58%, rgba(255,247,226,.9));
+  box-shadow: 0 10px 28px rgba(68, 112, 165, .09);
+  color: #263b70;
+}
+.learning-plan-card[hidden] { display: none !important; }
+.learning-plan-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.learning-plan-kicker {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #5594bd;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+.learning-plan-heading h2 {
+  margin: 0;
+  color: #273d78;
+  font-size: clamp(21px, 2.3vw, 28px);
+  font-weight: 1000;
+}
+.learning-plan-heading p { margin: 5px 0 0; color: #647697; font-size: 14px; font-weight: 650; }
+.learning-plan-illustration {
+  display: grid;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 19px;
+  background: #fff0c8;
+  font-size: 29px;
+}
+.learning-plan-form { display: grid; gap: 17px; }
+.learning-plan-field {
+  min-width: 0;
+  margin: 0;
+  padding: 15px 16px;
+  border: 1px solid #e1ebf5;
+  border-radius: 16px;
+  background: rgba(255,255,255,.78);
+}
+.learning-plan-field legend,
+.learning-plan-legend {
+  padding: 0 4px;
+  color: #344b80;
+  font-size: 14px;
+  font-weight: 900;
+}
+.learning-plan-hint { margin: 0 0 11px; color: #8190a9; font-size: 12px; font-weight: 650; }
+.learning-plan-options { display: flex; flex-wrap: wrap; gap: 9px; }
+.learning-plan-options label,
+.learning-plan-confidence label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.learning-plan-options input,
+.learning-plan-confidence input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.learning-plan-options span,
+.learning-plan-confidence span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid #dce8f4;
+  border-radius: 12px;
+  background: #fff;
+  color: #586b91;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .18s ease;
+}
+.learning-plan-options input:checked + span,
+.learning-plan-confidence input:checked + span {
+  border-color: #78b8e5;
+  background: #e8f6ff;
+  color: #245d91;
+  box-shadow: 0 2px 8px rgba(76, 150, 204, .12);
+}
+.learning-plan-options input:focus-visible + span,
+.learning-plan-confidence input:focus-visible + span { outline: 3px solid rgba(89, 163, 218, .35); outline-offset: 2px; }
+.learning-plan-goals label { flex: 1 1 220px; }
+.learning-plan-goals span { width: 100%; }
+.learning-plan-bottom-grid { display: grid; grid-template-columns: minmax(220px, .9fr) minmax(280px, 1.1fr); gap: 14px; }
+.learning-plan-bottom-grid > .learning-plan-field { display: flex; flex-direction: column; gap: 12px; }
+.learning-plan-field input[type="datetime-local"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid #dce8f4;
+  border-radius: 10px;
+  background: #fff;
+  color: #43577e;
+  font: 700 13px Nunito, sans-serif;
+}
+.learning-plan-confidence { display: flex; flex-wrap: wrap; gap: 8px; }
+.learning-plan-confidence span { min-height: 34px; }
+.learning-plan-feedback { min-height: 18px; margin: 0; color: #647697; font-size: 12px; font-weight: 800; }
+.learning-plan-feedback[data-type="success"] { color: #25815e; }
+.learning-plan-feedback[data-type="error"] { color: #bd5260; }
+.learning-plan-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.learning-plan-actions > span { color: #8390a7; font-size: 11px; font-weight: 700; }
+.learning-plan-actions button,
+.learning-plan-edit {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 19px;
+  background: linear-gradient(100deg, #65b6d9, #5797ce);
+  color: white;
+  font: 900 13px Nunito, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(67, 139, 190, .18);
+}
+.learning-plan-actions button:disabled { opacity: .65; cursor: wait; }
+.learning-plan-saved {
+  margin: 0 0 16px;
+  padding: 15px 17px;
+  border: 1px solid #cce8d9;
+  border-radius: 14px;
+  background: #f0fbf5;
+  color: #356e56;
+}
+.learning-plan-saved[hidden] { display: none !important; }
+.learning-plan-saved strong { display: block; font-size: 14px; }
+.learning-plan-saved p { margin: 5px 0 10px; font-size: 12px; line-height: 1.6; }
+.learning-plan-edit { padding: 8px 13px; background: #72b9a0; }
+@media (max-width: 700px) {
+  .learning-plan-card { margin: 18px 0 22px; padding: 17px; border-radius: 19px; }
+  .learning-plan-bottom-grid { grid-template-columns: 1fr; }
+  .learning-plan-actions { align-items: stretch; flex-direction: column; }
+  .learning-plan-actions button { width: 100%; }
+}

@@ -155,7 +155,14 @@
     if (text) text.textContent = info.description;
     if (count)
       count.textContent = `Semua ${info.count} ${info.label.toLowerCase()} ditampilkan`;
-    if (kicker) kicker.textContent = `SOROTAN ${info.color.toUpperCase()}`;
+    if (kicker) {
+      const kickerLabels = {
+        face: "SOROTAN WARNA-WARNI",
+        edge: "SOROTAN BIRU",
+        vertex: "SOROTAN OREN",
+      };
+      kicker.textContent = kickerLabels[activeMode] || "SOROTAN WARNA-WARNI";
+    }
   }
   function chooseMode(mode) {
     if (!modes[mode]) return;
@@ -548,7 +555,7 @@
       for (const sz of [-1, 1]) {
         edgeNumber += 1;
         specs.push({
-          key: "Length", short: `p${edgeNumber}`, color: "pink",
+          key: "Length", symbol: "p", showLabel: edgeNumber === 4, short: `p${edgeNumber}`, color: "pink",
           a: [-X, sy * Y, sz * Z],
           b: [ X, sy * Y, sz * Z],
           label: [0, sy * (Y + 0.105), sz * (Z + 0.105)],
@@ -563,7 +570,7 @@
       for (const sy of [-1, 1]) {
         edgeNumber += 1;
         specs.push({
-          key: "Width", short: `l${edgeNumber}`, color: "blue",
+          key: "Width", symbol: "l", showLabel: edgeNumber === 4, short: `l${edgeNumber}`, color: "blue",
           a: [sx * X, sy * Y, -Z],
           b: [sx * X, sy * Y,  Z],
           label: [sx * (X + 0.105), sy * (Y + 0.105), 0],
@@ -578,7 +585,7 @@
       for (const sz of [-1, 1]) {
         edgeNumber += 1;
         specs.push({
-          key: "Height", short: `t${edgeNumber}`, color: "yellow",
+          key: "Height", symbol: "t", showLabel: edgeNumber === 4, short: `t${edgeNumber}`, color: "yellow",
           a: [sx * X, -Y, sz * Z],
           b: [sx * X,  Y, sz * Z],
           label: [sx * (X + 0.105), 0, sz * (Z + 0.105)],
@@ -616,7 +623,10 @@
       // bersama model, bukan ditempel di tengah bidang layar.
       label.removeAttribute("aria-hidden");
       label.setAttribute("data-visibility-attribute", "visible");
-      label.innerHTML = `<span>— cm</span>`;
+      label.style.display = item.showLabel ? "" : "none";
+      label.style.minWidth = "66px";
+      label.style.whiteSpace = "nowrap";
+      label.innerHTML = `<span>—</span>`;
 
       const line = document.createElementNS(svgNS, "line");
       line.setAttribute("class", `balok-dimension-line ${item.color}`);
@@ -674,7 +684,13 @@
     if (!balokDimensionOverlay) return;
     Object.values(balokDimensionOverlay.lines).forEach((entry) => {
       const span = entry.label.querySelector("span");
-      if (span) span.textContent = `${values[entry.key]} cm`;
+      if (span && entry.showLabel) {
+        span.textContent = `${entry.symbol} = ${values[entry.key]} cm`;
+        entry.label.setAttribute(
+          "aria-label",
+          `${entry.symbol} = ${values[entry.key]} sentimeter`
+        );
+      }
     });
     balokDimensionOverlay.scheduleProjection();
   }

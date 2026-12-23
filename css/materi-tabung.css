@@ -3594,3 +3594,311 @@ body.page-tabung .tabung-formula-visual .tabung-dimension-label.orange {
     font-size: 9px !important;
   }
 }
+
+
+/* LABORATORIUM RUMUS TABUNG — garis ukuran di atas model 3D */
+body.page-tabung .tabung-formula-visual .tabung-dimension-lines {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 4 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-line {
+  fill: none !important;
+  stroke-width: 4.2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  vector-effect: non-scaling-stroke;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.98))
+          drop-shadow(0 1px 3px rgba(30,45,75,.42)) !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-line.blue {
+  stroke: #21a9d2 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-line.orange {
+  stroke: #efb323 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-dot {
+  stroke: #fff !important;
+  stroke-width: 2.6 !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 1px 3px rgba(30,45,75,.32)) !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-dot.blue {
+  fill: #21a9d2 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-dot.orange {
+  fill: #efb323 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-label {
+  z-index: 6 !important;
+}
+
+
+/* FIX PENANDA TABUNG: hotspot tetap terukur, tetapi tidak terlihat sebagai elemen HTML. */
+body.page-tabung .tabung-formula-visual #tabungFormulaModel .tabung-dimension-anchor {
+  display: block !important;
+  width: 2px !important;
+  height: 2px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines line {
+  fill: none !important;
+  stroke-width: 4.5px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  opacity: 1 !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines line.blue {
+  stroke: #21a9d2 !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines line.orange {
+  stroke: #efb323 !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines circle {
+  stroke: #fff !important;
+  stroke-width: 2.5px !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines circle.blue {
+  fill: #21a9d2 !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines circle.orange {
+  fill: #efb323 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-label {
+  z-index: 21 !important;
+}
+
+
+/* FINAL FIX TABUNG: satu overlay SVG, tepat di atas model-viewer. */
+body.page-tabung .tabung-formula-visual {
+  position: relative !important;
+  isolation: isolate;
+}
+body.page-tabung .tabung-formula-visual #tabungFormulaModel {
+  position: relative !important;
+  z-index: 1 !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 30 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-line {
+  fill: none !important;
+  stroke-width: 4.5px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  opacity: 1 !important;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.95))
+          drop-shadow(0 1px 3px rgba(30,45,75,.4)) !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-line.blue {
+  stroke: #21a9d2 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-line.orange {
+  stroke: #efb323 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-dot {
+  stroke: #fff !important;
+  stroke-width: 2.5px !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-dot.blue {
+  fill: #21a9d2 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-dot.orange {
+  fill: #efb323 !important;
+}
+body.page-tabung .tabung-formula-visual .tabung-dimension-label {
+  z-index: 31 !important;
+}
+body.page-tabung #tabungFormulaModel .tabung-dimension-anchor {
+  display: block !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+
+
+/* FINAL TABUNG OVERLAY — only the formula model indicator layer. */
+body.page-tabung .tabung-formula-visual {
+  position: relative !important;
+  isolation: isolate !important;
+}
+body.page-tabung .tabung-formula-visual > #tabungFormulaModel {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines .tabung-dimension-line {
+  display: block !important;
+  opacity: 1 !important;
+  fill: none !important;
+  stroke-width: 4.5px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  vector-effect: non-scaling-stroke !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines .tabung-dimension-line.blue {
+  stroke: #21a9d2 !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines .tabung-dimension-line.orange {
+  stroke: #efb323 !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines .tabung-dimension-dot {
+  display: block !important;
+  opacity: 1 !important;
+  stroke: #fff !important;
+  stroke-width: 2.5px !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines .tabung-dimension-dot.blue {
+  fill: #21a9d2 !important;
+}
+body.page-tabung .tabung-formula-visual > svg.tabung-dimension-lines .tabung-dimension-dot.orange {
+  fill: #efb323 !important;
+}
+body.page-tabung .tabung-formula-visual > .tabung-dimension-label {
+  position: absolute !important;
+  z-index: 21 !important;
+  display: block !important;
+  visibility: visible !important;
+  width: max-content !important;
+  max-width: calc(100% - 12px) !important;
+  padding: 6px 10px !important;
+  border: 2px solid #fff !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  transform: translate(-50%, -50%) !important;
+  pointer-events: none !important;
+  box-shadow: 0 2px 7px rgba(37,54,104,.24) !important;
+}
+body.page-tabung .tabung-formula-visual > .tabung-dimension-label.blue {
+  background: #269dcc !important;
+}
+body.page-tabung .tabung-formula-visual > .tabung-dimension-label.orange {
+  background: #e9a927 !important;
+}
+body.page-tabung #tabungFormulaModel .tabung-dimension-anchor {
+  display: block !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+
+
+/* TABUNG — overlay Canvas untuk garis ukuran yang mengikuti hotspot model-viewer. */
+body.page-tabung .tabung-formula-visual {
+  position: relative !important;
+  isolation: isolate !important;
+}
+body.page-tabung .tabung-formula-visual > #tabungFormulaModel {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+body.page-tabung .tabung-formula-visual > canvas.tabung-dimension-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 30 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+body.page-tabung .tabung-formula-visual > .tabung-dimension-label {
+  z-index: 31 !important;
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+body.page-tabung #tabungFormulaModel .tabung-dimension-anchor {
+  display: block !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  background: transparent !important;
+}
+
+
+/* TABUNG — interaksi kamera bebas tanpa tertahan oleh lapisan penanda. */
+body.page-tabung .tabung-formula-visual > #tabungFormulaModel {
+  pointer-events: auto !important;
+  touch-action: pan-y !important;
+  cursor: grab;
+}
+body.page-tabung .tabung-formula-visual > #tabungFormulaModel:active {
+  cursor: grabbing;
+}
+body.page-tabung .tabung-formula-visual > canvas.tabung-dimension-canvas {
+  pointer-events: none !important;
+  touch-action: none !important;
+}
