@@ -958,5 +958,40 @@
       link.classList.toggle("active", link.dataset.page === "Latihan Soal"),
     );
   }
+  // Rencana Belajarku: perencanaan SRL sebelum latihan dimulai.
+  const planToggle = $("srlPlanToggle");
+  const planPanel = $("srlPlanPanel");
+  const planMessage = $("srlPlanMessage");
+  if (planToggle && planPanel) {
+    planToggle.addEventListener("click", () => {
+      const opening = planPanel.hidden;
+      planPanel.hidden = !opening;
+      planToggle.setAttribute("aria-expanded", String(opening));
+      planToggle.textContent = opening ? "✦ Tutup Rencana" : "✦ Rencana Belajarku";
+    });
+    const planKey = "br_srl_learning_plan_v2";
+    const planFields = ["srlPlanPurpose","srlPlanTarget","srlPlanStrategy","srlPlanDifficulty","srlPlanConfidence","srlPlanDuration","srlPlanDate","srlPlanTime"];
+    const savedPlan = (() => { try { return JSON.parse(localStorage.getItem(planKey) || "null"); } catch (_) { return null; } })();
+    if (savedPlan) {
+      planFields.forEach((id) => { if ($(id) && savedPlan[id] != null) $(id).value = savedPlan[id]; });
+      if (Array.isArray(savedPlan.topics)) [...$("srlPlanTopics").options].forEach((o) => { o.selected = savedPlan.topics.includes(o.value); });
+      if (planMessage) planMessage.textContent = "Rencana belajarmu sebelumnya berhasil dimuat. Kamu bisa menyesuaikannya.";
+    }
+    $("srlPlanDate").value ||= new Date().toISOString().slice(0,10);
+    $("srlSavePlan").addEventListener("click", () => {
+      const topicsChosen = [...$("srlPlanTopics").selectedOptions].map((o) => o.value);
+      const required = ["srlPlanPurpose","srlPlanTarget","srlPlanStrategy","srlPlanConfidence"];
+      if (!topicsChosen.length || required.some((id) => !$(id).value) || !$("srlPlanDate").value || !$("srlPlanTime").value) {
+        if (planMessage) planMessage.textContent = "Lengkapi materi, tujuan, target, strategi, keyakinan diri, tanggal, dan jam belajar terlebih dahulu.";
+        window.showToast?.("Lengkapi pilihan rencana belajarmu terlebih dahulu.");
+        return;
+      }
+      const plan = { id: savedPlan?.id || `plan-${Date.now()}`, topics: topicsChosen, ...Object.fromEntries(planFields.map((id) => [id, $(id).value])), status: "planned", savedAt: new Date().toISOString() };
+      localStorage.setItem(planKey, JSON.stringify(plan));
+      if (planMessage) planMessage.textContent = `Rencana tersimpan: ${topicsChosen.length} materi · ${plan.srlPlanDuration} menit · ${plan.srlPlanDate} pukul ${plan.srlPlanTime}.`;
+      window.showToast?.("Rencana belajarmu berhasil disimpan.");
+    });
+  }
+
   syncSelection();
 })();

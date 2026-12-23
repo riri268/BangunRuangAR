@@ -32,7 +32,6 @@
       type="module"
     ></script>
       <link rel="stylesheet" href="css/role-access.css" />
-      <link rel="stylesheet" href="css/rencana-belajar.css" />
       <link rel="stylesheet" href="css/mobile-responsive-fixes.css?v=20261212-1" />
 </head>
   <body>
@@ -247,72 +246,6 @@
               Lihat Progres <span>›</span>
             </button>
           </aside>
-        </section>
-        <section class="learning-plan-card" id="learningPlanSection" aria-labelledby="learningPlanTitle" hidden>
-          <div class="learning-plan-heading">
-            <div>
-              <span class="learning-plan-kicker">LANGKAH AWAL BELAJAR</span>
-              <h2 id="learningPlanTitle">Rencana Belajarku</h2>
-              <p>Yuk, tentukan tujuan dan cara belajarmu untuk sesi ini.</p>
-            </div>
-            <span class="learning-plan-illustration" aria-hidden="true">🎯</span>
-          </div>
-          <div class="learning-plan-saved" id="learningPlanSaved" hidden aria-live="polite"></div>
-          <form id="learningPlanForm" class="learning-plan-form">
-            <fieldset class="learning-plan-field">
-              <legend>1. Materi apa yang ingin kamu pelajari?</legend>
-              <p class="learning-plan-hint">Kamu boleh memilih lebih dari satu.</p>
-              <div class="learning-plan-options learning-plan-materials">
-                <label><input type="checkbox" name="planMaterial" value="Kubus"><span>Kubus</span></label>
-                <label><input type="checkbox" name="planMaterial" value="Balok"><span>Balok</span></label>
-                <label><input type="checkbox" name="planMaterial" value="Prisma"><span>Prisma</span></label>
-                <label><input type="checkbox" name="planMaterial" value="Limas"><span>Limas</span></label>
-                <label><input type="checkbox" name="planMaterial" value="Tabung"><span>Tabung</span></label>
-                <label><input type="checkbox" name="planMaterial" value="Kerucut"><span>Kerucut</span></label>
-                <label><input type="checkbox" name="planMaterial" value="Bola"><span>Bola</span></label>
-              </div>
-            </fieldset>
-            <fieldset class="learning-plan-field">
-              <legend>2. Apa tujuan belajarmu?</legend>
-              <div class="learning-plan-options learning-plan-goals">
-                <label><input type="checkbox" name="planGoal" value="Mengenali unsur dan sifat bangun ruang"><span>Mengenali unsur dan sifat bangun ruang</span></label>
-                <label><input type="checkbox" name="planGoal" value="Memahami jaring-jaring bangun ruang"><span>Memahami jaring-jaring bangun ruang</span></label>
-                <label><input type="checkbox" name="planGoal" value="Memahami luas permukaan"><span>Memahami luas permukaan</span></label>
-                <label><input type="checkbox" name="planGoal" value="Memahami volume"><span>Memahami volume</span></label>
-                <label><input type="checkbox" name="planGoal" value="Menyelesaikan masalah kontekstual"><span>Menyelesaikan masalah kontekstual</span></label>
-              </div>
-            </fieldset>
-            <fieldset class="learning-plan-field">
-              <legend>3. Bagaimana cara kamu belajar?</legend>
-              <p class="learning-plan-hint">Pilih strategi yang ingin kamu gunakan. Urutannya tetap boleh kamu atur sendiri.</p>
-              <div class="learning-plan-options learning-plan-strategies">
-                <label><input type="checkbox" name="planStrategy" value="Membaca materi"><span>📖 Membaca materi</span></label>
-                <label><input type="checkbox" name="planStrategy" value="Menonton video"><span>🎬 Menonton video</span></label>
-                <label><input type="checkbox" name="planStrategy" value="Eksplorasi 3D"><span>🧊 Eksplorasi 3D</span></label>
-                <label><input type="checkbox" name="planStrategy" value="Mengerjakan latihan soal"><span>✏️ Mengerjakan latihan soal</span></label>
-                <label><input type="checkbox" name="planStrategy" value="Mengerjakan kuis"><span>🏆 Mengerjakan kuis</span></label>
-              </div>
-            </fieldset>
-            <div class="learning-plan-bottom-grid">
-              <label class="learning-plan-field">
-                <span class="learning-plan-legend">4. Kapan targetmu menyelesaikan rencana ini?</span>
-                <input id="learningPlanTarget" name="targetAt" type="datetime-local" required>
-              </label>
-              <fieldset class="learning-plan-field">
-                <legend>5. Seberapa yakin kamu sebelum belajar?</legend>
-                <div class="learning-plan-confidence">
-                  <label><input type="radio" name="planConfidence" value="Belum yakin" required><span>Belum yakin</span></label>
-                  <label><input type="radio" name="planConfidence" value="Cukup yakin"><span>Cukup yakin</span></label>
-                  <label><input type="radio" name="planConfidence" value="Sangat yakin"><span>Sangat yakin</span></label>
-                </div>
-              </fieldset>
-            </div>
-            <p class="learning-plan-feedback" id="learningPlanFeedback" role="status" aria-live="polite"></p>
-            <div class="learning-plan-actions">
-              <span>Rencanamu tersimpan untuk sesi belajar ini.</span>
-              <button type="submit" id="saveLearningPlanButton">Simpan Rencana <span aria-hidden="true">✓</span></button>
-            </div>
-          </form>
         </section>
         <section aria-label="Menu cepat dan ilustrasi" class="feature-row">
           <div aria-label="Menu cepat" class="quick-links">
@@ -5793,6 +5726,47 @@
             </p>
           </div>
         </section>
+        <section class="srl-plan-card" aria-label="Rencana Belajarku" id="srlPlanCard">
+          <div class="srl-plan-top">
+            <div class="srl-plan-heading">
+              <span class="srl-plan-icon" aria-hidden="true">🌈</span>
+              <div><strong>Ingin belajar lebih terarah?</strong><small>Buat rencana singkat sebelum memulai latihan.</small></div>
+            </div>
+            <button type="button" class="srl-plan-toggle" id="srlPlanToggle" aria-expanded="false" aria-controls="srlPlanPanel">✦ Rencana Belajarku</button>
+          </div>
+          <div class="srl-plan-panel" id="srlPlanPanel" hidden>
+            <div class="srl-plan-panel-title"><div><h2>Yuk, susun rencana belajarmu!</h2><p>Pilih tujuan dan strategi yang akan kamu lakukan. Rencana ini menjadi panduan selama belajar.</p></div><span>1 · Rencanakan</span></div>
+            <div class="srl-plan-grid">
+              <label class="srl-field"><strong>1. Materi yang ingin kamu pelajari</strong>
+                <select id="srlPlanTopics" multiple size="4" aria-label="Pilih materi belajar">
+                  <option value="kubus">Kubus</option><option value="balok">Balok</option><option value="prisma">Prisma</option><option value="limas">Limas</option><option value="tabung">Tabung</option><option value="kerucut">Kerucut</option><option value="bola">Bola</option>
+                </select><small>Gunakan Ctrl (Windows) atau Command (Mac) untuk memilih beberapa materi.</small>
+              </label>
+              <label class="srl-field"><strong>2. Apa tujuan belajarmu?</strong>
+                <select id="srlPlanPurpose"><option value="">Pilih tujuan belajar</option><option value="new">Mempelajari materi baru</option><option value="review">Mengulangi materi</option><option value="deepen">Memperdalam pemahaman</option><option value="practice">Mempersiapkan latihan soal</option></select>
+              </label>
+              <label class="srl-field"><strong>3. Target belajar</strong>
+                <select id="srlPlanTarget"><option value="">Pilih target belajar</option><option value="Memahami sifat dan unsur bangun ruang">Memahami sifat dan unsur</option><option value="Mengenali dan memahami jaring-jaring">Mengenali jaring-jaring</option><option value="Menghitung luas permukaan">Menghitung luas permukaan</option><option value="Menghitung volume">Menghitung volume</option><option value="Menyelesaikan soal penerapan">Menyelesaikan soal penerapan</option></select>
+              </label>
+              <label class="srl-field"><strong>4. Strategi belajar</strong>
+                <select id="srlPlanStrategy"><option value="">Pilih strategi belajar</option><option value="Mengamati model 3D">🔎 Mengamati model 3D</option><option value="Mengingat materi dan rumus">📘 Mengingat materi dan rumus</option><option value="Mencoba soal secara mandiri">✏️ Mencoba soal secara mandiri</option><option value="Membaca pembahasan">💡 Membaca pembahasan</option><option value="Menggabungkan beberapa strategi">🌟 Menggabungkan beberapa strategi</option></select>
+              </label>
+              <label class="srl-field"><strong>5. Tingkat kesulitan</strong>
+                <select id="srlPlanDifficulty"><option value="mudah">Mudah</option><option value="sedang" selected>Sedang</option><option value="sulit">Sulit</option></select>
+              </label>
+              <label class="srl-field"><strong>6. Seberapa yakin kamu mencapai target?</strong>
+                <select id="srlPlanConfidence"><option value="">Pilih keyakinan diri</option><option value="yakin">😊 Yakin</option><option value="cukup">🤗 Cukup yakin</option><option value="berusaha">🌱 Perlu berusaha</option></select>
+              </label>
+              <label class="srl-field"><strong>7. Durasi belajar</strong>
+                <select id="srlPlanDuration"><option value="15">15 menit</option><option value="30" selected>30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option><option value="90">90 menit</option></select>
+              </label>
+              <label class="srl-field"><strong>8. Tanggal dan jam mulai</strong>
+                <span class="srl-time-fields"><input type="date" id="srlPlanDate" aria-label="Tanggal belajar"><input type="time" id="srlPlanTime" value="15:00" aria-label="Jam mulai"></span>
+              </label>
+            </div>
+            <div class="srl-plan-footer"><p id="srlPlanMessage" aria-live="polite">Rencana dapat disesuaikan sebelum latihan dimulai.</p><button type="button" id="srlSavePlan" class="srl-save-plan">Simpan Rencana</button></div>
+          </div>
+        </section>
         <section
           aria-label="Pengaturan latihan"
           class="latihan-builder"
@@ -6332,7 +6306,6 @@
     <script type="module" src="js/auth-role.js"></script>
     <script type="module" src="js/profile.js"></script>
     <script type="module" src="js/profile-access.js"></script>
-    <script type="module" src="js/rencana-belajar.js"></script>
     <script src="js/progress.js"></script>
     <script src="js/materi.js"></script>
     <script src="js/materi-kubus.js"></script>

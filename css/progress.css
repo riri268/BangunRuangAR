@@ -696,3 +696,18 @@
     width: calc(100% - 14px);
   }
 }
+
+
+/* Rencana Belajarku — ringkasan target SRL pada dashboard progres */
+.srl-dashboard-card{margin:18px 0 24px;padding:22px 24px;border:1px solid rgba(157,126,220,.22);border-radius:20px;background:linear-gradient(115deg,rgba(250,246,255,.96),rgba(245,250,255,.96));box-shadow:0 8px 24px rgba(70,55,110,.06);color:#453b5c}
+.srl-dashboard-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.srl-dashboard-kicker{font-size:.7rem;letter-spacing:.1em;font-weight:800;color:#8b6bb7}
+.srl-dashboard-heading h2{margin:5px 0 4px;font-size:1.25rem;color:#51416e}
+.srl-dashboard-heading p{margin:0;color:#766d85;font-size:.9rem;line-height:1.5}
+.srl-dashboard-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:15px;background:#eee5fb;font-size:1.5rem}
+.srl-dashboard-target{margin:17px 0 12px;padding:13px 15px;border-radius:13px;background:rgba(255,255,255,.8);font-weight:700;line-height:1.5}
+.srl-dashboard-meta{display:flex;flex-wrap:wrap;gap:8px}
+.srl-dashboard-meta span{padding:6px 10px;border-radius:999px;background:#eeeaf5;color:#685a7c;font-size:.78rem}
+.srl-dashboard-action{margin-top:16px;padding:10px 15px;border:0;border-radius:11px;background:#8065ad;color:white;font-weight:700;cursor:pointer}
+.srl-dashboard-action span{margin-left:8px}
+@media(max-width:640px){.srl-dashboard-card{padding:17px}.srl-dashboard-heading h2{font-size:1.1rem}}
