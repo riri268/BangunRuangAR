@@ -63,6 +63,12 @@
   function isMaterialDetailOpen() {
     return detailClasses.some((className) => document.body.classList.contains(className));
   }
+  // Dipakai oleh Rencana Belajarku ketika membuka detail materi secara langsung.
+  window.registerPlannedMaterial = (topic) => {
+    const allowed = ["Kubus", "Balok", "Prisma", "Limas", "Tabung", "Kerucut", "Bola"];
+    if (allowed.includes(topic)) pendingMaterial = topic;
+  };
+
   function savePendingMaterial() {
     if (!pendingMaterial) return;
     window.recordLearningProgress?.("materi", pendingMaterial);

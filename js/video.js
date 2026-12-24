@@ -183,6 +183,24 @@
 
   playButton?.addEventListener("click", playCurrent);
   previewPlay?.addEventListener("click", playCurrent);
+  // API internal untuk membuka video materi sesuai rencana belajar siswa.
+  window.openVideoForPlan = (topicKey) => {
+    const id = String(topicKey || "").toLowerCase();
+    if (!catalog[id]) { toast("Video untuk materi tersebut belum tersedia."); return false; }
+    setPlayer(id, false);
+    window.trackBangunRuangActivity?.("srl_plan_video_selected", { title: catalog[id].title, material: id });
+    return true;
+  };
+  // Video lokal yang benar-benar selesai diputar dapat menuntaskan langkah Video pada rencana.
+  localVideo?.addEventListener("ended", () => {
+    try {
+      const plan = JSON.parse(localStorage.getItem("br_srl_learning_plan_v2") || "null");
+      if (plan?.status === "in_progress" && plan.activities?.[plan.currentActivityIndex] === "video") {
+        window.dispatchEvent(new CustomEvent("br:srl-activity-completed", { detail: { activity: "video" } }));
+      }
+    } catch (_) { /* Rencana lokal mungkin belum tersedia. */ }
+  });
+
   list?.querySelectorAll("[data-video-id]").forEach((button) => {
     button.addEventListener("click", () => setPlayer(button.dataset.videoId, true));
   });

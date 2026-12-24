@@ -235,7 +235,36 @@
     answers = [],
     timer = null,
     seconds = 600,
-    isPaused = false;
+    isPaused = false,
+    planDifficulty = "",
+    activePlanId = null,
+    planQuizTopics = [],
+    planQuestionCount = 0;
+  const SRL_PLAN_KEY = "br_srl_learning_plan_v2";
+
+  // Dipanggil oleh Rencana Belajarku untuk menyiapkan kuis per materi.
+  window.openKuisForPlan = ({ topic, topics: plannedTopics = [], difficulty, planId } = {}) => {
+    const validTopics = ["Kubus", "Balok", "Prisma", "Limas", "Tabung", "Kerucut", "Bola"];
+    const topicList = [...new Set((plannedTopics.length ? plannedTopics : [topic]).filter((name) => validTopics.includes(name)))];
+    planQuizTopics = topicList.length ? topicList : ["Kubus"];
+    const selectedTopic = planQuizTopics[0];
+    selectedType = "materi";
+    topicSelect.disabled = false;
+    topicSelect.value = selectedTopic;
+    planDifficulty = ["mudah", "sedang", "sulit"].includes(difficulty) ? difficulty : "";
+    planQuestionCount = 5 * planQuizTopics.length;
+    activePlanId = planId || null;
+    const info = typeInfo[selectedType];
+    $("kuisSetupTitle").textContent = planQuizTopics.length > 1 ? "Kuis Rencana Belajarku" : info.title;
+    $("kuisSetupDescription").textContent = `Kuis disiapkan untuk ${planQuizTopics.join(", ")} dengan tingkat kesulitan ${planDifficulty || "sedang"}.`;
+    $("kuisCountLabel").textContent = `${planQuestionCount} soal`;
+    updateSetupShape(selectedTopic);
+    body.classList.remove("page-materi", "page-explorasi3d", "page-video", "page-latihan-soal");
+    body.classList.add("page-kuis");
+    showOnly(setup);
+    applyQuizMascots();
+    return true;
+  };
   const showToast = (msg) => {
     if (typeof window.showToast === "function") window.showToast(msg);
   };
@@ -263,6 +292,10 @@
   document.querySelectorAll("[data-quiz]").forEach((btn) =>
     btn.addEventListener("click", () => {
       selectedType = btn.dataset.quiz;
+      planDifficulty = "";
+      activePlanId = null;
+      planQuizTopics = [];
+      planQuestionCount = 0;
       const info = typeInfo[selectedType];
       $("kuisSetupTitle").textContent = info.title;
       $("kuisSetupDescription").textContent = info.desc;
@@ -290,7 +323,22 @@
   function startQuiz() {
     let pool = [];
     if (selectedType === "materi") {
-      pool = bank[topicSelect.value].map((q) => ({ ...q, topic: topicSelect.value }));
+      const topicsForPlan = planQuizTopics.length ? planQuizTopics : [topicSelect.value];
+      if (planQuizTopics.length) {
+        const rank = (level) => {
+          const groups = { mudah: ["C1", "C2", "C3"], sedang: ["C2", "C3", "C4"], sulit: ["C4", "C5", "C3"] };
+          const position = (groups[planDifficulty] || groups.sedang).indexOf(level);
+          return position < 0 ? 99 : position;
+        };
+        pool = topicsForPlan.flatMap((topic) =>
+          [...bank[topic]]
+            .sort((a, b) => rank(a[4]) - rank(b[4]))
+            .slice(0, 5)
+            .map((q) => ({ ...q, topic })),
+        );
+      } else {
+        pool = bank[topicSelect.value].map((q) => ({ ...q, topic: topicSelect.value }));
+      }
     } else if (selectedType === "campuran") {
       // Satu soal dari setiap bangun ruang, ditambah tiga soal acak yang berbeda.
       const onePerTopic = topics.map((topic) => {
@@ -319,8 +367,8 @@
       ).slice(0, 3);
       pool = shuffle([...onePerTopic, ...additional]);
     }
-    questions = shuffle(pool)
-      .slice(0, typeInfo[selectedType].count)
+    questions = (planQuizTopics.length ? pool : shuffle(pool))
+      .slice(0, planQuestionCount || typeInfo[selectedType].count)
       .map((q) => ({
         topic: q.topic || topicSelect.value,
         prompt: q[0],
@@ -334,7 +382,9 @@
     answers = [];
     seconds = 600;
     isPaused = false;
-    $("kuisPlayName").textContent = typeInfo[selectedType].title;
+    $("kuisPlayName").textContent = planQuizTopics.length > 1
+      ? `Kuis Rencana Belajarku · ${planQuizTopics.join(", ")}`
+      : typeInfo[selectedType].title;
     $("kuisScoreLive").textContent = "0";
     $("kuisPause").textContent = "Ⅱ";
     $("kuisPauseScreen").hidden = true;
@@ -444,18 +494,50 @@
     applyQuizMascots();
     const maxScore = questions.length * 20;
     const percent = Math.round((score / maxScore) * 100);
-    window.recordLearningProgress?.(
-      "kuis",
-      selectedType,
-      selectedType === "materi" ? topicSelect.value : null,
-      { score: percent, points: score, total: questions.length },
-    );
+    if (selectedType === "materi" && planQuizTopics.length > 1) {
+      planQuizTopics.forEach((topic) => {
+        const topicQuestions = questions
+          .map((question, questionIndex) => ({ question, answer: answers[questionIndex] }))
+          .filter((item) => item.question.topic === topic);
+        const topicCorrect = topicQuestions.filter((item) => item.answer === item.question.answer).length;
+        const topicPercent = topicQuestions.length ? Math.round((topicCorrect / topicQuestions.length) * 100) : 0;
+        window.recordLearningProgress?.("kuis", "materi", topic, {
+          score: topicPercent, points: topicCorrect * 20, total: topicQuestions.length,
+        });
+      });
+    } else {
+      window.recordLearningProgress?.(
+        "kuis",
+        selectedType,
+        selectedType === "materi" ? topicSelect.value : null,
+        { score: percent, points: score, total: questions.length },
+      );
+    }
     window.trackBangunRuangActivity?.("quiz_completed", {
       title: selectedType === "materi" ? topicSelect.value : selectedType,
       score: percent,
       points: score,
       total: questions.length,
     });
+    if (activePlanId) {
+      try {
+        const plan = JSON.parse(localStorage.getItem(SRL_PLAN_KEY) || "null");
+        if (plan && plan.id === activePlanId) {
+          plan.resultScore = percent;
+          plan.correctAnswers = Math.round(score / 20);
+          plan.totalQuestions = questions.length;
+          plan.quizTopic = topicSelect.value;
+          plan.quizTopics = planQuizTopics.length ? [...planQuizTopics] : [topicSelect.value];
+          localStorage.setItem(SRL_PLAN_KEY, JSON.stringify(plan));
+          window.dispatchEvent(new CustomEvent("br:srl-activity-completed", { detail: { activity: "quiz", score: percent } }));
+        }
+      } catch (error) { console.warn("Status rencana belajar tidak dapat diperbarui:", error); }
+      activePlanId = null;
+      planDifficulty = "";
+      planQuizTopics = [];
+      planQuestionCount = 0;
+      showToast("Kuis selesai. Hasil belajarmu tercatat dan dapat dilihat di Progres Belajar.");
+    }
     $("kuisScore").textContent = score;
     $("kuisResultTitle").textContent =
       percent >= 80

@@ -19,6 +19,7 @@ window.showToast = showToast;
 // Daftar halaman yang memang sudah tersedia di index.html.
 const pageElements = {
   Beranda: document.getElementById("dashboardView"),
+  "Rencana Belajar": document.getElementById("rencanaBelajarView"),
   Materi: document.getElementById("materiView"),
   "Eksplorasi 3D": document.getElementById("exploreView"),
   Video: document.getElementById("videoView"),
@@ -104,7 +105,7 @@ const allPageViews = [
 const bodyPageClasses = [
   "page-materi", "page-kubus", "page-kuis", "page-explore", "page-monitoring",
   "page-explorasi3d", "page-video", "page-latihan",
-  "page-latihan-soal", "page-games", "page-progress",
+  "page-latihan-soal", "page-rencana-belajar", "page-games", "page-progress",
   "page-kubus", "page-balok", "page-prisma", "page-tabung", "page-limas", "page-kerucut", "page-bola",
 ];
 
@@ -238,6 +239,7 @@ function navigateToPage(pageName) {
   document.body.classList.remove(...bodyPageClasses);
   const pageClass = {
     Materi: "page-materi",
+    "Rencana Belajar": "page-rencana-belajar",
     Kuis: "page-kuis",
     "Eksplorasi 3D": "page-explorasi3d",
     Video: "page-video",
@@ -266,6 +268,7 @@ function navigateToPage(pageName) {
 
   const messages = {
     Beranda: "Kamu sedang berada di Beranda BangunRuang.",
+    "Rencana Belajar": "Susun tujuan, target, strategi, dan aktivitas belajarmu.",
     Materi: "Pilih salah satu bangun ruang untuk mulai belajar.",
     "Eksplorasi 3D": "Ayo amati model bangun ruang dalam bentuk 3D!",
     Video: "Pilih video pembelajaran yang ingin kamu tonton.",

@@ -1,0 +1,1173 @@
+/* =========================================================
+   RENCANA BELAJARKU — tata letak pastel sesuai desain referensi
+   Seluruh aturan dibatasi pada komponen rencana belajar.
+   ========================================================= */
+.srl-plan-card{margin:16px 0 18px;border:1px solid #c9e4f7;border-radius:22px;overflow:hidden;background:linear-gradient(125deg,#eaf8ff 0%,#f5f0ff 52%,#fff3f8 100%);box-shadow:0 8px 24px rgba(47,105,164,.12)}
+.srl-plan-hero{min-height:106px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;overflow:hidden;background:linear-gradient(105deg,rgba(255,255,255,.84),rgba(226,245,255,.82) 55%,rgba(255,241,250,.86))}
+.srl-plan-hero-title{display:flex;align-items:center;gap:14px;min-width:0;position:relative;z-index:1}
+.srl-plan-hero-title>img{width:72px;height:72px;object-fit:contain;flex:0 0 auto}
+.srl-plan-hero-title h2{margin:0;color:#30206f;font-size:clamp(21px,2.2vw,30px);font-weight:900;line-height:1.1}
+.srl-plan-hero-title p{margin:6px 0 0;color:#24366d;font-size:14px;font-weight:600}
+.srl-plan-hero-art{width:220px;height:100px;object-fit:contain;align-self:flex-end;margin-bottom:-6px;position:relative;z-index:1}
+.srl-plan-hero-calendar{width:86px;height:86px;object-fit:contain;opacity:.95}
+.srl-plan-panel{margin:0 12px 12px;padding:16px 18px 12px;border:1px solid #d9e8f7;border-radius:20px;background:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(70,104,158,.07)}
+.srl-plan-panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.srl-plan-panel-title h3{display:flex;align-items:center;gap:9px;margin:0;color:#3a287b;font-size:20px;font-weight:900}
+.srl-plan-panel-title h3 img{width:34px;height:34px;object-fit:contain}
+.srl-plan-panel-title p{margin:3px 0 0 43px;color:#536080;font-size:12px;line-height:1.4}
+.srl-plan-collapse{flex:0 0 auto;border:1px solid #d8c9f4;border-radius:20px;padding:7px 12px;background:#f5efff;color:#6840b5;font-size:11px;font-weight:800;cursor:pointer}
+.srl-plan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+.srl-field{display:grid;grid-template-columns:minmax(145px, minmax(145px, 34%)) minmax(0,1fr);align-items:center;gap:8px;min-width:0;min-height:48px;padding:6px 10px;border:1px solid #e0e5f3;border-radius:14px;color:#27386f;font-size:12px;background:#f6f3ff}
+.srl-field-purpose{background:#f2efff;border-color:#e2dafa}.srl-field-strategy{background:#fff0f7;border-color:#f2d9e8}.srl-field-target{background:#edf7ff;border-color:#d6eafa}.srl-field-confidence{background:#f3efff;border-color:#e2dafa}.srl-field-difficulty{background:#fff8e9;border-color:#f3e4bd}.srl-field-date{background:#fff0f5;border-color:#f1d9e6}.srl-field-duration{background:#edf8ff;border-color:#d8ebf7}
+.srl-field-label{display:flex;align-items:center;gap:9px;min-width:0}.srl-field-label img{width:30px;height:30px;flex:0 0 30px;object-fit:contain}.srl-field-label strong{font-size:12px;font-weight:850;line-height:1.25;color:#26366e}
+.srl-field select,.srl-field input{width:100%;min-width:0;min-height:36px;border:1px solid #d6dbea;border-radius:10px;padding:7px 10px;background:#fff;color:#33416e;font-family:inherit;font-size:12px;font-weight:500;outline:none;box-shadow:0 1px 2px rgba(40,58,110,.04)}
+.srl-field select:focus,.srl-field input:focus{border-color:#8e70d4;box-shadow:0 0 0 3px rgba(142,112,212,.13)}
+.srl-time-fields{display:grid;grid-template-columns:1.15fr .85fr;gap:8px;min-width:0}
+.srl-plan-action-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.srl-plan-tip{display:flex;align-items:center;gap:8px;flex:1;min-width:0;margin:0;padding:8px 12px;border-radius:14px;background:#f1edff;color:#35416e;font-size:11px;line-height:1.4}
+.srl-plan-tip img{width:34px;height:34px;flex:0 0 34px;object-fit:contain}.srl-plan-tip strong{color:#3e2a8a;margin-right:4px}
+.srl-plan-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}
+.srl-image-button{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;cursor:pointer;transition:transform .18s,filter .18s;line-height:0}
+.srl-image-button:hover{transform:translateY(-2px);filter:drop-shadow(0 4px 5px rgba(74,59,140,.2))}
+.srl-image-button img{display:block;width:auto;height:42px;max-width:100%;object-fit:contain}
+.srl-image-button-primary img{height:46px}
+.srl-plan-message{margin:7px 2px 0;color:#6e7593;font-size:10px;line-height:1.4}
+#srlPlanFields[hidden]{display:none!important}
+@media(max-width:1050px){.srl-plan-hero-art{width:170px}.srl-plan-hero-calendar{width:65px;height:65px}.srl-field{grid-template-columns:minmax(120px,38%) minmax(0,1fr)}.srl-plan-action-row{align-items:stretch;flex-direction:column}.srl-plan-actions{justify-content:flex-end}}
+@media(max-width:680px){.srl-plan-hero{padding:10px 12px;min-height:82px}.srl-plan-hero-title>img{width:54px;height:54px}.srl-plan-hero-title h2{font-size:20px}.srl-plan-hero-title p{font-size:11px}.srl-plan-hero-art{display:none}.srl-plan-hero-calendar{width:50px;height:50px}.srl-plan-panel{margin:0 7px 7px;padding:12px}.srl-plan-panel-title{align-items:flex-start}.srl-plan-panel-title h3{font-size:16px}.srl-plan-panel-title p{margin-left:0;font-size:11px}.srl-plan-grid{grid-template-columns:1fr;gap:7px}.srl-field{grid-template-columns:minmax(120px,38%) minmax(0,1fr);padding:7px}.srl-field-label img{width:26px;height:26px;flex-basis:26px}.srl-field-label strong{font-size:11px}.srl-field select,.srl-field input{font-size:11px}.srl-plan-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}.srl-image-button img,.srl-image-button-primary img{height:auto;width:100%;max-height:42px}.srl-plan-tip{font-size:10px}}
+@media(max-width:390px){.srl-plan-collapse{padding:6px 8px;font-size:10px}.srl-field{grid-template-columns:1fr;gap:5px}.srl-field-label img{width:24px;height:24px;flex-basis:24px}.srl-time-fields{grid-template-columns:1fr 1fr}}
+
+
+/* =========================================================
+   FINAL VISUAL MATCH — RENCANA BELAJARKU
+   Diselaraskan dengan gambar acuan pengguna:
+   header langit, banner kuning, form dua kolom ringkas,
+   dan baris tips + tombol. Scope hanya komponen SRL.
+   ========================================================= */
+body.page-rencana-belajar .srl-plan-card {
+  margin: 10px 0 14px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 2px solid #b8e5f7 !important;
+  border-radius: 18px !important;
+  background: linear-gradient(110deg, #e8f8ff 0%, #f5f1ff 52%, #fff0f7 100%) !important;
+  box-shadow: 0 5px 15px rgba(43, 126, 174, .13) !important;
+}
+
+body.page-rencana-belajar .srl-plan-hero {
+  min-height: 78px !important;
+  height: 78px !important;
+  padding: 5px 18px !important;
+  gap: 10px !important;
+  border-bottom: 1px solid rgba(126, 202, 236, .55) !important;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.88) 0 7%, transparent 7.5%),
+    radial-gradient(ellipse at 25% 2%, rgba(255,255,255,.62) 0 9%, transparent 9.5%),
+    radial-gradient(ellipse at 78% 0%, rgba(255,255,255,.72) 0 8%, transparent 8.5%),
+    linear-gradient(105deg, #a9e7fa 0%, #e4f6ff 42%, #dcefff 72%, #e9f4ff 100%) !important;
+}
+
+body.page-rencana-belajar .srl-plan-hero-title {
+  gap: 10px !important;
+  flex: 1 1 42% !important;
+}
+
+body.page-rencana-belajar .srl-plan-hero-title > img {
+  width: 54px !important;
+  height: 58px !important;
+  object-fit: contain !important;
+}
+
+body.page-rencana-belajar .srl-plan-hero-title h2 {
+  color: #321b79 !important;
+  font-size: clamp(21px, 2.15vw, 27px) !important;
+  font-weight: 1000 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.35px !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.75) !important;
+}
+
+body.page-rencana-belajar .srl-plan-hero-title p {
+  margin: 4px 0 0 !important;
+  color: #1c2c67 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+body.page-rencana-belajar .srl-plan-hero-art {
+  width: clamp(120px, 19vw, 190px) !important;
+  height: 76px !important;
+  margin: 0 auto -2px !important;
+  object-fit: contain !important;
+  align-self: center !important;
+}
+
+body.page-rencana-belajar .srl-plan-hero-calendar {
+  width: 65px !important;
+  height: 65px !important;
+  object-fit: contain !important;
+}
+
+body.page-rencana-belajar .srl-plan-panel {
+  margin: 0 8px 8px !important;
+  padding: 9px 11px 7px !important;
+  border: 1px solid #d7e6f4 !important;
+  border-radius: 15px !important;
+  background: rgba(255,255,255,.93) !important;
+  box-shadow: 0 2px 8px rgba(73, 110, 160, .06) !important;
+}
+
+body.page-rencana-belajar .srl-plan-panel-title {
+  display: block !important;
+  margin: 0 0 7px !important;
+  position: relative !important;
+}
+
+
+
+/* =========================================================
+   REVISI TERBATAS — BARIS TIPS DAN TOMBOL RENCANA BELAJAR
+   Hanya mengatur susunan bagian bawah agar sesuai gambar acuan.
+   ========================================================= */
+@media (min-width: 1051px) {
+  body.page-rencana-belajar .srl-plan-action-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 12px !important;
+    width: 100% !important;
+  }
+
+  body.page-rencana-belajar .srl-plan-tip {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    padding: 5px 10px !important;
+    gap: 7px !important;
+    border-radius: 13px !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+
+  body.page-rencana-belajar .srl-plan-tip img {
+    width: 30px !important;
+    height: 30px !important;
+    flex: 0 0 30px !important;
+  }
+
+  body.page-rencana-belajar .srl-plan-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 9px !important;
+    width: auto !important;
+  }
+
+  body.page-rencana-belajar .srl-plan-actions .srl-image-button:nth-child(1) {
+    width: 110px !important;
+    flex: 0 0 110px !important;
+  }
+
+  body.page-rencana-belajar .srl-plan-actions .srl-image-button:nth-child(2) {
+    width: 152px !important;
+    flex: 0 0 152px !important;
+  }
+
+  body.page-rencana-belajar .srl-plan-actions .srl-image-button:nth-child(3) {
+    width: 186px !important;
+    flex: 0 0 186px !important;
+  }
+
+  body.page-rencana-belajar .srl-plan-actions .srl-image-button img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 42px !important;
+    object-fit: contain !important;
+  }
+}
+
+/* Pada layar lebih kecil, tombol tetap tersusun rapi dan tidak terpotong. */
+@media (max-width: 1050px) {
+  body.page-rencana-belajar .srl-plan-action-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  body.page-rencana-belajar .srl-plan-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+  }
+}
+
+
+/* =========================================================
+   FIX FINAL — SAMAKAN BARIS FORM DENGAN DESAIN REFERENSI
+   Scope: hanya komponen #srlPlanCard pada halaman latihan soal.
+   Label dan ikon berada di kiri, kontrol berada di kanan.
+   ========================================================= */
+#srlPlanCard #srlPlanFields .srl-plan-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: repeat(4, auto) !important;
+  grid-auto-flow: column !important;
+  gap: 6px 9px !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field {
+  display: grid !important;
+  grid-template-columns: minmax(118px, 34%) minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 7px !important;
+  row-gap: 0 !important;
+  min-width: 0 !important;
+  min-height: 36px !important;
+  padding: 4px 8px !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field-label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field-label img {
+  display: block !important;
+  width: 25px !important;
+  height: 25px !important;
+  flex: 0 0 25px !important;
+  object-fit: contain !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field-label strong {
+  display: block !important;
+  min-width: 0 !important;
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  white-space: normal !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field select,
+#srlPlanCard #srlPlanFields .srl-field input {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 30px !important;
+  height: 30px !important;
+  box-sizing: border-box !important;
+  padding: 4px 9px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-time-fields {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-action-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-top: 9px !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-tip {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  border-radius: 12px !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-tip img {
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+  object-fit: contain !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  gap: 7px !important;
+  width: auto !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-actions .srl-image-button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-actions .srl-image-button:nth-child(1) {
+  width: 100px !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-actions .srl-image-button:nth-child(2) {
+  width: 150px !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-actions .srl-image-button:nth-child(3) {
+  width: 180px !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-actions .srl-image-button img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 39px !important;
+  object-fit: contain !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-plan-message {
+  margin-top: 6px !important;
+}
+
+/* Tablet and phone: preserve readable controls without clipping. */
+@media (max-width: 760px) {
+  #srlPlanCard #srlPlanFields .srl-plan-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: none !important;
+    grid-auto-flow: row !important;
+  }
+  #srlPlanCard #srlPlanFields .srl-field {
+    grid-template-columns: minmax(112px, 36%) minmax(0, 1fr) !important;
+  }
+  #srlPlanCard #srlPlanFields .srl-plan-action-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #srlPlanCard #srlPlanFields .srl-plan-actions {
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+  }
+}
+
+@media (max-width: 430px) {
+  #srlPlanCard #srlPlanFields .srl-field {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 5px !important;
+  }
+  #srlPlanCard #srlPlanFields .srl-field-label {
+    white-space: normal !important;
+  }
+  #srlPlanCard #srlPlanFields .srl-plan-actions {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100% !important;
+  }
+  #srlPlanCard #srlPlanFields .srl-plan-actions .srl-image-button {
+    width: 100% !important;
+  }
+}
+
+
+/* Pilihan mandiri Rencana Belajarku: hanya memengaruhi panel SRL. */
+#srlPlanCard .srl-plan-choice-block{margin:12px 0;padding:12px 14px;border:1px solid rgba(142,158,218,.28);border-radius:15px;background:linear-gradient(110deg,rgba(255,244,220,.58),rgba(235,247,255,.72),rgba(248,238,255,.62))}
+#srlPlanCard .srl-plan-choice-heading{display:flex;flex-direction:column;gap:3px;margin-bottom:9px;color:#29366b}
+#srlPlanCard .srl-plan-choice-heading strong{font-size:13px;font-weight:800}
+#srlPlanCard .srl-plan-choice-heading small{font-size:11px;color:#66718e}
+#srlPlanCard .srl-plan-choice-grid{display:flex;flex-wrap:wrap;gap:8px}
+#srlPlanCard .srl-plan-choice-grid label{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #d8d9f1;border-radius:999px;background:rgba(255,255,255,.88);color:#39416f;font-size:12px;font-weight:700;cursor:pointer;transition:.18s ease}
+#srlPlanCard .srl-plan-choice-grid label:has(input:checked){border-color:#9b78e8;background:#f0eaff;box-shadow:0 2px 8px rgba(110,75,190,.12)}
+#srlPlanCard .srl-plan-choice-grid input{accent-color:#8052d6;width:14px;height:14px;margin:0}
+#srlPlanCard .srl-plan-activity-grid label:nth-child(1){background:#fff7df}
+#srlPlanCard .srl-plan-activity-grid label:nth-child(2){background:#eaf7ff}
+#srlPlanCard .srl-plan-activity-grid label:nth-child(3){background:#f2edff}
+#srlPlanCard .srl-plan-activity-grid label:nth-child(4){background:#eaf9ef}
+#srlPlanCard .srl-plan-activity-grid label:nth-child(5){background:#fff0f5}
+
+
+/* =========================================================
+   RAPIKAN DROPDOWN MATERI & AKTIVITAS — layout only
+   Warna, tipografi, ikon, dan field SRL lainnya tidak diubah.
+   ========================================================= */
+
+/* Dua pilihan awal ditempatkan sejajar dalam dua kolom,
+   dengan struktur label-kiri dan kontrol-kanan seperti field lain. */
+#srlPlanCard #srlPlanFields .srl-plan-select-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: auto !important;
+  grid-auto-flow: row !important;
+  align-items: start !important;
+  gap: 8px 9px !important;
+  position: relative !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field-material,
+#srlPlanCard #srlPlanFields .srl-field-activity {
+  display: grid !important;
+  grid-template-columns: minmax(118px, 34%) minmax(0, 1fr) !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 4px 8px !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+
+/* Dropdown trigger dibuat sama tinggi dan lebar dengan select lain. */
+#srlPlanCard .srl-multiselect {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#srlPlanCard .srl-multiselect-trigger {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 30px !important;
+  height: 30px !important;
+  padding: 4px 10px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #d6dbea !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  color: #33416e !important;
+  font: inherit !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 2px rgba(40,58,110,.04) !important;
+}
+
+#srlPlanCard .srl-multiselect-trigger:focus-visible {
+  outline: none !important;
+  border-color: #8e70d4 !important;
+  box-shadow: 0 0 0 3px rgba(142,112,212,.13) !important;
+}
+
+#srlPlanCard .srl-multiselect-summary {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#srlPlanCard .srl-multiselect-chevron {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 14px !important;
+  margin-left: auto !important;
+}
+
+/* Menu muncul tepat di bawah kontrol, tanpa scrollbar horizontal.
+   Setiap pilihan berupa satu baris: checkbox di kiri, teks di kanan. */
+#srlPlanCard .srl-multiselect-menu {
+  position: absolute !important;
+  top: calc(100% + 5px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 10050 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 2px !important;
+  width: 100% !important;
+  max-height: 220px !important;
+  margin: 0 !important;
+  padding: 5px !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  border: 1px solid #d9ddec !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 20px rgba(47,55,100,.16) !important;
+}
+
+#srlPlanCard .srl-multiselect-menu[hidden] {
+  display: none !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 5px 9px !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label:hover {
+  background: #f3efff !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label:has(input:checked) {
+  background: #f0eaff !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label input[type="checkbox"] {
+  display: block !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  accent-color: #8052d6 !important;
+  cursor: pointer !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label span {
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+}
+
+/* Pastikan panel dan kartu tidak memotong menu dropdown yang terbuka. */
+#srlPlanCard,
+#srlPlanCard .srl-plan-panel,
+#srlPlanCard #srlPlanFields,
+#srlPlanCard .srl-plan-select-grid {
+  overflow: visible !important;
+}
+
+@media (max-width: 760px) {
+  #srlPlanCard #srlPlanFields .srl-plan-select-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+  #srlPlanCard #srlPlanFields .srl-field-material,
+  #srlPlanCard #srlPlanFields .srl-field-activity {
+    grid-template-columns: minmax(112px, 36%) minmax(0, 1fr) !important;
+  }
+  #srlPlanCard .srl-multiselect-menu {
+    max-height: 190px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  #srlPlanCard #srlPlanFields .srl-field-material,
+  #srlPlanCard #srlPlanFields .srl-field-activity {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 5px !important;
+  }
+}
+
+/* =========================================================
+   PENYEMPURNAAN AKHIR DROPDOWN MATERI & AKTIVITAS
+   - Panah dropdown lebih jelas
+   - Jarak antar kelompok form lebih lega
+   - Checkbox disembunyikan; pilihan aktif ditandai latar
+   - Tidak mengubah palet warna, tipografi, atau field lain
+   ========================================================= */
+#srlPlanCard #srlPlanFields > .srl-plan-select-grid {
+  margin-bottom: 12px !important;
+  row-gap: 10px !important;
+}
+
+#srlPlanCard .srl-multiselect-chevron {
+  width: 18px !important;
+  height: 18px !important;
+  font-size: 16px !important;
+  line-height: 18px !important;
+  font-weight: 900 !important;
+  color: #33416e !important;
+  opacity: 1 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Keep multi-selection functionality, but do not show checkbox ticks. */
+#srlPlanCard .srl-multiselect-menu > label {
+  position: relative !important;
+  gap: 0 !important;
+  padding: 7px 11px !important;
+  min-height: 36px !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label input[type="checkbox"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 1px !important;
+  min-height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  appearance: none !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label span {
+  padding-left: 2px !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label:has(input:checked) {
+  background: #f0eaff !important;
+}
+
+#srlPlanCard .srl-multiselect-menu > label:focus-within {
+  outline: 2px solid rgba(128,82,214,.35) !important;
+  outline-offset: -2px !important;
+}
+
+/* Halaman mandiri Rencana Belajarku: area luar transparan,
+   panel formulir mempertahankan desain asli. */
+.rencana-belajar-view {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+.rencana-belajar-view > .srl-plan-card {
+  margin: 0 !important;
+}
+
+
+/* Ruang aman halaman Rencana Belajar dari sisi sidebar.
+   Hanya halaman ini yang diberi inset; halaman lain tidak terpengaruh. */
+body.page-rencana-belajar #rencanaBelajarView {
+  box-sizing: border-box !important;
+  width: calc(100% - 16px) !important;
+  margin: 0 0 0 16px !important;
+  padding: 0 2px 0 0 !important;
+}
+@media (max-width: 760px) {
+  body.page-rencana-belajar #rencanaBelajarView {
+    width: calc(100% - 10px) !important;
+    margin-left: 10px !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* Ikon tombol Rencana Belajar pada sidebar mengikuti ukuran ikon navigasi lain. */
+.main-nav .nav-link[data-page="Rencana Belajar"] img {
+  width: 25px; height: 25px; object-fit: contain; flex: 0 0 25px;
+}
+
+/* =========================================================
+   PENYESUAIAN SKALA KE DESAIN ACUAN GAMBAR KEDUA
+   Khusus halaman Rencana Belajar; tidak menyentuh halaman lain.
+   ========================================================= */
+@media (min-width: 761px) {
+  body.page-rencana-belajar #rencanaBelajarView {
+    width: calc(100% - 30px) !important;
+    margin-left: 30px !important;
+    padding-right: 0 !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView > #srlPlanCard,
+  body.page-rencana-belajar #rencanaBelajarView > .srl-plan-card {
+    margin-top: 18px !important;
+    margin-bottom: 22px !important;
+    border-radius: 24px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-hero {
+    min-height: 108px !important;
+    height: 108px !important;
+    padding: 10px 24px !important;
+    gap: 18px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-hero-title {
+    gap: 14px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-hero-title > img {
+    width: 72px !important;
+    height: 76px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-hero-title h2 {
+    font-size: clamp(27px, 2.15vw, 34px) !important;
+    line-height: 1.08 !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-hero-title p {
+    margin-top: 6px !important;
+    font-size: 15px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-collapse {
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-panel {
+    margin: 0 12px 12px !important;
+    padding: 16px 20px 14px !important;
+    border-radius: 20px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-panel-title {
+    margin-bottom: 14px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-plan-panel-title p {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    margin-left: 0 !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-grid {
+    gap: 9px 12px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-field {
+    min-height: 50px !important;
+    padding: 6px 12px !important;
+    column-gap: 9px !important;
+    border-radius: 15px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-field-label {
+    gap: 9px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-field-label img {
+    width: 34px !important;
+    height: 34px !important;
+    flex-basis: 34px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-field-label strong {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-field select,
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-field input {
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 6px 12px !important;
+    border-radius: 11px !important;
+    font-size: 14px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields > .srl-plan-select-grid {
+    margin-bottom: 14px !important;
+    row-gap: 12px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView .srl-multiselect-chevron {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 18px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-action-row {
+    gap: 14px !important;
+    margin-top: 14px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-tip {
+    min-height: 48px !important;
+    padding: 6px 12px !important;
+    gap: 9px !important;
+    font-size: 12px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-tip img {
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-actions {
+    gap: 10px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-actions .srl-image-button:nth-child(1) {
+    width: 122px !important;
+  }
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-actions .srl-image-button:nth-child(2) {
+    width: 166px !important;
+  }
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-actions .srl-image-button:nth-child(3) {
+    width: 202px !important;
+  }
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-actions .srl-image-button img {
+    max-height: 50px !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-message {
+    margin-top: 9px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.page-rencana-belajar #rencanaBelajarView {
+    width: calc(100% - 10px) !important;
+    margin-left: 10px !important;
+  }
+}
+
+/* =========================================================
+   PENYAMAAN FIELD MATERI & AKTIVITAS DENGAN FIELD SRL LAIN
+   Hanya ukuran dan tata letak; warna, teks, serta fungsi tetap.
+   ========================================================= */
+#srlPlanCard #srlPlanFields .srl-field-material,
+#srlPlanCard #srlPlanFields .srl-field-activity {
+  min-height: 50px !important;
+  padding: 6px 12px !important;
+  column-gap: 9px !important;
+  border-radius: 15px !important;
+  box-sizing: border-box !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field-material .srl-field-label,
+#srlPlanCard #srlPlanFields .srl-field-activity .srl-field-label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field-material .srl-field-label img,
+#srlPlanCard #srlPlanFields .srl-field-activity .srl-field-label img {
+  width: 34px !important;
+  height: 34px !important;
+  flex: 0 0 34px !important;
+  object-fit: contain !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field-material .srl-field-label strong,
+#srlPlanCard #srlPlanFields .srl-field-activity .srl-field-label strong {
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+}
+
+#srlPlanCard #srlPlanFields .srl-field-material .srl-multiselect-trigger,
+#srlPlanCard #srlPlanFields .srl-field-activity .srl-multiselect-trigger {
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 6px 12px !important;
+  border-radius: 11px !important;
+  font-size: 14px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 680px) {
+  #srlPlanCard #srlPlanFields .srl-field-material,
+  #srlPlanCard #srlPlanFields .srl-field-activity {
+    min-height: 44px !important;
+    padding: 7px !important;
+    border-radius: 12px !important;
+    column-gap: 7px !important;
+  }
+
+  #srlPlanCard #srlPlanFields .srl-field-material .srl-field-label,
+  #srlPlanCard #srlPlanFields .srl-field-activity .srl-field-label {
+    gap: 6px !important;
+  }
+
+  #srlPlanCard #srlPlanFields .srl-field-material .srl-field-label img,
+  #srlPlanCard #srlPlanFields .srl-field-activity .srl-field-label img {
+    width: 26px !important;
+    height: 26px !important;
+    flex-basis: 26px !important;
+  }
+
+  #srlPlanCard #srlPlanFields .srl-field-material .srl-field-label strong,
+  #srlPlanCard #srlPlanFields .srl-field-activity .srl-field-label strong {
+    font-size: 11px !important;
+  }
+
+  #srlPlanCard #srlPlanFields .srl-field-material .srl-multiselect-trigger,
+  #srlPlanCard #srlPlanFields .srl-field-activity .srl-multiselect-trigger {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 5px 9px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* =========================================================
+   PANAH DROPDOWN SERAGAM — RENCANA BELAJARKU
+   Bentuk konsisten, posisi sedikit masuk ke kiri, dan warna
+   mengikuti identitas pastel masing-masing field.
+   ========================================================= */
+#srlPlanCard #srlPlanFields .srl-field select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  padding-right: 36px !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 12px 12px !important;
+}
+
+/* SVG chevron yang sama untuk semua dropdown native. */
+#srlPlanCard #srlPlanFields .srl-field-purpose select,
+#srlPlanCard #srlPlanFields .srl-field-confidence select {
+  --srl-arrow: %237b55c7;
+}
+#srlPlanCard #srlPlanFields .srl-field-target select {
+  --srl-arrow: %232d83c5;
+}
+#srlPlanCard #srlPlanFields .srl-field-difficulty select {
+  --srl-arrow: %23d49a19;
+}
+#srlPlanCard #srlPlanFields .srl-field-duration select {
+  --srl-arrow: %232b91bd;
+}
+#srlPlanCard #srlPlanFields .srl-field-strategy select {
+  --srl-arrow: %23c14d91;
+}
+#srlPlanCard #srlPlanFields .srl-field-date select {
+  --srl-arrow: %23d46b91;
+}
+#srlPlanCard #srlPlanFields .srl-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%233b4260' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+/* Panah pada pilihan Materi dan Aktivitas memakai bentuk yang sama,
+   namun warnanya dibedakan sesuai warna panel masing-masing. */
+#srlPlanCard #srlPlanFields .srl-multiselect-chevron {
+  width: 12px !important;
+  height: 12px !important;
+  flex: 0 0 12px !important;
+  margin-left: 2px !important;
+  margin-right: 2px !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 12px 12px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%237b55c7' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+#srlPlanCard #srlPlanFields .srl-field-activity .srl-multiselect-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%23c14d91' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+/* Warna panah setiap dropdown mengikuti warna field, tanpa mengubah
+   warna latar, teks, maupun perilaku dropdown. */
+#srlPlanCard #srlPlanFields .srl-field-purpose select,
+#srlPlanCard #srlPlanFields .srl-field-target select,
+#srlPlanCard #srlPlanFields .srl-field-difficulty select,
+#srlPlanCard #srlPlanFields .srl-field-duration select,
+#srlPlanCard #srlPlanFields .srl-field-strategy select,
+#srlPlanCard #srlPlanFields .srl-field-confidence select,
+#srlPlanCard #srlPlanFields .srl-field-date select {
+  background-image: none !important;
+}
+#srlPlanCard #srlPlanFields .srl-field-purpose select,
+#srlPlanCard #srlPlanFields .srl-field-confidence select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%237b55c7' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+#srlPlanCard #srlPlanFields .srl-field-target select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%232d83c5' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+#srlPlanCard #srlPlanFields .srl-field-difficulty select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%23d49a19' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+#srlPlanCard #srlPlanFields .srl-field-duration select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%232b91bd' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+#srlPlanCard #srlPlanFields .srl-field-strategy select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%23c14d91' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+#srlPlanCard #srlPlanFields .srl-field-date select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.25 4.25 3.75 3.5 3.75-3.5' fill='none' stroke='%23d46b91' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+
+/* =========================================================
+   PENYESUAIAN TIPS RENCANA BELAJAR
+   Kuning pastel dan tipografi lebih mudah dibaca.
+   Perubahan dibatasi pada komponen tips.
+   ========================================================= */
+#srlPlanCard #srlPlanFields .srl-plan-tip {
+  background: linear-gradient(110deg, #fff8df 0%, #fff2c9 100%) !important;
+  color: #4f4a38 !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  padding: 10px 14px !important;
+  border: 1px solid rgba(224, 184, 76, .28) !important;
+}
+#srlPlanCard #srlPlanFields .srl-plan-tip strong {
+  color: #8a6415 !important;
+  font-size: 13px !important;
+}
+#srlPlanCard #srlPlanFields .srl-plan-tip img {
+  width: 38px !important;
+  height: 38px !important;
+  flex-basis: 38px !important;
+}
+@media (max-width: 680px) {
+  #srlPlanCard #srlPlanFields .srl-plan-tip {
+    font-size: 12px !important;
+    padding: 9px 11px !important;
+  }
+  #srlPlanCard #srlPlanFields .srl-plan-tip strong { font-size: 12px !important; }
+}
+
+/* =========================================================
+   REVISI TATA LETAK FINAL — 4 BARIS × 2 KOLOM
+   Hanya mengatur posisi field pada Rencana Belajarku.
+   Warna, ikon, teks, ukuran kontrol, dan fungsi tidak diubah.
+   ========================================================= */
+@media (min-width: 761px) {
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-grid,
+  #srlPlanCard #srlPlanFields .srl-plan-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: repeat(4, auto) !important;
+    grid-template-areas:
+      "material activity"
+      "purpose strategy"
+      "target confidence"
+      "difficulty duration" !important;
+    grid-auto-flow: row !important;
+    align-items: center !important;
+  }
+
+  #srlPlanCard #srlPlanFields .srl-field-material { grid-area: material !important; }
+  #srlPlanCard #srlPlanFields .srl-field-activity { grid-area: activity !important; }
+  #srlPlanCard #srlPlanFields .srl-field-purpose { grid-area: purpose !important; }
+  #srlPlanCard #srlPlanFields .srl-field-strategy { grid-area: strategy !important; }
+  #srlPlanCard #srlPlanFields .srl-field-target { grid-area: target !important; }
+  #srlPlanCard #srlPlanFields .srl-field-confidence { grid-area: confidence !important; }
+  #srlPlanCard #srlPlanFields .srl-field-difficulty { grid-area: difficulty !important; }
+  #srlPlanCard #srlPlanFields .srl-field-duration { grid-area: duration !important; }
+}
+
+@media (max-width: 760px) {
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields .srl-plan-grid,
+  #srlPlanCard #srlPlanFields .srl-plan-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: none !important;
+    grid-template-areas: none !important;
+    grid-auto-flow: row !important;
+  }
+}
+
+
+/* =========================================================
+   FIX JARAK ANTAR KELOMPOK FIELD — RENCANA BELAJARKU
+   Grid Materi/Aktivitas hanya satu baris; enam field berikutnya
+   mengisi tiga baris. Menghilangkan track kosong yang menyebabkan
+   ruang vertikal berlebih. Tidak mengubah tampilan/fungsi field.
+   ========================================================= */
+@media (min-width: 761px) {
+  #srlPlanCard #srlPlanFields > .srl-plan-select-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    grid-template-areas: "material activity" !important;
+    grid-auto-flow: row !important;
+    align-items: center !important;
+    row-gap: 0 !important;
+    margin-bottom: 8px !important;
+  }
+
+  #srlPlanCard #srlPlanFields > .srl-plan-grid:not(.srl-plan-select-grid) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: repeat(3, auto) !important;
+    grid-template-areas:
+      "purpose strategy"
+      "target confidence"
+      "difficulty duration" !important;
+    grid-auto-flow: row !important;
+    row-gap: 8px !important;
+  }
+}
+
+
+/* =========================================================
+   FIX JARAK SAJA — ANTAR KELOMPOK FORM RENCANA BELAJARKU
+   Menghapus ruang kosong berlebih setelah Materi/Aktivitas.
+   Tidak mengubah warna, ukuran, urutan, isi, atau fungsi.
+   ========================================================= */
+@media (min-width: 761px) {
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields > .srl-plan-select-grid,
+  #srlPlanCard #srlPlanFields > .srl-plan-select-grid {
+    margin-bottom: 4px !important;
+    padding-bottom: 0 !important;
+    row-gap: 0 !important;
+  }
+
+  body.page-rencana-belajar #rencanaBelajarView #srlPlanFields > .srl-plan-grid:not(.srl-plan-select-grid),
+  #srlPlanCard #srlPlanFields > .srl-plan-grid:not(.srl-plan-select-grid) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    row-gap: 8px !important;
+  }
+}
+
+/* Jalur aktivitas SRL — mengikuti palet pastel Rencana Belajarku. */
+.srl-workflow-card{margin:16px 0 0;padding:20px 22px;border:1px solid rgba(133,190,231,.55);border-radius:20px;background:linear-gradient(125deg,rgba(239,249,255,.96),rgba(255,246,251,.96));box-shadow:0 8px 22px rgba(95,133,190,.09)}
+.srl-workflow-card[hidden]{display:none!important}
+.srl-workflow-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.srl-workflow-heading h3{margin:0;color:#30266e;font-size:19px;font-weight:900}
+.srl-workflow-heading p{margin:4px 0 0;color:#64708c;font-size:12px;line-height:1.5}
+.srl-workflow-count{flex:none;padding:7px 12px;border-radius:999px;background:#fff0ce;color:#76521b;font-size:12px;font-weight:900}
+.srl-workflow-progress{height:9px;overflow:hidden;border-radius:99px;background:#e8e8f5}
+.srl-workflow-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#80d7ed,#9b82ed,#f2a6c9);transition:width .25s ease}
+.srl-workflow-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:15px 0;padding:0;list-style:none}
+.srl-workflow-steps li{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #e5e3f4;border-radius:13px;background:rgba(255,255,255,.88)}
+.srl-step-marker{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:50%;background:#eeeafd;color:#7658bd;font-size:12px;font-weight:900}
+.srl-step-copy{display:grid;gap:2px;min-width:0}.srl-step-copy strong{color:#30315f;font-size:11px}.srl-step-copy small{color:#7b849b;font-size:10px}.srl-step-status{display:none}
+.srl-workflow-steps li.is-current{border-color:#8bcce9;background:#effaff}.srl-workflow-steps li.is-current .srl-step-marker{background:#d8f2ff;color:#267da8}
+.srl-workflow-steps li.is-done{border-color:#bce5ce;background:#f0fff5}.srl-workflow-steps li.is-done .srl-step-marker{background:#c9f1d8;color:#26794c}
+.srl-workflow-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.srl-workflow-button{padding:9px 15px;border:1px solid #c9c2e9;border-radius:999px;background:#fff;color:#59458f;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}.srl-workflow-button.primary{border-color:#8d68d9;background:linear-gradient(100deg,#9b65e5,#7041c9);color:#fff}.srl-workflow-button:disabled{opacity:.55;cursor:not-allowed}
+.srl-workflow-note{margin:10px 0 0;color:#68738e;font-size:11px;line-height:1.5}
+@media(max-width:650px){.srl-workflow-card{padding:15px}.srl-workflow-heading{align-items:flex-start;flex-direction:column}.srl-workflow-steps{grid-template-columns:1fr 1fr}.srl-workflow-actions{justify-content:stretch}.srl-workflow-button{flex:1}}
+.srl-self-evaluation{display:grid;gap:8px;margin-top:17px;padding:15px;border:1px solid #e6dff5;border-radius:15px;background:rgba(255,255,255,.78)}
+.srl-self-evaluation h4{margin:0;color:#342b70;font-size:15px}.srl-self-evaluation p{margin:0;color:#6d7690;font-size:11px;line-height:1.5}.srl-self-evaluation label{margin-top:4px;color:#42476f;font-size:11px;font-weight:800}.srl-self-evaluation select,.srl-self-evaluation textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #dcd9ec;border-radius:10px;background:#fff;color:#394064;font:inherit;font-size:12px}.srl-self-evaluation textarea{resize:vertical;min-height:68px}
