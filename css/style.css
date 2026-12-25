@@ -3451,3 +3451,49 @@ body.page-monitoring .monitoring-frame {
     border-radius: 14px;
   }
 }
+
+
+/* === Penyempurnaan tipografi navigasi sidebar === */
+.sidebar .nav-link {
+  gap: 11px;
+  line-height: 1.15;
+  font-size: 16px;
+  letter-spacing: -0.15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sidebar .nav-link img {
+  display: block;
+  flex: 0 0 32px;
+}
+
+.sidebar .nav-link span {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.15;
+  text-align: left;
+  transform: translateY(0.5px);
+}
+
+@media (max-width: 1250px) {
+  .sidebar .nav-link {
+    font-size: 15px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 980px) and (min-width: 721px) {
+  .sidebar .nav-link {
+    font-size: 13px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar .nav-link {
+    font-size: 15px;
+    gap: 10px;
+  }
+}

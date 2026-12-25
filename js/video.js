@@ -193,12 +193,10 @@
   };
   // Video lokal yang benar-benar selesai diputar dapat menuntaskan langkah Video pada rencana.
   localVideo?.addEventListener("ended", () => {
-    try {
-      const plan = JSON.parse(localStorage.getItem("br_srl_learning_plan_v2") || "null");
-      if (plan?.status === "in_progress" && plan.activities?.[plan.currentActivityIndex] === "video") {
-        window.dispatchEvent(new CustomEvent("br:srl-activity-completed", { detail: { activity: "video" } }));
-      }
-    } catch (_) { /* Rencana lokal mungkin belum tersedia. */ }
+    const plan = window.BangunRuangSRL?.getPlan?.();
+    if (plan?.status === "in_progress" && plan.activities?.[plan.currentActivityIndex] === "video") {
+      window.dispatchEvent(new CustomEvent("br:srl-activity-completed", { detail: { activity: "video" } }));
+    }
   });
 
   list?.querySelectorAll("[data-video-id]").forEach((button) => {

@@ -240,7 +240,6 @@
     activePlanId = null,
     planQuizTopics = [],
     planQuestionCount = 0;
-  const SRL_PLAN_KEY = "br_srl_learning_plan_v2";
 
   // Dipanggil oleh Rencana Belajarku untuk menyiapkan kuis per materi.
   window.openKuisForPlan = ({ topic, topics: plannedTopics = [], difficulty, planId } = {}) => {
@@ -520,18 +519,16 @@
       total: questions.length,
     });
     if (activePlanId) {
-      try {
-        const plan = JSON.parse(localStorage.getItem(SRL_PLAN_KEY) || "null");
-        if (plan && plan.id === activePlanId) {
-          plan.resultScore = percent;
-          plan.correctAnswers = Math.round(score / 20);
-          plan.totalQuestions = questions.length;
-          plan.quizTopic = topicSelect.value;
-          plan.quizTopics = planQuizTopics.length ? [...planQuizTopics] : [topicSelect.value];
-          localStorage.setItem(SRL_PLAN_KEY, JSON.stringify(plan));
-          window.dispatchEvent(new CustomEvent("br:srl-activity-completed", { detail: { activity: "quiz", score: percent } }));
-        }
-      } catch (error) { console.warn("Status rencana belajar tidak dapat diperbarui:", error); }
+      window.dispatchEvent(new CustomEvent("br:srl-quiz-result", {
+        detail: {
+          planId: activePlanId,
+          score: percent,
+          correctAnswers: Math.round(score / 20),
+          totalQuestions: questions.length,
+          quizTopic: topicSelect.value,
+          quizTopics: planQuizTopics.length ? [...planQuizTopics] : [topicSelect.value],
+        },
+      }));
       activePlanId = null;
       planDifficulty = "";
       planQuizTopics = [];

@@ -23,17 +23,18 @@
     <link href="css/eksplorasi3d.css" rel="stylesheet" />
     <link href="css/video.css" rel="stylesheet" />
     <link href="css/latihan-soal.css" rel="stylesheet" />
-    <link href="css/rencana-belajar.css" rel="stylesheet" />
     <link href="css/kuis.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/progress.css" rel="stylesheet" />
     <link href="css/materi-limas.css?v=20261209-5" rel="stylesheet" />
+    <link href="css/rencana-belajar.css?v=20261225-srl-architecture1" rel="stylesheet" />
     <script
       src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
       type="module"
     ></script>
       <link rel="stylesheet" href="css/role-access.css" />
       <link rel="stylesheet" href="css/mobile-responsive-fixes.css?v=20261212-1" />
+    
 </head>
   <body>
     <div aria-hidden="true" class="page-bg"></div>
@@ -52,7 +53,7 @@
           <img alt="" src="assets/images/icon_beranda.png" /><span>Beranda</span>
         </button>
         <button class="nav-link" data-page="Rencana Belajar">
-          <img alt="" src="assets/images/button_rencana_belajar.png" /><span>Rencana Belajar</span>
+          <img alt="" src="assets/images/icon_rencanabelajar.png" /><span>Rencana Belajar</span>
         </button>
         <button class="nav-link" data-page="Materi">
           <img alt="" src="assets/images/icon_materi.png" /><span>Materi</span>
@@ -312,97 +313,192 @@
       </div>
             <section class="rencana-belajar-view" id="rencanaBelajarView" aria-label="Rencana Belajarku">
         <section class="srl-plan-card" aria-label="Rencana Belajarku" id="srlPlanCard">
-          <header class="srl-plan-hero">
-            <div class="srl-plan-hero-title">
-              <img src="assets/images/latihansoal/rencanabelajar/icon-clipboard.png" alt="" aria-hidden="true">
-              <div><h2>Rencana Belajarku</h2><p>Susun rencana singkat sebelum memulai latihan!</p></div>
-            </div>
-            <button type="button" class="srl-plan-collapse" id="srlPlanToggle" aria-expanded="true" aria-controls="srlPlanFields">Tutup Rencana</button>
-          </header>
-          <div class="srl-plan-panel" id="srlPlanPanel">
-            <div class="srl-plan-panel-title">
-              <div><p>Tentukan tujuan, strategi, dan durasi belajarmu agar latihan lebih terarah dan sesuai target.</p></div>
-            </div>
-            <div id="srlPlanFields">
-              <div class="srl-plan-grid srl-plan-select-grid">
-                <div class="srl-field srl-field-material">
-                  <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon_pilihmateri.png" alt="" aria-hidden="true"><strong>Materi Bangun Ruang</strong></span>
-                  <div class="srl-multiselect" data-multiselect="materials">
-                    <button type="button" class="srl-multiselect-trigger" aria-expanded="false" aria-controls="srlPlanMaterials"><span class="srl-multiselect-summary">Pilih materi bangun ruang</span><span class="srl-multiselect-chevron" aria-hidden="true">▾</span></button>
-                    <div class="srl-multiselect-menu" id="srlPlanMaterials" hidden>
-                      <label><input type="checkbox" value="kubus" checked><span>Kubus</span></label>
-                      <label><input type="checkbox" value="balok"><span>Balok</span></label>
-                      <label><input type="checkbox" value="prisma"><span>Prisma</span></label>
-                      <label><input type="checkbox" value="limas"><span>Limas</span></label>
-                      <label><input type="checkbox" value="tabung"><span>Tabung</span></label>
-                      <label><input type="checkbox" value="kerucut"><span>Kerucut</span></label>
-                      <label><input type="checkbox" value="bola"><span>Bola</span></label>
-                    </div>
-                  </div>
-                </div>
-                <div class="srl-field srl-field-activity">
-                  <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon_aktivitas.png" alt="" aria-hidden="true"><strong>Aktivitas Belajar</strong></span>
-                  <div class="srl-multiselect" data-multiselect="activities">
-                    <button type="button" class="srl-multiselect-trigger" aria-expanded="false" aria-controls="srlPlanActivities"><span class="srl-multiselect-summary">Pilih aktivitas belajar</span><span class="srl-multiselect-chevron" aria-hidden="true">▾</span></button>
-                    <div class="srl-multiselect-menu" id="srlPlanActivities" hidden>
-                      <label><input type="checkbox" value="material" checked><span>Materi</span></label>
-                      <label><input type="checkbox" value="video"><span>Video</span></label>
-                      <label><input type="checkbox" value="explore"><span>Eksplorasi 3D</span></label>
-                      <label><input type="checkbox" value="practice"><span>Latihan Soal</span></label>
-                      <label><input type="checkbox" value="quiz"><span>Kuis</span></label>
-                    </div>
-                  </div>
-                </div>
+  <header class="srl-plan-hero">
+    <div class="srl-plan-hero-title">
+      <img src="assets/images/latihansoal/rencanabelajar/icon-rencanabelajar.png" alt="" aria-hidden="true">
+      <div>
+        <h2>Rencana Belajarku</h2>
+        <p>Atur rencana belajar sesuai tujuanmu, lalu ikuti langkahnya sampai evaluasi!</p>
+      </div>
+    </div>
+    <img class="srl-plan-hero-art" src="assets/images/latihansoal/rencanabelajar/01_ilustrasi_dua_siswa.png" alt="Dua siswa sedang belajar bersama">
+  </header>
+
+  <nav class="srl-stage-strip" aria-label="Lima tahapan belajar mandiri">
+    <div class="srl-stage-card srl-stage-plan">
+      <img src="assets/images/latihansoal/rencanabelajar/03_rencanakan.png" alt="">
+    </div>
+    <span class="srl-stage-arrow" aria-hidden="true">›</span>
+    <div class="srl-stage-card srl-stage-learn">
+      <img src="assets/images/latihansoal/rencanabelajar/04_belajar.png" alt="">
+    </div>
+    <span class="srl-stage-arrow" aria-hidden="true">›</span>
+    <div class="srl-stage-card srl-stage-monitor">
+      <img src="assets/images/latihansoal/rencanabelajar/05_pantau.png" alt="">
+    </div>
+    <span class="srl-stage-arrow" aria-hidden="true">›</span>
+    <div class="srl-stage-card srl-stage-feedback">
+      <img src="assets/images/latihansoal/rencanabelajar/06_umpan_balik.png" alt="">
+    </div>
+    <span class="srl-stage-arrow" aria-hidden="true">›</span>
+    <div class="srl-stage-card srl-stage-reflect">
+      <img src="assets/images/latihansoal/rencanabelajar/07_evaluasi_diri.png" alt="">
+    </div>
+  </nav>
+
+  <div class="srl-dashboard-grid">
+    <section class="srl-plan-panel" id="srlPlanPanel" aria-label="Susun rencana belajar">
+      <div class="srl-plan-panel-title">
+        <div class="srl-section-heading">
+          <img src="assets/images/latihansoal/rencanabelajar/icon-target.png" alt="" aria-hidden="true">
+          <div>
+            <h3>Susun Rencana Belajarmu</h3>
+            <p>Pilih materi, kegiatan, dan target yang ingin kamu capai.</p>
+          </div>
+        </div>
+        <button type="button" class="srl-plan-collapse" id="srlPlanToggle" aria-expanded="true" aria-controls="srlPlanFields">Tutup Rencana</button>
+      </div>
+
+      <div id="srlPlanFields">
+        <div class="srl-plan-grid srl-plan-select-grid">
+          <div class="srl-field srl-field-material">
+            <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-materi.png" alt="" aria-hidden="true"><strong>Materi</strong></span>
+            <div class="srl-multiselect" data-multiselect="materials">
+              <button type="button" class="srl-multiselect-trigger" aria-expanded="false" aria-controls="srlPlanMaterials"><span class="srl-multiselect-summary">Pilih bangun ruang</span><span class="srl-multiselect-chevron" aria-hidden="true">▾</span></button>
+              <div class="srl-multiselect-menu" id="srlPlanMaterials" hidden>
+                <label><input type="checkbox" value="kubus" checked><span>Kubus</span></label>
+                <label><input type="checkbox" value="balok"><span>Balok</span></label>
+                <label><input type="checkbox" value="prisma"><span>Prisma</span></label>
+                <label><input type="checkbox" value="limas"><span>Limas</span></label>
+                <label><input type="checkbox" value="tabung"><span>Tabung</span></label>
+                <label><input type="checkbox" value="kerucut"><span>Kerucut</span></label>
+                <label><input type="checkbox" value="bola"><span>Bola</span></label>
               </div>
-              <div class="srl-plan-grid">
-                <label class="srl-field srl-field-purpose"><span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-target-arrow.png" alt="" aria-hidden="true"><strong>Tujuan Belajar</strong></span>
-                  <select id="srlPlanPurpose"><option value="">Pilih tujuan belajar</option><option value="new">Mempelajari materi baru</option><option value="review">Mengulangi materi</option><option value="deepen">Memperdalam pemahaman</option><option value="practice">Mempersiapkan latihan soal</option><option value="test">Menguji kemampuan</option></select>
-                </label>
-                <label class="srl-field srl-field-target"><span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-flag.png" alt="" aria-hidden="true"><strong>Target Belajar</strong></span>
-                  <select id="srlPlanTarget"><option value="">Pilih target belajar</option><option value="Memahami sifat dan unsur bangun ruang">Memahami sifat dan unsur</option><option value="Mengenali dan memahami jaring-jaring">Mengenali jaring-jaring</option><option value="Menghitung luas permukaan">Menghitung luas permukaan</option><option value="Menghitung volume">Menghitung volume</option><option value="Menyelesaikan soal penerapan">Menyelesaikan soal penerapan</option></select>
-                </label>
-                <label class="srl-field srl-field-difficulty"><span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-star.png" alt="" aria-hidden="true"><strong>Tingkat Kesulitan</strong></span>
-                  <select id="srlPlanDifficulty"><option value="mudah">Mudah</option><option value="sedang" selected>Sedang</option><option value="sulit">Sulit</option></select>
-                </label>
-                <label class="srl-field srl-field-duration"><span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-clock.png" alt="" aria-hidden="true"><strong>Durasi Belajar</strong></span>
-                  <select id="srlPlanDuration"><option value="15">15 menit</option><option value="30" selected>30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option><option value="90">90 menit</option></select>
-                </label>
-                <label class="srl-field srl-field-strategy"><span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-open-book.png" alt="" aria-hidden="true"><strong>Strategi Belajar</strong></span>
-                  <select id="srlPlanStrategy"><option value="">Pilih strategi belajar</option><option value="Mengamati model 3D">Mengamati model 3D</option><option value="Mengingat materi dan rumus">Mengingat materi dan rumus</option><option value="Mencoba soal secara mandiri">Mencoba soal secara mandiri</option><option value="Membaca pembahasan">Membaca pembahasan</option><option value="Menggabungkan beberapa strategi">Menggabungkan beberapa strategi</option></select>
-                </label>
-                <label class="srl-field srl-field-confidence"><span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-progress.png" alt="" aria-hidden="true"><strong>Keyakinan Diri</strong></span>
-                  <select id="srlPlanConfidence"><option value="">Pilih keyakinan diri</option><option value="yakin">Yakin</option><option value="cukup">Cukup yakin</option><option value="berusaha">Perlu berusaha</option></select>
-                </label>
-              </div>
-              <div class="srl-plan-action-row">
-                <p class="srl-plan-tip"><img src="assets/images/latihansoal/rencanabelajar/icon-idea.png" alt="" aria-hidden="true"><span><strong>Tips:</strong> Buat rencana yang realistis, sesuai dengan waktu dan target belajarmu.</span></p>
-                <div class="srl-plan-actions">
-                  <button type="button" id="srlResetPlan" class="srl-image-button" aria-label="Reset rencana"><img src="assets/images/latihansoal/rencanabelajar/button-reset.png" alt="Reset"></button>
-                  <button type="button" id="srlSavePlan" class="srl-image-button" aria-label="Simpan rencana"><img src="assets/images/latihansoal/rencanabelajar/button-save-plan.png" alt="Simpan Rencana"></button>
-                  <button type="button" id="srlStartPlan" class="srl-image-button srl-image-button-primary" aria-label="Mulai sesuai rencana"><img src="assets/images/latihansoal/rencanabelajar/button-start-plan.png" alt="Mulai Sesuai Rencana"></button>
-                </div>
-              </div>
-              <p class="srl-plan-message" id="srlPlanMessage" aria-live="polite">Pilih materi dan aktivitas yang ingin kamu lakukan, lalu simpan rencanamu.</p>
             </div>
           </div>
-        </section>
-        <section class="srl-workflow-card" id="srlWorkflowCard" aria-label="Jalur aktivitas rencana belajar" hidden>
-          <div class="srl-workflow-heading"><div><h3>Jalur Belajarku</h3><p>Ikuti aktivitas yang sudah kamu pilih. Tandai selesai setelah benar-benar dikerjakan.</p></div><span class="srl-workflow-count" id="srlWorkflowCount">0/0 selesai</span></div>
-          <div class="srl-workflow-progress"><span id="srlWorkflowProgress"></span></div>
-          <ol class="srl-workflow-steps" id="srlWorkflowSteps"></ol>
-          <div class="srl-workflow-actions"><button type="button" id="srlCompleteStep" class="srl-workflow-button">Tandai Aktivitas Selesai</button><button type="button" id="srlContinueStep" class="srl-workflow-button primary">Lanjutkan Aktivitas</button></div>
-          <p class="srl-workflow-note" id="srlWorkflowNote" aria-live="polite"></p>
-          <div class="srl-self-evaluation" id="srlSelfEvaluation">
-            <h4>Evaluasi Diri</h4>
-            <p>Setelah belajar, nilai pemahamanmu dan tuliskan bagian yang sudah dipahami atau masih perlu dipelajari.</p>
-            <label for="srlReflectionConfidence">Seberapa yakin kamu memahami materi?</label>
-            <select id="srlReflectionConfidence"><option value="">Pilih keyakinan diri</option><option value="Sangat yakin">Sangat yakin</option><option value="Cukup yakin">Cukup yakin</option><option value="Belum yakin">Belum yakin</option></select>
-            <label for="srlReflectionText">Refleksi belajar</label>
-            <textarea id="srlReflectionText" maxlength="500" rows="3" placeholder="Apa yang sudah kamu pahami? Bagian mana yang masih perlu dipelajari?"></textarea>
-            <button type="button" id="srlSaveReflection" class="srl-workflow-button">Simpan Evaluasi Diri</button>
-            <p id="srlReflectionMessage" class="srl-workflow-note" aria-live="polite"></p>
+
+          <div class="srl-field srl-field-activity">
+            <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-kegiatanbelajar.png" alt="" aria-hidden="true"><strong>Kegiatan Belajar</strong></span>
+            <div class="srl-multiselect" data-multiselect="activities">
+              <button type="button" class="srl-multiselect-trigger" aria-expanded="false" aria-controls="srlPlanActivities"><span class="srl-multiselect-summary">Pilih kegiatan belajar</span><span class="srl-multiselect-chevron" aria-hidden="true">▾</span></button>
+              <div class="srl-multiselect-menu" id="srlPlanActivities" hidden>
+                <label><input type="checkbox" value="material" checked><span>Materi</span></label>
+                <label><input type="checkbox" value="video"><span>Video</span></label>
+                <label><input type="checkbox" value="explore"><span>Eksplorasi 3D</span></label>
+                <label><input type="checkbox" value="practice"><span>Latihan Soal</span></label>
+                <label><input type="checkbox" value="quiz"><span>Kuis</span></label>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
+
+        <div class="srl-plan-grid srl-plan-detail-grid">
+          <label class="srl-field srl-field-purpose">
+            <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-tujuan.png" alt="" aria-hidden="true"><strong>Tujuan</strong></span>
+            <select id="srlPlanPurpose"><option value="">Pilih tujuan belajar</option><option value="new">Mempelajari materi baru</option><option value="review">Mengulangi materi</option><option value="deepen">Memperdalam pemahaman</option><option value="practice">Mempersiapkan latihan soal</option><option value="test">Menguji kemampuan</option></select>
+          </label>
+          <label class="srl-field srl-field-target">
+            <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-target.png" alt="" aria-hidden="true"><strong>Target</strong></span>
+            <select id="srlPlanTarget"><option value="">Pilih target</option><option value="Memahami sifat dan unsur bangun ruang">Memahami sifat dan unsur</option><option value="Mengenali dan memahami jaring-jaring">Mengenali jaring-jaring</option><option value="Menghitung luas permukaan">Menghitung luas permukaan</option><option value="Menghitung volume">Menghitung volume</option><option value="Menyelesaikan soal penerapan">Menyelesaikan soal penerapan</option></select>
+          </label>
+          <label class="srl-field srl-field-duration">
+            <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-durasi.png" alt="" aria-hidden="true"><strong>Durasi</strong></span>
+            <select id="srlPlanDuration"><option value="15">15 menit</option><option value="30" selected>30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option><option value="90">90 menit</option></select>
+          </label>
+          <div class="srl-field srl-field-difficulty">
+            <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-tingkatkesulitan.png" alt="" aria-hidden="true"><strong>Tingkat Kesulitan</strong></span>
+            <div class="srl-difficulty-options" role="group" aria-label="Tingkat kesulitan">
+              <label><input type="radio" name="srlPlanDifficultyChoice" value="mudah"><span>Mudah</span></label>
+              <label><input type="radio" name="srlPlanDifficultyChoice" value="sedang" checked><span>Sedang</span></label>
+              <label><input type="radio" name="srlPlanDifficultyChoice" value="sulit"><span>Sulit</span></label>
+              <select id="srlPlanDifficulty" class="srl-difficulty-compat" aria-label="Tingkat kesulitan"><option value="mudah">Mudah</option><option value="sedang" selected>Sedang</option><option value="sulit">Sulit</option></select>
+            </div>
+          </div>
+
+          <div class="srl-field srl-field-strategy">
+            <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-materi.png" alt="" aria-hidden="true"><strong>Strategi Belajar <small>Centang satu atau beberapa</small></strong></span>
+            <input type="hidden" id="srlPlanStrategy" value="">
+            <div class="srl-strategy-options" id="srlPlanStrategyOptions" role="group" aria-label="Centang satu atau beberapa strategi belajar">
+              <label><input type="checkbox" value="Mengamati model 3D"><span>Mengamati model 3D</span></label>
+              <label><input type="checkbox" value="Mengingat materi dan rumus"><span>Mengingat kembali materi dan rumus</span></label>
+              <label><input type="checkbox" value="Mencoba soal secara mandiri"><span>Mencoba soal secara mandiri</span></label>
+              <label><input type="checkbox" value="Membaca pembahasan"><span>Membaca contoh dan pembahasan</span></label>
+            </div>
+            <small class="srl-field-help">Centang strategi yang akan kamu gunakan. Pilih beberapa jika diperlukan.</small>
+          </div>
+          <label class="srl-field srl-field-confidence">
+            <span class="srl-field-label"><img src="assets/images/latihansoal/rencanabelajar/icon-tujuan.png" alt="" aria-hidden="true"><strong>Keyakinan Diri <small>Pilih satu tingkat</small></strong></span>
+            <select id="srlPlanConfidence" aria-label="Pilih satu tingkat keyakinan diri">
+              <option value="">Pilih tingkat keyakinanmu</option>
+              <option value="belum_yakin">Belum yakin</option>
+              <option value="kurang_yakin">Kurang yakin</option>
+              <option value="cukup_yakin">Cukup yakin</option>
+              <option value="sangat_yakin">Sangat yakin</option>
+            </select>
+            <small class="srl-field-help">Pilih satu tingkat yang paling sesuai dengan keyakinanmu saat ini.</small>
+          </label>
+        </div>
+
+        <div class="srl-plan-action-row">
+          <p class="srl-plan-tip"><img src="assets/images/latihansoal/rencanabelajar/icon-tips.png" alt="" aria-hidden="true"><span><strong>Tips:</strong> Buat rencana yang realistis, sesuai waktu dan kemampuanmu.</span></p>
+          <div class="srl-plan-actions">
+            <button type="button" id="srlResetPlan" class="srl-image-button" aria-label="Atur ulang rencana"><img src="assets/images/latihansoal/rencanabelajar/icon-aturulang.png" alt="Atur Ulang"></button>
+            <button type="button" id="srlSavePlan" class="srl-image-button" aria-label="Simpan dan mulai belajar"><img src="assets/images/latihansoal/rencanabelajar/icon-simpanmulaibelajar.png" alt="Simpan & Mulai Belajar"></button>
+          </div>
+        </div>
+        <p class="srl-plan-message" id="srlPlanMessage" aria-live="polite">Pilih materi dan kegiatan yang ingin kamu lakukan, lalu simpan rencanamu.</p>
+      </div>
+    </section>
+
+    <section class="srl-workflow-card" id="srlWorkflowCard" aria-label="Jalur aktivitas rencana belajar">
+      <div class="srl-workflow-heading">
+        <div class="srl-section-heading">
+          <img src="assets/images/latihansoal/rencanabelajar/02_ikon_peta.png" alt="" aria-hidden="true">
+          <div><h3>Jalur Belajarku</h3><p>Ikuti urutan kegiatan yang sudah kamu rencanakan.</p></div>
+        </div>
+        <div class="srl-workflow-count-wrap"><strong id="srlWorkflowCount">0/0 selesai</strong><div class="srl-workflow-progress"><span id="srlWorkflowProgress"></span></div></div>
+      </div>
+      <ol class="srl-workflow-steps" id="srlWorkflowSteps"></ol>
+      <div class="srl-workflow-actions">
+        <button type="button" id="srlCompleteStep" class="srl-workflow-button">Tandai Aktivitas Selesai</button>
+        <button type="button" id="srlContinueStep" class="srl-workflow-button primary srl-continue-image-button" aria-label="Mulai Sesuai Rencana" title="Mulai Sesuai Rencana"><img src="assets/images/latihansoal/rencanabelajar/icon-mulaisesuairencana.webp" alt="Mulai Sesuai Rencana"></button>
+      </div>
+      <p class="srl-workflow-note" id="srlWorkflowNote" aria-live="polite"></p>
+
+      <section class="srl-adaptive-panel" id="srlAdaptivePanel" aria-live="polite" hidden>
+        <div class="srl-adaptive-heading">
+          <span class="srl-adaptive-icon" aria-hidden="true">💡</span>
+          <div>
+            <h4 id="srlAdaptiveTitle">Rekomendasi Belajar Berikutnya</h4>
+            <p id="srlAdaptiveMessage">Tinjau hasil belajarmu dan tentukan langkah berikutnya.</p>
+          </div>
+        </div>
+        <div class="srl-adaptive-actions">
+          <button type="button" class="srl-adaptive-button strengthen" id="srlAdaptStrengthen">Perkuat pemahaman</button>
+          <button type="button" class="srl-adaptive-button challenge" id="srlAdaptChallenge" hidden>Tingkatkan tantangan</button>
+          <button type="button" class="srl-adaptive-button continue" id="srlAdaptContinue">Lanjutkan rencana</button>
+        </div>
+        <p class="srl-adaptive-footnote">Kamu tetap menentukan pilihan. Rekomendasi ini membantu menyesuaikan langkah belajar berdasarkan hasil yang diperoleh.</p>
+      </section>
+
+      <div class="srl-self-evaluation" id="srlSelfEvaluation">
+        <div class="srl-section-heading">
+          <img src="assets/images/latihansoal/rencanabelajar/icon-evaluasidiriku.png" alt="" aria-hidden="true">
+          <div><h4>Evaluasi Diriku</h4><p>Setelah belajar, nilai pemahamanmu dan tuliskan hal penting yang kamu dapatkan.</p></div>
+        </div>
+        <span class="srl-evaluation-lock" aria-label="Evaluasi aktif setelah semua kegiatan selesai">🔒 Akan aktif setelah semua kegiatan selesai</span>
+        <div id="srlEvaluationFields" class="srl-evaluation-fields" hidden>
+        <label for="srlReflectionConfidence">Seberapa yakin kamu memahami materi?</label>
+        <select id="srlReflectionConfidence"><option value="">Pilih keyakinan diri</option><option value="Belum yakin">Belum yakin</option><option value="Kurang yakin">Kurang yakin</option><option value="Cukup yakin">Cukup yakin</option><option value="Sangat yakin">Sangat yakin</option></select>
+        <label for="srlReflectionText">Refleksi belajar</label>
+        <textarea id="srlReflectionText" maxlength="500" rows="3" placeholder="Apa yang sudah kamu pahami? Bagian mana yang masih perlu dipelajari?"></textarea>
+        <button type="button" id="srlSaveReflection" class="srl-workflow-button">Simpan Evaluasi Diri</button>
+        <p id="srlReflectionMessage" class="srl-workflow-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
       </section>
 
 <section
@@ -6338,10 +6434,11 @@
     <script src="js/materi-kerucut.js"></script>
     <script src="js/materi-limas.js"></script>
     <script src="js/eksplorasi3d.js"></script>
-    <script src="js/video.js"></script>
-    <script src="js/latihan-soal.js"></script>
-    <script src="js/rencana-belajar.js"></script>
-    <script src="js/kuis.js"></script>
+    <script src="js/video.js?v=20261225-srl-architecture2"></script>
+    <script src="js/latihan-soal.js?v=20261225-srl-architecture2"></script>
+    <script src="js/rencana-belajar.js?v=20261225-srl-architecture2"></script>
+    <script src="js/kuis.js?v=20261225-srl-architecture1"></script>
     <script type="module" src="js/tabung-build-3d-v17.js"></script>
-  </body>
+  
+</body>
 </html>

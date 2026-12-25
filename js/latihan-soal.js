@@ -550,6 +550,19 @@
   let startingFromPlan = false;
   let lastConfig = { count: 5, difficulty: "sedang" };
 
+  // Modul Latihan Soal berkomunikasi dengan pengelola SRL melalui API publik.
+  const readSRLPlan = () => window.BangunRuangSRL?.getPlan?.() || null;
+  const normalizeStrategies = (value) => {
+    if (Array.isArray(value)) return value.filter((item) => typeof item === "string" && item.trim());
+    if (typeof value === "string") {
+      const trimmed = value.trim();
+      if (!trimmed) return [];
+      try { const parsed = JSON.parse(trimmed); if (Array.isArray(parsed)) return parsed.filter(Boolean); } catch (_) {}
+      return trimmed.split("||").map((item) => item.trim()).filter(Boolean);
+    }
+    return [];
+  };
+
   const difficultyOrder = {
     mudah: ["C1", "C2", "C3", "C4", "C5"],
     sedang: ["C2", "C3", "C4", "C1", "C5"],
@@ -595,10 +608,11 @@
   $("latihanBack").addEventListener("click", showBuilder);
 
   function buildQuestions() {
-    const purpose = $("srlPlanPurpose")?.value || "";
-    const target = $("srlPlanTarget")?.value || "";
-    const strategy = $("srlPlanStrategy")?.value || "";
-    const confidence = $("srlPlanConfidence")?.value || "";
+    const plan = readSRLPlan() || {};
+    const purpose = plan.srlPlanPurpose || "";
+    const target = plan.srlPlanTarget || "";
+    const strategy = normalizeStrategies(plan.srlPlanStrategy);
+    const confidence = plan.srlPlanConfidence || "";
     const order = difficultyOrder[difficultySelect.value] || difficultyOrder.sedang;
 
     const targetTerms = {
@@ -611,11 +625,12 @@
     const terms = targetTerms[target] || [];
     const strategyRank = (q) => {
       const text = `${q.prompt} ${q.indicator} ${q.explanation}`.toLocaleLowerCase("id");
-      if (strategy === "Mengamati model 3D") return ["net", "cube", "cuboid", "prism", "pyramid", "cylinder", "cone", "sphere", "rotate", "views", "section", "compare"].includes(q.visual) ? 0 : 1;
-      if (strategy === "Mengingat materi dan rumus") return /rumus|menghitung|volume|luas/.test(text) ? 0 : 1;
-      if (strategy === "Membaca pembahasan") return ["C1", "C2", "C3"].includes(q.level) ? 0 : 1;
-      if (strategy === "Mencoba soal secara mandiri") return ["C3", "C4", "C5"].includes(q.level) ? 0 : 1;
-      return 0;
+      const matches = [];
+      if (strategy.includes("Mengamati model 3D") && ["net", "cube", "cuboid", "prism", "pyramid", "cylinder", "cone", "sphere", "rotate", "views", "section", "compare"].includes(q.visual)) matches.push(0);
+      if (strategy.includes("Mengingat materi dan rumus") && /rumus|menghitung|volume|luas/.test(text)) matches.push(0);
+      if (strategy.includes("Membaca pembahasan") && ["C1", "C2", "C3"].includes(q.level)) matches.push(0);
+      if (strategy.includes("Mencoba soal secara mandiri") && ["C3", "C4", "C5"].includes(q.level)) matches.push(0);
+      return matches.length ? 0 : 1;
     };
     const targetRank = (q) => {
       if (!terms.length) return 1;
@@ -629,8 +644,8 @@
       return 0;
     };
     const confidenceRank = (q) => {
-      if (confidence === "berusaha") return ["C1", "C2", "C3"].includes(q.level) ? 0 : 1;
-      if (confidence === "yakin") return ["C4", "C5"].includes(q.level) ? 0 : 1;
+      if (["belum_yakin", "kurang_yakin"].includes(confidence)) return ["C1", "C2", "C3"].includes(q.level) ? 0 : 1;
+      if (confidence === "sangat_yakin") return ["C4", "C5"].includes(q.level) ? 0 : 1;
       return 0;
     };
 
@@ -815,18 +830,19 @@
     $("answerFeedback").classList.remove("is-wrong");
     $("questionNext").disabled = true;
     $("questionNext").textContent = current === questions.length - 1 ? "Lihat Hasil →" : "Soal Berikutnya →";
-    const planStrategy = $("srlPlanStrategy")?.value || "";
-    const planConfidence = $("srlPlanConfidence")?.value || "";
+    const activePlan = readSRLPlan() || {};
+    const planStrategy = normalizeStrategies(activePlan.srlPlanStrategy);
+    const planConfidence = activePlan.srlPlanConfidence || "";
     const strategyHints = {
-      "Mengamati model 3D": "Amati bentuk dan bagian model 3D sebelum menentukan jawaban.",
-      "Mengingat materi dan rumus": "Ingat kembali konsep atau rumus yang sesuai sebelum menjawab.",
-      "Mencoba soal secara mandiri": "Coba selesaikan sendiri terlebih dahulu; pembahasan tersedia setelah menjawab.",
-      "Membaca pembahasan": "Perhatikan pembahasan setelah menjawab dan catat bagian yang perlu dipahami lagi.",
-      "Menggabungkan beberapa strategi": "Amati model, ingat konsep, lalu gunakan pembahasan untuk memeriksa jawaban.",
+      "Mengamati model 3D": "Amati bentuk dan bagian model 3D.",
+      "Mengingat materi dan rumus": "Ingat kembali konsep atau rumus yang sesuai.",
+      "Mencoba soal secara mandiri": "Coba selesaikan sendiri terlebih dahulu.",
+      "Membaca pembahasan": "Perhatikan pembahasan dan catat bagian yang perlu dipahami lagi.",
     };
-    $("questionScoreHint").textContent = planConfidence === "berusaha"
-      ? `Tidak perlu terburu-buru. ${strategyHints[planStrategy] || "Amati ilustrasi dan pikirkan langkah penyelesaian."}`
-      : (strategyHints[planStrategy] || "Amati ilustrasi, pikirkan strategi, lalu pilih jawaban.");
+    const strategyHint = planStrategy.map((item) => strategyHints[item]).filter(Boolean).join(" Lalu ");
+    $("questionScoreHint").textContent = ["belum_yakin", "kurang_yakin"].includes(planConfidence)
+      ? `Tidak perlu terburu-buru. ${strategyHint || "Amati ilustrasi dan pikirkan langkah penyelesaian."}`
+      : (strategyHint || "Amati ilustrasi, pikirkan strategi, lalu pilih jawaban.");
     const list = $("answerList");
     list.replaceChildren();
     const letters = ["A", "B", "C", "D"];
@@ -885,17 +901,18 @@
       total: questions.length,
     });
     $("resultScore").textContent = `${points}`;
-    const targetField = $("srlPlanTarget");
-    const goal = targetField?.value ? targetField.selectedOptions[0]?.textContent?.trim() : "";
-    const completedPlan = readSavedPlan();
-    if (completedPlan && (!activePlanId || completedPlan.id === activePlanId)) {
-      completedPlan.resultScore = points;
-      completedPlan.correctAnswers = score;
-      completedPlan.totalQuestions = questions.length;
-      completedPlan.actualTopics = [...new Set(questions.map((q) => q.topic))];
-      localStorage.setItem(planKey, JSON.stringify(completedPlan));
-      savedPlan = completedPlan;
-      window.dispatchEvent(new CustomEvent("br:srl-activity-completed", { detail: { activity: "practice", score: points } }));
+    const completedPlan = readSRLPlan();
+    const goal = completedPlan?.srlPlanTarget || "";
+    if (completedPlan && activePlanId && completedPlan.id === activePlanId &&
+        completedPlan.activities?.includes("practice") &&
+        (completedPlan.launchedActivities || []).includes("practice")) {
+      window.BangunRuangSRL?.reportPracticeResult?.({
+        planId: activePlanId,
+        score: points,
+        correctAnswers: score,
+        totalQuestions: questions.length,
+        topics: [...new Set(questions.map((q) => q.topic))],
+      });
     }
     $("resultSummary").textContent =
       `Kamu menjawab benar ${score} dari ${questions.length} soal. ${goal ? `Target belajarmu: “${goal}”. ` : ""}${points >= 80 ? "Luar biasa! Pemahamanmu sudah sangat baik." : points >= 60 ? "Bagus! Periksa kembali soal yang belum tepat." : "Tetap semangat. Pelajari pembahasan dan coba lagi."}`;
@@ -918,7 +935,7 @@
 
   $("latihanStart").addEventListener("click", () => {
     if (!startingFromPlan) {
-      const currentPlan = readSavedPlan();
+      const currentPlan = readSRLPlan();
       activePlanId = currentPlan?.status === "in_progress" ? currentPlan.id : null;
     }
     if (!selected.size) {
@@ -1015,578 +1032,32 @@
       link.classList.toggle("active", link.dataset.page === "Latihan Soal"),
     );
   }
-  // Rencana Belajarku: rencana memakai materi yang dipilih pada kartu latihan di bawah.
-  const planFieldsWrap = $("srlPlanFields");
-  const planMessage = $("srlPlanMessage");
-  const planKey = "br_srl_learning_plan_v2";
-  const planFields = ["srlPlanPurpose","srlPlanTarget","srlPlanStrategy","srlPlanDifficulty","srlPlanConfidence","srlPlanDuration"];
-  const planMaterialWrap = $("srlPlanMaterials");
-  const planActivityWrap = $("srlPlanActivities");
-  const readChecked = (wrap) => [...(wrap?.querySelectorAll('input[type="checkbox"]:checked') || [])].map((input) => input.value);
-  const setChecked = (wrap, values) => wrap?.querySelectorAll('input[type="checkbox"]').forEach((input) => { input.checked = values.includes(input.value); });
-  const activityNames = { material:"Materi", video:"Video", explore:"Eksplorasi 3D", practice:"Latihan Soal", quiz:"Kuis" };
-  const materialNames = { kubus:"Kubus", balok:"Balok", prisma:"Prisma", limas:"Limas", tabung:"Tabung", kerucut:"Kerucut", bola:"Bola" };
-  const multiSelectLabels = {
-    srlPlanMaterials: materialNames,
-    srlPlanActivities: activityNames,
-  };
-  const refreshMultiSelectSummaries = () => Object.entries(multiSelectLabels).forEach(([id, labels]) => {
-    const menu = $(id);
-    const summary = menu?.closest(".srl-multiselect")?.querySelector(".srl-multiselect-summary");
-    if (!menu || !summary) return;
-    const chosen = [...menu.querySelectorAll('input[type="checkbox"]:checked')].map((input) => labels[input.value] || input.value);
-    summary.textContent = chosen.length ? chosen.join(", ") : (id === "srlPlanMaterials" ? "Pilih materi bangun ruang" : "Pilih aktivitas belajar");
-    summary.title = summary.textContent;
-  });
-  document.querySelectorAll("#srlPlanCard .srl-multiselect").forEach((dropdown) => {
-    const trigger = dropdown.querySelector(".srl-multiselect-trigger");
-    const menu = dropdown.querySelector(".srl-multiselect-menu");
-    trigger?.addEventListener("click", () => {
-      const opening = menu?.hidden;
-      document.querySelectorAll("#srlPlanCard .srl-multiselect").forEach((other) => {
-        other.classList.remove("is-open");
-        other.querySelector(".srl-multiselect-menu")?.setAttribute("hidden", "");
-        other.querySelector(".srl-multiselect-trigger")?.setAttribute("aria-expanded", "false");
-      });
-      if (opening && menu) {
-        menu.hidden = false;
-        dropdown.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
-      }
-    });
-    menu?.addEventListener("change", refreshMultiSelectSummaries);
-  });
-  document.addEventListener("click", (event) => {
-    if (event.target.closest("#srlPlanCard .srl-multiselect")) return;
-    document.querySelectorAll("#srlPlanCard .srl-multiselect").forEach((dropdown) => {
-      dropdown.classList.remove("is-open");
-      dropdown.querySelector(".srl-multiselect-menu")?.setAttribute("hidden", "");
-      dropdown.querySelector(".srl-multiselect-trigger")?.setAttribute("aria-expanded", "false");
-    });
-  });
-  const readSavedPlan = () => { try { return JSON.parse(localStorage.getItem(planKey) || "null"); } catch (_) { return null; } };
-  let savedPlan = readSavedPlan();
-  const setPlanMessage = (message) => { if (planMessage) planMessage.textContent = message; };
-  if (savedPlan) {
-    planFields.forEach((id) => { if ($(id) && savedPlan[id] != null) $(id).value = savedPlan[id]; });
-    if (Array.isArray(savedPlan.topics) && savedPlan.topics.length) {
-      selected = new Set(savedPlan.topics.filter((key) => topics[key]));
-      setChecked(planMaterialWrap, savedPlan.topics);
-      if (Array.isArray(savedPlan.activities)) setChecked(planActivityWrap, savedPlan.activities);
-      refreshMultiSelectSummaries();
-      if (!selected.size) selected = new Set(["kubus"]);
+
+  // Jembatan terbatas dari pengelola SRL ke modul Latihan Soal.
+  window.BangunRuangLatihan = {
+    configureFromPlan(plan) {
+      const validTopics = [...new Set((plan?.topics || []).filter((key) => topics[key]))];
+      if (!validTopics.length) return false;
+      selected = new Set(validTopics);
       syncSelection();
-      setPlanMessage(`Rencana tersimpan dimuat: ${savedPlan.topics.map((key) => topics[key]?.name).filter(Boolean).join(", ")}. Kamu dapat menyesuaikannya.`);
-    }
-  }
-  const updatePlanPreview = () => {
-    const purpose = $("srlPlanPurpose")?.selectedOptions?.[0]?.textContent?.trim();
-    const target = $("srlPlanTarget")?.selectedOptions?.[0]?.textContent?.trim();
-    const strategy = $("srlPlanStrategy")?.value;
-    const confidence = $("srlPlanConfidence")?.value;
-    const duration = $("srlPlanDuration")?.value;
-    if (!purpose && !target && !strategy) return;
-    const confidenceNote = confidence === "berusaha" ? "Latihan akan dimulai dengan urutan soal yang lebih bertahap." : confidence === "yakin" ? "Soal dengan tantangan lebih tinggi akan diprioritaskan." : "Urutan soal disesuaikan dengan tingkat kesulitan pilihanmu.";
-    setPlanMessage(`Rencana sementara: ${purpose || "tujuan belum dipilih"} · target ${target || "belum dipilih"} · strategi ${strategy || "belum dipilih"} · ${duration || 30} menit. ${confidenceNote}`);
-  };
-  ["srlPlanPurpose","srlPlanTarget","srlPlanStrategy","srlPlanConfidence","srlPlanDifficulty","srlPlanDuration"].forEach((id) => $(id)?.addEventListener("change", updatePlanPreview));
-  [planMaterialWrap, planActivityWrap].forEach((wrap) => wrap?.addEventListener("change", updatePlanPreview));
-  refreshMultiSelectSummaries();
-
-  $("srlResetPlan")?.addEventListener("click", () => {
-    // Reset menghapus rencana tersimpan agar tombol Mulai tidak memakai pilihan lama.
-    planFields.forEach((id) => {
-      const field = $(id);
-      if (!field) return;
-      if (field.tagName === "SELECT") field.selectedIndex = 0;
-      else field.value = "";
-    });
-    if ($("srlPlanDifficulty")) $("srlPlanDifficulty").value = "sedang";
-    if ($("srlPlanDuration")) $("srlPlanDuration").value = "30";
-    setChecked(planMaterialWrap, ["kubus"]);
-    setChecked(planActivityWrap, ["material"]);
-    refreshMultiSelectSummaries();
-    localStorage.removeItem(planKey);
-    savedPlan = null;
-    activePlanId = null;
-    window.dispatchEvent(new CustomEvent("br:srl-plan-reset"));
-    selected = new Set(["kubus"]);
-    syncSelection();
-    setPlanMessage("Rencana direset. Pilih kembali materi dan aktivitas yang ingin kamu lakukan.");
-    window.showToast?.("Rencana belajar berhasil direset.");
-  });
-  // Ekspor rencana belajar: tersedia secara lokal tanpa layanan/server tambahan.
-  const planExportValue = (id) => {
-    const field = $(id);
-    if (!field) return "—";
-    return field.selectedOptions?.[0]?.textContent?.trim() || field.value || "—";
-  };
-  const planLabels = {
-    srlPlanPurpose: { new:"Mempelajari materi baru", review:"Mengulangi materi", deepen:"Memperdalam pemahaman", practice:"Mempersiapkan latihan soal", test:"Menguji kemampuan" },
-    srlPlanTarget: { "Memahami sifat dan unsur bangun ruang":"Memahami sifat dan unsur", "Mengenali dan memahami jaring-jaring":"Mengenali jaring-jaring", "Menghitung luas permukaan":"Menghitung luas permukaan", "Menghitung volume":"Menghitung volume", "Menyelesaikan soal penerapan":"Menyelesaikan soal penerapan" },
-    srlPlanConfidence: { yakin:"Yakin", cukup:"Cukup yakin", berusaha:"Perlu berusaha" },
-    srlPlanDifficulty: { mudah:"Mudah", sedang:"Sedang", sulit:"Sulit" },
-  };
-  const savedPlanLabel = (id, plan) => planLabels[id]?.[plan[id]] || plan[id] || "—";
-  const getPlanExportRows = (plan) => [
-    ["Materi yang dipilih", (plan.topics || []).map((key) => topics[key]?.name).filter(Boolean).join(", ") || "—"],
-    ["Aktivitas Belajar", (plan.activities || []).map((key) => activityNames[key] || key).join(" → ") || "—"],
-    ["Tujuan Belajar", savedPlanLabel("srlPlanPurpose", plan)],
-    ["Target Belajar", savedPlanLabel("srlPlanTarget", plan)],
-    ["Strategi Belajar", savedPlanLabel("srlPlanStrategy", plan)],
-    ["Keyakinan Diri", savedPlanLabel("srlPlanConfidence", plan)],
-    ["Tingkat Kesulitan", savedPlanLabel("srlPlanDifficulty", plan)],
-    ["Durasi Belajar", `${plan.srlPlanDuration || "—"} menit`],
-    ["Status Rencana", plan.status === "completed" ? "Selesai" : (plan.status === "in_progress" ? "Sedang dikerjakan" : "Direncanakan")],
-    ["Hasil Latihan", plan.resultScore != null ? `${plan.resultScore}% (${plan.correctAnswers}/${plan.totalQuestions} benar)` : "Belum dikerjakan"],
-    ["Disimpan Pada", new Date(plan.savedAt || Date.now()).toLocaleString("id-ID")],
-  ];
-  const escapeExportHtml = (value) => String(value ?? "—").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[char]);
-  const planExportDocument = (plan, title) => {
-    const rows = getPlanExportRows(plan);
-    return `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${escapeExportHtml(title)}</title>
-      <style>body{font-family:Arial,sans-serif;color:#26345c;margin:32px}h1{color:#54249a;margin-bottom:6px}p{color:#58647c}table{border-collapse:collapse;width:100%;margin-top:22px}th,td{border:1px solid #cbd5e8;padding:10px;text-align:left;vertical-align:top}th{background:#eee9ff;width:32%}tr:nth-child(even) td{background:#f8faff}.foot{margin-top:24px;font-size:12px;color:#68748a}</style></head>
-      <body><h1>Rencana Belajarku</h1><p>BangunRuangAR · Catatan perencanaan belajar siswa</p><table><tbody>${rows.map(([label,value]) => `<tr><th>${escapeExportHtml(label)}</th><td>${escapeExportHtml(value)}</td></tr>`).join("")}</tbody></table><p class="foot">Dokumen dibuat dari fitur Rencana Belajarku BangunRuangAR.</p></body></html>`;
-  };
-  const downloadPlanBlob = (content, mime, filename) => {
-    const blob = new Blob(["\ufeff", content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  };
-  const closePlanExportDialog = () => {
-    const dialog = $("srlPlanExportDialog");
-    if (dialog) dialog.remove();
-  };
-  const exportSavedPlan = (format) => {
-    const plan = readSavedPlan();
-    if (!plan) {
-      setPlanMessage("Simpan rencana terlebih dahulu sebelum mengunduh dokumen.");
-      return;
-    }
-    const savedDate = new Date(plan.savedAt || Date.now());
-    const safeDate = Number.isNaN(savedDate.getTime()) ? new Date().toISOString().slice(0,10) : savedDate.toISOString().slice(0,10);
-    const baseName = `Rencana-Belajar-BangunRuangAR-${safeDate}`;
-    const html = planExportDocument(plan, "Rencana Belajarku");
-    if (format === "excel") {
-      // Format SpreadsheetML berbasis HTML (.xls), dapat dibuka langsung di Microsoft Excel.
-      downloadPlanBlob(html, "application/vnd.ms-excel;charset=utf-8", `${baseName}.xls`);
-      setPlanMessage("Rencana berhasil diekspor ke Excel. Buka file .xls menggunakan Microsoft Excel atau aplikasi spreadsheet yang kompatibel.");
-    } else if (format === "word") {
-      // Dokumen HTML berformat Word (.doc), kompatibel untuk dibuka dan diedit di Microsoft Word.
-      downloadPlanBlob(html, "application/msword;charset=utf-8", `${baseName}.doc`);
-      setPlanMessage("Rencana berhasil diekspor ke Word. File .doc dapat dibuka dan diedit menggunakan Microsoft Word.");
-    } else if (format === "pdf") {
-      const printWindow = window.open("", "_blank");
-      if (!printWindow) {
-        setPlanMessage("Jendela PDF diblokir browser. Izinkan pop-up untuk situs ini, lalu coba ekspor PDF kembali.");
-        window.showToast?.("Izinkan pop-up browser untuk membuat PDF.");
-        return;
-      }
-      printWindow.document.open();
-      printWindow.document.write(`${html}<script>window.addEventListener('load',function(){setTimeout(function(){window.print();},250);});<\/script>`);
-      printWindow.document.close();
-      setPlanMessage("Jendela cetak dibuka. Pilih ‘Save as PDF’ atau ‘Simpan sebagai PDF’ pada tujuan printer.");
-    }
-    closePlanExportDialog();
-  };
-  const showPlanExportDialog = () => {
-    closePlanExportDialog();
-    const overlay = document.createElement("div");
-    overlay.id = "srlPlanExportDialog";
-    overlay.setAttribute("role", "presentation");
-    Object.assign(overlay.style, { position:"fixed", inset:"0", zIndex:"10050", display:"grid", placeItems:"center", padding:"18px", background:"rgba(31,27,65,.42)" });
-    const panel = document.createElement("section");
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "true");
-    panel.setAttribute("aria-labelledby", "srlPlanExportTitle");
-    Object.assign(panel.style, { width:"min(460px,100%)", boxSizing:"border-box", padding:"22px", borderRadius:"20px", border:"1px solid #d9d0f3", background:"linear-gradient(145deg,#fff 0%,#f4f1ff 100%)", boxShadow:"0 18px 55px rgba(35,22,86,.25)", color:"#27265c", fontFamily:"inherit" });
-    const heading = document.createElement("h3");
-    heading.id = "srlPlanExportTitle";
-    heading.textContent = "Unduh Rencana Belajar";
-    Object.assign(heading.style, { margin:"0 0 7px", fontSize:"20px", fontWeight:"800" });
-    const description = document.createElement("p");
-    description.textContent = "Rencana sudah tersimpan di perangkat ini. Pilih format dokumen yang ingin kamu unduh.";
-    Object.assign(description.style, { margin:"0 0 16px", fontSize:"13px", lineHeight:"1.5", color:"#59627c" });
-    const options = document.createElement("div");
-    Object.assign(options.style, { display:"grid", gridTemplateColumns:"1fr", gap:"9px" });
-    const choices = [
-      ["excel", "📊  Excel (.xls)", "Tabel rencana belajar"],
-      ["word", "📝  Word (.doc)", "Dokumen yang dapat diedit"],
-      ["pdf", "📄  PDF", "Buka dialog cetak / simpan PDF"],
-    ];
-    choices.forEach(([format,label,sub]) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.innerHTML = `<strong>${label}</strong><small>${sub}</small>`;
-      Object.assign(button.style, { display:"flex", flexDirection:"column", alignItems:"flex-start", gap:"3px", padding:"11px 14px", border:"1px solid #cfc4f0", borderRadius:"12px", background:"#fff", color:"#35266f", cursor:"pointer", font:"inherit", textAlign:"left" });
-      button.querySelector("small").style.cssText = "font-size:11px;color:#68718a";
-      button.addEventListener("click", () => exportSavedPlan(format));
-      options.append(button);
-    });
-    const close = document.createElement("button");
-    close.type = "button";
-    close.textContent = "Nanti saja";
-    Object.assign(close.style, { marginTop:"13px", padding:"8px 14px", border:"1px solid #d8d1eb", borderRadius:"999px", background:"#f4f0ff", color:"#5b4b89", cursor:"pointer", font:"inherit", fontSize:"12px", fontWeight:"700" });
-    close.addEventListener("click", closePlanExportDialog);
-    panel.append(heading, description, options, close);
-    overlay.append(panel);
-    overlay.addEventListener("click", (event) => { if (event.target === overlay) closePlanExportDialog(); });
-    document.body.append(overlay);
-    close.focus();
-  };
-
-  $("srlSavePlan")?.addEventListener("click", () => {
-    const topicsChosen = readChecked(planMaterialWrap);
-    const activitiesChosen = readChecked(planActivityWrap);
-    const required = ["srlPlanPurpose","srlPlanTarget","srlPlanStrategy","srlPlanConfidence"];
-    if (!topicsChosen.length || !activitiesChosen.length || required.some((id) => !$(id)?.value)) {
-      setPlanMessage("Pilih minimal satu materi, satu aktivitas, serta lengkapi tujuan, target, strategi, dan keyakinan diri.");
-      window.showToast?.("Lengkapi rencana belajarmu terlebih dahulu.");
-      return;
-    }
-    selected = new Set(topicsChosen);
-    syncSelection();
-    savedPlan = { id: `plan-${Date.now()}`, topics: topicsChosen, activities: activitiesChosen, ...Object.fromEntries(planFields.map((id) => [id, $(id).value])), status: "planned", completedActivities: [], currentActivityIndex: 0, savedAt: new Date().toISOString() };
-    localStorage.setItem(planKey, JSON.stringify(savedPlan));
-    window.dispatchEvent(new CustomEvent("br:srl-plan-saved", { detail: { plan: savedPlan } }));
-    setPlanMessage(`Rencana tersimpan: ${topicsChosen.map((key) => materialNames[key]).join(", ")} · aktivitas ${activitiesChosen.map((key) => activityNames[key]).join(" → ")} · ${savedPlan.srlPlanDuration} menit.`);
-    window.showToast?.("Rencana belajarmu berhasil disimpan.");
-    showPlanExportDialog();
-  });
-  $("srlStartPlan")?.addEventListener("click", () => {
-    const plan = readSavedPlan();
-    if (!plan) {
-      setPlanMessage("Simpan rencanamu terlebih dahulu sebelum memulai latihan sesuai rencana.");
-      window.showToast?.("Simpan rencana belajar terlebih dahulu.");
-      return;
-    }
-
-    // Gunakan data rencana yang benar-benar disimpan, bukan perubahan form yang belum disimpan.
-    planFields.forEach((id) => {
-      const field = $(id);
-      if (field && plan[id] != null) field.value = plan[id];
-    });
-
-    const plannedTopics = [...new Set((plan.topics || []).filter((key) => topics[key]))];
-    const plannedActivities = [...new Set((plan.activities || ["material"]).filter((key) => Object.hasOwn(activityNames, key)))];
-    if (!plannedTopics.length || !plannedActivities.length) {
-      setPlanMessage("Rencana belum memiliki materi atau aktivitas yang valid. Periksa pilihan lalu simpan kembali.");
-      window.showToast?.("Pilih dan simpan minimal satu materi latihan.");
-      return;
-    }
-    const requiredPlanValues = ["srlPlanPurpose", "srlPlanTarget", "srlPlanStrategy", "srlPlanConfidence"];
-    if (requiredPlanValues.some((id) => !plan[id])) {
-      setPlanMessage("Rencana tersimpan belum lengkap. Lengkapi tujuan, target, strategi, dan keyakinan diri, lalu simpan kembali.");
-      window.showToast?.("Lengkapi rencana belajar terlebih dahulu.");
-      return;
-    }
-
-    selected = new Set(plannedTopics);
-    setChecked(planMaterialWrap, plannedTopics);
-    setChecked(planActivityWrap, plannedActivities);
-    syncSelection();
-    if (difficultySelect && ["mudah", "sedang", "sulit"].includes(plan.srlPlanDifficulty)) {
-      difficultySelect.value = plan.srlPlanDifficulty;
-    }
-    if (countSelect) {
-      const maxAvailable = selected.size * 5;
+      if (["mudah", "sedang", "sulit"].includes(plan.srlPlanDifficulty)) difficultySelect.value = plan.srlPlanDifficulty;
+      const available = validTopics.length * 5;
       const duration = Number(plan.srlPlanDuration || 30);
       const preferred = duration <= 30 ? 5 : duration <= 45 ? 10 : 15;
-      const supportedCounts = [...countSelect.options]
-        .filter((option) => !option.disabled)
-        .map((option) => Number(option.value))
-        .filter((value) => value <= maxAvailable);
-      const chosenCount = supportedCounts.filter((value) => value <= preferred).pop()
-        || supportedCounts[supportedCounts.length - 1]
-        || 5;
-      countSelect.value = String(chosenCount);
-    }
-
-    const targetText = planLabels.srlPlanTarget?.[plan.srlPlanTarget] || plan.srlPlanTarget;
-    const topicKey = plannedTopics[0];
-    const topicName = topics[topicKey]?.name || "Kubus";
-
-    // Target menentukan bagian materi yang dibuka; strategi menentukan
-    // pendekatan aktivitasnya. Siswa tidak otomatis dilempar ke latihan soal.
-    const resolvePlanRoute = () => {
-      const purpose = plan.srlPlanPurpose;
-      const strategy = plan.srlPlanStrategy;
-      const target = plan.srlPlanTarget;
-      const difficulty = plan.srlPlanDifficulty || "sedang";
-      const confidence = plan.srlPlanConfidence || "cukup";
-      const duration = Number(plan.srlPlanDuration || 30);
-      const stageByTarget = {
-        "Memahami sifat dan unsur bangun ruang": "shape",
-        "Mengenali dan memahami jaring-jaring": "build",
-        "Menghitung luas permukaan": "formula",
-        "Menghitung volume": "formula",
-        "Menyelesaikan soal penerapan": "formula",
-      };
-      const stage = stageByTarget[target] || "observe";
-      const lowConfidence = confidence === "berusaha";
-      const highConfidence = confidence === "yakin";
-      const foundationalTarget = [
-        "Memahami sifat dan unsur bangun ruang",
-        "Mengenali dan memahami jaring-jaring",
-      ].includes(target);
-      const needsScaffold = lowConfidence || (difficulty === "sulit" && confidence !== "yakin");
-      const challengeReady = highConfidence && difficulty === "sulit";
-      let page = "material";
-      let next = [];
-      let reason = "Mempelajari bagian Materi sesuai target";
-      let guidance = "";
-
-      // Tujuan belajar menentukan aktivitas utama; kesulitan dan keyakinan
-      // mengatur bantuan dan urutan pendukung tanpa menghapus pilihan siswa.
-      if (purpose === "test") {
-        page = "quiz";
-        reason = "Menguji kemampuan melalui Kuis";
-      } else if (purpose === "practice") {
-        page = "practice";
-        reason = "Mengerjakan Latihan Soal sesuai tingkat kesulitan";
-      } else if (purpose === "review") {
-        page = "material";
-        reason = "Mengulangi bagian Materi yang sesuai target";
-        if (needsScaffold) next = ["video", "practice"];
-        else if (strategy === "Mengamati model 3D") next = ["explore", "practice"];
-        else next = ["practice"];
-      } else if (needsScaffold && (purpose === "new" || purpose === "deepen")) {
-        page = "video";
-        next = ["material", ...(foundationalTarget ? ["explore"] : []), "practice"];
-        reason = "Memulai dengan video dan penguatan konsep sebelum latihan";
-      } else if (strategy === "Mengamati model 3D") {
-        page = "explore";
-        next = ["material", "practice"];
-        reason = "Mengamati model 3D untuk membangun pemahaman visual";
-      } else if (strategy === "Mengingat materi dan rumus") {
-        page = "video";
-        next = ["material", "practice"];
-        reason = "Meninjau penjelasan melalui video sebelum mempelajari target";
-      } else if (strategy === "Mencoba soal secara mandiri") {
-        page = "material";
-        next = ["practice"];
-        reason = "Meninjau konsep inti terlebih dahulu, kemudian mencoba soal secara mandiri";
-      } else if (strategy === "Menggabungkan beberapa strategi") {
-        page = foundationalTarget ? "explore" : "video";
-        next = ["material", "practice"];
-        reason = foundationalTarget
-          ? "Mengamati model 3D, membaca materi, lalu mengerjakan latihan"
-          : "Menonton video, membaca materi, lalu mengerjakan latihan";
-      } else {
-        page = "material";
-        next = ["practice"];
-        reason = "Membaca pembahasan Materi sesuai target";
-      }
-
-      if (challengeReady && purpose !== "test" && purpose !== "practice") {
-        guidance = "Keyakinanmu tinggi dan target cukup menantang; setelah memahami konsep, lanjutkan ke soal tantangan.";
-        if (!next.includes("practice")) next.push("practice");
-      } else if (needsScaffold) {
-        guidance = "Karena kamu memilih perlu berusaha atau targetnya menantang, gunakan video/pembahasan sebagai bantuan sebelum mengerjakan soal.";
-      } else if (difficulty === "mudah") {
-        guidance = "Mulai dari contoh dan soal dasar, lalu naikkan tantangan setelah merasa siap.";
-      } else {
-        guidance = "Ikuti urutan konsep, eksplorasi, dan latihan untuk memeriksa pemahaman.";
-      }
-
-      // Durasi menjadi perkiraan cakupan kegiatan, bukan batas waktu otomatis.
-      const timePlan = duration <= 15
-        ? "Fokus pada satu aktivitas utama dan satu pemeriksaan singkat."
-        : duration <= 30
-          ? "Selesaikan aktivitas utama, lalu lanjutkan satu aktivitas penguatan."
-          : duration <= 45
-            ? "Sisihkan waktu untuk konsep, eksplorasi, dan latihan."
-            : "Gunakan sesi untuk konsep, eksplorasi, latihan, dan pemeriksaan hasil.";
-
-      return { page, stage, next, reason, guidance, timePlan, difficulty, confidence, duration };
-    };
-    const planRoute = resolvePlanRoute();
-    // Aktivitas yang dipilih siswa menjadi rute awal; tujuan, strategi,
-    // kesulitan, keyakinan, dan durasi tetap dipakai untuk rekomendasi/pengaturan.
-    const completedBeforeStart = new Set(plan.completedActivities || []);
-    let resumeIndex = Math.min(Math.max(0, Number(plan.currentActivityIndex) || 0), plannedActivities.length - 1);
-    while (resumeIndex < plannedActivities.length && completedBeforeStart.has(plannedActivities[resumeIndex])) resumeIndex++;
-    if (resumeIndex >= plannedActivities.length) {
-      setPlanMessage("Semua aktivitas rencana ini sudah selesai. Buat rencana baru jika ingin memulai sesi berikutnya.");
-      window.showToast?.("Rencana belajar sudah selesai.");
-      return;
-    }
-    const firstActivity = plannedActivities[resumeIndex];
-    const activityRoute = { material:"material", video:"video", explore:"explore", practice:"practice", quiz:"quiz" };
-    plan.currentActivityIndex = resumeIndex;
-    planRoute.page = activityRoute[firstActivity] || planRoute.page;
-    planRoute.next = plannedActivities.slice(resumeIndex + 1).map((key) => activityRoute[key]);
-    planRoute.reason = `Aktivitas sesuai urutan rencanamu: ${activityNames[firstActivity]}`;
-    plan.status = "in_progress";
-    plan.startedAt = new Date().toISOString();
-    plan.actualTopics = plannedTopics;
-    plan.currentTopicIndex = 0;
-    plan.currentTopic = topicKey;
-    plan.routePage = planRoute.page;
-    plan.routeStage = planRoute.stage || null;
-    plan.nextSuggestedPages = planRoute.next || [];
-    plan.recommendation = { difficulty: planRoute.difficulty, confidence: planRoute.confidence, duration: planRoute.duration, guidance: planRoute.guidance, timePlan: planRoute.timePlan };
-    plan.lastActivityAt = plan.startedAt;
-    localStorage.setItem(planKey, JSON.stringify(plan));
-    savedPlan = plan;
-    activePlanId = plan.id;
-    plan.currentActivityIndex = Math.max(0, Number(plan.currentActivityIndex) || 0);
-    window.dispatchEvent(new CustomEvent("br:srl-plan-started", { detail: { plan } }));
-
-    const topicNames = plannedTopics.map((key) => topics[key]?.name).filter(Boolean);
-    const additionalTopicsNote = topicNames.length > 1
-      ? ` Materi berikutnya dalam rencanamu: ${topicNames.slice(1).join(", ")}.`
-      : "";
-    const nextStepsNote = (planRoute.next || []).length
-      ? ` Langkah berikutnya: ${(planRoute.next || []).map((page) => page === "material" ? "Materi" : page === "practice" ? "Latihan Soal" : page === "video" ? "Video" : page === "explore" ? "Eksplorasi 3D" : page).join(" → ")}.`
-      : "";
-    setPlanMessage(`Rencana dimulai: ${topicName} · ${targetText} · ${plan.srlPlanStrategy}. ${planRoute.reason}. ${planRoute.guidance} ${planRoute.timePlan}${nextStepsNote}${additionalTopicsNote} Setelah aktivitas selesai, periksa hasilnya di Progres Belajar.`);
-    window.trackBangunRuangActivity?.("srl_plan_started", {
-      title: `Rencana belajar ${topicName}`,
-      material: topicName,
-      purpose: plan.srlPlanPurpose,
-      target: plan.srlPlanTarget,
-      strategy: plan.srlPlanStrategy,
-      difficulty: plan.srlPlanDifficulty,
-      confidence: plan.srlPlanConfidence,
-      duration: plan.srlPlanDuration,
-      destination: planRoute.page,
-    });
-
-    const materialOpeners = {
-      kubus: { opener: "openKubusMaterial", view: "kubusView", step: "kubus" },
-      balok: { opener: "openBalokMaterial", view: "balokView", step: "kubus" },
-      prisma: { opener: "openPrismaMaterial", view: "prismaView", step: "prisma" },
-      limas: { opener: "openLimasMaterial", view: "limasView", step: "kubus" },
-      tabung: { opener: "openTabungMaterial", view: "tabungView", step: "tabung" },
-      kerucut: { opener: "openKerucutMaterial", view: "kerucutView", step: "kubus" },
-      bola: { opener: "openBolaMaterial", view: "bolaView", step: "bola" },
-    };
-    const shapeKeys = {
-      kubus: "kubus", balok: "balok", prisma: "prisma",
-      limas: "limas", tabung: "tabung", kerucut: "kerucut", bola: "bola",
-    };
-
-    if (planRoute.page === "practice") {
-      // Pertahankan alur latihan, pembahasan, skor, dan evaluasi yang sudah ada.
-      const previewQuestions = buildQuestions();
-      if (!previewQuestions.length) {
-        plan.status = "planned";
-        delete plan.startedAt;
-        localStorage.setItem(planKey, JSON.stringify(plan));
-        savedPlan = plan;
-        activePlanId = null;
-        setPlanMessage("Soal belum dapat disiapkan. Periksa materi dan pengaturan latihan, lalu coba kembali.");
-        window.showToast?.("Belum ada soal yang dapat dimulai.");
-        return;
-      }
+      const supported = [...countSelect.options].filter((option) => !option.disabled).map((option) => Number(option.value)).filter((value) => value <= available);
+      countSelect.value = String(supported.filter((value) => value <= preferred).pop() || supported[supported.length - 1] || Math.min(5, available));
+      activePlanId = plan.id || null;
+      return true;
+    },
+    startFromPlan(plan) {
+      if (!this.configureFromPlan(plan)) return false;
       startingFromPlan = true;
-      $("latihanStart").click();
+      $("latihanStart")?.click();
       startingFromPlan = false;
-      if (!workspace.hidden) {
-        window.showToast?.(`Latihan ${topicName} dimulai sesuai rencana.`);
-      } else {
-        plan.status = "planned";
-        delete plan.startedAt;
-        localStorage.setItem(planKey, JSON.stringify(plan));
-        savedPlan = plan;
-        activePlanId = null;
-        setPlanMessage("Latihan belum berhasil dibuka. Silakan coba kembali.");
-      }
-      return;
-    }
+      return !workspace.hidden;
+    },
+  };
 
-    if (planRoute.page === "quiz") {
-      if (typeof window.navigateToPage === "function") window.navigateToPage("Kuis");
-      const quizOpener = window.openKuisForPlan;
-      if (typeof quizOpener !== "function" || !quizOpener({ topic: topicName, topics: plannedTopics.map((key) => topics[key]?.name).filter(Boolean), difficulty: plan.srlPlanDifficulty, planId: plan.id })) {
-        plan.status = "planned";
-        delete plan.startedAt;
-        localStorage.setItem(planKey, JSON.stringify(plan));
-        savedPlan = plan;
-        activePlanId = null;
-        setPlanMessage("Halaman Kuis belum siap dibuka. Silakan muat ulang halaman dan coba kembali.");
-        window.showToast?.("Kuis belum dapat dibuka.");
-        return;
-      }
-      window.showToast?.(`Kuis ${topicName} disiapkan sesuai rencana. Setelah selesai, hasilnya tercatat di Progres Belajar.`);
-      return;
-    }
-
-    if (planRoute.page === "video") {
-      if (typeof window.navigateToPage === "function") window.navigateToPage("Video");
-      const opened = window.openVideoForPlan?.(topicKey);
-      if (!opened) {
-        plan.status = "planned";
-        delete plan.startedAt;
-        localStorage.setItem(planKey, JSON.stringify(plan));
-        savedPlan = plan;
-        activePlanId = null;
-        setPlanMessage(`Video ${topicName} belum dapat dibuka. Kamu dapat memulai dari halaman Materi.`);
-        return;
-      }
-      const nextText = (planRoute.next || []).map((page) => page === "material" ? "Materi" : page === "practice" ? "Latihan Soal" : page === "video" ? "Video" : page === "explore" ? "Eksplorasi 3D" : page).join(" → ");
-      window.showToast?.(`Video ${topicName} dibuka. Setelah menonton, lanjutkan ke ${nextText || "Materi"} sesuai rencana.`);
-      return;
-    }
-
-    if (planRoute.page === "explore") {
-      if (typeof window.navigateToPage === "function") {
-        window.navigateToPage("Eksplorasi 3D");
-        window.setTimeout(() => {
-          const shapeButton = document.querySelector(`.shape-option[data-shape="${shapeKeys[topicKey]}"]`);
-          if (shapeButton) {
-            shapeButton.click();
-            window.showToast?.(`Amati model 3D ${topicName}, lalu lanjutkan sesuai target belajarmu.`);
-          } else {
-            window.showToast?.("Halaman Eksplorasi 3D terbuka, tetapi model pilihan belum ditemukan.");
-          }
-        }, 180);
-      } else {
-        window.showToast?.("Halaman Eksplorasi 3D belum dapat dibuka.");
-      }
-      return;
-    }
-
-    const materialConfig = materialOpeners[topicKey];
-    const opener = window[materialConfig?.opener];
-    if (typeof opener !== "function") {
-      plan.status = "planned";
-      delete plan.startedAt;
-      localStorage.setItem(planKey, JSON.stringify(plan));
-      savedPlan = plan;
-      activePlanId = null;
-      setPlanMessage(`Pembuka materi ${topicName} belum tersedia. Silakan muat ulang halaman.`);
-      window.showToast?.(`Materi ${topicName} belum dapat dibuka.`);
-      return;
-    }
-
-    window.registerPlannedMaterial?.(topicName);
-    opener();
-    if (planRoute.stage && planRoute.stage !== "observe") {
-      window.setTimeout(() => {
-        const materialView = document.getElementById(materialConfig.view);
-        const stageButton = materialView?.querySelector(
-          `[data-${materialConfig.step}-step="${planRoute.stage}"]`
-        );
-        if (stageButton) stageButton.click();
-        window.showToast?.(`${topicName}: bagian ${targetText.toLocaleLowerCase("id")} dibuka. Silakan pelajari penjelasannya.`);
-      }, 180);
-    } else {
-      const nextText = (planRoute.next || []).map((page) => page === "practice" ? "Latihan Soal" : page === "material" ? "Materi" : page).join(" → ");
-      window.showToast?.(nextText
-        ? `Materi ${topicName} dibuka. Setelah mempelajarinya, lanjutkan ke ${nextText}.`
-        : `Materi ${topicName} dibuka sesuai rencana belajarmu.`);
-    }
-  });
-
+  // Inisialisasi tampilan latihan; pengelolaan rencana SRL berada di rencana-belajar.js.
   syncSelection();
 })();
