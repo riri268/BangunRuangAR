@@ -22,7 +22,7 @@
     <link href="css/materi-kerucut.css" rel="stylesheet" />
     <link href="css/eksplorasi3d.css" rel="stylesheet" />
     <link href="css/video.css" rel="stylesheet" />
-    <link href="css/latihan-soal.css" rel="stylesheet" />
+    <link href="css/latihan-soal.css?v=result-appreciation-20261226" rel="stylesheet" />
     <link href="css/kuis.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/progress.css" rel="stylesheet" />
@@ -6113,55 +6113,99 @@
           hidden=""
           id="latihanResult"
         >
-          <div class="result-icon">🏆</div>
-          <p class="result-eyebrow">LATIHAN SELESAI</p>
-          <h2>Hebat! Kamu sudah menyelesaikan latihan.</h2>
-          <div class="result-score" id="resultScore">0</div>
-          <p id="resultSummary">
-            Terus berlatih agar semakin memahami bangun ruang.
-          </p>
-          <section
-            aria-label="Refleksi belajar mandiri"
-            class="reflection-panel"
-          >
-            <div class="reflection-heading">
-              <strong>Refleksi Belajar</strong>
-              <span>Evaluasi proses belajarmu sendiri</span>
+          <header class="result-banner">
+            <img
+              src="assets/images/latihansoal/icons/01_banner_hasil_latihan_soal.png"
+              alt="Hasil Latihan Soal"
+            />
+          </header>
+
+          <div class="result-main-card">
+            <div class="result-students">
+              <img
+                src="assets/images/latihansoal/icons/02_ilustrasi_dua_siswa.png"
+                alt="Dua siswa merayakan keberhasilan belajar"
+              />
             </div>
-            <label for="reflectionConfidence"
-              >Seberapa yakin kamu memahami materi setelah latihan?</label
-            >
-            <select id="reflectionConfidence">
-              <option value="">Pilih tingkat keyakinan</option>
-              <option value="Sangat yakin">Sangat yakin</option>
-              <option value="Cukup yakin">Cukup yakin</option>
-              <option value="Belum yakin">Belum yakin</option>
-            </select>
-            <label for="reflectionText"
-              >Apa yang sudah kamu pahami dan bagian mana yang masih perlu
-              dipelajari?</label
-            >
-            <textarea
-              id="reflectionText"
-              maxlength="500"
-              placeholder="Tuliskan refleksi singkatmu di sini..."
-              rows="3"
-            ></textarea>
-            <button class="save-reflection" id="saveReflection" type="button">
-              Simpan Refleksi
-            </button>
-            <p
-              aria-live="polite"
-              class="reflection-saved"
-              id="reflectionSaved"
-            ></p>
-          </section>
-          <div class="result-actions">
-            <button id="latihanReview" type="button">
-              Lihat Ringkasan Jawaban
-            </button>
-            <button id="latihanRetry" type="button">Ulangi Latihan</button>
+
+            <div class="result-score-column">
+              <p class="result-congrats" id="resultHeadline">Hebat! Latihanmu Selesai!</p>
+              <div class="result-score-card" id="resultScoreCard" data-tier="high">
+                <img
+                  class="result-medal"
+                  id="resultMedal"
+                  src="assets/images/latihansoal/icons/07_medali_emas.png"
+                  alt="Medali emas"
+                />
+                <div class="result-score-copy">
+                  <span>Nilai Kamu</span>
+                  <strong id="resultScore">0</strong>
+                  <small id="resultCorrectCount">(0 dari 0 benar)</small>
+                </div>
+              </div>
+              <p class="result-summary" id="resultSummary">
+                Terus berlatih agar semakin memahami bangun ruang.
+              </p>
+            </div>
+
+            <div class="result-message-card" id="resultMessageCard" aria-label="Apresiasi untuk siswa">
+              <img
+                src="assets/images/latihansoal/icons/03_balon_pesan_motivasi.png"
+                alt="Kamu Sudah Sangat Baik!"
+              />
+            </div>
+
+            <div class="result-action-images">
+              <button id="latihanReview" type="button" aria-label="Lihat Pembahasan">
+                <img
+                  src="assets/images/latihansoal/icons/04_tombol_lihat_pembahasan.png"
+                  alt="Lihat Pembahasan"
+                />
+              </button>
+              <button id="latihanRetry" type="button" aria-label="Ulangi Latihan">
+                <img
+                  src="assets/images/latihansoal/icons/05_tombol_ulangi_latihan.png"
+                  alt="Ulangi Latihan"
+                />
+              </button>
+              <button id="latihanBackToMaterial" type="button" aria-label="Kembali ke Materi">
+                <img
+                  src="assets/images/latihansoal/icons/06_tombol_kembali_ke_materi.png"
+                  alt="Kembali ke Materi"
+                />
+              </button>
+            </div>
           </div>
+
+          <section class="result-level-guide" aria-label="Panduan pesan motivasi berdasarkan hasil">
+            <div class="result-level-grid">
+              <article class="result-level-card result-level-high">
+                <img src="assets/images/latihansoal/icons/07_medali_emas.png" alt="" aria-hidden="true" />
+                <div>
+                  <strong>Luar biasa! 🎉</strong>
+                  <span class="result-level-pill">Tinggi (80–100)</span>
+                  <p>Pemahamanmu sudah sangat baik. Pertahankan dan lanjutkan ke materi berikutnya!</p>
+                </div>
+              </article>
+              <article class="result-level-card result-level-medium">
+                <img src="assets/images/latihansoal/icons/08_medali_perak.png" alt="" aria-hidden="true" />
+                <div>
+                  <strong>Bagus! 💪</strong>
+                  <span class="result-level-pill">Sedang (60–79)</span>
+                  <p>Kamu sudah memahami sebagian besar materi. Coba pelajari kembali bagian yang masih kurang, ya!</p>
+                </div>
+              </article>
+              <article class="result-level-card result-level-low">
+                <img src="assets/images/latihansoal/icons/09_medali_perunggu.png" alt="" aria-hidden="true" />
+                <div>
+                  <strong>Jangan menyerah! 💪</strong>
+                  <span class="result-level-pill">Rendah (&lt;60)</span>
+                  <p>Kamu masih perlu memperdalam materi ini. Yuk, pelajari kembali materinya, lihat pembahasannya, lalu coba lagi!</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
           <div class="result-review" hidden="" id="resultReview"></div>
         </section>
       </section>
@@ -6435,7 +6479,7 @@
     <script src="js/materi-limas.js"></script>
     <script src="js/eksplorasi3d.js"></script>
     <script src="js/video.js?v=20261225-srl-architecture2"></script>
-    <script src="js/latihan-soal.js?v=20261225-srl-architecture2"></script>
+    <script src="js/latihan-soal.js?v=balok-pastel-20261226b"></script>
     <script src="js/rencana-belajar.js?v=20261225-srl-architecture2"></script>
     <script src="js/kuis.js?v=20261225-srl-architecture1"></script>
     <script type="module" src="js/tabung-build-3d-v17.js"></script>

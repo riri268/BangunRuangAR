@@ -18,7 +18,7 @@
     "name": "Kubus",
     "qs": [
       {
-        "prompt": "Kubus memiliki ... sisi berbentuk persegi yang sama besar.",
+        "prompt": "Berapa banyak sisi berbentuk persegi yang sama besar pada sebuah kubus?",
         "choices": [
           "6",
           "4",
@@ -32,7 +32,7 @@
         "visual": "cube"
       },
       {
-        "prompt": "Jaring-jaring kubus yang benar tersusun atas ...",
+        "prompt": "Jaring-jaring kubus terdiri atas bangun datar berupa ...",
         "choices": [
           "6 persegi sama besar",
           "4 persegi dan 2 lingkaran",
@@ -46,7 +46,7 @@
         "visual": "net"
       },
       {
-        "prompt": "Sebuah kubus memiliki panjang rusuk 4 cm. Volume kubus tersebut adalah ...",
+        "prompt": "Sebuah kubus memiliki panjang rusuk 4 cm. Berapa volumenya?",
         "choices": [
           "16 cm³",
           "48 cm³",
@@ -60,7 +60,7 @@
         "visual": "cube"
       },
       {
-        "prompt": "Kubus dengan panjang rusuk 5 cm akan dilapisi seluruh permukaannya. Luas bahan minimum yang diperlukan adalah ...",
+        "prompt": "Sebuah kubus memiliki panjang rusuk 5 cm. Jika seluruh permukaannya akan dilapisi, berapa luas minimum bahan yang diperlukan?",
         "choices": [
           "25 cm²",
           "100 cm²",
@@ -74,7 +74,7 @@
         "visual": "cube"
       },
       {
-        "prompt": "Raka menyatakan bahwa kerangka kubus dengan rusuk 3 cm membutuhkan kawat 9 cm karena kubus memiliki 3 arah rusuk. Penilaian yang tepat adalah ...",
+        "prompt": "Raka menyatakan bahwa kerangka kubus dengan panjang rusuk 3 cm membutuhkan kawat sepanjang 9 cm. Berapa panjang kawat yang sebenarnya diperlukan untuk membuat seluruh kerangka kubus?",
         "choices": [
           "9 cm",
           "18 cm",
@@ -93,7 +93,7 @@
     "name": "Balok",
     "qs": [
       {
-        "prompt": "Balok mempunyai berapa sisi, rusuk, dan titik sudut secara berurutan?",
+        "prompt": "Berapakah jumlah sisi, rusuk, dan titik sudut pada sebuah balok secara berurutan?",
         "choices": [
           "6 sisi, 12 rusuk, 8 titik sudut",
           "6 sisi, 8 rusuk, 12 titik sudut",
@@ -107,7 +107,7 @@
         "visual": "cuboid"
       },
       {
-        "prompt": "Jaring-jaring balok tersusun atas ...",
+        "prompt": "Jaring-jaring balok terdiri atas ...",
         "choices": [
           "6 persegi panjang, dengan sisi berhadapan berpasangan sama ukuran",
           "6 lingkaran",
@@ -121,7 +121,7 @@
         "visual": "net"
       },
       {
-        "prompt": "Sebuah balok memiliki panjang 8 cm, lebar 4 cm, dan tinggi 3 cm. Volumenya adalah ...",
+        "prompt": "Sebuah balok memiliki panjang 8 cm, lebar 4 cm, dan tinggi 3 cm. Berapa volumenya?",
         "choices": [
           "15 cm³",
           "48 cm³",
@@ -135,7 +135,7 @@
         "visual": "cuboid"
       },
       {
-        "prompt": "Balok berukuran 8 cm × 4 cm × 3 cm. Luas permukaannya adalah ...",
+        "prompt": "Sebuah balok memiliki panjang 8 cm, lebar 4 cm, dan tinggi 3 cm. Berapa luas permukaannya?",
         "choices": [
           "96 cm²",
           "112 cm²",
@@ -149,7 +149,7 @@
         "visual": "cuboid"
       },
       {
-        "prompt": "Dina menghitung kerangka balok berukuran 8 cm × 4 cm × 3 cm dengan rumus p + l + t. Evaluasi yang benar adalah ...",
+        "prompt": "Dina menghitung panjang seluruh kerangka balok berukuran 8 cm × 4 cm × 3 cm menggunakan rumus p + l + t. Berapa panjang kerangka yang benar?",
         "choices": [
           "15 cm",
           "30 cm",
@@ -168,7 +168,7 @@
     "name": "Prisma Segitiga",
     "qs": [
       {
-        "prompt": "Prisma segitiga memiliki ...",
+        "prompt": "Sebuah prisma segitiga memiliki ...",
         "choices": [
           "2 sisi segitiga dan 3 sisi tegak persegi panjang",
           "1 sisi segitiga dan 4 sisi persegi",
@@ -182,7 +182,7 @@
         "visual": "prism"
       },
       {
-        "prompt": "Jaring-jaring prisma segitiga yang tepat terdiri atas ...",
+        "prompt": "Jaring-jaring prisma segitiga terdiri atas ...",
         "choices": [
           "2 segitiga kongruen dan 3 persegi panjang",
           "1 segitiga dan 2 persegi panjang",
@@ -196,7 +196,7 @@
         "visual": "net"
       },
       {
-        "prompt": "Sebuah prisma segitiga memiliki luas alas 12 cm² dan panjang prisma 7 cm. Volume prisma adalah ...",
+        "prompt": "Luas alas prisma segitiga adalah 12 cm² dan panjang prisma 7 cm. Berapa volumenya?",
         "choices": [
           "19 cm³",
           "42 cm³",
@@ -210,7 +210,7 @@
         "visual": "prism"
       },
       {
-        "prompt": "Alas prisma segitiga sama sisi memiliki panjang sisi 4 cm. Keliling alasnya 12 cm dan panjang prisma 8 cm. Luas selimut prisma adalah ...",
+        "prompt": "Sebuah prisma segitiga memiliki keliling alas 12 cm dan panjang 8 cm. Berapa luas selimutnya?",
         "choices": [
           "24 cm²",
           "48 cm²",
@@ -224,7 +224,7 @@
         "visual": "prism"
       },
       {
-        "prompt": "Seorang siswa menghitung luas permukaan prisma segitiga dengan 12 + (12 × 5), tanpa menghitung alas yang kedua. Penilaian yang tepat adalah ...",
+        "prompt": "Sebuah prisma segitiga memiliki luas alas 12 cm², keliling alas 12 cm, dan panjang 5 cm. Seorang siswa menghitung luas permukaannya dengan 12 + (12 × 5), tanpa menghitung alas kedua. Berapa luas permukaan yang benar?",
         "choices": [
           "36 cm²",
           "60 cm²",
@@ -243,7 +243,7 @@
     "name": "Limas Segiempat",
     "qs": [
       {
-        "prompt": "Limas segiempat beraturan memiliki ...",
+        "prompt": "Limas segiempat beraturan tersusun atas ...",
         "choices": [
           "1 alas persegi dan 4 sisi tegak segitiga",
           "2 alas persegi dan 4 sisi tegak",
@@ -257,7 +257,7 @@
         "visual": "pyramid"
       },
       {
-        "prompt": "Jaring-jaring limas segiempat tersusun atas ...",
+        "prompt": "Jaring-jaring limas segiempat terdiri atas ...",
         "choices": [
           "1 persegi dan 4 segitiga",
           "2 persegi dan 4 segitiga",
@@ -271,7 +271,7 @@
         "visual": "net"
       },
       {
-        "prompt": "Luas alas limas 36 cm² dan tinggi tegaknya 9 cm. Volume limas adalah ...",
+        "prompt": "Sebuah limas memiliki luas alas 36 cm² dan tinggi tegak lurus alas 9 cm. Berapa volumenya?",
         "choices": [
           "108 cm³",
           "162 cm³",
@@ -285,7 +285,7 @@
         "visual": "pyramid"
       },
       {
-        "prompt": "Sebuah limas segiempat memiliki sisi alas a = 6 cm dan tinggi sisi tegak s = 5 cm. Luas selimutnya adalah ...",
+        "prompt": "Sebuah limas segiempat beraturan memiliki panjang sisi alas 6 cm dan tinggi setiap sisi tegak 5 cm. Berapa luas selimutnya?",
         "choices": [
           "30 cm²",
           "60 cm²",
@@ -299,7 +299,7 @@
         "visual": "pyramid"
       },
       {
-        "prompt": "Limas segiempat memiliki luas alas 36 cm² dan luas selimut 60 cm². Luas permukaannya adalah ...",
+        "prompt": "Sebuah limas segiempat memiliki luas alas 36 cm² dan luas selimut 60 cm². Berapa luas permukaannya?",
         "choices": [
           "24 cm²",
           "60 cm²",
@@ -346,7 +346,7 @@
         "visual": "net"
       },
       {
-        "prompt": "Tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, volumenya adalah ...",
+        "prompt": "Sebuah tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Jika π = 22/7, berapa volumenya?",
         "choices": [
           "440 cm³",
           "770 cm³",
@@ -354,13 +354,13 @@
           "3.080 cm³"
         ],
         "answer": 2,
-        "explanation": "V = πr²t = 22/7 × 7² × 10 = 1.540 cm³.",
+        "explanation": "Untuk r = 7 cm, gunakan π = 22/7. V = πr²t = 22/7 × 7² × 10 = 1.540 cm³.",
         "level": "C3",
         "indicator": "Menggunakan rumus volume tabung",
         "visual": "cylinder"
       },
       {
-        "prompt": "Tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, luas selimutnya adalah ...",
+        "prompt": "Sebuah tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Jika π = 22/7, berapa luas selimutnya?",
         "choices": [
           "220 cm²",
           "440 cm²",
@@ -368,21 +368,21 @@
           "748 cm²"
         ],
         "answer": 1,
-        "explanation": "Luas selimut = 2πrt = 2 × 22/7 × 7 × 10 = 440 cm².",
+        "explanation": "Untuk r = 7 cm, gunakan π = 22/7. Luas selimut = 2πrt = 2 × 22/7 × 7 × 10 = 440 cm².",
         "level": "C4",
         "indicator": "Menganalisis luas selimut tabung",
         "visual": "cylinder"
       },
       {
-        "prompt": "Tabung berjari-jari 7 cm dan tinggi 10 cm dibuat dalam dua bentuk: tertutup dan tanpa tutup. Berapa selisih luas permukaan keduanya (π = 22/7)?",
+        "prompt": "Dua tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Tabung pertama tertutup, sedangkan tabung kedua tanpa tutup. Berapa selisih luas permukaan keduanya jika π = 22/7?",
         "choices": [
+          "154 cm²",
           "440 cm²",
           "594 cm²",
-          "748 cm²",
-          "902 cm²"
+          "748 cm²"
         ],
-        "answer": 1,
-        "explanation": "Selisihnya adalah luas satu tutup lingkaran: πr² = 22/7 × 7² = 154 cm². Luas tertutup 748 cm² dan tanpa tutup 594 cm².",
+        "answer": 0,
+        "explanation": "Untuk r = 7 cm, gunakan π = 22/7. Selisih luas = πr² = 22/7 × 7² = 154 cm².",
         "level": "C5",
         "indicator": "Memilih rumus luas permukaan tabung terbuka",
         "visual": "cylinder"
@@ -421,7 +421,7 @@
         "visual": "net"
       },
       {
-        "prompt": "Kerucut memiliki jari-jari 3 cm dan tinggi 4 cm. Dengan π = 3,14, volumenya adalah ...",
+        "prompt": "Sebuah kerucut memiliki jari-jari 3 cm dan tinggi tegak 4 cm. Jika π = 3,14, berapa volumenya?",
         "choices": [
           "12,56 cm³",
           "28,26 cm³",
@@ -429,13 +429,13 @@
           "113,04 cm³"
         ],
         "answer": 2,
-        "explanation": "V = ⅓ × π × r² × t = ⅓ × 3,14 × 9 × 4 = 37,68 cm³.",
+        "explanation": "Gunakan π ≈ 3,14. V = ⅓ × π × r² × t = ⅓ × 3,14 × 3² × 4 = 37,68 cm³.",
         "level": "C3",
         "indicator": "Menggunakan rumus volume kerucut",
         "visual": "cone"
       },
       {
-        "prompt": "Kerucut memiliki jari-jari 5 cm dan tinggi tegak 12 cm. Panjang garis pelukisnya adalah ...",
+        "prompt": "Sebuah kerucut memiliki jari-jari 5 cm dan tinggi tegak 12 cm. Berapa panjang garis pelukisnya?",
         "choices": [
           "7 cm",
           "10 cm",
@@ -449,15 +449,15 @@
         "visual": "cone"
       },
       {
-        "prompt": "Bima menghitung luas selimut kerucut berjari-jari 7 cm dan garis pelukis 10 cm dengan rumus π × r × t. Evaluasi yang tepat adalah ...",
+        "prompt": "Bima menghitung luas selimut kerucut dengan jari-jari 7 cm dan garis pelukis 10 cm menggunakan rumus π × r × t. Berapa luas selimut yang benar?",
         "choices": [
           "154 cm²",
           "220 cm²",
           "374 cm²",
           "440 cm²"
         ],
-        "answer": 2,
-        "explanation": "Rumus Bima tidak tepat karena luas selimut memakai garis pelukis (s), bukan tinggi tegak (t). Luas selimut = π × 7 × 10 = 220 cm².",
+        "answer": 1,
+        "explanation": "Gunakan garis pelukis (s), bukan tinggi tegak (t). Dengan π ≈ 3,14, luas selimut = π × r × s = 3,14 × 7 × 10 = 219,8 ≈ 220 cm².",
         "level": "C5",
         "indicator": "Menerapkan rumus luas permukaan kerucut",
         "visual": "cone"
@@ -482,7 +482,7 @@
         "visual": "sphere"
       },
       {
-        "prompt": "Jika bola dipotong oleh bidang yang melalui titik pusatnya, bentuk penampangnya adalah ...",
+        "prompt": "Sebuah bola dipotong oleh bidang yang melalui titik pusatnya. Bentuk penampang yang dihasilkan adalah ...",
         "choices": [
           "Segitiga",
           "Lingkaran",
@@ -496,7 +496,7 @@
         "visual": "section"
       },
       {
-        "prompt": "Jari-jari sebuah bola 3 cm. Dengan π = 3,14, volumenya adalah ...",
+        "prompt": "Sebuah bola memiliki jari-jari 3 cm. Jika π = 3,14, berapa volumenya?",
         "choices": [
           "28,26 cm³",
           "56,52 cm³",
@@ -504,13 +504,13 @@
           "226,08 cm³"
         ],
         "answer": 2,
-        "explanation": "V = ⁴⁄₃ × π × r³ = ⁴⁄₃ × 3,14 × 3³ = 113,04 cm³.",
+        "explanation": "Gunakan π ≈ 3,14. V = ⁴⁄₃ × π × r³ = ⁴⁄₃ × 3,14 × 3³ = 113,04 cm³.",
         "level": "C3",
         "indicator": "Menggunakan rumus volume bola",
         "visual": "sphere"
       },
       {
-        "prompt": "Diameter sebuah bola 14 cm. Dengan π = 22/7, luas permukaannya adalah ...",
+        "prompt": "Sebuah bola memiliki diameter 14 cm. Jika π = 22/7, berapa luas permukaannya?",
         "choices": [
           "154 cm²",
           "308 cm²",
@@ -518,13 +518,13 @@
           "1.232 cm²"
         ],
         "answer": 2,
-        "explanation": "Jari-jari = 14 ÷ 2 = 7 cm. Luas permukaan = 4πr² = 4 × 22/7 × 7² = 616 cm².",
+        "explanation": "Jari-jari = 14 ÷ 2 = 7 cm. Gunakan π = 22/7. Luas permukaan = 4πr² = 4 × 22/7 × 7² = 616 cm².",
         "level": "C4",
         "indicator": "Menghubungkan diameter dan jari-jari untuk luas permukaan",
         "visual": "sphere"
       },
       {
-        "prompt": "Sebuah bola berjari-jari 3 cm dibelah tepat melalui titik pusatnya. Dengan π = 3,14, volume satu belahan bola adalah ...",
+        "prompt": "Sebuah bola berjari-jari 3 cm dibelah menjadi dua bagian sama besar melalui titik pusatnya. Jika π = 3,14, berapa volume satu belahan bola?",
         "choices": [
           "28,26 cm³",
           "56,52 cm³",
@@ -532,7 +532,7 @@
           "226,08 cm³"
         ],
         "answer": 1,
-        "explanation": "Volume setengah bola = ²⁄₃ × π × r³ = ²⁄₃ × 3,14 × 27 = 56,52 cm³.",
+        "explanation": "Gunakan π ≈ 3,14. Volume setengah bola = ²⁄₃ × π × r³ = ²⁄₃ × 3,14 × 3³ = 56,52 cm³.",
         "level": "C5",
         "indicator": "Menerapkan rumus volume setengah bola",
         "visual": "section"
@@ -724,15 +724,1708 @@
     return `<svg viewBox="0 0 320 250" role="img" aria-label="Ilustrasi visual bangun ruang" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff8ff"/><stop offset="1" stop-color="#f4eaff"/></linearGradient></defs><rect x="5" y="5" width="310" height="240" rx="24" fill="url(#vbg)"/><circle cx="270" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="48" cy="205" r="5" fill="#93c5fd"/>${drawing}</svg>`;
   }
 
+
+  // Menampilkan pecahan pada pembahasan sebagai pecahan bertumpuk
+  // (pembilang di atas penyebut), tanpa mengubah isi soal atau perhitungan.
+  function formatExplanationFractions(value) {
+    const escapeHTML = (text) => String(text).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+
+    let html = escapeHTML(value);
+    const fraction = (numerator, denominator) =>
+      `<span class="latihan-fraction" role="math" aria-label="${numerator} per ${denominator}">` +
+      `<span class="latihan-fraction__numerator">${numerator}</span>` +
+      `<span class="latihan-fraction__bar"></span>` +
+      `<span class="latihan-fraction__denominator">${denominator}</span></span>`;
+
+    // Bentuk pecahan Unicode yang memang digunakan pada bank soal.
+    const unicodeFractions = {
+      "⅓": ["1", "3"],
+      "½": ["1", "2"],
+      "⅔": ["2", "3"],
+      "¼": ["1", "4"],
+      "¾": ["3", "4"],
+      "⁴⁄₃": ["4", "3"],
+      "²⁄₃": ["2", "3"]
+    };
+    Object.entries(unicodeFractions).forEach(([symbol, parts]) => {
+      html = html.split(symbol).join(fraction(parts[0], parts[1]));
+    });
+
+    // Bentuk pecahan angka biasa, misalnya 22/7 atau 1/2.
+    html = html.replace(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+)/g,
+      (_match, numerator, denominator) => fraction(numerator, denominator));
+
+    return html;
+  }
+
+
+  // Membaca informasi matematis dari teks soal agar label visual selalu mengikuti soal aktif.
+  function getQuestionAnnotations(q) {
+    const source = `${q.prompt || ""} ${q.explanation || ""}`;
+    const number = (pattern) => {
+      const match = source.match(pattern);
+      return match ? match[1].replace(",", ".") : "";
+    };
+    const cm = (v) => v ? `${v} cm` : "";
+    const topic = q.topic || "";
+    const isNet = q.visual === "net";
+    if (isNet) return [];
+
+    if (topic === "Kubus") {
+      // Visualisasi mengikuti kebutuhan soal, bukan menampilkan jawaban.
+      const prompt = q.prompt || "";
+      const sideMatch = prompt.match(/(?:panjang\s+)?rusuk(?:nya)?\s*(?:sebesar|adalah|=)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      const side = sideMatch ? sideMatch[1].replace(",", ".") : "";
+      const asksCalculation = /volume|luas\s+permukaan|dilapisi|seluruh\s+permukaan|kerangka|kawat/i.test(prompt);
+      if (q.visual === "net" || !asksCalculation || !side) return [];
+
+      // Pada soal pelapisan permukaan, bidang sisi dan rusuk ukuran ditunjukkan
+      // sebagai dua penanda TERPISAH. Soal hitungan lain cukup menandai rusuk.
+      const asksSurface = /luas\s+permukaan|dilapisi|seluruh\s+permukaan/i.test(prompt);
+      if (asksSurface) return [`Rusuk = ${cm(side)}`];
+      return [`Rusuk = ${cm(side)}`];
+    }
+
+    if (topic === "Balok") {
+      // Ambil ukuran dari kalimat soal saja; urutan label selalu p, l, t.
+      const promptSource = q.prompt || "";
+      const promptNumber = (pattern) => {
+        const match = promptSource.match(pattern);
+        return match ? match[1].replace(",", ".") : "";
+      };
+      let p = promptNumber(/panjang\s*(?:balok)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      let l = promptNumber(/lebar\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      let t = promptNumber(/tinggi\s*(?:tegak)?\s*(?:balok)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+
+      // Soal kerangka dapat menuliskan ukuran ringkas, misalnya
+      // "balok berukuran 8 cm × 4 cm × 3 cm" tanpa kata panjang/lebar/tinggi.
+      // Urutan ukuran pada soal balok tetap panjang, lebar, lalu tinggi.
+      if (!p && !l && !t) {
+        const dimensionsMatch = promptSource.match(
+          /(?:berukuran|ukuran)\s*(\d+(?:[.,]\d+)?)\s*cm\s*[×xX]\s*(\d+(?:[.,]\d+)?)\s*cm\s*[×xX]\s*(\d+(?:[.,]\d+)?)\s*cm/i
+        );
+        if (dimensionsMatch) {
+          [, p, l, t] = dimensionsMatch;
+          p = p.replace(",", ".");
+          l = l.replace(",", ".");
+          t = t.replace(",", ".");
+        }
+      }
+
+      if (p || l || t) return [`p = ${cm(p) || "—"}`, `l = ${cm(l) || "—"}`, `t = ${cm(t) || "—"}`];
+      return ["6 sisi", "12 rusuk", "8 titik sudut"];
+    }
+
+    if (topic === "Prisma Segitiga") {
+      const area = number(/luas\s+alas(?:\s+(?:prisma|segitiga)){0,2}\s*(?:adalah|=|:)?\s*(\d+(?:[.,]\d+)?)\s*cm(?:²|2)?/i);
+      const length = number(/panjang(?:\s+(?:prisma|kemasan|tenda|wadah|benda|dekorasi))?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      const perimeter = number(/keliling alas\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      return [length ? `Panjang ${cm(length)}` : "Panjang prisma", area ? `Luas alas ${area} cm²` : "2 alas segitiga", perimeter ? `Keliling alas ${cm(perimeter)}` : "3 sisi tegak"];
+    }
+
+    if (topic === "Limas Segiempat") {
+      const height = number(/tinggi(?:\s+tegak(?:\s+lurus\s+alas)?)?\s*(?:limas)?\s*(?:adalah|=)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      const base = number(/(?:panjang sisi alas|sisi alas)\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      const slant = number(/(?:tinggi sisi tegak|garis pelukis)\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      return [height ? `Tinggi ${cm(height)}` : "Tinggi limas", base ? `Sisi alas ${cm(base)}` : "Alas persegi", slant ? `Tinggi sisi ${cm(slant)}` : "4 sisi segitiga"];
+    }
+
+    if (topic === "Tabung") {
+      const radius = number(/jari-jari\s*(?:alas)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      const height = number(/tinggi(?:\s+tabung)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      return [radius ? `r = ${cm(radius)}` : "Jari-jari alas", height ? `t = ${cm(height)}` : "Tinggi tabung", "Selimut tabung"];
+    }
+
+    if (topic === "Kerucut") {
+      const radius = number(/jari-jari\s*(?:alas)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      const height = number(/tinggi(?:\s+tegak)?\s*(?:kerucut)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      let slant = number(/(?:garis pelukis|pelukis)\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      if (!slant && radius && height) {
+        const calculated = Math.sqrt(Number(radius) ** 2 + Number(height) ** 2);
+        if (Math.abs(calculated - Math.round(calculated)) < 0.01) slant = String(Math.round(calculated));
+      }
+      return [radius ? `r = ${cm(radius)}` : "Jari-jari alas", height ? `t = ${cm(height)}` : "Tinggi tegak", slant ? `s = ${cm(slant)}` : "Garis pelukis"];
+    }
+
+    if (topic === "Bola") {
+      const radius = number(/jari-jari\s*(?:bola)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      const diameter = number(/diameter\s*(?:bola)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+      return [radius ? `r = ${cm(radius)}` : "Jari-jari", diameter ? `d = ${cm(diameter)}` : "Diameter", "Titik pusat"];
+    }
+    return ["Amati bagian bangun ruang", "Perhatikan ukuran", "Kenali unsur bangun"];
+  }
+
+  // PENANDA KERUCUT — menampilkan hanya ukuran yang relevan dengan konteks soal.
+  // r = biru, t = kuning, s = pink. Semua garis dan label memakai hotspot
+  // model-viewer agar tetap melekat pada geometri ketika model diputar/di-zoom.
+  function setKerucutQuestionGuides(model, q) {
+    if (!model || typeof model.updateHotspot !== "function" ||
+        typeof model.queryHotspot !== "function") return false;
+
+    const source = `${q.prompt || ""} ${q.explanation || ""}`;
+    const number = (pattern) => {
+      const match = source.match(pattern);
+      return match ? Number(match[1].replace(",", ".")) : NaN;
+    };
+    const radius = number(/jari-jari(?:\s+alas(?:\s+kerucut)?)?\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    const height = number(/tinggi(?:\s+tegak(?:\s+lurus\s+alas)?)?(?:\s+kerucut)?\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    let slant = number(/(?:panjang\s+)?garis\s+pelukis(?:\s+kerucut)?\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+
+    if (!Number.isFinite(slant) && Number.isFinite(radius) && Number.isFinite(height)) {
+      slant = Math.sqrt(radius * radius + height * height);
+    }
+
+    const asksVolume = /volume/i.test(source);
+    const asksSlant = /garis\s+pelukis/i.test(q.prompt || "");
+    const asksLateralArea = /luas\s+selimut|luas\s+permukaan/i.test(q.prompt || "");
+    const hasMeasurements = Number.isFinite(radius) || Number.isFinite(height) || Number.isFinite(slant);
+
+    // Tampilkan dimensi sesuai rumus yang sedang dipelajari, bukan semua
+    // ukuran sekaligus: volume memakai r,t; luas selimut memakai r,s;
+    // mencari s memperlihatkan r,t,s.
+    let active = [];
+    if (asksVolume) active = ["radius", "height"];
+    else if (asksSlant) active = ["radius", "height", "slant"];
+    else if (asksLateralArea) active = ["radius", "slant"];
+    else if (hasMeasurements) {
+      active = [
+        ...(Number.isFinite(radius) ? ["radius"] : []),
+        ...(Number.isFinite(height) ? ["height"] : []),
+        ...(Number.isFinite(slant) ? ["slant"] : [])
+      ];
+    }
+
+    const svg = model.querySelector(".question-kerucut-dimension-overlay");
+    const groups = svg ? [...svg.querySelectorAll(".kerucut-dimension-group")] : [];
+    const labels = {
+      radius: model.querySelector('[slot="hotspot-kerucut-radius-label"]'),
+      height: model.querySelector('[slot="hotspot-kerucut-height-label"]'),
+      slant: model.querySelector('[slot="hotspot-kerucut-slant-label"]'),
+      apex: model.querySelector('[slot="hotspot-kerucut-apex-label"]'),
+      base: model.querySelector('[slot="hotspot-kerucut-base-label"]'),
+      surface: model.querySelector('[slot="hotspot-kerucut-surface-label"]')
+    };
+    if (!svg || groups.length !== 3 || Object.values(labels).some(node => !node)) return false;
+
+    const c = model.getBoundingBoxCenter();
+    const d = model.getDimensions();
+    const hx = d.x / 2, hy = d.y / 2, hz = d.z / 2;
+    // Kerucut GLB menggunakan sumbu Z sebagai sumbu tegak.
+    const baseZ = c.z - hz * 0.985;
+    const apex = [c.x, c.y, c.z + hz * 0.985];
+    const base = [c.x, c.y, baseZ];
+    const rim = [c.x + hx * 0.91, c.y, baseZ];
+    const front = -hy * 0.16;
+    const mid = (a, b) => a.map((value, axis) => (value + b[axis]) / 2);
+    const add = (point, delta) => point.map((value, axis) => value + delta[axis]);
+    const fmt = (point) => point.map(value => Number(value).toFixed(5)).join(" ");
+    const normal = "0 -1 0";
+
+    const values = {
+      radius: Number.isFinite(radius) ? `r = ${radius} cm` : "",
+      height: Number.isFinite(height) ? `t = ${height} cm` : "",
+      slant: Number.isFinite(slant) ? `s = ${Number(slant.toFixed(2))} cm` : ""
+    };
+    const segments = {
+      radius: [base, rim],
+      height: [base, apex],
+      slant: [apex, rim]
+    };
+    const labelPositions = {
+      radius: add(mid(base, rim), [0, front, -hz * 0.13]),
+      height: add(mid(base, apex), [-hx * 0.28, front, 0]),
+      slant: add(mid(apex, rim), [hx * 0.25, front, 0])
+    };
+    const keyOrder = ["radius", "height", "slant"];
+
+    keyOrder.forEach((key, index) => {
+      const isActive = active.includes(key) && Boolean(values[key]);
+      const pair = segments[key];
+      model.updateHotspot({ name: `hotspot-kerucut-${key}-a`, position: fmt(pair[0]), normal });
+      model.updateHotspot({ name: `hotspot-kerucut-${key}-b`, position: fmt(pair[1]), normal });
+      model.updateHotspot({
+        name: `hotspot-kerucut-${key}-label`,
+        position: fmt(labelPositions[key]),
+        normal
+      });
+      labels[key].textContent = values[key];
+      labels[key].classList.toggle("is-inactive", !isActive);
+      labels[key].setAttribute("aria-label", values[key] || key);
+      groups[index].classList.toggle("is-inactive", !isActive);
+    });
+
+    // Soal pengenalan unsur tidak memerlukan garis ukuran; tampilkan nama
+    // bagian kerucut yang sedang diamati sebagai label kecil pada geometri.
+    const conceptual = !hasMeasurements && /kerucut|alas|selimut|puncak/i.test(q.prompt || "");
+    const parts = [
+      { key: "apex", text: "Titik puncak", position: add(apex, [0, front, hz * 0.07]) },
+      { key: "base", text: "Alas lingkaran", position: add(base, [hx * 0.42, front, -hz * 0.08]) },
+      { key: "surface", text: "Selimut lengkung", position: add(mid(apex, base), [-hx * 0.52, front, 0]) }
+    ];
+    parts.forEach(part => {
+      labels[part.key].textContent = part.text;
+      labels[part.key].classList.toggle("is-inactive", !conceptual);
+      labels[part.key].setAttribute("aria-label", part.text);
+      model.updateHotspot({
+        name: `hotspot-kerucut-${part.key}-label`,
+        position: fmt(part.position),
+        normal
+      });
+    });
+
+    const draw = () => {
+      if (!model.isConnected || !model.loaded) return;
+      keyOrder.forEach((key, index) => {
+        if (!active.includes(key) || !values[key]) {
+          groups[index].classList.add("is-inactive");
+          labels[key].classList.add("is-inactive");
+          return;
+        }
+        const a = model.queryHotspot(`hotspot-kerucut-${key}-a`);
+        const b = model.queryHotspot(`hotspot-kerucut-${key}-b`);
+        const labelPoint = model.queryHotspot(`hotspot-kerucut-${key}-label`);
+        const visible = Boolean(a?.canvasPosition && b?.canvasPosition);
+        groups[index].classList.toggle("is-inactive", !visible);
+        labels[key].classList.toggle("is-inactive", !visible || !labelPoint?.canvasPosition);
+        if (!visible) return;
+        const group = groups[index];
+        const halo = group.querySelector(".kerucut-dimension-halo");
+        const line = group.querySelector(".kerucut-dimension-line");
+        const dotA = group.querySelector(".kerucut-dimension-point-a");
+        const dotB = group.querySelector(".kerucut-dimension-point-b");
+        [halo, line].forEach(node => {
+          node.setAttribute("x1", a.canvasPosition.x.toFixed(1));
+          node.setAttribute("y1", a.canvasPosition.y.toFixed(1));
+          node.setAttribute("x2", b.canvasPosition.x.toFixed(1));
+          node.setAttribute("y2", b.canvasPosition.y.toFixed(1));
+        });
+        dotA.setAttribute("cx", a.canvasPosition.x.toFixed(1));
+        dotA.setAttribute("cy", a.canvasPosition.y.toFixed(1));
+        dotB.setAttribute("cx", b.canvasPosition.x.toFixed(1));
+        dotB.setAttribute("cy", b.canvasPosition.y.toFixed(1));
+      });
+      parts.forEach(part => {
+        if (!conceptual) return;
+        const point = model.queryHotspot(`hotspot-kerucut-${part.key}-label`);
+        labels[part.key].classList.toggle("is-inactive", !point?.canvasPosition);
+      });
+    };
+
+    let frame = 0;
+    const scheduleDraw = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; draw(); });
+    };
+    model.addEventListener("camera-change", scheduleDraw);
+    model.addEventListener("load", scheduleDraw);
+    window.addEventListener("resize", scheduleDraw, { passive: true });
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(scheduleDraw);
+      observer.observe(model);
+    }
+    scheduleDraw();
+
+    let rotateFrame = 0;
+    const rotateTick = () => {
+      if (!model.isConnected) { rotateFrame = 0; return; }
+      draw();
+      if (model.hasAttribute("auto-rotate")) rotateFrame = requestAnimationFrame(rotateTick);
+      else rotateFrame = 0;
+    };
+    const watchRotation = new MutationObserver(() => {
+      if (model.hasAttribute("auto-rotate") && !rotateFrame) {
+        rotateFrame = requestAnimationFrame(rotateTick);
+      }
+    });
+    watchRotation.observe(model, { attributes: true, attributeFilter: ["auto-rotate"] });
+    if (model.hasAttribute("auto-rotate")) rotateFrame = requestAnimationFrame(rotateTick);
+    return true;
+  }
+
+  // PENANDA BOLA — label dan garis mengikuti konteks masing-masing soal.
+  // Semua penanda memakai hotspot model-viewer agar tetap melekat saat diputar/zoom.
+  function setBolaQuestionGuides(model, q) {
+    if (!model || typeof model.updateHotspot !== "function" ||
+        typeof model.queryHotspot !== "function") return false;
+
+    const prompt = q.prompt || "";
+    const number = (pattern) => {
+      const match = prompt.match(pattern);
+      return match ? Number(match[1].replace(",", ".")) : NaN;
+    };
+    let radius = number(/jari-jari(?:\s+bola)?\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    let diameter = number(/diameter(?:\s+bola)?\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    const hasExplicitRadius = Number.isFinite(radius);
+    const hasExplicitDiameter = Number.isFinite(diameter);
+    if (!Number.isFinite(radius) && hasExplicitDiameter) radius = diameter / 2;
+    if (!Number.isFinite(diameter) && hasExplicitRadius) diameter = radius * 2;
+
+    const asksSection = /dipotong|penampang|bidang.*pusat|melalui titik pusat|dibelah|belahan/i.test(prompt);
+    const asksSurface = /permukaan|sisi lengkung|karakteristik|bola memiliki\s*\.\.\./i.test(prompt);
+    const hasMeasure = hasExplicitRadius || hasExplicitDiameter;
+
+    // Konteks per soal:
+    // 1. Pengenalan bola: cukup tunjukkan permukaan lengkung.
+    // 2. Penampang melalui pusat: tunjukkan diameter bidang potong dan pusat.
+    // 3. Volume bola: tunjukkan jari-jari yang diketahui dan pusat.
+    // 4. Luas permukaan dengan diameter: tunjukkan diameter, jari-jari hasil konversi, dan pusat.
+    // 5. Volume setengah bola: tunjukkan bidang potong/diameter, jari-jari, dan pusat.
+    const showDiameter = asksSection || hasExplicitDiameter;
+    const showRadius = hasExplicitRadius || hasExplicitDiameter;
+    const showCenter = asksSection || hasMeasure;
+    const showSurface = asksSurface && !asksSection && !hasMeasure;
+
+    const svg = model.querySelector(".question-bola-dimension-overlay");
+    if (!svg) return false;
+    const groups = {
+      diameter: svg.querySelector(".diameter-edge"),
+      radius: svg.querySelector(".radius-edge")
+    };
+    const labels = {
+      diameter: model.querySelector('[slot="hotspot-bola-diameter-label"]'),
+      radius: model.querySelector('[slot="hotspot-bola-radius-label"]'),
+      center: model.querySelector('[slot="hotspot-bola-center-label"]'),
+      surface: model.querySelector('[slot="hotspot-bola-surface-label"]')
+    };
+    if (Object.values(groups).some(node => !node) || Object.values(labels).some(node => !node)) return false;
+
+    const c = model.getBoundingBoxCenter();
+    const d = model.getDimensions();
+    const hx = d.x / 2, hy = d.y / 2, hz = d.z / 2;
+    const front = hz * 0.035;
+    const left = [c.x - hx * 0.965, c.y, c.z + front];
+    const center = [c.x, c.y, c.z + front];
+    const right = [c.x + hx * 0.965, c.y, c.z + front];
+    const mid = (a, b) => a.map((value, axis) => (value + b[axis]) / 2);
+    const add = (point, delta) => point.map((value, axis) => value + delta[axis]);
+    const fmt = (point) => point.map(value => Number(value).toFixed(5)).join(" ");
+    const normal = "0 0 1";
+
+    const diameterText = asksSection
+      ? (hasExplicitDiameter ? `d = ${Number(diameter.toFixed(2))} cm` : "Diameter penampang")
+      : (hasExplicitDiameter ? `d = ${Number(diameter.toFixed(2))} cm` : "Diameter");
+    const radiusText = Number.isFinite(radius)
+      ? `r = ${Number(radius.toFixed(2))} cm`
+      : "Jari-jari";
+
+    const lineData = {
+      diameter: { pair: [left, right], visible: showDiameter },
+      radius: { pair: [center, right], visible: showRadius }
+    };
+    const labelData = {
+      diameter: {
+        text: diameterText,
+        // Label diameter di bawah-kiri agar garis putus-putus tetap terbaca.
+        position: add(mid(left, right), [-hx * .36, -hy * .25, hz * .12]),
+        visible: showDiameter
+      },
+      radius: {
+        text: radiusText,
+        // Label jari-jari di bawah-kanan, tidak menutupi titik pusat.
+        position: add(mid(center, right), [hx * .13, -hy * .25, hz * .12]),
+        visible: showRadius
+      },
+      center: {
+        text: "O · Titik pusat",
+        // Label pusat berada di atas titik kuning.
+        position: add(center, [0, hy * .34, hz * .13]),
+        visible: showCenter
+      },
+      surface: {
+        text: "Permukaan lengkung",
+        position: add([c.x - hx * .45, c.y, c.z + hz * .72], [-hx * .18, -hy * .12, 0]),
+        visible: showSurface
+      }
+    };
+
+    Object.entries(lineData).forEach(([key, item]) => {
+      model.updateHotspot({ name: `hotspot-bola-${key}-a`, position: fmt(item.pair[0]), normal });
+      model.updateHotspot({ name: `hotspot-bola-${key}-b`, position: fmt(item.pair[1]), normal });
+      groups[key].classList.toggle("is-inactive", !item.visible);
+    });
+    model.updateHotspot({ name: "hotspot-bola-center-point", position: fmt(center), normal });
+    Object.entries(labelData).forEach(([key, item]) => {
+      model.updateHotspot({ name: `hotspot-bola-${key}-label`, position: fmt(item.position), normal });
+      labels[key].textContent = item.text;
+      labels[key].setAttribute("aria-label", item.text);
+      labels[key].classList.toggle("is-inactive", !item.visible);
+    });
+
+    const centerPoint = svg.querySelector(".bola-center-point");
+    const draw = () => {
+      if (!model.isConnected || !model.loaded) return;
+      Object.entries(lineData).forEach(([key, item]) => {
+        const group = groups[key];
+        if (!item.visible) { group.classList.add("is-inactive"); return; }
+        const a = model.queryHotspot(`hotspot-bola-${key}-a`);
+        const b = model.queryHotspot(`hotspot-bola-${key}-b`);
+        const visible = Boolean(a?.canvasPosition && b?.canvasPosition);
+        group.classList.toggle("is-inactive", !visible);
+        if (!visible) return;
+        const halo = group.querySelector(".bola-dimension-halo");
+        const line = group.querySelector(".bola-dimension-line");
+        const pointA = group.querySelector(".bola-dimension-point-a");
+        const pointB = group.querySelector(".bola-dimension-point-b");
+        [halo, line].forEach(node => {
+          node.setAttribute("x1", a.canvasPosition.x.toFixed(1));
+          node.setAttribute("y1", a.canvasPosition.y.toFixed(1));
+          node.setAttribute("x2", b.canvasPosition.x.toFixed(1));
+          node.setAttribute("y2", b.canvasPosition.y.toFixed(1));
+        });
+        pointA.setAttribute("cx", a.canvasPosition.x.toFixed(1));
+        pointA.setAttribute("cy", a.canvasPosition.y.toFixed(1));
+        pointB.setAttribute("cx", b.canvasPosition.x.toFixed(1));
+        pointB.setAttribute("cy", b.canvasPosition.y.toFixed(1));
+      });
+      const centerHotspot = model.queryHotspot("hotspot-bola-center-point");
+      if (centerHotspot?.canvasPosition && showCenter) {
+        centerPoint.setAttribute("cx", centerHotspot.canvasPosition.x.toFixed(1));
+        centerPoint.setAttribute("cy", centerHotspot.canvasPosition.y.toFixed(1));
+        centerPoint.style.opacity = "1";
+      } else centerPoint.style.opacity = "0";
+      Object.entries(labelData).forEach(([key, item]) => {
+        const point = model.queryHotspot(`hotspot-bola-${key}-label`);
+        labels[key].classList.toggle("is-inactive", !item.visible || !point?.canvasPosition);
+      });
+    };
+
+    let frame = 0;
+    const scheduleDraw = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; draw(); });
+    };
+    model.addEventListener("camera-change", scheduleDraw);
+    model.addEventListener("load", scheduleDraw);
+    window.addEventListener("resize", scheduleDraw, { passive: true });
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(scheduleDraw);
+      observer.observe(model);
+    }
+    scheduleDraw();
+
+    let rotateFrame = 0;
+    const rotateTick = () => {
+      if (!model.isConnected) { rotateFrame = 0; return; }
+      draw();
+      if (model.hasAttribute("auto-rotate")) rotateFrame = requestAnimationFrame(rotateTick);
+      else rotateFrame = 0;
+    };
+    const watchRotation = new MutationObserver(() => {
+      if (model.hasAttribute("auto-rotate") && !rotateFrame) rotateFrame = requestAnimationFrame(rotateTick);
+    });
+    watchRotation.observe(model, { attributes: true, attributeFilter: ["auto-rotate"] });
+    if (model.hasAttribute("auto-rotate")) rotateFrame = requestAnimationFrame(rotateTick);
+    return true;
+  }
+
+  function setQuestionHotspots(model, q, labels) {
+    if (!model) return;
+    const hotspots = [...model.querySelectorAll(".question-model-hotspot")];
+    // Soal konseptual (misalnya menghitung jumlah sisi/rusuk) tidak diberi
+    // label jawaban atau titik penunjuk. Model tetap terlihat utuh untuk diamati.
+    if (!labels || !labels.length) {
+      hotspots.forEach((hotspot) => { hotspot.hidden = true; });
+      return;
+    }
+    if (typeof model.getDimensions !== "function") return;
+    const c = model.getBoundingBoxCenter();
+    const d = model.getDimensions();
+    const hx = d.x / 2, hy = d.y / 2, hz = d.z / 2;
+    const p = (x, y, z) => [c.x + x, c.y + y, c.z + z];
+    const topic = q.topic;
+    let anchors = [];
+    if (topic === "Kubus") {
+      // Anchor hotspot memakai koordinat lokal GLB. Karena berada di dalam
+      // <model-viewer>, titik dan label ikut rotasi serta zoom model.
+      // Permukaan kubus berada pada sekitar 96.15% dari setengah bounding box
+      // (vertex dekoratif sedikit lebih menonjol dari bidang/rusuk).
+      const source = (q.prompt || "").toLowerCase();
+      const surfaceY = hy * 0.961538;
+      const surfaceZ = hz * 0.961538;
+      const asksSurface = /luas\s+permukaan|dilapisi|seluruh\s+permukaan/.test(source);
+
+      if (asksSurface && labels.length > 1) {
+        // C4: penanda bidang sisi berada di pusat bidang depan (z = +).
+        // Penanda ukuran rusuk berada tepat pada rusuk atas-depan (y = +, z = +),
+        // yaitu garis pertemuan bidang atas dan bidang depan pada model GLB.
+        anchors = [
+          { pos: p(0, 0, surfaceZ), normal: [0, 0, 1] },
+          { pos: p(0, surfaceY, surfaceZ), normal: [0, 1, 1] }
+        ];
+      } else if (/volume|kerangka|kawat/.test(source) && labels.length) {
+        // C3/C5: label ukuran diletakkan pada rusuk atas-depan,
+        // bukan di tengah bidang depan.
+        anchors = [
+          { pos: p(0, surfaceY, surfaceZ), normal: [0, 1, 1] }
+        ];
+      }    } else if (topic === "Balok") {
+      if (!labels.some(label => /\d+\s*cm/i.test(label))) {
+        // Soal unsur balok: setiap titik menunjuk unsur yang berbeda.
+        // Sisi = pusat bidang depan, rusuk = titik tengah rusuk tegak depan,
+        // titik sudut = salah satu pojok model.
+        anchors = [
+          {pos:p(0, 0, hz), normal:[0, 0, 1]},
+          {pos:p(hx, 0, hz), normal:[1, 0, 1]},
+          {pos:p(hx, hy, hz), normal:[1, 1, 1]}
+        ];
+      } else {
+        // Dimensi p, l, t dipetakan ke tiga sumbu geometri yang berbeda:
+        // p = rusuk kedalaman (Z), l = rusuk mendatar (X), t = rusuk tegak (Y).
+        // Titik berada tepat di rusuk balok, bukan di tengah bidang sisi.
+        const edgeRatio = 0.961538;
+        const Xb = hx * edgeRatio, Yb = hy * edgeRatio, Zb = hz * edgeRatio;
+        anchors = [
+          {pos:p(-Xb, Yb, 0), normal:[-1, 1, 0]},
+          {pos:p(0, Yb, Zb), normal:[0, 1, 1]},
+          {pos:p(-Xb, 0, Zb), normal:[-1, 0, 1]}
+        ];
+      }
+    } else if (topic === "Prisma Segitiga") {
+      anchors = [
+        {pos:p(0, 0, hz), normal:[1, 0, 0]},
+        {pos:p(0, -hy, 0), normal:[0, -1, 0]},
+        {pos:p(0, hy, -hz), normal:[0, -1, 0]}
+      ];
+    } else if (topic === "Limas Segiempat") {
+      anchors = [
+        {pos:p(0, 0, 0), normal:[1, 0, 0]},
+        {pos:p(0, -hy, -hz), normal:[0, 0, -1]},
+        {pos:p(0, -hy * .5, 0), normal:[1, 1, 0]}
+      ];
+    } else if (topic === "Tabung") {
+      anchors = [
+        {pos:p(hx * .5, 0, hz), normal:[1, 0, 1]},
+        {pos:p(hx, 0, 0), normal:[1, 0, 0]},
+        {pos:p(-hx, 0, 0), normal:[-1, 0, 0]}
+      ];
+    } else if (topic === "Kerucut") {
+      anchors = [
+        {pos:p(hx * .72, 0, -hz), normal:[1, 0, 0]},
+        {pos:p(0, 0, 0), normal:[0, 1, 0]},
+        {pos:p(hx * .5, 0, 0), normal:[1, 0, 1]}
+      ];
+    } else if (topic === "Bola") {
+      anchors = [
+        {pos:p(hx * .78, 0, 0), normal:[1, 0, 0]},
+        {pos:p(-hx * .65, 0, 0), normal:[-1, 0, 0]},
+        {pos:p(0, 0, 0), normal:[0, 1, 0]}
+      ];
+    }
+
+    model.querySelectorAll(".question-model-hotspot").forEach((hotspot, index) => {
+      if (!labels[index] || !anchors[index]) { hotspot.hidden = true; return; }
+      hotspot.hidden = false;
+      const labelNode = hotspot.querySelector(".hotspot-label");
+      if (labelNode) labelNode.textContent = labels[index];
+      else hotspot.textContent = labels[index];
+      hotspot.setAttribute("data-position", anchors[index].pos.map(v => Number(v).toFixed(4)).join(" "));
+      hotspot.setAttribute("data-normal", anchors[index].normal.map(v => Number(v).toFixed(3)).join(" "));
+      hotspot.setAttribute("aria-label", labels[index]);
+    });
+  }
+
+  // Penanda dimensi khusus Kubus.
+  // Garis SVG berada DI DALAM <model-viewer> dan mengambil koordinat layar
+  // dari queryHotspot().canvasPosition, mengikuti pola resmi model-viewer.
+  // Titik ujung tetap berada pada koordinat rusuk GLB, bukan perkiraan posisi DOM.
+  function setCubeQuestionDimensionGuide(model, q, labels) {
+    if (!model) return false;
+    const measuredLabel = (labels || []).find((label) => /\d+(?:[.,]\d+)?\s*cm/i.test(label));
+    const svg = model.querySelector('.question-cube-dimension-overlay');
+    const halo = svg?.querySelector('.question-cube-dimension-halo');
+    const line = svg?.querySelector('.question-cube-dimension-line');
+    const endpointA = svg?.querySelector('.question-cube-dimension-point-a');
+    const endpointB = svg?.querySelector('.question-cube-dimension-point-b');
+    if (!svg || !halo || !line || !endpointA || !endpointB) return false;
+
+    const edges = [
+      { key: 'pp', sx: 1, sz: 1 },
+      { key: 'pn', sx: 1, sz: -1 },
+      { key: 'np', sx: -1, sz: 1 },
+      { key: 'nn', sx: -1, sz: -1 }
+    ].map((edge) => ({
+      ...edge,
+      aName: `hotspot-cube-${edge.key}-a`,
+      bName: `hotspot-cube-${edge.key}-b`,
+      labelName: `hotspot-cube-${edge.key}-label`,
+      a: model.querySelector(`[slot="hotspot-cube-${edge.key}-a"]`),
+      b: model.querySelector(`[slot="hotspot-cube-${edge.key}-b"]`),
+      label: model.querySelector(`[slot="hotspot-cube-${edge.key}-label"]`)
+    }));
+    if (edges.some((edge) => !edge.a || !edge.b || !edge.label)) return false;
+
+    if (!measuredLabel) {
+      edges.forEach((edge) => {
+        edge.a.classList.add('is-inactive');
+        edge.b.classList.add('is-inactive');
+        edge.label.classList.add('is-inactive');
+      });
+      svg.hidden = true;
+      return false;
+    }
+
+    edges.forEach((edge) => {
+      edge.a.classList.add('is-inactive');
+      edge.b.classList.add('is-inactive');
+      edge.label.classList.add('is-inactive');
+      edge.label.textContent = measuredLabel;
+    });
+    svg.hidden = false;
+
+    // Koordinat permukaan kubus GLB = ±0,8 m. Bounding box = ±0,832 m
+    // karena bola titik sudut sedikit menonjol; rasio ini mengambil geometri
+    // bidang/rusuk sebenarnya, bukan ujung dekorasi.
+    const geometryRatio = 0.8 / 0.832;
+    const position = (x, y, z) => `${x.toFixed(4)} ${y.toFixed(4)} ${z.toFixed(4)}`;
+    const setEdgePositions = () => {
+      if (!model.loaded || typeof model.getDimensions !== 'function' ||
+          typeof model.getBoundingBoxCenter !== 'function' || typeof model.updateHotspot !== 'function') return;
+      const center = model.getBoundingBoxCenter();
+      const dimensions = model.getDimensions();
+      const hx = dimensions.x * 0.5 * geometryRatio;
+      const hy = dimensions.y * 0.5 * geometryRatio;
+      const hz = dimensions.z * 0.5 * geometryRatio;
+      const labelOffset = 0.14;
+
+      edges.forEach((edge) => {
+        const { sx, sz } = edge;
+        const x = center.x + sx * hx;
+        const z = center.z + sz * hz;
+        const normal = `${sx} 0 ${sz}`;
+        model.updateHotspot({ name: edge.aName, position: position(x, center.y - hy, z), normal });
+        model.updateHotspot({ name: edge.bName, position: position(x, center.y + hy, z), normal });
+        model.updateHotspot({
+          name: edge.labelName,
+          position: position(x + sx * labelOffset, center.y, z + sz * labelOffset),
+          normal
+        });
+      });
+    };
+
+    const drawDimension = () => {
+      if (!model.isConnected || !model.loaded || typeof model.queryHotspot !== 'function') return;
+      const candidates = edges.map((edge) => ({
+        edge,
+        a: model.queryHotspot(edge.aName),
+        b: model.queryHotspot(edge.bName),
+        label: model.queryHotspot(edge.labelName)
+      })).filter((item) => item.a && item.b && item.label &&
+        item.a.facingCamera && item.b.facingCamera && item.label.facingCamera &&
+        item.a.canvasPosition && item.b.canvasPosition && item.label.canvasPosition);
+
+      // Empat rusuk tegak disiapkan. Pilih rusuk yang sedang menghadap kamera;
+      // saat model diputar, pilihan berpindah ke rusuk depan yang baru.
+      candidates.sort((left, right) =>
+        (left.label.canvasPosition.z ?? 1) - (right.label.canvasPosition.z ?? 1));
+      const selected = candidates[0];
+      edges.forEach((edge) => {
+        const active = selected?.edge.key === edge.key;
+        edge.a.classList.toggle('is-inactive', !active);
+        edge.b.classList.toggle('is-inactive', !active);
+        edge.label.classList.toggle('is-inactive', !active);
+      });
+      svg.hidden = !selected;
+      if (!selected) return;
+
+      const { a, b } = selected;
+      halo.setAttribute('x1', a.canvasPosition.x.toFixed(1));
+      halo.setAttribute('y1', a.canvasPosition.y.toFixed(1));
+      halo.setAttribute('x2', b.canvasPosition.x.toFixed(1));
+      halo.setAttribute('y2', b.canvasPosition.y.toFixed(1));
+      line.setAttribute('x1', a.canvasPosition.x.toFixed(1));
+      line.setAttribute('y1', a.canvasPosition.y.toFixed(1));
+      line.setAttribute('x2', b.canvasPosition.x.toFixed(1));
+      line.setAttribute('y2', b.canvasPosition.y.toFixed(1));
+      endpointA.setAttribute('cx', a.canvasPosition.x.toFixed(1));
+      endpointA.setAttribute('cy', a.canvasPosition.y.toFixed(1));
+      endpointB.setAttribute('cx', b.canvasPosition.x.toFixed(1));
+      endpointB.setAttribute('cy', b.canvasPosition.y.toFixed(1));
+    };
+
+    let frame = 0;
+    const scheduleDraw = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        drawDimension();
+      });
+    };
+
+    setEdgePositions();
+    model.addEventListener('load', () => { setEdgePositions(); scheduleDraw(); }, { once: true });
+    model.addEventListener('camera-change', scheduleDraw);
+    window.addEventListener('resize', scheduleDraw, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(scheduleDraw);
+      observer.observe(model);
+    }
+    scheduleDraw();
+
+    // Saat tombol Putar mengaktifkan auto-rotate, garis terus diperbarui
+    // karena model bergerak meskipun kamera tidak berubah.
+    let rotateFrame = 0;
+    const rotateTick = () => {
+      if (!model.isConnected) { rotateFrame = 0; return; }
+      drawDimension();
+      if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+      else rotateFrame = 0;
+    };
+    const watchRotation = new MutationObserver(() => {
+      if (model.hasAttribute('auto-rotate') && !rotateFrame) {
+        rotateFrame = requestAnimationFrame(rotateTick);
+      }
+    });
+    watchRotation.observe(model, { attributes: true, attributeFilter: ['auto-rotate'] });
+    if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+    return true;
+  }
+
+  // PENANDA DIMENSI BALOK — empat kandidat rusuk untuk setiap dimensi.
+  // Pada setiap sudut pandang, sistem memilih rusuk yang paling menghadap kamera,
+  // mengikuti mekanisme adaptif penanda Kubus.
+  function setBalokQuestionDimensionGuide(model, q, labels) {
+    if (!model || typeof model.updateHotspot !== 'function' ||
+        typeof model.queryHotspot !== 'function') return false;
+
+    const measuredLabels = (labels || []).filter((label) => /\d+(?:[.,]\d+)?\s*cm/i.test(label)).slice(0, 3);
+    const svg = model.querySelector('.question-balok-dimension-overlay');
+    if (!svg) return false;
+
+    const colors = ['#e94f9b', '#27a9df', '#e6ad2e']; // panjang, lebar, tinggi
+    const c = model.getBoundingBoxCenter();
+    const d = model.getDimensions();
+    const hx = d.x / 2, hy = d.y / 2, hz = d.z / 2;
+    const point = (x, y, z) => [c.x + x, c.y + y, c.z + z];
+    const fmt = (v) => v.map(n => Number(n).toFixed(5)).join(' ');
+    const signs = [-1, 1];
+
+    // Model balok.glb: X = panjang, Y = tinggi, Z = lebar.
+    const definitions = [
+      { key: 'p', candidates: signs.flatMap(sy => signs.map(sz => ({
+        a: point(-hx, sy * hy, sz * hz), b: point(hx, sy * hy, sz * hz),
+        normal: [0, sy, sz]
+      }))) },
+      { key: 'l', candidates: signs.flatMap(sx => signs.map(sy => ({
+        a: point(sx * hx, sy * hy, -hz), b: point(sx * hx, sy * hy, hz),
+        normal: [sx, sy, 0]
+      }))) },
+      { key: 't', candidates: signs.flatMap(sx => signs.map(sz => ({
+        a: point(sx * hx, -hy, sz * hz), b: point(sx * hx, hy, sz * hz),
+        normal: [sx, 0, sz]
+      }))) }
+    ];
+
+    const groups = [...svg.querySelectorAll('.balok-dimension-group')];
+    const candidates = definitions.map((definition, axisIndex) => definition.candidates.map((edge, candidateIndex) => {
+      const prefix = `hotspot-balok-${definition.key}-${candidateIndex}`;
+      return {
+        ...edge,
+        aName: `${prefix}-a`, bName: `${prefix}-b`, labelName: `${prefix}-label`,
+        labelNode: model.querySelector(`[slot="${prefix}-label"]`),
+        axisIndex, candidateIndex
+      };
+    }));
+    if (groups.length !== 3 || candidates.some(group => group.some(edge => !edge.labelNode))) return false;
+
+    model.querySelectorAll('.question-model-hotspot').forEach(node => { node.hidden = true; });
+    candidates.forEach((group, axisIndex) => group.forEach(edge => {
+      const midpoint = edge.a.map((v, axis) => (v + edge.b[axis]) / 2);
+      const normal = edge.normal.join(' ');
+      model.updateHotspot({ name: edge.aName, position: fmt(edge.a), normal });
+      model.updateHotspot({ name: edge.bName, position: fmt(edge.b), normal });
+      model.updateHotspot({ name: edge.labelName, position: fmt(midpoint), normal });
+      edge.labelNode.textContent = measuredLabels[axisIndex] || '';
+      edge.labelNode.setAttribute('aria-label', measuredLabels[axisIndex] || '');
+      edge.labelNode.classList.toggle('is-inactive', !measuredLabels[axisIndex]);
+    }));
+    svg.hidden = measuredLabels.length === 0;
+
+    const draw = () => {
+      if (!model.isConnected || !model.loaded) return;
+      definitions.forEach((_, axisIndex) => {
+        const group = groups[axisIndex];
+        if (!measuredLabels[axisIndex]) { group.classList.add('is-inactive'); return; }
+        const visible = candidates[axisIndex].map(edge => ({
+          edge,
+          a: model.queryHotspot(edge.aName),
+          b: model.queryHotspot(edge.bName),
+          label: model.queryHotspot(edge.labelName)
+        })).filter(item => item.a?.canvasPosition && item.b?.canvasPosition &&
+          item.label?.canvasPosition && item.a.facingCamera && item.b.facingCamera && item.label.facingCamera);
+
+        visible.sort((left, right) =>
+          (left.label.canvasPosition.z ?? 1) - (right.label.canvasPosition.z ?? 1));
+        const selected = visible[0];
+        candidates[axisIndex].forEach(edge => edge.labelNode.classList.add('is-inactive'));
+        group.classList.toggle('is-inactive', !selected);
+        if (!selected) return;
+        selected.edge.labelNode.classList.remove('is-inactive');
+
+        const [halo, line, dotA, dotB] = [
+          group.querySelector('.balok-dimension-halo'), group.querySelector('.balok-dimension-line'),
+          group.querySelector('.balok-dimension-point-a'), group.querySelector('.balok-dimension-point-b')
+        ];
+        [halo, line].forEach(node => {
+          node.setAttribute('x1', selected.a.canvasPosition.x.toFixed(1));
+          node.setAttribute('y1', selected.a.canvasPosition.y.toFixed(1));
+          node.setAttribute('x2', selected.b.canvasPosition.x.toFixed(1));
+          node.setAttribute('y2', selected.b.canvasPosition.y.toFixed(1));
+        });
+        dotA.setAttribute('cx', selected.a.canvasPosition.x.toFixed(1));
+        dotA.setAttribute('cy', selected.a.canvasPosition.y.toFixed(1));
+        dotB.setAttribute('cx', selected.b.canvasPosition.x.toFixed(1));
+        dotB.setAttribute('cy', selected.b.canvasPosition.y.toFixed(1));
+      });
+    };
+
+    let frame = 0;
+    const scheduleDraw = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; draw(); });
+    };
+    model.addEventListener('camera-change', scheduleDraw);
+    model.addEventListener('load', scheduleDraw);
+    window.addEventListener('resize', scheduleDraw, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(scheduleDraw);
+      observer.observe(model);
+    }
+    scheduleDraw();
+
+    let rotateFrame = 0;
+    const rotateTick = () => {
+      if (!model.isConnected) { rotateFrame = 0; return; }
+      draw();
+      if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+      else rotateFrame = 0;
+    };
+    const watchRotation = new MutationObserver(() => {
+      if (model.hasAttribute('auto-rotate') && !rotateFrame) rotateFrame = requestAnimationFrame(rotateTick);
+    });
+    watchRotation.observe(model, { attributes: true, attributeFilter: ['auto-rotate'] });
+    if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+    return true;
+  }
+
+  // PENANDA PRISMA SEGITIGA — enam rusuk pada dua alas segitiga
+  // dan tiga rusuk penghubung. Garis diproyeksikan dari hotspot 3D sehingga
+  // semua arah tetap terikat pada model ketika diputar atau diperbesar.
+  function setPrismaQuestionGuides(model, q) {
+    if (!model || typeof model.updateHotspot !== 'function' ||
+        typeof model.queryHotspot !== 'function') return false;
+
+    const source = `${q.prompt || ''} ${q.explanation || ''}`;
+    const read = (pattern) => {
+      const match = source.match(pattern);
+      return match ? match[1].replace(',', '.') : '';
+    };
+    const area = read(/luas\s+alas(?:\s+(?:prisma|segitiga)){0,2}\s*(?:adalah|=|:)?\s*(\d+(?:[.,]\d+)?)\s*cm(?:²|2)?/i);
+    const perimeter = read(/keliling alas\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    const length = read(/panjang(?:\s+(?:prisma|kemasan|tenda|wadah|benda|dekorasi))?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    const svg = model.querySelector('.question-prisma-dimension-overlay');
+    const groups = svg ? [...svg.querySelectorAll('.prisma-dimension-group')] : [];
+    const baseLabels = [
+      model.querySelector('[slot="hotspot-prisma-label-base-front"]'),
+      model.querySelector('[slot="hotspot-prisma-label-base-back"]')
+    ];
+    const lengthLabel = model.querySelector('[slot="hotspot-prisma-label-length"]');
+    if (!svg || groups.length !== 9 || baseLabels.some(node => !node) || !lengthLabel) return false;
+
+    const c = model.getBoundingBoxCenter();
+    const d = model.getDimensions();
+    const hx = d.x / 2, hy = d.y / 2;
+    // Prisma GLB memiliki titik segitiga (-hx,-.7), (hx,-.7), (0,.7)
+    // pada bidang X-Z; pusat bounding box Z bergeser karena puncak segitiga.
+    const zBase = -d.z / 2;
+    const zTip = d.z / 2;
+    const point = (x, y, z) => [c.x + x, c.y + y, c.z + z];
+    const fmt = (v) => v.map(n => Number(n).toFixed(5)).join(' ');
+    const A = [-hx, zBase], B = [hx, zBase], C = [0, zTip];
+    const centroidZ = (zBase * 2 + zTip) / 3;
+    const triangles = [
+      { y: -hy, normal: [0, -1, 0], vertices: [A, B, C] },
+      { y: hy, normal: [0, 1, 0], vertices: [A, B, C] }
+    ];
+    const segments = [];
+
+    // Dua alas: seluruh tiga rusuk pada masing-masing segitiga diberi pink.
+    triangles.forEach((triangle, triangleIndex) => {
+      [[0,1],[1,2],[2,0]].forEach(([i,j], edgeIndex) => {
+        const v1 = triangle.vertices[i], v2 = triangle.vertices[j];
+        segments.push({
+          kind: 'base',
+          a: point(v1[0], triangle.y, v1[1]),
+          b: point(v2[0], triangle.y, v2[1]),
+          normal: triangle.normal,
+          triangleIndex, edgeIndex
+        });
+      });
+    });
+
+    // Tiga rusuk penghubung antaralas: semuanya biru.
+    [A, B, C].forEach((vertex, vertexIndex) => {
+      const nx = vertex[0];
+      const nz = vertex[1] - centroidZ;
+      const mag = Math.hypot(nx, nz) || 1;
+      segments.push({
+        kind: 'length',
+        a: point(vertex[0], -hy, vertex[1]),
+        b: point(vertex[0], hy, vertex[1]),
+        normal: [nx / mag, 0, nz / mag],
+        vertexIndex
+      });
+    });
+
+    const labelsBaseText = area ? `Luas alas ${area} cm²` :
+      perimeter ? `Keliling alas ${perimeter} cm` : '';
+    baseLabels.forEach((node, index) => {
+      node.textContent = labelsBaseText;
+      node.setAttribute('aria-label', labelsBaseText || 'Alas segitiga');
+      node.classList.toggle('is-inactive', !labelsBaseText);
+      const triangle = triangles[index];
+      model.updateHotspot({
+        name: index === 0 ? 'hotspot-prisma-label-base-front' : 'hotspot-prisma-label-base-back',
+        position: fmt(point(0, triangle.y, centroidZ)),
+        normal: triangle.normal.join(' ')
+      });
+    });
+    lengthLabel.textContent = length ? `Panjang prisma ${length} cm` : '';
+    lengthLabel.setAttribute('aria-label', length ? `Panjang prisma ${length} cm` : 'Panjang prisma');
+    lengthLabel.classList.toggle('is-inactive', !length);
+
+    segments.forEach((segment, index) => {
+      const prefix = `hotspot-prisma-edge-${index}`;
+      const normal = segment.normal.join(' ');
+      const midpoint = segment.a.map((v, axis) => (v + segment.b[axis]) / 2);
+      model.updateHotspot({ name: `${prefix}-a`, position: fmt(segment.a), normal });
+      model.updateHotspot({ name: `${prefix}-b`, position: fmt(segment.b), normal });
+      if (segment.kind === 'length' && index === 8) {
+        model.updateHotspot({ name: 'hotspot-prisma-label-length', position: fmt(midpoint), normal });
+      }
+    });
+
+    const draw = () => {
+      if (!model.isConnected || !model.loaded) return;
+      segments.forEach((segment, index) => {
+        const group = groups[index];
+        const prefix = `hotspot-prisma-edge-${index}`;
+        const a = model.queryHotspot(`${prefix}-a`);
+        const b = model.queryHotspot(`${prefix}-b`);
+        const visible = Boolean(a?.canvasPosition && b?.canvasPosition && a.facingCamera && b.facingCamera);
+        group.classList.toggle('is-inactive', !visible);
+        if (!visible) return;
+        const [halo, line, dotA, dotB] = [
+          group.querySelector('.prisma-dimension-halo'), group.querySelector('.prisma-dimension-line'),
+          group.querySelector('.prisma-dimension-point-a'), group.querySelector('.prisma-dimension-point-b')
+        ];
+        [halo, line].forEach(node => {
+          node.setAttribute('x1', a.canvasPosition.x.toFixed(1));
+          node.setAttribute('y1', a.canvasPosition.y.toFixed(1));
+          node.setAttribute('x2', b.canvasPosition.x.toFixed(1));
+          node.setAttribute('y2', b.canvasPosition.y.toFixed(1));
+        });
+        dotA.setAttribute('cx', a.canvasPosition.x.toFixed(1));
+        dotA.setAttribute('cy', a.canvasPosition.y.toFixed(1));
+        dotB.setAttribute('cx', b.canvasPosition.x.toFixed(1));
+        dotB.setAttribute('cy', b.canvasPosition.y.toFixed(1));
+      });
+
+      // Label panjang mengikuti rusuk penghubung yang paling dekat kamera.
+      if (length) {
+        const candidates = segments.slice(6).map((segment, localIndex) => {
+          const index = localIndex + 6;
+          const a = model.queryHotspot(`hotspot-prisma-edge-${index}-a`);
+          const b = model.queryHotspot(`hotspot-prisma-edge-${index}-b`);
+          return { segment, a, b };
+        }).filter(item => item.a?.canvasPosition && item.b?.canvasPosition &&
+          item.a.facingCamera && item.b.facingCamera);
+        candidates.sort((a,b) => ((a.a.canvasPosition.z + a.b.canvasPosition.z) / 2) -
+          ((b.a.canvasPosition.z + b.b.canvasPosition.z) / 2));
+        const selected = candidates[0];
+        lengthLabel.classList.toggle('is-inactive', !selected);
+        if (selected) {
+          const midpoint = selected.segment.a.map((v, axis) => (v + selected.segment.b[axis]) / 2);
+          model.updateHotspot({
+            name: 'hotspot-prisma-label-length', position: fmt(midpoint),
+            normal: selected.segment.normal.join(' ')
+          });
+        }
+      } else lengthLabel.classList.add('is-inactive');
+
+      baseLabels.forEach((node, index) => {
+        const hotspot = model.queryHotspot(index === 0 ? 'hotspot-prisma-label-base-front' : 'hotspot-prisma-label-base-back');
+        node.classList.toggle('is-inactive', !labelsBaseText || !hotspot?.canvasPosition || !hotspot.facingCamera);
+      });
+    };
+
+    let frame = 0;
+    const scheduleDraw = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; draw(); });
+    };
+    model.addEventListener('camera-change', scheduleDraw);
+    model.addEventListener('load', scheduleDraw);
+    window.addEventListener('resize', scheduleDraw, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(scheduleDraw);
+      observer.observe(model);
+    }
+    scheduleDraw();
+
+    let rotateFrame = 0;
+    const rotateTick = () => {
+      if (!model.isConnected) { rotateFrame = 0; return; }
+      draw();
+      if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+      else rotateFrame = 0;
+    };
+    const watchRotation = new MutationObserver(() => {
+      if (model.hasAttribute('auto-rotate') && !rotateFrame) rotateFrame = requestAnimationFrame(rotateTick);
+    });
+    watchRotation.observe(model, { attributes: true, attributeFilter: ['auto-rotate'] });
+    if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+    return true;
+  }
+
+
+  // PENANDA DIMENSI LIMAS SEGIEMPAT — garis dan label terikat pada
+  // rusuk/tinggi geometri GLB dan diproyeksikan ulang saat model diputar.
+  function setLimasQuestionGuides(model, q) {
+    if (!model || typeof model.updateHotspot !== 'function' ||
+        typeof model.queryHotspot !== 'function') return false;
+
+    const source = `${q.prompt || ''} ${q.explanation || ''}`;
+    const read = (pattern) => {
+      const match = source.match(pattern);
+      return match ? match[1].replace(',', '.') : '';
+    };
+    const baseArea = read(/luas\s+alas\s*(?:limas)?\s*(?:adalah|=|:)?\s*(\d+(?:[.,]\d+)?)\s*cm(?:²|2)?/i);
+    const baseSide = read(/(?:panjang\s+)?sisi\s+alas\s*(?:limas)?\s*(?:adalah|=|:)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    const verticalHeight = read(/tinggi(?:\s+tegak(?:\s+lurus\s+alas)?)?(?:\s+limas)?\s*(?:adalah|=)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    const slantHeight = read(/tinggi(?:\s+setiap)?\s+sisi\s+tegak\s*(?:adalah|=)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    const lateralArea = read(/luas\s+selimut\s*(?:limas)?\s*(?:adalah|=|:)?\s*(\d+(?:[.,]\d+)?)\s*cm(?:²|2)?/i);
+
+    const svg = model.querySelector('.question-limas-dimension-overlay');
+    const groups = svg ? [...svg.querySelectorAll('.limas-dimension-group')] : [];
+    if (!svg || groups.length !== 9) return false;
+
+    const c = model.getBoundingBoxCenter();
+    const d = model.getDimensions();
+    const hx = d.x / 2, hy = d.y / 2, hz = d.z / 2;
+    const point = (x, y, z) => [c.x + x, c.y + y, c.z + z];
+    const fmt = (v) => v.map(n => Number(n).toFixed(5)).join(' ');
+    const baseY = c.y - hy;
+    const apex = point(0, hy, 0);
+    const vertices = [
+      point(-hx, -hy, -hz), point(hx, -hy, -hz),
+      point(hx, -hy, hz), point(-hx, -hy, hz)
+    ];
+    const centerBase = point(0, -hy, 0);
+    const baseEdges = vertices.map((a, index) => {
+      const b = vertices[(index + 1) % 4];
+      const midpointX = (a[0] + b[0]) / 2 - c.x;
+      const midpointZ = (a[2] + b[2]) / 2 - c.z;
+      const magnitude = Math.hypot(midpointX, midpointZ) || 1;
+      return {
+        kind: 'base', a, b,
+        // Normal horizontal mengarah keluar dari pusat alas agar garis
+        // pada rusuk alas tetap terlihat dari sudut kamera tiga-perempat.
+        normal: [midpointX / magnitude, 0.12, midpointZ / magnitude]
+      };
+    });
+    const lateralEdges = vertices.map((vertex) => ({
+      kind: 'side',
+      a: apex, b: vertex,
+      normal: [vertex[0] / (hx || 1), 0.8, vertex[2] / (hz || 1)]
+    }));
+    const faceAltitudes = vertices.map((vertex, index) => {
+      const next = vertices[(index + 1) % 4];
+      const midpoint = vertex.map((value, axis) => (value + next[axis]) / 2);
+      return {
+        kind: 'side',
+        a: apex, b: midpoint,
+        normal: [midpoint[0] / (hx || 1), 0.8, midpoint[2] / (hz || 1)]
+      };
+    });
+    const heightEdge = {
+      kind: 'height', a: apex, b: centerBase, normal: [0, 1, 0]
+    };
+
+    // C3: keliling alas + tinggi tegak. C4: sisi alas + tinggi sisi tegak.
+    // C5: luas alas + luas selimut. Garis pada setiap unsur memakai warna labelnya.
+    const isC3 = Boolean(verticalHeight);
+    const isC4 = Boolean(baseSide || slantHeight);
+    const isC5 = Boolean(lateralArea);
+    const baseText = baseArea ? `Luas alas ${baseArea} cm²` :
+      baseSide ? `Sisi alas ${baseSide} cm` : '';
+    const secondText = isC3 && verticalHeight ? `Tinggi ${verticalHeight} cm` :
+      isC4 && slantHeight ? `Tinggi sisi ${slantHeight} cm` :
+      isC5 && lateralArea ? `Luas selimut ${lateralArea} cm²` : '';
+
+    if (!baseText && !secondText) return false;
+
+    const segments = [
+      ...baseEdges,
+      ...(isC4 ? faceAltitudes : lateralEdges),
+      heightEdge
+    ];
+    const labels = [
+      ...baseEdges.map((edge, index) => ({
+        slot: `hotspot-limas-base-label-${index}`,
+        text: baseText,
+        position: edge.a.map((value, axis) => (value + edge.b[axis]) / 2),
+        normal: edge.normal,
+        className: 'base'
+      })),
+      ...vertices.map((vertex, index) => {
+        const next = vertices[(index + 1) % 4];
+        const midpoint = isC4
+          ? vertex.map((value, axis) => (value + next[axis]) / 2)
+          : apex.map((value, axis) => (value + vertex[axis]) / 2);
+        return {
+          slot: `hotspot-limas-side-label-${index}`,
+          text: secondText,
+          position: isC4
+            ? apex.map((value, axis) => (value + midpoint[axis]) / 2)
+            : midpoint,
+          normal: [midpoint[0] / (hx || 1), 0.8, midpoint[2] / (hz || 1)],
+          className: 'side'
+        };
+      }),
+      {
+        slot: 'hotspot-limas-height-label',
+        text: secondText,
+        position: apex.map((value, axis) => (value + centerBase[axis]) / 2),
+        normal: [0, 1, 0],
+        className: 'height'
+      }
+    ];
+
+    labels.forEach((item) => {
+      const node = model.querySelector(`[slot="${item.slot}"]`);
+      if (!node) return;
+      node.textContent = item.text;
+      node.setAttribute('aria-label', item.text || 'Penanda ukuran limas');
+      node.classList.toggle('is-inactive', !item.text);
+      node.classList.toggle('is-cyan', item.className === 'base' && isC4);
+      node.classList.toggle('is-pink', item.className === 'side' && isC4);
+      model.updateHotspot({
+        name: item.slot,
+        position: fmt(item.position),
+        normal: item.normal.join(' ')
+      });
+    });
+
+    segments.forEach((segment, index) => {
+      const prefix = `hotspot-limas-edge-${index}`;
+      const normal = segment.normal.join(' ');
+      model.updateHotspot({ name: `${prefix}-a`, position: fmt(segment.a), normal });
+      model.updateHotspot({ name: `${prefix}-b`, position: fmt(segment.b), normal });
+    });
+
+    const baseCount = 4;
+    const secondStart = 4;
+    const heightIndex = 8;
+    groups.forEach((group, index) => {
+      const line = group.querySelector('.limas-dimension-line');
+      if (line) {
+        const color = index < 4
+          ? (isC4 ? '#27a9df' : '#e94f9b')
+          : index < 8
+            ? (isC4 ? '#e94f9b' : '#27a9df')
+            : '#e6ad2e';
+        line.style.stroke = color;
+        group.querySelectorAll('.limas-dimension-point-a,.limas-dimension-point-b')
+          .forEach((dot) => { dot.style.stroke = color; });
+      }
+    });
+
+    const draw = () => {
+      if (!model.isConnected || !model.loaded) return;
+      segments.forEach((segment, index) => {
+        const prefix = `hotspot-limas-edge-${index}`;
+        const a = model.queryHotspot(`${prefix}-a`);
+        const b = model.queryHotspot(`${prefix}-b`);
+        const visible = Boolean(a?.canvasPosition && b?.canvasPosition &&
+          a.facingCamera && b.facingCamera);
+        const group = groups[index];
+        const activeSegment = index < 4 || (index < 8 && !isC3) || (index === 8 && isC3);
+        group.classList.toggle('is-inactive', !visible || !activeSegment);
+        if (!visible || !activeSegment) return;
+        const [halo, line, dotA, dotB] = [
+          group.querySelector('.limas-dimension-halo'),
+          group.querySelector('.limas-dimension-line'),
+          group.querySelector('.limas-dimension-point-a'),
+          group.querySelector('.limas-dimension-point-b')
+        ];
+        [halo, line].forEach((node) => {
+          node.setAttribute('x1', a.canvasPosition.x.toFixed(1));
+          node.setAttribute('y1', a.canvasPosition.y.toFixed(1));
+          node.setAttribute('x2', b.canvasPosition.x.toFixed(1));
+          node.setAttribute('y2', b.canvasPosition.y.toFixed(1));
+        });
+        dotA.setAttribute('cx', a.canvasPosition.x.toFixed(1));
+        dotA.setAttribute('cy', a.canvasPosition.y.toFixed(1));
+        dotB.setAttribute('cx', b.canvasPosition.x.toFixed(1));
+        dotB.setAttribute('cy', b.canvasPosition.y.toFixed(1));
+      });
+
+      // Tampilkan hanya satu label pada sisi yang sedang paling menghadap kamera.
+      const selectVisibleLabel = (prefix, count, active) => {
+        let selected = null;
+        const candidates = Array.from({ length: count }, (_, index) => {
+          const node = model.querySelector(`[slot="hotspot-limas-${prefix}-label-${index}"]`);
+          const hotspot = model.queryHotspot(`hotspot-limas-${prefix}-label-${index}`);
+          return { node, hotspot };
+        }).filter((item) => item.node && item.node.textContent &&
+          item.hotspot?.canvasPosition && item.hotspot.facingCamera);
+        candidates.sort((a, b) =>
+          (a.hotspot.canvasPosition.z ?? 1) - (b.hotspot.canvasPosition.z ?? 1));
+        selected = candidates[0] || null;
+        for (let index = 0; index < count; index++) {
+          const node = model.querySelector(`[slot="hotspot-limas-${prefix}-label-${index}"]`);
+          if (node) node.classList.toggle('is-inactive', !active || node !== selected?.node);
+        }
+        return selected;
+      };
+      selectVisibleLabel('base', 4, Boolean(baseText));
+      selectVisibleLabel('side', 4, Boolean(secondText) && !isC3);
+      const heightLabel = model.querySelector('[slot="hotspot-limas-height-label"]');
+      const heightHotspot = model.queryHotspot('hotspot-limas-height-label');
+      if (heightLabel) {
+        const showHeight = Boolean(secondText) && isC3 &&
+          heightHotspot?.canvasPosition && heightHotspot.facingCamera;
+        heightLabel.classList.toggle('is-inactive', !showHeight);
+      }
+    };
+
+    let frame = 0;
+    const scheduleDraw = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; draw(); });
+    };
+    model.addEventListener('camera-change', scheduleDraw);
+    model.addEventListener('load', scheduleDraw);
+    window.addEventListener('resize', scheduleDraw, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(scheduleDraw);
+      observer.observe(model);
+    }
+    scheduleDraw();
+
+    let rotateFrame = 0;
+    const rotateTick = () => {
+      if (!model.isConnected) { rotateFrame = 0; return; }
+      draw();
+      if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+      else rotateFrame = 0;
+    };
+    const watchRotation = new MutationObserver(() => {
+      if (model.hasAttribute('auto-rotate') && !rotateFrame) {
+        rotateFrame = requestAnimationFrame(rotateTick);
+      }
+    });
+    watchRotation.observe(model, { attributes: true, attributeFilter: ['auto-rotate'] });
+    if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+    return true;
+  }
+
+
+  // PENANDA DIMENSI TABUNG — jari-jari pada lingkaran atas (biru)
+  // dan tinggi pada sisi tabung (kuning). Garis diproyeksikan dari hotspot
+  // sehingga tetap menempel ketika model diputar atau diperbesar.
+  function setTabungQuestionGuides(model, q) {
+    if (!model || typeof model.updateHotspot !== 'function' ||
+        typeof model.queryHotspot !== 'function') return false;
+
+    const source = `${q.prompt || ''} ${q.explanation || ''}`;
+    const read = (pattern) => {
+      const match = source.match(pattern);
+      return match ? match[1].replace(',', '.') : '';
+    };
+    const radius = read(/jari-jari\s*(?:alas|tabung)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+    const height = read(/tinggi(?:\s+tabung)?\s*(?:=|adalah)?\s*(\d+(?:[.,]\d+)?)\s*cm/i);
+
+    // Soal konseptual Tabung (tanpa ukuran r dan t) tidak membutuhkan
+    // hotspot/garis dimensi. Jangan memperbarui posisi hotspot pada kondisi ini:
+    // pembaruan tersebut memunculkan titik biru di tengah bidang atas tabung.
+    if (!radius && !height) {
+      model.querySelectorAll('.question-tabung-guide-label').forEach((node) => {
+        node.textContent = '';
+        node.classList.add('is-inactive');
+      });
+      model.querySelectorAll('.question-tabung-guide-dot').forEach((node) => {
+        node.hidden = true;
+        node.style.display = 'none';
+        node.style.opacity = '0';
+      });
+      model.querySelectorAll('.tabung-dimension-group').forEach((group) => {
+        group.classList.add('is-inactive');
+      });
+      return true;
+    }
+
+    const svg = model.querySelector('.question-tabung-dimension-overlay');
+    const groups = svg ? [...svg.querySelectorAll('.tabung-dimension-group')] : [];
+    if (!svg || groups.length !== 2) return false;
+
+    const center = model.getBoundingBoxCenter();
+    const dimensions = model.getDimensions();
+    const hx = dimensions.x / 2;
+    const hy = dimensions.y / 2;
+    const hz = dimensions.z / 2;
+    const point = (x, y, z) => [center.x + x, center.y + y, center.z + z];
+    const fmt = (values) => values.map(value => Number(value).toFixed(5)).join(' ');
+    const directions = [
+      [1, 0], [0, 1], [-1, 0], [0, -1]
+    ];
+    const radiusEdges = directions.map(([dx, dz], index) => {
+      const a = point(0, hy, 0);
+      const b = point(dx * hx, hy, dz * hz);
+      return {
+        a, b, normal: [dx, 0.65, dz],
+        aName: `hotspot-tabung-radius-${index}-a`,
+        bName: `hotspot-tabung-radius-${index}-b`,
+        labelName: `hotspot-tabung-radius-${index}-label`,
+        labelNode: model.querySelector(`[slot="hotspot-tabung-radius-${index}-label"]`)
+      };
+    });
+    const heightEdge = {
+      a: point(0, -hy, hz * 0.96),
+      b: point(0, hy, hz * 0.96),
+      normal: [0, 0, 1],
+      aName: 'hotspot-tabung-height-a',
+      bName: 'hotspot-tabung-height-b',
+      labelName: 'hotspot-tabung-height-label',
+      labelNode: model.querySelector('[slot="hotspot-tabung-height-label"]')
+    };
+    if (radiusEdges.some(edge => !edge.labelNode) || !heightEdge.labelNode) return false;
+
+    const radiusText = radius ? `r = ${radius} cm` : '';
+    const heightText = height ? `t = ${height} cm` : '';
+    radiusEdges.forEach(edge => {
+      const normal = edge.normal.join(' ');
+      const midpoint = edge.a.map((value, axis) => (value + edge.b[axis]) / 2);
+      model.updateHotspot({ name: edge.aName, position: fmt(edge.a), normal });
+      model.updateHotspot({ name: edge.bName, position: fmt(edge.b), normal });
+      model.updateHotspot({ name: edge.labelName, position: fmt(midpoint), normal });
+      edge.labelNode.textContent = radiusText;
+      edge.labelNode.setAttribute('aria-label', radiusText || 'Jari-jari tabung');
+      edge.labelNode.classList.toggle('is-inactive', !radiusText);
+    });
+    const heightMidpoint = heightEdge.a.map((value, axis) => (value + heightEdge.b[axis]) / 2);
+    model.updateHotspot({ name: heightEdge.aName, position: fmt(heightEdge.a), normal: heightEdge.normal.join(' ') });
+    model.updateHotspot({ name: heightEdge.bName, position: fmt(heightEdge.b), normal: heightEdge.normal.join(' ') });
+    model.updateHotspot({ name: heightEdge.labelName, position: fmt(heightMidpoint), normal: heightEdge.normal.join(' ') });
+    heightEdge.labelNode.textContent = heightText;
+    heightEdge.labelNode.setAttribute('aria-label', heightText || 'Tinggi tabung');
+    heightEdge.labelNode.classList.toggle('is-inactive', !heightText);
+
+    const drawGroup = (group, a, b) => {
+      const [halo, line, dotA, dotB] = [
+        group.querySelector('.tabung-dimension-halo'),
+        group.querySelector('.tabung-dimension-line'),
+        group.querySelector('.tabung-dimension-point-a'),
+        group.querySelector('.tabung-dimension-point-b')
+      ];
+      [halo, line].forEach(node => {
+        node.setAttribute('x1', a.canvasPosition.x.toFixed(1));
+        node.setAttribute('y1', a.canvasPosition.y.toFixed(1));
+        node.setAttribute('x2', b.canvasPosition.x.toFixed(1));
+        node.setAttribute('y2', b.canvasPosition.y.toFixed(1));
+      });
+      dotA.setAttribute('cx', a.canvasPosition.x.toFixed(1));
+      dotA.setAttribute('cy', a.canvasPosition.y.toFixed(1));
+      dotB.setAttribute('cx', b.canvasPosition.x.toFixed(1));
+      dotB.setAttribute('cy', b.canvasPosition.y.toFixed(1));
+    };
+
+    const draw = () => {
+      if (!model.isConnected || !model.loaded) return;
+      const radiusCandidates = radiusEdges.map(edge => ({
+        edge,
+        a: model.queryHotspot(edge.aName),
+        b: model.queryHotspot(edge.bName),
+        label: model.queryHotspot(edge.labelName)
+      })).filter(item => item.a?.canvasPosition && item.b?.canvasPosition &&
+        item.label?.canvasPosition && item.a.facingCamera && item.b.facingCamera &&
+        item.label.facingCamera);
+      radiusCandidates.sort((a, b) =>
+        (a.label.canvasPosition.z ?? 1) - (b.label.canvasPosition.z ?? 1));
+      const selectedRadius = radiusCandidates[0];
+      radiusEdges.forEach(edge => edge.labelNode.classList.add('is-inactive'));
+      groups[0].classList.toggle('is-inactive', !radiusText || !selectedRadius);
+      if (selectedRadius) {
+        selectedRadius.edge.labelNode.classList.remove('is-inactive');
+        drawGroup(groups[0], selectedRadius.a, selectedRadius.b);
+      }
+
+      const a = model.queryHotspot(heightEdge.aName);
+      const b = model.queryHotspot(heightEdge.bName);
+      const label = model.queryHotspot(heightEdge.labelName);
+      const visibleHeight = Boolean(heightText && a?.canvasPosition && b?.canvasPosition &&
+        label?.canvasPosition && a.facingCamera && b.facingCamera && label.facingCamera);
+      groups[1].classList.toggle('is-inactive', !visibleHeight);
+      heightEdge.labelNode.classList.toggle('is-inactive', !visibleHeight);
+      if (visibleHeight) drawGroup(groups[1], a, b);
+    };
+
+    let frame = 0;
+    const scheduleDraw = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; draw(); });
+    };
+    model.addEventListener('camera-change', scheduleDraw);
+    model.addEventListener('load', scheduleDraw);
+    window.addEventListener('resize', scheduleDraw, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(scheduleDraw);
+      observer.observe(model);
+    }
+    scheduleDraw();
+
+    let rotateFrame = 0;
+    const rotateTick = () => {
+      if (!model.isConnected) { rotateFrame = 0; return; }
+      draw();
+      if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+      else rotateFrame = 0;
+    };
+    const watchRotation = new MutationObserver(() => {
+      if (model.hasAttribute('auto-rotate') && !rotateFrame) {
+        rotateFrame = requestAnimationFrame(rotateTick);
+      }
+    });
+    watchRotation.observe(model, { attributes: true, attributeFilter: ['auto-rotate'] });
+    if (model.hasAttribute('auto-rotate')) rotateFrame = requestAnimationFrame(rotateTick);
+    return true;
+  }
+
+  // Garis dimensi mengikuti proyeksi titik model, sehingga tetap menempel
+  // pada geometri ketika siswa memutar atau memperbesar model 3D.
+  function setQuestionDimensionGuides(model, q, labels, stage) {
+    if (!model || !stage) return false;
+    const measuredLabels = (labels || []).filter((label) => /\d+(?:[.,]\d+)?\s*cm/i.test(label));
+    if (!measuredLabels.length) return false;
+
+    const c = model.getBoundingBoxCenter();
+    const d = model.getDimensions();
+    const hx = d.x / 2, hy = d.y / 2, hz = d.z / 2;
+    const p = (x, y, z) => [c.x + x, c.y + y, c.z + z];
+    const sx = .961538;
+    const X = hx * sx, Y = hy * sx, Z = hz * sx;
+    const topic = q.topic;
+    let segments = [];
+
+    if (topic === "Kubus") {
+      segments = [
+        [p(X, -Y, Z), p(X, Y, Z)]
+      ];
+    } else if (topic === "Balok") {
+      // Sumbu GLB Balok: X = panjang (p), Z = lebar (l), Y = tinggi (t).
+      // Ketiga ukuran ditempatkan pada tiga rusuk yang bertemu di sudut
+      // kanan-depan-atas agar ketiganya terlihat sebagai garis rusuk, bukan bidang.
+      segments = [
+        [p(-X, Y, Z), p(X, Y, Z)],       // p: rusuk panjang, arah X
+        [p(X, Y, -Z), p(X, Y, Z)],       // l: rusuk lebar, arah Z
+        [p(X, -Y, Z), p(X, Y, Z)]        // t: rusuk tinggi, arah Y
+      ];
+    } else if (topic === "Prisma Segitiga") {
+      segments = [
+        [p(-X, -Y, Z), p(X, -Y, Z)],
+        [p(-X, -Y, Z), p(-X, Y, 0)],
+        [p(-X, Y, 0), p(X, -Y, Z)]
+      ];
+    } else if (topic === "Limas Segiempat") {
+      segments = [
+        [p(0, -Y, 0), p(0, Y, 0)],
+        [p(-X, -Y, Z), p(X, -Y, Z)],
+        [p(0, Y, 0), p(X, -Y, Z)]
+      ];
+    } else if (topic === "Tabung") {
+      segments = [
+        [p(0, -Y, Z), p(X, -Y, 0)],
+        [p(X, -Y, 0), p(X, Y, 0)],
+        [p(-X, Y, 0), p(X, Y, 0)]
+      ];
+    } else if (topic === "Kerucut") {
+      segments = [
+        [p(0, -Y, 0), p(X, -Y, 0)],
+        [p(0, -Y, 0), p(0, Y, 0)],
+        [p(0, Y, 0), p(X, -Y, 0)]
+      ];
+    } else if (topic === "Bola") {
+      segments = [
+        [p(0, 0, 0), p(X, 0, 0)],
+        [p(-X, 0, 0), p(X, 0, 0)]
+      ];
+    }
+
+    segments = segments.slice(0, Math.min(measuredLabels.length, 3));
+    if (!segments.length) return false;
+
+    const anchorNodes = [...model.querySelectorAll(".question-dimension-anchor")];
+    const svg = stage.querySelector(".question-dimension-overlay");
+    const labelLayer = stage.querySelector(".question-dimension-label-layer");
+    if (!svg || !labelLayer || anchorNodes.length < segments.length * 2) return false;
+
+    // Untuk Balok, pasang setiap ujung garis sebagai hotspot 3D resmi.
+    // queryHotspot() kemudian memberi koordinat layar yang konsisten saat diputar/zoom.
+    if (topic === "Balok" && typeof model.updateHotspot === "function") {
+      const normals = [[0, 1, 1], [1, 1, 0], [1, 0, 1]];
+      segments.forEach((segment, index) => {
+        [0, 1].forEach((end) => {
+          const node = anchorNodes[index * 2 + end];
+          const name = `hotspot-dim-${index * 2 + end}`;
+          const pos = segment[end].map(value => Number(value).toFixed(4)).join(" ");
+          model.updateHotspot({ name, position: pos, normal: normals[index].join(" ") });
+          node.hidden = false;
+        });
+      });
+    }
+
+    // Sembunyikan callout lama agar tidak bertumpuk dengan garis dimensi.
+    model.querySelectorAll(".question-model-hotspot").forEach((node) => { node.hidden = true; });
+
+    const colors = topic === "Balok"
+      ? ["#e94f9b", "#27a9df", "#e6ad2e"] // p = pink, l = biru, t = kuning
+      : ["#e94f9b", "#e6ad2e", "#27a9df"];
+    const lines = [];
+    const labelNodes = [];
+    segments.forEach((segment, index) => {
+      const a = anchorNodes[index * 2];
+      const b = anchorNodes[index * 2 + 1];
+      a.hidden = false;
+      b.hidden = false;
+      a.setAttribute("data-position", segment[0].map(v => Number(v).toFixed(4)).join(" "));
+      b.setAttribute("data-position", segment[1].map(v => Number(v).toFixed(4)).join(" "));
+      a.setAttribute("data-normal", "0 1 0");
+      b.setAttribute("data-normal", "0 1 0");
+
+      const halo = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      halo.setAttribute("stroke", "rgba(255,255,255,.98)");
+      halo.setAttribute("stroke-width", "8");
+      halo.setAttribute("stroke-linecap", "round");
+      halo.setAttribute("vector-effect", "non-scaling-stroke");
+      svg.appendChild(halo);
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("stroke", colors[index]);
+      line.setAttribute("stroke-width", "4.5");
+      line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("vector-effect", "non-scaling-stroke");
+      line.style.filter = "drop-shadow(0 1px 2px rgba(35,45,90,.25))";
+      svg.appendChild(line);
+      const pointA = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      const pointB = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      [pointA, pointB].forEach(point => {
+        point.setAttribute("r", "4.5");
+        point.setAttribute("fill", "#fff");
+        point.setAttribute("stroke", colors[index]);
+        point.setAttribute("stroke-width", "2.5");
+        svg.appendChild(point);
+      });
+      lines.push({ halo, line, pointA, pointB });
+
+      const label = document.createElement("div");
+      label.className = `question-dimension-label dimension-${index + 1}`;
+      label.textContent = measuredLabels[index];
+      label.style.setProperty("--dimension-color", colors[index]);
+      labelLayer.appendChild(label);
+      labelNodes.push(label);
+    });
+
+    const update = () => {
+      if (!model.isConnected || !stage.isConnected) return;
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+      svg.setAttribute("width", rect.width);
+      svg.setAttribute("height", rect.height);
+      const modelRect = model.getBoundingClientRect();
+
+      segments.forEach((_, index) => {
+        let ax, ay, bx, by;
+        if (topic === "Balok" && typeof model.queryHotspot === "function") {
+          const aHotspot = model.queryHotspot(`hotspot-dim-${index * 2}`);
+          const bHotspot = model.queryHotspot(`hotspot-dim-${index * 2 + 1}`);
+          if (!aHotspot?.canvasPosition || !bHotspot?.canvasPosition ||
+              !aHotspot.facingCamera || !bHotspot.facingCamera) {
+            const group = lines[index];
+            group.halo.style.opacity = group.line.style.opacity = "0";
+            group.pointA.style.opacity = group.pointB.style.opacity = "0";
+            labelNodes[index].style.opacity = "0";
+            return;
+          }
+          ax = modelRect.left - rect.left + aHotspot.canvasPosition.x;
+          ay = modelRect.top - rect.top + aHotspot.canvasPosition.y;
+          bx = modelRect.left - rect.left + bHotspot.canvasPosition.x;
+          by = modelRect.top - rect.top + bHotspot.canvasPosition.y;
+        } else {
+          const aRect = anchorNodes[index * 2].getBoundingClientRect();
+          const bRect = anchorNodes[index * 2 + 1].getBoundingClientRect();
+          ax = aRect.left + aRect.width / 2 - rect.left;
+          ay = aRect.top + aRect.height / 2 - rect.top;
+          bx = bRect.left + bRect.width / 2 - rect.left;
+          by = bRect.top + bRect.height / 2 - rect.top;
+        }
+        const group = lines[index];
+        [group.halo, group.line].forEach(line => {
+          line.setAttribute("x1", ax.toFixed(1));
+          line.setAttribute("y1", ay.toFixed(1));
+          line.setAttribute("x2", bx.toFixed(1));
+          line.setAttribute("y2", by.toFixed(1));
+          line.style.opacity = "1";
+        });
+        [[group.pointA, ax, ay], [group.pointB, bx, by]].forEach(([point, x, y]) => {
+          point.setAttribute("cx", x.toFixed(1));
+          point.setAttribute("cy", y.toFixed(1));
+          point.style.opacity = "1";
+        });
+
+        const label = labelNodes[index];
+        const left = Math.max(8, Math.min(rect.width - label.offsetWidth - 8, (ax + bx) / 2 - label.offsetWidth / 2));
+        const top = Math.max(8, Math.min(rect.height - label.offsetHeight - 8, (ay + by) / 2 - label.offsetHeight - 9));
+        label.style.left = `${left}px`;
+        label.style.top = `${top}px`;
+        label.style.opacity = "1";
+      });
+    };
+
+    model.addEventListener("camera-change", update);
+    model.addEventListener("load", update);
+    window.addEventListener("resize", update, { passive: true });
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(update);
+      observer.observe(stage);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(update));
+    // Auto-rotate models need continuous projection updates so the guides
+    // remain attached to the moving edges.
+    if (model.hasAttribute("auto-rotate")) {
+      const tick = () => {
+        if (!model.isConnected) return;
+        update();
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    return true;
+  }
+
   function renderQuestion() {
     const q = questions[current];
     $("questionTopic").textContent = q.topic;
     $("questionCounter").textContent = `Soal ${current + 1} dari ${questions.length}`;
     $("questionLevel").textContent = `Level kognitif ${q.level}`;
     $("questionNumberBadge").textContent = String(current + 1).padStart(2, "0");
-    $("questionText").textContent = q.prompt;
+    $("questionText").innerHTML = formatExplanationFractions(q.prompt);
     const context = $("questionContext");
-    if (context) context.textContent = `Indikator visual-spasial: ${q.indicator}`;
+    if (context) {
+      context.textContent = "";
+      context.hidden = true;
+    }
     const visual = $("questionVisual");
     visual.hidden = false;
 
@@ -752,7 +2445,8 @@
       const isNetQuestion = q.visual === "net" && Boolean(netKeys[q.topic]);
       const modelFile = isNetQuestion ? netKeys[q.topic] : modelKeys[q.topic];
       const modelLabel = isNetQuestion ? `Jaring-jaring ${q.topic}` : `Model 3D ${q.topic}`;
-      const camera = isNetQuestion ? "0deg 78deg 4.8m" : "35deg 72deg 3.2m";
+      const isCubeQuestion = q.topic === "Kubus" && !isNetQuestion;
+      const camera = isNetQuestion ? "0deg 78deg 4.8m" : (isCubeQuestion ? "35deg 68deg 3.2m" : (q.topic === "Limas Segiempat" ? "38deg 62deg 2.45m" : (q.topic === "Bola" ? "0deg 75deg 2.75m" : "38deg 62deg 2.85m")));
       const topicArt = {
         "Kubus": "dekor_kubus_pastel_3d.png",
         "Balok": "dekor_balok_pastel_3d.png",
@@ -762,49 +2456,220 @@
         "Kerucut": "dekor_kerucut_pastel_3d.png",
         "Bola": "dekor_bola_pastel_3d.png"
       };
+      const annotations = getQuestionAnnotations(q);
       visual.innerHTML = `
         <div class="question-3d-stage ${isNetQuestion ? "is-net-question" : "is-solid-question"}">
           <div class="question-stage-heading">
             <span class="question-stage-label">${isNetQuestion ? "EKSPLORASI JARING-JARING" : "EKSPLORASI BANGUN RUANG"} 3D</span>
-            <img class="question-stage-topic-art" src="assets/images/latihansoal/decorations/${topicArt[q.topic]}" alt="" aria-hidden="true">
+            <img class="question-stage-topic-art" src="assets/images/latihansoal/decorations/${topicArt[q.topic]}" alt="" aria-hidden="true" ${q.topic === "Limas Segiempat" ? 'onerror="this.onerror=null;this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22%3E%3Cpath d=%22M48 8 10 72 86 72Z%22 fill=%22%23f7b6d2%22 stroke=%22%237c3aed%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M48 8 48 84 10 72Z%22 fill=%22%23a5e8e1%22 stroke=%22%237c3aed%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M48 8 86 72 48 84Z%22 fill=%22%23c4b5fd%22 stroke=%22%237c3aed%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E\'"' : ""}>
           </div>
-          <model-viewer class="question-model-viewer"
+          <model-viewer class="question-model-viewer ${isCubeQuestion ? "is-cube-question" : ""} ${q.topic === "Balok" && !isNetQuestion ? "is-balok-question" : ""} ${q.topic === "Limas Segiempat" && !isNetQuestion ? "is-limas-question" : ""} ${q.topic === "Tabung" && !isNetQuestion ? "is-tabung-question" : ""} ${q.topic === "Kerucut" && !isNetQuestion ? "is-kerucut-question" : ""} ${q.topic === "Bola" && !isNetQuestion ? "is-bola-question" : ""}"
             src="assets/models/latihansoal/${modelFile}.glb"
             alt="${modelLabel}"
             camera-controls
-            auto-rotate
+            ${isCubeQuestion ? "" : "auto-rotate"}
             auto-rotate-delay="0"
-            rotation-per-second="14deg"
+            rotation-per-second="${isCubeQuestion ? "0deg" : "8deg"}"
             interaction-prompt="auto"
             interaction-prompt-style="basic"
             shadow-intensity="0.8"
             exposure="1.18"
             camera-orbit="${camera}"
-            min-camera-orbit="auto auto 2m"
+            camera-target="auto auto auto"
+            field-of-view="32deg"
+            min-camera-orbit="auto auto 1.8m"
             max-camera-orbit="auto auto 9m"
             environment-image="neutral"
             loading="eager">
+            ${isCubeQuestion ? `
+              ${[
+                { key: "pp", sx: 1, sz: 1 }, { key: "pn", sx: 1, sz: -1 },
+                { key: "np", sx: -1, sz: 1 }, { key: "nn", sx: -1, sz: -1 }
+              ].map(({key, sx, sz}) => `
+                <button class="question-cube-guide-dot is-inactive" slot="hotspot-cube-${key}-a" data-position="0 0 0" data-normal="${sx} 0 ${sz}" tabindex="-1" aria-hidden="true"></button>
+                <button class="question-cube-guide-dot is-inactive" slot="hotspot-cube-${key}-b" data-position="0 0 0" data-normal="${sx} 0 ${sz}" tabindex="-1" aria-hidden="true"></button>
+                <button class="question-cube-guide-label is-inactive" slot="hotspot-cube-${key}-label" data-position="0 0 0" data-normal="${sx} 0 ${sz}" tabindex="-1" aria-label="Ukuran rusuk kubus"></button>
+              `).join("")}
+              <svg class="question-cube-dimension-overlay" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line class="question-cube-dimension-halo"></line>
+                <line class="question-cube-dimension-line"></line>
+                <circle class="question-cube-dimension-point-a" r="5"></circle>
+                <circle class="question-cube-dimension-point-b" r="5"></circle>
+              </svg>
+            ` : q.topic === "Balok" && !isNetQuestion ? `
+              ${["p","l","t"].flatMap((axis) => Array.from({length:4}, (_, index) => `<button class="question-balok-guide-label is-inactive" slot="hotspot-balok-${axis}-${index}-label" data-position="0 0 0" data-normal="0 1 1" tabindex="-1" aria-hidden="true"></button>`)).join("")}
+              ${["p","l","t"].flatMap((axis) => Array.from({length:4}, (_, index) => `<button class="question-balok-guide-dot" slot="hotspot-balok-${axis}-${index}-a" data-position="0 0 0" data-normal="0 1 1" tabindex="-1" aria-hidden="true"></button><button class="question-balok-guide-dot" slot="hotspot-balok-${axis}-${index}-b" data-position="0 0 0" data-normal="0 1 1" tabindex="-1" aria-hidden="true"></button>`)).join("")}
+              <svg class="question-balok-dimension-overlay" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                ${[0,1,2].map((index) => `<g class="balok-dimension-group is-inactive"><line class="balok-dimension-halo"></line><line class="balok-dimension-line" style="stroke:${["#e94f9b","#27a9df","#e6ad2e"][index]}"></line><circle class="balok-dimension-point-a" style="stroke:${["#e94f9b","#27a9df","#e6ad2e"][index]}"></circle><circle class="balok-dimension-point-b" style="stroke:${["#e94f9b","#27a9df","#e6ad2e"][index]}"></circle></g>`).join("")}
+              </svg>
+            ` : q.topic === "Prisma Segitiga" && !isNetQuestion ? `
+              <button class="question-prisma-guide-label base" slot="hotspot-prisma-label-base-front" data-position="0 0 0" data-normal="0 -1 0" tabindex="-1" aria-hidden="true"></button>
+              <button class="question-prisma-guide-label base" slot="hotspot-prisma-label-base-back" data-position="0 0 0" data-normal="0 1 0" tabindex="-1" aria-hidden="true"></button>
+              <button class="question-prisma-guide-label length" slot="hotspot-prisma-label-length" data-position="0 0 0" data-normal="1 0 0" tabindex="-1" aria-hidden="true"></button>
+              ${Array.from({length:18}, (_, index) => `<button class="question-prisma-guide-dot" slot="hotspot-prisma-edge-${Math.floor(index/2)}-${index%2===0?'a':'b'}" data-position="0 0 0" data-normal="0 1 0" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              <svg class="question-prisma-dimension-overlay" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                ${Array.from({length:9}, (_, index) => `<g class="prisma-dimension-group ${index < 6 ? 'base-edge' : 'length-edge'}"><line class="prisma-dimension-halo"></line><line class="prisma-dimension-line" style="stroke:${index < 6 ? '#e94f9b' : '#27a9df'}"></line><circle class="prisma-dimension-point-a" style="stroke:${index < 6 ? '#e94f9b' : '#27a9df'}"></circle><circle class="prisma-dimension-point-b" style="stroke:${index < 6 ? '#e94f9b' : '#27a9df'}"></circle></g>`).join("")}
+              </svg>
+            ` : q.topic === "Limas Segiempat" && !isNetQuestion ? `
+              ${Array.from({length:4}, (_, index) => `<button class="question-prisma-guide-label base is-inactive" slot="hotspot-limas-base-label-${index}" data-position="0 0 0" data-normal="0 -1 0" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              ${Array.from({length:4}, (_, index) => `<button class="question-prisma-guide-label length is-inactive" slot="hotspot-limas-side-label-${index}" data-position="0 0 0" data-normal="0 1 0" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              <button class="question-prisma-guide-label height is-inactive" slot="hotspot-limas-height-label" data-position="0 0 0" data-normal="0 1 0" tabindex="-1" aria-hidden="true"></button>
+              ${Array.from({length:9}, (_, index) => `<button class="question-prisma-guide-dot" slot="hotspot-limas-edge-${index}-a" data-position="0 0 0" data-normal="0 1 0" tabindex="-1" aria-hidden="true"></button><button class="question-prisma-guide-dot" slot="hotspot-limas-edge-${index}-b" data-position="0 0 0" data-normal="0 1 0" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              <svg class="question-limas-dimension-overlay" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                ${Array.from({length:9}, (_, index) => `<g class="limas-dimension-group ${index < 4 ? 'base-edge' : index < 8 ? 'side-edge' : 'height-edge'}"><line class="limas-dimension-halo"></line><line class="limas-dimension-line"></line><circle class="limas-dimension-point-a"></circle><circle class="limas-dimension-point-b"></circle></g>`).join("")}
+              </svg>
+            ` : q.topic === "Tabung" && !isNetQuestion ? `
+              ${Array.from({length:4}, (_, index) => `<button class="question-tabung-guide-label radius is-inactive" slot="hotspot-tabung-radius-${index}-label" data-position="0 0 0" data-normal="0 1 1" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              <button class="question-tabung-guide-label height is-inactive" slot="hotspot-tabung-height-label" data-position="0 0 0" data-normal="0 0 1" tabindex="-1" aria-hidden="true"></button>
+              ${Array.from({length:4}, (_, index) => `<button class="question-tabung-guide-dot" slot="hotspot-tabung-radius-${index}-a" data-position="0 0 0" data-normal="0 1 1" tabindex="-1" aria-hidden="true"></button><button class="question-tabung-guide-dot" slot="hotspot-tabung-radius-${index}-b" data-position="0 0 0" data-normal="0 1 1" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              <button class="question-tabung-guide-dot" slot="hotspot-tabung-height-a" data-position="0 0 0" data-normal="0 0 1" tabindex="-1" aria-hidden="true"></button>
+              <button class="question-tabung-guide-dot" slot="hotspot-tabung-height-b" data-position="0 0 0" data-normal="0 0 1" tabindex="-1" aria-hidden="true"></button>
+              <svg class="question-tabung-dimension-overlay" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g class="tabung-dimension-group radius-edge"><line class="tabung-dimension-halo"></line><line class="tabung-dimension-line" style="stroke:#27a9df"></line><circle class="tabung-dimension-point-a" style="stroke:#27a9df"></circle><circle class="tabung-dimension-point-b" style="stroke:#27a9df"></circle></g>
+                <g class="tabung-dimension-group height-edge"><line class="tabung-dimension-halo"></line><line class="tabung-dimension-line" style="stroke:#e6ad2e"></line><circle class="tabung-dimension-point-a" style="stroke:#e6ad2e"></circle><circle class="tabung-dimension-point-b" style="stroke:#e6ad2e"></circle></g>
+              </svg>
+            ` : q.topic === "Kerucut" && !isNetQuestion ? `
+              ${["radius","height","slant","apex","base","surface"].map((key) => `<button class="question-kerucut-guide-label ${key} is-inactive" slot="hotspot-kerucut-${key}-label" data-position="0 0 0" data-normal="0 -1 0" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              ${["radius","height","slant"].map((key) => `<button class="question-kerucut-guide-dot" slot="hotspot-kerucut-${key}-a" data-position="0 0 0" data-normal="0 -1 0" tabindex="-1" aria-hidden="true"></button><button class="question-kerucut-guide-dot" slot="hotspot-kerucut-${key}-b" data-position="0 0 0" data-normal="0 -1 0" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              <svg class="question-kerucut-dimension-overlay" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g class="kerucut-dimension-group radius-edge is-inactive"><line class="kerucut-dimension-halo"></line><line class="kerucut-dimension-line" style="stroke:#27a9df"></line><circle class="kerucut-dimension-point-a" style="stroke:#27a9df"></circle><circle class="kerucut-dimension-point-b" style="stroke:#27a9df"></circle></g>
+                <g class="kerucut-dimension-group height-edge is-inactive"><line class="kerucut-dimension-halo"></line><line class="kerucut-dimension-line" style="stroke:#e6ad2e"></line><circle class="kerucut-dimension-point-a" style="stroke:#e6ad2e"></circle><circle class="kerucut-dimension-point-b" style="stroke:#e6ad2e"></circle></g>
+                <g class="kerucut-dimension-group slant-edge is-inactive"><line class="kerucut-dimension-halo"></line><line class="kerucut-dimension-line" style="stroke:#e94f9b"></line><circle class="kerucut-dimension-point-a" style="stroke:#e94f9b"></circle><circle class="kerucut-dimension-point-b" style="stroke:#e94f9b"></circle></g>
+              </svg>
+            ` : q.topic === "Bola" && !isNetQuestion ? `
+              ${["diameter","radius","center","surface"].map((key) => `<button class="question-bola-guide-label ${key} is-inactive" slot="hotspot-bola-${key}-label" data-position="0 0 0" data-normal="0 0 1" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              ${["diameter","radius"].map((key) => `<button class="question-bola-guide-dot" slot="hotspot-bola-${key}-a" data-position="0 0 0" data-normal="0 0 1" tabindex="-1" aria-hidden="true"></button><button class="question-bola-guide-dot" slot="hotspot-bola-${key}-b" data-position="0 0 0" data-normal="0 0 1" tabindex="-1" aria-hidden="true"></button>`).join("")}
+              <button class="question-bola-guide-dot" slot="hotspot-bola-center-point" data-position="0 0 0" data-normal="0 0 1" tabindex="-1" aria-hidden="true"></button>
+              <svg class="question-bola-dimension-overlay" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g class="bola-dimension-group diameter-edge is-inactive"><line class="bola-dimension-halo"></line><line class="bola-dimension-line" style="stroke:#e94f9b"></line><circle class="bola-dimension-point-a" style="stroke:#e94f9b"></circle><circle class="bola-dimension-point-b" style="stroke:#e94f9b"></circle></g>
+                <g class="bola-dimension-group radius-edge is-inactive"><line class="bola-dimension-halo"></line><line class="bola-dimension-line" style="stroke:#27a9df"></line><circle class="bola-dimension-point-a" style="stroke:#27a9df"></circle><circle class="bola-dimension-point-b" style="stroke:#27a9df"></circle></g>
+                <circle class="bola-center-point" r="5"></circle>
+              </svg>
+            ` : `
+              ${[0,1,2].map((index) => `<button class="question-model-hotspot hotspot-${index + 1}" slot="hotspot-${index}" data-position="0 0 0" data-normal="0 1 0" aria-label="Penanda bagian bangun ruang"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label"></span></button>`).join("")}
+              ${Array.from({length:6}, (_, index) => `<button class="question-dimension-anchor" slot="hotspot-dim-${index}" data-position="0 0 0" data-normal="0 1 0" tabindex="-1" aria-hidden="true"></button>`).join("")}
+            `}
           </model-viewer>
+          ${isCubeQuestion || (q.topic === "Balok" && !isNetQuestion) || (q.topic === "Kerucut" && !isNetQuestion) || (q.topic === "Bola" && !isNetQuestion) ? "" : `<svg class="question-dimension-overlay" aria-hidden="true"></svg><div class="question-dimension-label-layer" aria-hidden="true"></div>`}
           <div class="question-stage-caption">Geser objek untuk memutar · Scroll untuk memperbesar atau memperkecil</div>
-          <div class="question-stage-actions">
-            <button type="button" data-question-3d="rotate" aria-pressed="true">Ⅱ Jeda</button>
-            <button type="button" data-question-3d="zoom-in">＋ Perbesar</button>
-            <button type="button" data-question-3d="zoom-out">－ Perkecil</button>
-            <button type="button" data-question-3d="reset">↻ Reset</button>
-          </div>
+          <nav class="question-stage-actions" aria-label="Navigasi model 3D">
+            <button class="question-control-btn is-pause" type="button" data-question-3d="rotate" aria-pressed="true" aria-label="Jeda rotasi otomatis">
+              <img src="assets/images/latihansoal/icons/04_jeda.png" alt="" aria-hidden="true">
+              <span>Jeda</span>
+            </button>
+            <button class="question-control-btn" type="button" data-question-3d="zoom-in" aria-label="Perbesar model">
+              <img src="assets/images/latihansoal/icons/05_perbesar.png" alt="" aria-hidden="true">
+              <span>Perbesar</span>
+            </button>
+            <button class="question-control-btn" type="button" data-question-3d="zoom-out" aria-label="Perkecil model">
+              <img src="assets/images/latihansoal/icons/06_perkecil.png" alt="" aria-hidden="true">
+              <span>Perkecil</span>
+            </button>
+            <button class="question-control-btn" type="button" data-question-3d="reset" aria-label="Reset tampilan model">
+              <img src="assets/images/latihansoal/icons/07_reset.png" alt="" aria-hidden="true">
+              <span>Reset</span>
+            </button>
+          </nav>
         </div>`;
       const model = visual.querySelector("model-viewer");
       const rotateButton = visual.querySelector('[data-question-3d="rotate"]');
-      let autoRotate = true;
-      let zoom = isNetQuestion ? 4.8 : 3.2;
+      if (!isNetQuestion) {
+        const applyBalokPastelMaterials = () => {
+          if (q.topic !== "Balok" || !model.model || !Array.isArray(model.model.materials)) return;
+          const materials = model.model.materials;
+          // Warn-free fallback: only recolor when the GLB has independently
+          // assigned face materials. A single shared material is left intact.
+          if (materials.length < 3) return;
+          const facePalette = [
+            [1.00, 0.66, 0.80, 0.88], // pink
+            [0.48, 0.86, 0.91, 0.88], // cyan
+            [0.99, 0.82, 0.43, 0.88], // yellow
+            [0.72, 0.91, 0.84, 0.82], // mint
+            [0.75, 0.72, 0.96, 0.82], // lilac
+            [0.65, 0.83, 0.98, 0.82]  // sky
+          ];
+          materials.forEach((material, index) => {
+            const pbr = material.pbrMetallicRoughness;
+            if (pbr && typeof pbr.setBaseColorFactor === "function") {
+              pbr.setBaseColorFactor(facePalette[index % facePalette.length]);
+              if (typeof pbr.setMetallicFactor === "function") pbr.setMetallicFactor(0);
+              if (typeof pbr.setRoughnessFactor === "function") pbr.setRoughnessFactor(.72);
+            }
+          });
+        };
+        const applyTabungPastelMaterials = () => {
+          if (q.topic !== "Tabung" || !model.model || !Array.isArray(model.model.materials)) return;
+          // Warna bidang tabung diatur pada GLB; faktor putih mempertahankan
+          // gradasi vertex-color pastel pink/lilac dan hanya merapikan kilapnya.
+          model.model.materials.forEach((material) => {
+            const pbr = material.pbrMetallicRoughness;
+            if (pbr && typeof pbr.setBaseColorFactor === "function") {
+              pbr.setBaseColorFactor([1, 1, 1, 0.96]);
+              if (typeof pbr.setMetallicFactor === "function") pbr.setMetallicFactor(0);
+              if (typeof pbr.setRoughnessFactor === "function") pbr.setRoughnessFactor(0.72);
+            }
+          });
+        };
+        const applyLimasPastelMaterials = () => {
+          if (q.topic !== "Limas Segiempat" || !model.model || !Array.isArray(model.model.materials)) return;
+          // GLB Limas memakai warna pastel per-vertex dan material BLEND.
+          // Faktor alpha ini membuat bidangnya tembus pandang seperti Balok
+          // tanpa menghapus variasi warna cyan/pink/kuning pada geometri.
+          model.model.materials.forEach((material) => {
+            const pbr = material.pbrMetallicRoughness;
+            if (pbr && typeof pbr.setBaseColorFactor === "function") {
+              pbr.setBaseColorFactor([1, 1, 1, 0.84]);
+              if (typeof pbr.setMetallicFactor === "function") pbr.setMetallicFactor(0);
+              if (typeof pbr.setRoughnessFactor === "function") pbr.setRoughnessFactor(0.72);
+            }
+          });
+        };
+        const applyModelGuides = () => {
+          applyBalokPastelMaterials();
+          applyLimasPastelMaterials();
+          applyTabungPastelMaterials();
+          if (isCubeQuestion) {
+            setCubeQuestionDimensionGuide(model, q, annotations);
+          } else if (q.topic === "Balok" && !isNetQuestion) {
+            setBalokQuestionDimensionGuide(model, q, annotations);
+          } else if (q.topic === "Prisma Segitiga" && !isNetQuestion) {
+            setPrismaQuestionGuides(model, q);
+          } else if (q.topic === "Limas Segiempat" && !isNetQuestion) {
+            setLimasQuestionGuides(model, q);
+          } else if (q.topic === "Tabung" && !isNetQuestion) {
+            setTabungQuestionGuides(model, q);
+          } else if (q.topic === "Kerucut" && !isNetQuestion) {
+            setKerucutQuestionGuides(model, q);
+          } else if (q.topic === "Bola" && !isNetQuestion) {
+            setBolaQuestionGuides(model, q);
+          } else {
+            setQuestionHotspots(model, q, annotations);
+            setQuestionDimensionGuides(model, q, annotations, visual.querySelector(".question-3d-stage"));
+          }
+        };
+        model.addEventListener("load", applyModelGuides, { once: true });
+        if (model.loaded) applyModelGuides();
+      } else {
+        model.querySelectorAll(".question-model-hotspot").forEach((hotspot) => hotspot.hidden = true);
+      }
+      let autoRotate = !isCubeQuestion;
+      let zoom = isNetQuestion ? 4.8 : (isCubeQuestion ? 3.2 : (q.topic === "Kerucut" ? 2.65 : (q.topic === "Bola" ? 2.75 : 2.85)));
+      if (isCubeQuestion) {
+        rotateButton.querySelector("span").textContent = "Putar";
+        rotateButton.classList.add("is-stopped");
+        rotateButton.setAttribute("aria-label", "Putar model otomatis");
+        rotateButton.setAttribute("aria-pressed", "false");
+      }
       const updateOrbit = () => {
-        model.cameraOrbit = `${isNetQuestion ? 0 : 35}deg ${isNetQuestion ? 78 : 72}deg ${zoom.toFixed(1)}m`;
+        model.cameraOrbit = `${isNetQuestion ? 0 : (isCubeQuestion ? 35 : (q.topic === "Kerucut" ? 28 : 38))}deg ${isNetQuestion ? 78 : (isCubeQuestion ? 68 : (q.topic === "Kerucut" ? 69 : 62))}deg ${zoom.toFixed(1)}m`;
       };
       rotateButton.addEventListener("click", () => {
         autoRotate = !autoRotate;
         if (autoRotate) model.setAttribute("auto-rotate", "");
         else model.removeAttribute("auto-rotate");
-        rotateButton.textContent = autoRotate ? "Ⅱ Jeda" : "▶ Putar";
+        rotateButton.querySelector("span").textContent = autoRotate ? "Jeda" : "Putar";
+        rotateButton.classList.toggle("is-stopped", !autoRotate);
+        rotateButton.setAttribute("aria-label", autoRotate ? "Jeda rotasi otomatis" : "Putar model otomatis");
         rotateButton.setAttribute("aria-pressed", String(autoRotate));
       });
       visual.querySelector('[data-question-3d="zoom-in"]').addEventListener("click", () => {
@@ -814,13 +2679,16 @@
         zoom = Math.min(9, zoom + .4); updateOrbit();
       });
       visual.querySelector('[data-question-3d="reset"]').addEventListener("click", () => {
-        zoom = isNetQuestion ? 4.8 : 3.2;
+        zoom = isNetQuestion ? 4.8 : (isCubeQuestion ? 3.2 : (q.topic === "Bola" ? 2.75 : 2.85));
         model.cameraOrbit = camera;
         model.cameraTarget = "auto auto auto";
-        model.setAttribute("auto-rotate", "");
-        autoRotate = true;
-        rotateButton.textContent = "Ⅱ Jeda";
-        rotateButton.setAttribute("aria-pressed", "true");
+        autoRotate = !isCubeQuestion;
+        if (autoRotate) model.setAttribute("auto-rotate", "");
+        else model.removeAttribute("auto-rotate");
+        rotateButton.querySelector("span").textContent = autoRotate ? "Jeda" : "Putar";
+        rotateButton.classList.toggle("is-stopped", !autoRotate);
+        rotateButton.setAttribute("aria-label", autoRotate ? "Jeda rotasi otomatis" : "Putar model otomatis");
+        rotateButton.setAttribute("aria-pressed", String(autoRotate));
       });
     } else {
       visual.innerHTML = visualSvg(q.visual, q.topic);
@@ -878,8 +2746,9 @@
     $("feedbackTitle").textContent = correct
       ? "Hebat, jawabanmu benar! ✨"
       : "Belum tepat, yuk pahami pembahasannya.";
-    $("feedbackExplanation").textContent =
-      `${q.explanation} Jawaban yang benar: ${q.choices[q.answer]}`;
+    $("feedbackExplanation").innerHTML = formatExplanationFractions(
+      `${q.explanation} Jawaban yang benar: ${q.choices[q.answer]}`
+    );
     $("questionScoreHint").textContent = correct
       ? "Kamu mendapatkan 20 poin. Periksa kembali alasan jawabanmu."
       : "Tidak apa-apa. Gunakan pembahasan untuk memperbaiki pemahamanmu.";
@@ -889,18 +2758,22 @@
   function finish() {
     workspace.hidden = true;
     resultPanel.hidden = false;
-    const points = Math.round((score / questions.length) * 100);
+
+    const total = questions.length;
+    const points = total ? Math.round((score / total) * 100) : 0;
+    const topicsCompleted = [...new Set(questions.map((q) => q.topic))];
+
     window.recordLearningProgress?.("latihan", "latihan", null, {
       score: points,
-      total: questions.length,
-      topics: [...new Set(questions.map((q) => q.topic))],
+      total,
+      topics: topicsCompleted,
     });
     window.trackBangunRuangActivity?.("practice_completed", {
       title: "Latihan Soal",
       score: points,
-      total: questions.length,
+      total,
     });
-    $("resultScore").textContent = `${points}`;
+
     const completedPlan = readSRLPlan();
     const goal = completedPlan?.srlPlanTarget || "";
     if (completedPlan && activePlanId && completedPlan.id === activePlanId &&
@@ -910,19 +2783,55 @@
         planId: activePlanId,
         score: points,
         correctAnswers: score,
-        totalQuestions: questions.length,
-        topics: [...new Set(questions.map((q) => q.topic))],
+        totalQuestions: total,
+        topics: topicsCompleted,
       });
     }
+
+    const tiers = {
+      high: {
+        medal: "assets/images/latihansoal/icons/07_medali_emas.png",
+        medalAlt: "Medali emas",
+        headline: "Hebat! Latihanmu Selesai!",
+        title: "Kamu Sudah Sangat Baik!",
+        message: "Pemahamanmu tentang materi ini sudah bagus. Pertahankan dan terus latih kemampuanmu di materi berikutnya!",
+      },
+      medium: {
+        medal: "assets/images/latihansoal/icons/08_medali_perak.png",
+        medalAlt: "Medali perak",
+        headline: "Bagus! Terus Tingkatkan!",
+        title: "Kamu Sudah Berusaha dengan Baik!",
+        message: "Kamu sudah memahami sebagian besar materi. Pelajari kembali bagian yang masih belum tepat agar pemahamanmu semakin kuat. Kamu pasti bisa!",
+      },
+      low: {
+        medal: "assets/images/latihansoal/icons/09_medali_perunggu.png",
+        medalAlt: "Medali perunggu",
+        headline: "Tetap Semangat! Kamu Hebat Sudah Mencoba!",
+        title: "Jangan Menyerah, Ya!",
+        message: "Tidak apa-apa jika hasilmu belum sesuai harapan. Kamu masih bisa berkembang! Yuk, pelajari kembali materi dan pembahasannya, lalu coba latihan sekali lagi.",
+      },
+    };
+
+    const tierKey = points >= 80 ? "high" : points >= 60 ? "medium" : "low";
+    const tier = tiers[tierKey];
+
+    resultPanel.dataset.tier = tierKey;
+    $("resultHeadline").textContent = tier.headline;
+    $("resultScore").textContent = String(points);
+    $("resultCorrectCount").textContent = `(${score} dari ${total} benar)`;
+    $("resultMedal").src = tier.medal;
+    $("resultMedal").alt = tier.medalAlt;
+    $("resultScoreCard").dataset.tier = tierKey;
+
     $("resultSummary").textContent =
-      `Kamu menjawab benar ${score} dari ${questions.length} soal. ${goal ? `Target belajarmu: “${goal}”. ` : ""}${points >= 80 ? "Luar biasa! Pemahamanmu sudah sangat baik." : points >= 60 ? "Bagus! Periksa kembali soal yang belum tepat." : "Tetap semangat. Pelajari pembahasan dan coba lagi."}`;
+      `${score} dari ${total} soal dijawab dengan benar.${goal ? ` Target belajarmu: “${goal}”.` : ""}`;
+
     $("resultReview").hidden = true;
-    $("latihanReview").textContent = "Lihat Ringkasan Jawaban";
+    $("latihanReview").setAttribute("aria-expanded", "false");
+
     const attempts = Number(localStorage.getItem("br_latihan_attempts") || 0) + 1;
     localStorage.setItem("br_latihan_attempts", String(attempts));
-    $("reflectionSaved").textContent = "";
-    $("reflectionText").value = "";
-    $("reflectionConfidence").value = "";
+
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -960,10 +2869,15 @@
     $("latihanStart").click();
   });
 
+  $("latihanBackToMaterial").addEventListener("click", () => {
+    const materialNav = document.querySelector('[data-page="Materi"]');
+    if (materialNav) materialNav.click();
+  });
+
   $("latihanReview").addEventListener("click", () => {
     const box = $("resultReview");
     box.hidden = !box.hidden;
-    $("latihanReview").textContent = box.hidden ? "Lihat Ringkasan Jawaban" : "Tutup Ringkasan";
+    $("latihanReview").setAttribute("aria-expanded", String(!box.hidden));
     if (!box.hidden) {
       box.replaceChildren();
       answered.forEach((item, i) => {
@@ -972,32 +2886,16 @@
         const title = document.createElement("strong");
         title.textContent = `${i + 1}. ${item.topic} · ${item.level} — ${item.correct ? "Benar" : "Perlu dipelajari"}`;
         const text = document.createElement("p");
-        text.textContent = `${item.prompt} Jawaban benar: ${item.correctText}. ${item.explanation} Indikator: ${item.indicator}.`;
+        text.innerHTML = formatExplanationFractions(
+          `${item.prompt} Jawaban benar: ${item.correctText}. ${item.explanation}`
+        );
         row.append(title, text);
         box.append(row);
       });
     }
   });
 
-  $("saveReflection").addEventListener("click", () => {
-    const confidence = $("reflectionConfidence").value;
-    const reflection = $("reflectionText").value.trim();
-    if (!confidence || !reflection) {
-      $("reflectionSaved").textContent = "Pilih tingkat keyakinan dan tuliskan refleksimu terlebih dahulu.";
-      return;
-    }
-    const entry = {
-      date: new Date().toISOString(),
-      confidence,
-      reflection,
-      score: Math.round((score / questions.length) * 100),
-      topics: [...new Set(questions.map((q) => q.topic))],
-    };
-    const history = JSON.parse(localStorage.getItem("br_latihan_reflections") || "[]");
-    history.push(entry);
-    localStorage.setItem("br_latihan_reflections", JSON.stringify(history.slice(-30)));
-    $("reflectionSaved").textContent = "Refleksi tersimpan di perangkat ini. Terima kasih sudah mengevaluasi belajarmu!";
-  });
+
 
   document.querySelectorAll('[data-page="Latihan Soal"]').forEach((button) => {
     button.addEventListener("click", () => {
