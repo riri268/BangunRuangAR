@@ -3130,3 +3130,457 @@ body.page-latihan-soal #latihanResult .result-review:not([hidden]) {
     text-align: center;
   }
 }
+
+
+/* Umpan balik adaptif hasil latihan — hanya memengaruhi #latihanResult */
+body.page-latihan-soal #latihanResult .result-message-card {
+  grid-area: message;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(12px, 1.3vw, 18px);
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: 24px;
+  background: rgba(255,255,255,.78);
+  box-shadow: 0 5px 14px rgba(90,75,145,.08);
+  text-align: left;
+}
+body.page-latihan-soal #latihanResult .result-message-card .result-message-medal {
+  width: clamp(66px, 6vw, 92px);
+  max-width: none;
+  max-height: none;
+  height: clamp(66px, 6vw, 92px);
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+body.page-latihan-soal #latihanResult .result-message-copy h2 {
+  margin: 0 0 6px;
+  color: #5420b6;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.25;
+}
+body.page-latihan-soal #latihanResult .result-message-copy p {
+  margin: 0;
+  color: #4f5c83;
+  font-size: clamp(12px, .95vw, 14px);
+  font-weight: 750;
+  line-height: 1.5;
+}
+body.page-latihan-soal #latihanResult .result-feedback {
+  margin-top: 14px;
+  padding: clamp(13px, 1.4vw, 19px);
+  border: 2px solid rgba(255,255,255,.98);
+  border-radius: 25px;
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(248,247,255,.97));
+  box-shadow: 0 7px 18px rgba(100,105,165,.09);
+  text-align: left;
+}
+body.page-latihan-soal #latihanResult .result-feedback-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+body.page-latihan-soal #latihanResult .result-feedback-heading img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+body.page-latihan-soal #latihanResult .result-feedback-heading h3 {
+  margin: 0 0 3px;
+  color: #5521bd;
+  font-size: clamp(16px, 1.45vw, 21px);
+}
+body.page-latihan-soal #latihanResult .result-feedback-heading p {
+  margin: 0;
+  color: #657096;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+body.page-latihan-soal #latihanResult .result-advice-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+body.page-latihan-soal #latihanResult .result-advice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 17px;
+  background: #f2efff;
+}
+body.page-latihan-soal #latihanResult .result-advice-number {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(140deg, #a83cf1, #5120bd);
+  font-size: 12px;
+  font-weight: 1000;
+}
+body.page-latihan-soal #latihanResult .result-advice-item p {
+  margin: 1px 0 0;
+  color: #263568;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+body.page-latihan-soal #latihanResult .result-focus-title {
+  grid-column: 1 / -1;
+  margin: 7px 0 0;
+  color: #5521bd;
+  font-size: 14px;
+}
+body.page-latihan-soal #latihanResult .result-focus-item {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 12px;
+  padding: 9px 12px;
+  border: 1px solid #e2dcff;
+  border-radius: 13px;
+  background: #fff;
+}
+body.page-latihan-soal #latihanResult .result-focus-item strong {
+  color: #28376d;
+  font-size: 12px;
+}
+body.page-latihan-soal #latihanResult .result-focus-item span {
+  color: #68749a;
+  font-size: 12px;
+  font-weight: 700;
+}
+body.page-latihan-soal #latihanResult .result-feedback-note {
+  margin: 12px 0 0;
+  color: #6b7396;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: center;
+}
+body.page-latihan-soal #latihanResult[data-tier="high"] .result-message-card { background: #effaf0; }
+body.page-latihan-soal #latihanResult[data-tier="medium"] .result-message-card { background: #fff9e7; }
+body.page-latihan-soal #latihanResult[data-tier="low"] .result-message-card { background: #fff0f2; }
+body.page-latihan-soal #latihanResult[data-tier="high"] .result-advice-item { background: #eaf8ec; }
+body.page-latihan-soal #latihanResult[data-tier="medium"] .result-advice-item { background: #fff6dc; }
+body.page-latihan-soal #latihanResult[data-tier="low"] .result-advice-item { background: #ffedf1; }
+@media (max-width: 1050px) {
+  body.page-latihan-soal #latihanResult .result-advice-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  body.page-latihan-soal #latihanResult .result-message-card { flex-direction: column; text-align: center; }
+  body.page-latihan-soal #latihanResult .result-feedback-heading img { width: 42px; height: 42px; }
+}
+
+
+/* =========================================================
+   PENYEGARAN VISUAL HASIL LATIHAN — hanya #latihanResult
+   Memakai ikon PNG yang telah disediakan pada folder icons.
+   ========================================================= */
+body.page-latihan-soal #latihanResult .result-feedback {
+  margin-top: 15px;
+  padding: clamp(14px, 1.7vw, 24px);
+  border: 3px solid #ffe18a;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 3% 100%, rgba(222,202,255,.7) 0 42px, transparent 43px),
+    radial-gradient(circle at 97% 82%, rgba(198,232,255,.75) 0 48px, transparent 49px),
+    linear-gradient(135deg, #fff9d9 0%, #fffef5 48%, #fff9e8 100%);
+  box-shadow: 0 8px 20px rgba(166,137,58,.13), inset 0 0 0 3px rgba(255,255,255,.8);
+  overflow: hidden;
+}
+body.page-latihan-soal #latihanResult .result-feedback-heading {
+  position: relative;
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 14px;
+  padding: 0 clamp(8px, 1.3vw, 18px);
+}
+body.page-latihan-soal #latihanResult .result-feedback-target-icon {
+  width: clamp(58px, 6vw, 82px);
+  height: clamp(58px, 6vw, 82px);
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+body.page-latihan-soal #latihanResult .result-feedback-heading-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+body.page-latihan-soal #latihanResult .result-feedback-heading h3 {
+  margin: 0 0 4px;
+  color: #6721c5;
+  font-size: clamp(21px, 2.2vw, 34px);
+  font-weight: 1000;
+  line-height: 1.15;
+  text-shadow: 0 2px 0 rgba(255,255,255,.85);
+}
+body.page-latihan-soal #latihanResult .result-feedback-heading p {
+  color: #172d69;
+  font-size: clamp(13px, 1.18vw, 18px);
+  font-weight: 850;
+  line-height: 1.35;
+}
+body.page-latihan-soal #latihanResult .result-feedback-decoration {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(74px, 8.2vw, 118px);
+  height: clamp(70px, 7.5vw, 108px);
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(91,76,150,.10));
+}
+body.page-latihan-soal #latihanResult .result-feedback-idea {
+  width: clamp(90px, 10vw, 145px);
+}
+body.page-latihan-soal #latihanResult .result-advice-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+body.page-latihan-soal #latihanResult .result-advice-item {
+  position: relative;
+  min-height: 132px;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 13px 14px;
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: 23px;
+  box-shadow: 0 4px 10px rgba(72,88,145,.09), inset 0 0 0 1px rgba(255,255,255,.45);
+}
+body.page-latihan-soal #latihanResult .result-advice-item:nth-of-type(1) {
+  background: linear-gradient(135deg, #ffe8f0, #ffdce9);
+}
+body.page-latihan-soal #latihanResult .result-advice-item:nth-of-type(2) {
+  background: linear-gradient(135deg, #e5f7ff, #d7f0ff);
+}
+body.page-latihan-soal #latihanResult .result-advice-item:nth-of-type(3) {
+  background: linear-gradient(135deg, #edfae5, #ddf5d3);
+}
+body.page-latihan-soal #latihanResult .result-advice-icon {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  max-width: 88px;
+  height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgba(60,75,130,.12));
+}
+body.page-latihan-soal #latihanResult .result-advice-number {
+  position: absolute;
+  top: 7px;
+  left: 76px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255,255,255,.95);
+  border-radius: 50%;
+  background: #e83f91;
+  color: #fff;
+  font-size: 17px;
+  box-shadow: 0 2px 5px rgba(67,53,110,.15);
+}
+body.page-latihan-soal #latihanResult .result-advice-item:nth-of-type(2) .result-advice-number { background: #159fe0; }
+body.page-latihan-soal #latihanResult .result-advice-item:nth-of-type(3) .result-advice-number { background: #57b83c; }
+body.page-latihan-soal #latihanResult .result-advice-item p {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  color: #172d69;
+  font-size: clamp(13px, 1.08vw, 17px);
+  font-weight: 900;
+  line-height: 1.4;
+}
+body.page-latihan-soal #latihanResult .result-focus-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 8px 16px 8px 10px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(100deg, #a735e7, #6423c4);
+  font-size: clamp(15px, 1.35vw, 21px);
+  font-weight: 1000;
+}
+body.page-latihan-soal #latihanResult .result-focus-title::before {
+  content: "";
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  background: url("../assets/images/latihansoal/icons/04_target_belajar.png") center / contain no-repeat;
+}
+body.page-latihan-soal #latihanResult .result-focus-item {
+  display: grid;
+  grid-template-columns: 46px minmax(80px, .55fr) minmax(0, 1.6fr);
+  align-items: center;
+  justify-content: initial;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 13px;
+  border: 2px solid rgba(255,255,255,.96);
+  border-radius: 22px;
+  box-shadow: 0 3px 7px rgba(67,87,145,.08);
+}
+body.page-latihan-soal #latihanResult .result-focus-item:nth-of-type(3n+1) { background: #fff2bd; }
+body.page-latihan-soal #latihanResult .result-focus-item:nth-of-type(3n+2) { background: #dff4ff; }
+body.page-latihan-soal #latihanResult .result-focus-item:nth-of-type(3n) { background: #ffe3ef; }
+body.page-latihan-soal #latihanResult .result-focus-icon {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+body.page-latihan-soal #latihanResult .result-focus-item strong {
+  color: #14265f;
+  font-size: clamp(14px, 1.15vw, 19px);
+  font-weight: 1000;
+}
+body.page-latihan-soal #latihanResult .result-focus-item span {
+  color: #172d69;
+  font-size: clamp(12px, .98vw, 16px);
+  font-weight: 850;
+  text-align: right;
+}
+body.page-latihan-soal #latihanResult .result-feedback-note {
+  margin: 12px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 18px;
+  border: 2px solid rgba(255,255,255,.96);
+  border-radius: 22px;
+  color: #5521bd;
+  background: linear-gradient(90deg, #f0e2ff, #f7eaff);
+  font-size: clamp(12px, .98vw, 15px);
+  font-weight: 900;
+  text-align: center;
+}
+@media (max-width: 1050px) {
+  body.page-latihan-soal #latihanResult .result-feedback-decoration { display: none; }
+  body.page-latihan-soal #latihanResult .result-advice-item {
+    grid-template-columns: 70px minmax(0, 1fr);
+    min-height: 112px;
+  }
+  body.page-latihan-soal #latihanResult .result-advice-icon { width: 70px; height: 70px; }
+  body.page-latihan-soal #latihanResult .result-advice-number { left: 59px; }
+}
+@media (max-width: 700px) {
+  body.page-latihan-soal #latihanResult .result-feedback-heading { gap: 9px; }
+  body.page-latihan-soal #latihanResult .result-feedback-heading h3 { font-size: 19px; }
+  body.page-latihan-soal #latihanResult .result-feedback-heading p { font-size: 12px; }
+  body.page-latihan-soal #latihanResult .result-advice-list { grid-template-columns: 1fr; }
+  body.page-latihan-soal #latihanResult .result-advice-item { min-height: 92px; }
+  body.page-latihan-soal #latihanResult .result-focus-item {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 5px 8px;
+  }
+  body.page-latihan-soal #latihanResult .result-focus-icon { width: 36px; height: 36px; grid-row: span 2; }
+  body.page-latihan-soal #latihanResult .result-focus-item span { grid-column: 2; text-align: left; }
+  body.page-latihan-soal #latihanResult .result-feedback-heading .result-feedback-decoration { display: none; }
+}
+
+/* =========================================================
+   PENYESUAIAN IKON SESUAI ANOTASI PENGGUNA
+   - Ikon video di sisi kiri judul diperbesar.
+   - Ikon buku + lampu ditempatkan di kanan atas; ikon tumpukan buku
+     dipakai pada judul "Bagian yang perlu kamu perhatikan".
+   - Elemen dan fungsi lain tetap dipertahankan.
+   ========================================================= */
+body.page-latihan-soal #latihanResult .result-feedback-target-icon {
+  width: clamp(88px, 9vw, 124px);
+  height: clamp(88px, 9vw, 124px);
+}
+
+/* Ikon dekorasi kanan atas menggunakan buku + lampu. */
+body.page-latihan-soal #latihanResult .result-feedback-idea {
+  display: none !important;
+}
+
+body.page-latihan-soal #latihanResult .result-focus-title::before {
+  content: "";
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  background-image: url("../assets/images/latihansoal/icons/06_tumpukan_buku.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+@media (max-width: 700px) {
+  body.page-latihan-soal #latihanResult .result-feedback-target-icon {
+    width: 76px;
+    height: 76px;
+  }
+  body.page-latihan-soal #latihanResult .result-focus-title::before {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+}
+
+
+/* Penyesuaian akhir sesuai anotasi pengguna:
+   memperbesar ikon video kiri dan buku-lampu kanan,
+   serta sedikit mengecilkan judul utama rekomendasi. */
+body.page-latihan-soal #latihanResult .result-feedback-target-icon {
+  width: clamp(108px, 10vw, 140px);
+  height: clamp(108px, 10vw, 140px);
+}
+
+body.page-latihan-soal #latihanResult .result-feedback-books {
+  width: clamp(112px, 12vw, 158px);
+  height: clamp(104px, 10.5vw, 142px);
+}
+
+body.page-latihan-soal #latihanResult .result-feedback-heading h3 {
+  font-size: clamp(20px, 1.95vw, 30px);
+}
+
+@media (max-width: 700px) {
+  body.page-latihan-soal #latihanResult .result-feedback-target-icon {
+    width: 92px;
+    height: 92px;
+  }
+
+  body.page-latihan-soal #latihanResult .result-feedback-books {
+    width: 88px;
+    height: 84px;
+  }
+
+  body.page-latihan-soal #latihanResult .result-feedback-heading h3 {
+    font-size: 18px;
+  }
+}
+
+
+/* Revisi ikon Limas pada header visual soal:
+   gunakan aset dekor_limas_pastel_3d.png yang sudah dipetakan di latihan-soal.js,
+   tampilkan lebih besar tanpa mengubah ikon bangun ruang lainnya. */
+body.page-latihan-soal .question-stage-topic-art[src$="dekor_limas_pastel_3d.png"] {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  body.page-latihan-soal .question-stage-topic-art[src$="dekor_limas_pastel_3d.png"] {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
+}

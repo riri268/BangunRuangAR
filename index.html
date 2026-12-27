@@ -27,7 +27,7 @@
     <link href="css/responsive.css" rel="stylesheet" />
     <link href="css/progress.css" rel="stylesheet" />
     <link href="css/materi-limas.css?v=20261209-5" rel="stylesheet" />
-    <link href="css/rencana-belajar.css?v=20261225-srl-architecture1" rel="stylesheet" />
+    <link href="css/rencana-belajar.css?v=20261227-design-reference-final1" rel="stylesheet" />
     <script
       src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
       type="module"
@@ -318,7 +318,7 @@
       <img src="assets/images/latihansoal/rencanabelajar/icon-rencanabelajar.png" alt="" aria-hidden="true">
       <div>
         <h2>Rencana Belajarku</h2>
-        <p>Atur rencana belajar sesuai tujuanmu, lalu ikuti langkahnya sampai evaluasi!</p>
+        <p>Atur tujuan dan kegiatan belajarmu, lalu ikuti jalurnya sampai selesai!</p>
       </div>
     </div>
     <img class="srl-plan-hero-art" src="assets/images/latihansoal/rencanabelajar/01_ilustrasi_dua_siswa.png" alt="Dua siswa sedang belajar bersama">
@@ -464,39 +464,7 @@
         <button type="button" id="srlContinueStep" class="srl-workflow-button primary srl-continue-image-button" aria-label="Mulai Sesuai Rencana" title="Mulai Sesuai Rencana"><img src="assets/images/latihansoal/rencanabelajar/icon-mulaisesuairencana.webp" alt="Mulai Sesuai Rencana"></button>
       </div>
       <p class="srl-workflow-note" id="srlWorkflowNote" aria-live="polite"></p>
-
-      <section class="srl-adaptive-panel" id="srlAdaptivePanel" aria-live="polite" hidden>
-        <div class="srl-adaptive-heading">
-          <span class="srl-adaptive-icon" aria-hidden="true">💡</span>
-          <div>
-            <h4 id="srlAdaptiveTitle">Rekomendasi Belajar Berikutnya</h4>
-            <p id="srlAdaptiveMessage">Tinjau hasil belajarmu dan tentukan langkah berikutnya.</p>
-          </div>
-        </div>
-        <div class="srl-adaptive-actions">
-          <button type="button" class="srl-adaptive-button strengthen" id="srlAdaptStrengthen">Perkuat pemahaman</button>
-          <button type="button" class="srl-adaptive-button challenge" id="srlAdaptChallenge" hidden>Tingkatkan tantangan</button>
-          <button type="button" class="srl-adaptive-button continue" id="srlAdaptContinue">Lanjutkan rencana</button>
-        </div>
-        <p class="srl-adaptive-footnote">Kamu tetap menentukan pilihan. Rekomendasi ini membantu menyesuaikan langkah belajar berdasarkan hasil yang diperoleh.</p>
       </section>
-
-      <div class="srl-self-evaluation" id="srlSelfEvaluation">
-        <div class="srl-section-heading">
-          <img src="assets/images/latihansoal/rencanabelajar/icon-evaluasidiriku.png" alt="" aria-hidden="true">
-          <div><h4>Evaluasi Diriku</h4><p>Setelah belajar, nilai pemahamanmu dan tuliskan hal penting yang kamu dapatkan.</p></div>
-        </div>
-        <span class="srl-evaluation-lock" aria-label="Evaluasi aktif setelah semua kegiatan selesai">🔒 Akan aktif setelah semua kegiatan selesai</span>
-        <div id="srlEvaluationFields" class="srl-evaluation-fields" hidden>
-        <label for="srlReflectionConfidence">Seberapa yakin kamu memahami materi?</label>
-        <select id="srlReflectionConfidence"><option value="">Pilih keyakinan diri</option><option value="Belum yakin">Belum yakin</option><option value="Kurang yakin">Kurang yakin</option><option value="Cukup yakin">Cukup yakin</option><option value="Sangat yakin">Sangat yakin</option></select>
-        <label for="srlReflectionText">Refleksi belajar</label>
-        <textarea id="srlReflectionText" maxlength="500" rows="3" placeholder="Apa yang sudah kamu pahami? Bagian mana yang masih perlu dipelajari?"></textarea>
-        <button type="button" id="srlSaveReflection" class="srl-workflow-button">Simpan Evaluasi Diri</button>
-        <p id="srlReflectionMessage" class="srl-workflow-note" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
   </div>
 </section>
       </section>
@@ -6148,11 +6116,18 @@
               </p>
             </div>
 
-            <div class="result-message-card" id="resultMessageCard" aria-label="Apresiasi untuk siswa">
+            <div class="result-message-card" id="resultMessageCard" aria-live="polite" aria-atomic="true">
               <img
-                src="assets/images/latihansoal/icons/03_balon_pesan_motivasi.png"
-                alt="Kamu Sudah Sangat Baik!"
+                class="result-message-medal"
+                id="resultMessageMedal"
+                src="assets/images/latihansoal/icons/07_medali_emas.png"
+                alt=""
+                aria-hidden="true"
               />
+              <div class="result-message-copy">
+                <h2 id="resultMessageTitle">Kamu sudah berusaha!</h2>
+                <p id="resultMessageText">Setiap latihan adalah kesempatan untuk belajar.</p>
+              </div>
             </div>
 
             <div class="result-action-images">
@@ -6177,156 +6152,74 @@
             </div>
           </div>
 
-          <section class="result-level-guide" aria-label="Panduan pesan motivasi berdasarkan hasil">
-            <div class="result-level-grid">
-              <article class="result-level-card result-level-high">
-                <img src="assets/images/latihansoal/icons/07_medali_emas.png" alt="" aria-hidden="true" />
-                <div>
-                  <strong>Luar biasa! 🎉</strong>
-                  <span class="result-level-pill">Tinggi (80–100)</span>
-                  <p>Pemahamanmu sudah sangat baik. Pertahankan dan lanjutkan ke materi berikutnya!</p>
-                </div>
-              </article>
-              <article class="result-level-card result-level-medium">
-                <img src="assets/images/latihansoal/icons/08_medali_perak.png" alt="" aria-hidden="true" />
-                <div>
-                  <strong>Bagus! 💪</strong>
-                  <span class="result-level-pill">Sedang (60–79)</span>
-                  <p>Kamu sudah memahami sebagian besar materi. Coba pelajari kembali bagian yang masih kurang, ya!</p>
-                </div>
-              </article>
-              <article class="result-level-card result-level-low">
-                <img src="assets/images/latihansoal/icons/09_medali_perunggu.png" alt="" aria-hidden="true" />
-                <div>
-                  <strong>Jangan menyerah! 💪</strong>
-                  <span class="result-level-pill">Rendah (&lt;60)</span>
-                  <p>Kamu masih perlu memperdalam materi ini. Yuk, pelajari kembali materinya, lihat pembahasannya, lalu coba lagi!</p>
-                </div>
-              </article>
-            </div>
+          <section class="result-feedback" aria-label="Umpan balik dan rekomendasi belajar">
+            <header class="result-feedback-heading">
+              <img class="result-feedback-target-icon" src="assets/images/latihansoal/icons/04_target_belajar.png" alt="" aria-hidden="true" />
+              <div class="result-feedback-heading-copy">
+                <h3 id="resultAdviceHeading">Langkah Belajarmu Berikutnya</h3>
+                <p id="resultAdviceIntro">Gunakan hasil latihan untuk menentukan langkah belajar selanjutnya.</p>
+              </div>
+              <img class="result-feedback-decoration result-feedback-books" src="assets/images/latihansoal/icons/05_buku_ide_lampu.png" alt="" aria-hidden="true" />
+              <img class="result-feedback-decoration result-feedback-idea" src="assets/images/latihansoal/icons/05_buku_ide_lampu.png" alt="" aria-hidden="true" />
+            </header>
+            <div class="result-advice-list" id="resultAdviceList"></div>
+            <p class="result-feedback-note" id="resultFeedbackNote">
+              Kamu tetap menentukan pilihan. Rekomendasi ini membantumu menentukan langkah belajar berikutnya.
+            </p>
           </section>
 
           <div class="result-review" hidden="" id="resultReview"></div>
         </section>
       </section>
 
-      <!-- HALAMAN PROGRES BELAJAR: Pusat Perkembangan BangunRuangAR -->
+      <!-- HALAMAN PROGRES BELAJAR: dashboard terhubung dengan Rencana Belajarku -->
       <section aria-hidden="true" aria-label="Progres Belajar" class="progress-page app-page-hidden" id="progressView">
-  <header class="progress-banner">
-    <img
-      class="progress-banner-image"
-      src="assets/images/progresbelajar/banner_progres%20belajar.png"
-      alt="Progres Belajarku"
-    >
-  </header>
+        <header class="progress-banner">
+          <img class="progress-banner-image" src="assets/images/progresbelajar/banner_progres%20belajar.png" alt="Progres Belajarku">
+        </header>
 
-  <section aria-label="Ringkasan progres" class="progress-overview">
-    <article class="progress-overview-main">
-      <div class="progress-section-kicker">RINGKASAN PEMBELAJARAN</div>
-      <div class="progress-overview-row">
-        <div class="progress-ring-wrap">
-          <div aria-label="Progres keseluruhan 0 persen" class="progress-ring-large" id="progressOverallRing" role="img">
-            <div><strong id="progressOverallPercent">0%</strong><small>progres</small></div>
-          </div>
+        <div class="progress-main-grid">
+          <section class="progress-panel progress-srl-plan-panel" aria-label="Rincian Jalur Belajarmu">
+            <div class="progress-panel-heading">
+              <div><span class="progress-section-kicker">PEMANTAUAN RENCANA BELAJAR</span>
+                <h2>Rincian Jalur Belajarmu</h2>
+                <p>Urutan kegiatan yang kamu jalani sesuai Rencana Belajarku.</p>
+              </div>
+              <span class="progress-srl-plan-sticker" aria-hidden="true"></span>
+            </div>
+            <div id="progressSRLPlanContent" class="progress-srl-plan-content" aria-live="polite">
+              <div class="progress-srl-empty"><strong>Belum ada Rencana Belajarku.</strong>
+                <p>Susun rencana belajar terlebih dahulu agar kamu dapat memantau ketercapaiannya di sini.</p>
+              </div>
+            </div>
+            <div class="progress-srl-plan-actions">
+              <button type="button" id="progressSRLPlanAction" class="progress-srl-plan-action">Buat Rencana Belajar</button>
+            </div>
+          </section>
+
+          <section class="progress-panel progress-evaluation-panel" aria-label="Evaluasi Diriku">
+            <div class="progress-panel-heading">
+              <div><span class="progress-section-kicker">REFLEKSI HASIL BELAJAR</span>
+                <h2>Evaluasi Diriku</h2>
+                <p>Hasil belajarmu dan saran untuk langkah selanjutnya.</p>
+              </div>
+              <span class="progress-evaluation-heading-icon"><img src="assets/images/rencanabelajar/hasil.png" alt=""></span>
+            </div>
+            <div id="progressEvaluationContent" class="progress-evaluation-content" aria-live="polite">
+              <div class="progress-evaluation-empty">
+                <strong>Hasil belajarmu akan muncul di sini.</strong>
+                <p>Selesaikan latihan soal atau kuis untuk mendapatkan umpan balik dan rekomendasi belajar.</p>
+              </div>
+            </div>
+          </section>
         </div>
-        <div class="progress-overview-copy">
-          <h2 id="progressGreeting">Ayo mulai perjalanan belajarmu!</h2>
-          <p id="progressOverallText">Pelajari tujuh bangun ruang, lanjutkan dengan kuis, lalu uji pemahaman melalui latihan soal.</p>
-          <div class="progress-mini-track"><span id="progressOverallFill"></span></div>
-          <small id="progressActivityCount">0 dari 17 aktivitas selesai</small>
-        </div>
-      </div>
-    </article>
 
-    <div class="progress-stat-grid" aria-label="Statistik pembelajaran">
-      <article class="progress-stat-card stat-star">
-        <span class="progress-stat-icon"><img src="assets/images/progresbelajar/ic_bintang.png" alt=""></span>
-        <strong id="progressStarCount">0/7</strong>
-        <span>Materi dipelajari</span><small>dari 7 materi</small>
-      </article>
-      <article class="progress-stat-card stat-island">
-        <span class="progress-stat-icon"><img src="assets/images/progresbelajar/icon_kuiscampuran.png" alt=""></span>
-        <strong id="progressIslandCount">0/9</strong>
-        <span>Kuis diselesaikan</span><small>dari 9 aktivitas kuis</small>
-      </article>
-      <article class="progress-stat-card stat-mode">
-        <span class="progress-stat-icon"><img src="assets/images/progresbelajar/mode.png" alt=""></span>
-        <strong id="progressModeCount">0/1</strong>
-        <span>Latihan selesai</span><small>dari 1 jenis latihan</small>
-      </article>
-      <article class="progress-stat-card stat-medal">
-        <span class="progress-stat-icon"><img src="assets/images/progresbelajar/01-medali-pencapaian.png" alt=""></span>
-        <strong id="progressMedalCount">0/17</strong>
-        <span>Total aktivitas</span><small>dari 17 aktivitas</small>
-      </article>
-    </div>
-  </section>
-
-  <section class="progress-panel progress-modes-panel">
-    <div class="progress-panel-heading">
-      <div>
-        <span class="progress-section-kicker">AKTIVITAS BELAJAR</span>
-        <h2>Progres Materi, Kuis, dan Latihan</h2>
-        <p>Pantau penyelesaian setiap bagian pembelajaran.</p>
-      </div>
-      <span class="progress-heading-sticker" data-progress-heading-icon="modes" aria-hidden="true"></span>
-    </div>
-    <div class="progress-mode-grid" id="progressModeGrid"></div>
-  </section>
-
-  <section class="progress-panel progress-materials-panel">
-    <div class="progress-panel-heading">
-      <div>
-        <span class="progress-section-kicker">KOLEKSI BANGUN RUANG</span>
-        <h2>Rincian Materi yang Dipelajari</h2>
-        <p>Tujuh materi akan ditandai setelah kamu mempelajarinya.</p>
-      </div>
-      <span class="progress-heading-sticker" data-progress-heading-icon="collection" aria-hidden="true"></span>
-    </div>
-    <div class="progress-material-grid" id="progressIslandGrid"></div>
-  </section>
-
-  <div class="progress-lower-grid">
-    <article class="progress-panel progress-insight-panel">
-      <div class="progress-panel-heading compact">
-        <div><span class="progress-section-kicker">TEMAN BELAJARMU</span><h2>Learning Insight <span aria-hidden="true">💡</span></h2></div>
-        <span class="progress-insight-spark" aria-hidden="true">✦</span>
-      </div>
-      <div aria-live="polite" class="progress-insight-content" id="progressInsightContent"></div>
-    </article>
-
-    <article class="progress-panel progress-badges-panel">
-      <div class="progress-panel-heading compact">
-        <div><span class="progress-section-kicker">KOLEKSI PENCAPAIAN</span><h2>Lencana Pencapaian</h2></div>
-        <span class="progress-heading-sticker" data-progress-heading-icon="medals" aria-hidden="true"></span>
-      </div>
-      <div class="progress-medal-grid" id="progressMedalGrid"></div>
-      <p class="progress-medal-note" id="progressMedalNote">Selesaikan aktivitas untuk membuka lencana pertamamu!</p>
-    </article>
-  </div>
-
-  <div class="progress-bottom-grid">
-    <section class="progress-panel progress-history-panel">
-      <div class="progress-panel-heading">
-        <div><span class="progress-section-kicker">JEJAK BELAJAR</span><h2>Aktivitas Terbaru</h2><p>Catatan aktivitas yang sudah kamu selesaikan.</p></div>
-        <span class="progress-heading-sticker" data-progress-heading-icon="history" aria-hidden="true"></span>
-      </div>
-      <div class="progress-history-list" id="progressHistoryList"></div>
-    </section>
-
-    <section class="progress-support-panel">
-      <div class="progress-support-top">
-        <div class="progress-support-art"><img alt="" src="assets/images/progresbelajar/05-guru-orang-tua.png"></div>
-        <div class="progress-support-copy">
-          <span class="progress-section-kicker">BELAJAR BERSAMA</span>
-          <h2>Pantauan Guru &amp; Orang Tua</h2>
-          <p>Atur alamat email penerima untuk persiapan laporan perkembangan belajar.</p>
-        </div>
-      </div>
-      <div class="progress-support-status"><span class="progress-status-dot"></span><strong>Atur penerima laporan</strong><small>Belum diatur</small></div>
-    </section>
-  </div>
-</section>
+        <footer class="progress-motivation-banner">
+          <span class="progress-motivation-star"><img src="assets/images/progresbelajar/ic_bintang.png" alt=""></span>
+          <p><strong>Pesan untukmu:</strong> <span id="progressMotivationText">Tetap semangat! Teruskan kegiatan belajarmu sesuai rencana.</span></p>
+          <button type="button" id="progressMotivationAction" class="progress-motivation-action">Lanjutkan Belajar <span aria-hidden="true">›</span></button>
+        </footer>
+      </section>
       <!-- AKHIR HALAMAN PROGRES BELAJAR -->
 
 
@@ -6480,7 +6373,7 @@
     <script src="js/eksplorasi3d.js"></script>
     <script src="js/video.js?v=20261225-srl-architecture2"></script>
     <script src="js/latihan-soal.js?v=balok-pastel-20261226b"></script>
-    <script src="js/rencana-belajar.js?v=20261225-srl-architecture2"></script>
+    <script src="js/rencana-belajar.js?v=20261227-design-reference-final1"></script>
     <script src="js/kuis.js?v=20261225-srl-architecture1"></script>
     <script type="module" src="js/tabung-build-3d-v17.js"></script>
   

@@ -5,12 +5,14 @@
   const card = $("srlWorkflowCard");
   if (!card) return;
   const labels = { material: "Materi", video: "Video", explore: "Eksplorasi 3D", practice: "Latihan Soal", quiz: "Kuis" };
+  // Gunakan ikon PNG yang sudah tersedia pada folder aset proyek.
+  // Pemetaan ini hanya mengubah ilustrasi Jalur Belajarku, bukan alur aktivitas.
   const iconAssets = {
-    material: "assets/images/latihansoal/rencanabelajar/icon-materi.png",
-    video: "assets/images/latihansoal/rencanabelajar/icon-kegiatanbelajar.png",
-    explore: "assets/images/latihansoal/rencanabelajar/icon_susunanrencana.png",
-    practice: "assets/images/latihansoal/rencanabelajar/icon-evaluasidiriku.png",
-    quiz: "assets/images/latihansoal/rencanabelajar/icon-target.png"
+    material: "assets/images/rencanabelajar/tinjau.png",
+    video: "assets/images/progresbelajar/icon_video.png",
+    explore: "assets/images/rencanabelajar/amati.png",
+    practice: "assets/images/rencanabelajar/cobalatihan.png",
+    quiz: "assets/images/progresbelajar/icon_target.png"
   };
   const topicNames = { kubus:"Kubus", balok:"Balok", prisma:"Prisma", limas:"Limas", tabung:"Tabung", kerucut:"Kerucut", bola:"Bola" };
   const materialOpeners = { kubus:"openKubusMaterial", balok:"openBalokMaterial", prisma:"openPrismaMaterial", limas:"openLimasMaterial", tabung:"openTabungMaterial", kerucut:"openKerucutMaterial", bola:"openBolaMaterial" };
@@ -24,7 +26,11 @@
       window.dispatchEvent(new CustomEvent("br:srl-practice-result", { detail: detail || {} }));
     },
   });
-  const write = (p) => { localStorage.setItem(KEY, JSON.stringify(p)); render(p); };
+  const write = (p) => {
+    localStorage.setItem(KEY, JSON.stringify(p));
+    render(p);
+    window.dispatchEvent(new CustomEvent("br:srl-plan-updated", { detail: { plan: p } }));
+  };
   const indexOf = (p) => Math.min(Math.max(0, Number(p.currentActivityIndex) || 0), Math.max(0, p.activities.length - 1));
 
   // Pemantauan durasi: hanya menghitung waktu saat halaman aktif/terlihat.
@@ -161,7 +167,7 @@
 
   function render(p = read()) {
     card.hidden = false;
-    renderAdaptivePanel(p);
+    // Rekomendasi adaptif ditampilkan pada halaman Progres Belajar, bukan di sini.
 
     const hasPlan = !!(p && Array.isArray(p.activities) && p.activities.length > 0);
     const orderedSelected = hasPlan
@@ -241,27 +247,6 @@
       list.append(li);
     });
 
-    const evaluation = $("srlSelfEvaluation");
-    if (evaluation) evaluation.hidden = false;
-
-    const evaluationFields = $("srlEvaluationFields");
-    if (evaluationFields) evaluationFields.hidden = !finished;
-
-    const confidenceField = $("srlReflectionConfidence");
-    const reflectionField = $("srlReflectionText");
-    const saveReflection = $("srlSaveReflection");
-    [confidenceField, reflectionField, saveReflection].forEach((el) => {
-      if (el) el.disabled = !finished;
-    });
-
-    const lock = document.querySelector("#srlSelfEvaluation .srl-evaluation-lock");
-    if (lock) {
-      lock.hidden = finished;
-      lock.textContent = finished
-        ? "✓ Semua kegiatan selesai — evaluasi sudah terbuka"
-        : "🔒 Akan aktif setelah semua kegiatan selesai";
-    }
-
     const completeButton = $("srlCompleteStep");
     const currentWasLaunched = hasPlan && !!currentKey && (p.launchedActivities || []).includes(currentKey);
     // Latihan Soal tercatat otomatis ketika hasil akhir keluar. Aktivitas lain
@@ -299,18 +284,9 @@
     $("srlWorkflowNote").textContent = !hasPlan
       ? "Pilih kegiatan pada formulir, lalu simpan rencanamu. Kartu berwarna akan menunjukkan kegiatan yang kamu pilih."
       : (finished
-        ? `Hebat! Semua aktivitas dalam rencanamu sudah selesai. ${timeSummary} Sekarang kamu dapat mengisi Evaluasi Diriku.`
+        ? `Hebat! Semua aktivitas dalam rencanamu sudah selesai. ${timeSummary} Buka Progres Belajar untuk melihat evaluasi dan rekomendasi langkah berikutnya.`
         : `Materi: ${(p.topics || []).map((t) => topicNames[t] || t).join(", ")}. Strategi: ${(Array.isArray(p.srlPlanStrategy) ? p.srlPlanStrategy : []).join(" + ") || "belum ditentukan"}. Urutan kegiatan mengikuti prioritas strategi tersebut. ${timeSummary} Kartu berwarna adalah kegiatan pilihanmu; kartu abu-abu belum masuk rencana.${currentWasLaunched && currentKey !== "practice" ? " Setelah selesai, kembali ke sini dan konfirmasi aktivitasmu." : ""}`);
 
-    if (hasPlan && p.selfEvaluation) {
-      if (confidenceField) confidenceField.value = p.selfEvaluation.confidence || "";
-      if (reflectionField) reflectionField.value = p.selfEvaluation.reflection || "";
-      $("srlReflectionMessage").textContent = "Evaluasi diri tersimpan pada rencana ini.";
-    } else if (!hasPlan) {
-      if (confidenceField) confidenceField.value = "";
-      if (reflectionField) reflectionField.value = "";
-      $("srlReflectionMessage").textContent = "Evaluasi diri akan terbuka setelah semua kegiatan yang dipilih selesai.";
-    }
   }
 
   function routeStageForTarget(target) {
@@ -390,20 +366,6 @@
       if (!ok) window.showToast?.("Kuis belum dapat dibuka. Silakan coba kembali.");
     }
   }
-
-  $("srlSaveReflection").addEventListener("click", () => {
-    const p = read(); if (!p) return;
-    const confidence = $("srlReflectionConfidence").value;
-    const reflection = $("srlReflectionText").value.trim();
-    if (!confidence || !reflection) {
-      $("srlReflectionMessage").textContent = "Pilih tingkat keyakinan dan tuliskan refleksimu terlebih dahulu.";
-      return;
-    }
-    p.selfEvaluation = { confidence, reflection, savedAt: new Date().toISOString() };
-    write(p);
-    $("srlReflectionMessage").textContent = "Evaluasi diri berhasil disimpan. Terima kasih sudah merefleksikan proses belajarmu!";
-    window.trackBangunRuangActivity?.("srl_self_evaluation_saved", { title: "Evaluasi diri rencana belajar", confidence });
-  });
 
   $("srlCompleteStep").addEventListener("click", () => {
     const p = read();
@@ -818,21 +780,123 @@
     };
     const showExport = () => {
       closeExport();
-      const overlay = document.createElement("div"); overlay.id = "srlPlanExportDialog";
-      Object.assign(overlay.style, { position:"fixed", inset:"0", zIndex:"10050", display:"grid", placeItems:"center", padding:"18px", background:"rgba(31,27,65,.42)" });
-      const panel = document.createElement("section"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", "Unduh Rencana Belajar");
-      Object.assign(panel.style, { width:"min(460px,100%)", boxSizing:"border-box", padding:"22px", borderRadius:"20px", border:"1px solid #d9d0f3", background:"linear-gradient(145deg,#fff 0%,#f4f1ff 100%)", boxShadow:"0 18px 55px rgba(35,22,86,.25)", color:"#27265c", fontFamily:"inherit" });
-      const heading = document.createElement("h3"); heading.textContent = "Unduh Rencana Belajar";
-      const description = document.createElement("p"); description.textContent = "Pilih format dokumen untuk menyimpan salinan rencanamu.";
-      const options = document.createElement("div"); Object.assign(options.style, { display:"grid", gap:"9px" });
-      [["excel", "📊 Excel (.xls)", "Tabel rencana belajar"], ["word", "📝 Word (.doc)", "Dokumen yang dapat diedit"], ["pdf", "📄 PDF", "Simpan melalui dialog cetak"]].forEach(([format,label,sub]) => {
-        const button = document.createElement("button"); button.type = "button"; button.innerHTML = `<strong>${label}</strong><small>${sub}</small>`;
-        Object.assign(button.style, { display:"flex", flexDirection:"column", alignItems:"flex-start", gap:"3px", padding:"11px 14px", border:"1px solid #cfc4f0", borderRadius:"12px", background:"#fff", color:"#35266f", cursor:"pointer", font:"inherit", textAlign:"left" });
-        button.addEventListener("click", () => exportPlan(format)); options.append(button);
+      let selectedFormat = "";
+      const asset = (name) => `assets/images/rencanabelajar/${name}`;
+      const overlay = document.createElement("div");
+      overlay.id = "srlPlanExportDialog";
+      overlay.className = "srl-export-overlay";
+
+      const panel = document.createElement("section");
+      panel.className = "srl-export-modal";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-label", "Unduh Rencana Belajar");
+
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "srl-export-close";
+      close.setAttribute("aria-label", "Tutup jendela unduh");
+      const closeImage = document.createElement("img");
+      closeImage.src = asset("08_tombol_tutup.png");
+      closeImage.alt = "";
+      close.append(closeImage);
+      close.addEventListener("click", closeExport);
+
+      const banner = document.createElement("img");
+      banner.className = "srl-export-title-banner";
+      banner.src = asset("09_banner_unduh_rencana_belajar.png");
+      banner.alt = "Unduh Rencana Belajar";
+
+      const intro = document.createElement("div");
+      intro.className = "srl-export-intro";
+      const illustration = document.createElement("img");
+      illustration.className = "srl-export-illustration";
+      illustration.src = asset("01_ilustrasi_clipboard_buku.png");
+      illustration.alt = "Ilustrasi buku dan daftar rencana belajar";
+      const instruction = document.createElement("img");
+      instruction.className = "srl-export-instruction-art";
+      instruction.src = asset("07_panel_pilih_format.png");
+      instruction.alt = "Pilih format dokumen untuk menyimpan salinan rencanamu.";
+      intro.append(illustration, instruction);
+
+      const options = document.createElement("div");
+      options.className = "srl-export-options";
+      const formats = [
+        { key: "excel", title: "Excel (.xls)", sub: "Tabel rencana belajar", image: "02_excel_xls.png", className: "excel" },
+        { key: "word", title: "Word (.doc)", sub: "Dokumen yang dapat diedit", image: "03_word_doc.png", className: "word" },
+        { key: "pdf", title: "PDF", sub: "Simpan melalui dialog cetak", image: "04_pdf.png", className: "pdf" }
+      ];
+      const formatButtons = [];
+      formats.forEach((format) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `srl-export-format srl-export-format-${format.className}`;
+        button.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-label", `${format.title}. ${format.sub}`);
+        const image = document.createElement("img");
+        image.className = "srl-export-format-icon";
+        image.src = asset(format.image);
+        image.alt = "";
+        const title = document.createElement("strong");
+        title.textContent = format.title;
+        const sub = document.createElement("span");
+        sub.textContent = format.sub;
+        button.append(image, title, sub);
+        button.addEventListener("click", () => {
+          selectedFormat = format.key;
+          formatButtons.forEach((item) => {
+            const active = item.dataset.format === selectedFormat;
+            item.classList.toggle("is-selected", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          downloadButton.disabled = false;
+        });
+        button.dataset.format = format.key;
+        formatButtons.push(button);
+        options.append(button);
       });
-      const close = document.createElement("button"); close.type = "button"; close.textContent = "Nanti saja"; close.addEventListener("click", closeExport);
-      panel.append(heading, description, options, close); overlay.append(panel);
-      overlay.addEventListener("click", (event) => { if (event.target === overlay) closeExport(); }); document.body.append(overlay); close.focus();
+
+      const actions = document.createElement("div");
+      actions.className = "srl-export-actions";
+      const later = document.createElement("button");
+      later.type = "button";
+      later.className = "srl-export-image-button srl-export-later";
+      later.setAttribute("aria-label", "Nanti saja");
+      const laterImage = document.createElement("img");
+      laterImage.src = asset("05_tombol_nanti_saja.png");
+      laterImage.alt = "Nanti Saja";
+      later.append(laterImage);
+      later.addEventListener("click", closeExport);
+
+      const downloadButton = document.createElement("button");
+      downloadButton.type = "button";
+      downloadButton.className = "srl-export-image-button srl-export-download";
+      downloadButton.disabled = true;
+      downloadButton.setAttribute("aria-label", "Unduh sekarang");
+      const downloadImage = document.createElement("img");
+      downloadImage.src = asset("06_tombol_unduh_sekarang.png");
+      downloadImage.alt = "Unduh Sekarang";
+      downloadButton.append(downloadImage);
+      downloadButton.addEventListener("click", () => {
+        if (!selectedFormat) {
+          setPlanMessage("Pilih salah satu format dokumen terlebih dahulu.");
+          return;
+        }
+        exportPlan(selectedFormat);
+      });
+      actions.append(later, downloadButton);
+
+      panel.append(close, banner, intro, options, actions);
+      overlay.append(panel);
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) closeExport();
+      });
+      overlay.tabIndex = -1;
+      overlay.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeExport();
+      });
+      document.body.append(overlay);
+      later.focus();
     };
 
     $("srlSavePlan")?.addEventListener("click", () => {

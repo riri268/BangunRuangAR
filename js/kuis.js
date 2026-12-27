@@ -235,6 +235,7 @@
     answers = [],
     timer = null,
     seconds = 600,
+    selectedDurationMinutes = 10,
     isPaused = false,
     planDifficulty = "",
     activePlanId = null,
@@ -309,6 +310,51 @@
   topicSelect.addEventListener("change", () =>
     updateSetupShape(topicSelect.value),
   );
+
+  // Pengaturan durasi kuis mandiri: hanya mengganti isi kartu waktu yang sudah ada.
+  function setupQuizDurationControl() {
+    const durationChip = view.querySelector(".kuis-info-chips .kuis-info-chip");
+    if (!durationChip) return;
+
+    const textWrap = durationChip.querySelector("span");
+    if (!textWrap) return;
+
+    textWrap.replaceChildren();
+
+    const durationSelect = document.createElement("select");
+    durationSelect.id = "kuisDurationSelect";
+    durationSelect.setAttribute("aria-label", "Pilih waktu pengerjaan kuis");
+    durationSelect.className = "kuis-duration-select";
+
+    [
+      { value: 5, label: "5 menit" },
+      { value: 10, label: "10 menit" },
+      { value: 15, label: "15 menit" },
+      { value: 20, label: "20 menit" },
+      { value: 30, label: "30 menit" },
+      { value: 45, label: "45 menit" },
+    ].forEach((option) => {
+      const item = document.createElement("option");
+      item.value = String(option.value);
+      item.textContent = option.label;
+      durationSelect.appendChild(item);
+    });
+
+    durationSelect.value = String(selectedDurationMinutes);
+    durationSelect.addEventListener("change", () => {
+      const nextDuration = Number(durationSelect.value);
+      if (Number.isFinite(nextDuration) && nextDuration > 0) {
+        selectedDurationMinutes = nextDuration;
+      }
+    });
+
+    const helper = document.createElement("small");
+    helper.textContent = "Atur sebelum mulai";
+
+    textWrap.append(durationSelect, helper);
+  }
+
+  setupQuizDurationControl();
   updateSetupShape(topicSelect.value);
   $("kuisBack").addEventListener("click", () => showOnly(home));
   function shuffle(arr) {
@@ -379,7 +425,7 @@
     index = 0;
     score = 0;
     answers = [];
-    seconds = 600;
+    seconds = selectedDurationMinutes * 60;
     isPaused = false;
     $("kuisPlayName").textContent = planQuizTopics.length > 1
       ? `Kuis Rencana Belajarku · ${planQuizTopics.join(", ")}`
@@ -396,22 +442,25 @@
   function startTimer() {
     clearInterval(timer);
     const timerEl = $("kuisTimer");
-    const warnings = {
-      120: "Waktu tersisa 2 menit. Periksa kembali jawabanmu, ya!",
-      60: "Satu menit lagi! Segera selesaikan kuis.",
-      30: "30 detik terakhir! Pilih jawabanmu sekarang.",
-    };
+    const warningPoints = [
+      [120, "Waktu tersisa 2 menit. Periksa kembali jawabanmu, ya!"],
+      [60, "Satu menit lagi! Segera selesaikan kuis."],
+      [30, "30 detik terakhir! Pilih jawabanmu sekarang."],
+    ].filter(([point]) => point < selectedDurationMinutes * 60);
+    const warnings = Object.fromEntries(warningPoints);
     timerEl.classList.remove("timer-warning", "timer-critical");
     timerEl.setAttribute("role", "status");
     timerEl.setAttribute("aria-live", "polite");
-    timerEl.textContent = "10:00";
+    const initialMinutes = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const initialSeconds = String(seconds % 60).padStart(2, "0");
+    timerEl.textContent = `${initialMinutes}:${initialSeconds}`;
     timer = setInterval(() => {
       if (isPaused) return;
       seconds--;
       const m = String(Math.floor(seconds / 60)).padStart(2, "0"),
         s = String(seconds % 60).padStart(2, "0");
       timerEl.textContent = `${m}:${s}`;
-      if (seconds === 120 || seconds === 60 || seconds === 30) {
+      if (Object.prototype.hasOwnProperty.call(warnings, seconds)) {
         timerEl.classList.add("timer-warning");
         if (seconds <= 60) timerEl.classList.add("timer-critical");
         showToast(warnings[seconds]);
@@ -547,13 +596,9 @@
     $("kuisReviewList").hidden = true;
   }
   $("kuisQuit").addEventListener("click", () => {
-    if (
-      !window.confirm(
-        "Keluar dari kuis sekarang? Progres jawaban sesi ini tidak akan disimpan.",
-      )
-    )
-      return;
+    // Keluar langsung tanpa dialog konfirmasi browser.
     clearInterval(timer);
+    timer = null;
     isPaused = false;
     $("kuisPauseScreen").hidden = true;
     $("kuisTimer").classList.remove("timer-warning", "timer-critical");

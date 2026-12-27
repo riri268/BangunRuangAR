@@ -2001,28 +2001,17 @@ body.page-kuis .page-bg::after{display:none}
 
 
 /* =========================================================
-   REVISI KECIL — warna pilihan materi pada dropdown kuis
-   Hanya mengatur opsi Kubus sampai Bola; elemen lain tetap.
+   /* =========================================================
+   DROPDOWN PILIH MATERI — TANPA WARNA PASTEL PER OPSI
+   Semua pilihan Kubus sampai Bola memakai latar netral putih.
    ========================================================= */
-#kuisSetup #kuisTopic option {
-  color: #17366f;
-  background-color: #ffffff;
+#kuisSetup #kuisTopic option,
+#kuisSetup #kuisTopic option:checked {
+  color: #17366f !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
   font-weight: 700;
 }
-
-#kuisSetup #kuisTopic option:nth-child(1) { background-color: #f3e8ff; }
-#kuisSetup #kuisTopic option:nth-child(2) { background-color: #e4f3ff; }
-#kuisSetup #kuisTopic option:nth-child(3) { background-color: #e3fbf2; }
-#kuisSetup #kuisTopic option:nth-child(4) { background-color: #fff0e5; }
-#kuisSetup #kuisTopic option:nth-child(5) { background-color: #fff8d9; }
-#kuisSetup #kuisTopic option:nth-child(6) { background-color: #ffe9f3; }
-#kuisSetup #kuisTopic option:nth-child(7) { background-color: #e5f8ff; }
-
-#kuisSetup #kuisTopic option:checked {
-  color: #123b78;
-  font-weight: 900;
-}
-
 
 /* =========================================================
    RESPONSIVE FINAL — HALAMAN KUIS
@@ -2668,4 +2657,37 @@ body.page-kuis .page-bg::after{display:none}
   #kuisView #kuisPlay > .kuis-question-card {
     max-height: none !important;
   }
+}
+
+/* REVISI KHUSUS: sembunyikan hanya kalimat penjelas di bawah judul persiapan kuis. */
+#kuisView #kuisSetup #kuisSetupDescription {
+  display: none !important;
+}
+
+
+/* Pengaturan waktu mandiri pada kartu waktu di Persiapan Kuis saja. */
+#kuisSetup .kuis-info-chip:first-child .kuis-duration-select {
+  width: 100%;
+  max-width: 112px;
+  min-width: 82px;
+  min-height: 27px;
+  padding: 2px 20px 2px 7px;
+  border: 1.5px solid #f2a9d1;
+  border-radius: 10px;
+  background: rgba(255,255,255,.94);
+  color: #17336f;
+  font: 900 12px Nunito, sans-serif;
+  cursor: pointer;
+  outline: none;
+}
+#kuisSetup .kuis-info-chip:first-child .kuis-duration-select:focus {
+  border-color: #df65aa;
+  box-shadow: 0 0 0 3px rgba(223,101,170,.14);
+}
+#kuisSetup .kuis-info-chip:first-child small {
+  display: block;
+  color: #6c5685;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
 }

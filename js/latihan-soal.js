@@ -2792,23 +2792,47 @@
       high: {
         medal: "assets/images/latihansoal/icons/07_medali_emas.png",
         medalAlt: "Medali emas",
-        headline: "Hebat! Latihanmu Selesai!",
-        title: "Kamu Sudah Sangat Baik!",
-        message: "Pemahamanmu tentang materi ini sudah bagus. Pertahankan dan terus latih kemampuanmu di materi berikutnya!",
+        headline: "Hebat! Kamu Berhasil!",
+        title: "Luar Biasa! Pertahankan! 🏆",
+        message: "Kamu sudah menunjukkan pemahaman yang sangat baik. Sekarang, tantang dirimu dengan soal yang lebih menantang atau lanjutkan ke materi berikutnya.",
+        adviceHeading: "Saatnya Naik ke Tantangan Berikutnya",
+        adviceIntro: "Hasilmu menunjukkan bahwa sebagian besar konsep sudah kamu kuasai.",
+        advice: [
+          "Baca pembahasan untuk memastikan alasan setiap jawaban sudah tepat.",
+          "Coba latihan dengan tingkat kesulitan lebih tinggi.",
+          "Lanjutkan belajar ke bangun ruang berikutnya."
+        ],
+        note: "Kamu boleh memilih tantangan berikutnya sesuai tujuan belajarmu."
       },
       medium: {
         medal: "assets/images/latihansoal/icons/08_medali_perak.png",
         medalAlt: "Medali perak",
         headline: "Bagus! Terus Tingkatkan!",
-        title: "Kamu Sudah Berusaha dengan Baik!",
-        message: "Kamu sudah memahami sebagian besar materi. Pelajari kembali bagian yang masih belum tepat agar pemahamanmu semakin kuat. Kamu pasti bisa!",
+        title: "Sedikit Lagi, Kamu Pasti Bisa! ⭐",
+        message: "Kamu sudah memahami beberapa konsep. Mari periksa soal yang belum tepat agar bagian yang masih membingungkan menjadi lebih jelas.",
+        adviceHeading: "Perkuat Bagian yang Belum Tepat",
+        adviceIntro: "Mulailah dari pembahasan soal yang salah, lalu pelajari kembali konsep terkait.",
+        advice: [
+          "Buka pembahasan dan perhatikan alasan jawaban yang benar.",
+          "Pelajari kembali konsep yang muncul pada daftar kesalahanmu.",
+          "Coba latihan lagi setelah kamu merasa lebih siap."
+        ],
+        note: "Tidak perlu mengulang semua materi. Fokuslah pada konsep yang belum kamu kuasai."
       },
       low: {
         medal: "assets/images/latihansoal/icons/09_medali_perunggu.png",
         medalAlt: "Medali perunggu",
         headline: "Tetap Semangat! Kamu Hebat Sudah Mencoba!",
-        title: "Jangan Menyerah, Ya!",
-        message: "Tidak apa-apa jika hasilmu belum sesuai harapan. Kamu masih bisa berkembang! Yuk, pelajari kembali materi dan pembahasannya, lalu coba latihan sekali lagi.",
+        title: "Jangan Menyerah, Yuk Belajar Bertahap! 🌻",
+        message: "Hasil ini menunjukkan bahwa kamu masih membutuhkan waktu untuk memahami beberapa konsep. Tidak apa-apa. Kita bisa mempelajarinya satu per satu.",
+        adviceHeading: "Mulai Kembali dari Konsep Dasar",
+        adviceIntro: "Belajar secara bertahap akan membantumu membangun pemahaman yang lebih kuat.",
+        advice: [
+          "Baca kembali materi pada topik yang sedang dipelajari.",
+          "Tonton video atau amati model 3D untuk membantu memahami bentuk dan unsur bangun ruang.",
+          "Gunakan pembahasan sebagai contoh, lalu coba latihan kembali."
+        ],
+        note: "Nilai ini bukan akhir dari proses belajarmu. Kamu tetap bisa berkembang melalui latihan."
       },
     };
 
@@ -2822,6 +2846,84 @@
     $("resultMedal").src = tier.medal;
     $("resultMedal").alt = tier.medalAlt;
     $("resultScoreCard").dataset.tier = tierKey;
+    $("resultMessageMedal").src = tier.medal;
+    $("resultMessageTitle").textContent = tier.title;
+    $("resultMessageText").textContent = tier.message;
+    $("resultAdviceHeading").textContent = tier.adviceHeading;
+    $("resultAdviceIntro").textContent = tier.adviceIntro;
+    $("resultFeedbackNote").textContent = tier.note;
+
+    const adviceList = $("resultAdviceList");
+    adviceList.replaceChildren();
+    tier.advice.forEach((advice, index) => {
+      const item = document.createElement("article");
+      item.className = "result-advice-item";
+      const illustration = document.createElement("img");
+      illustration.className = "result-advice-icon";
+      illustration.src = [
+        "assets/images/latihansoal/icons/01_buku_belajar.png",
+        "assets/images/latihansoal/icons/02_video_pembelajaran.png",
+        "assets/images/latihansoal/icons/03_daftar_periksa.png"
+      ][index] || "assets/images/latihansoal/icons/10_catatan_belajar.png";
+      illustration.alt = "";
+      illustration.setAttribute("aria-hidden", "true");
+      const number = document.createElement("span");
+      number.className = "result-advice-number";
+      number.textContent = String(index + 1);
+      const copy = document.createElement("p");
+      copy.textContent = advice;
+      item.append(illustration, number, copy);
+      adviceList.append(item);
+    });
+
+    const incorrectItems = answered.filter((item) => !item.correct);
+    const focusAdvice = new Map();
+    incorrectItems.forEach((item) => {
+      const source = `${item.indicator || ""} ${item.prompt || ""} ${item.explanation || ""}`.toLocaleLowerCase("id");
+      let focus = "Periksa kembali konsep pada soal ini";
+      if (/jaring|lipat|bentang/.test(source)) focus = "Jaring-jaring dan hubungan bangun datar dengan bangun ruang";
+      else if (/volume|isi ruang/.test(source)) focus = "Rumus dan perhitungan volume";
+      else if (/luas|permukaan|selimut|alas/.test(source)) focus = "Luas permukaan dan bagian-bagian penyusunnya";
+      else if (/sisi|rusuk|titik sudut|unsur|sifat/.test(source)) focus = "Sifat dan unsur-unsur bangun ruang";
+      else if (/kerangka|kawat/.test(source)) focus = "Panjang kerangka bangun ruang";
+      const key = `${item.topic}: ${focus}`;
+      if (!focusAdvice.has(key)) focusAdvice.set(key, { topic: item.topic, focus, count: 0 });
+      focusAdvice.get(key).count += 1;
+    });
+
+    const focusItems = [...focusAdvice.values()];
+    if (focusItems.length) {
+      const focusTitle = document.createElement("h4");
+      focusTitle.className = "result-focus-title";
+      focusTitle.textContent = "Bagian yang perlu kamu perhatikan";
+      adviceList.append(focusTitle);
+      focusItems.forEach((focus) => {
+        const row = document.createElement("div");
+        row.className = "result-focus-item";
+        const topicIcon = document.createElement("img");
+        topicIcon.className = "result-focus-icon";
+        const topicKey = String(focus.topic || "").toLocaleLowerCase("id");
+        const topicIconMap = [
+          ["kubus", "dekor_kubus.png"],
+          ["balok", "dekor_balok.png"],
+          ["prisma", "dekor_prisma.png"],
+          ["limas", "dekor_limas.png"],
+          ["tabung", "dekor_tabung.png"],
+          ["kerucut", "dekor_kerucut.png"],
+          ["bola", "dekor_bola.png"]
+        ];
+        const topicIconFile = topicIconMap.find(([name]) => topicKey.includes(name))?.[1] || "08_kubus_warna.png";
+        topicIcon.src = `assets/images/latihansoal/icons/${topicIconFile}`;
+        topicIcon.alt = "";
+        topicIcon.setAttribute("aria-hidden", "true");
+        const strong = document.createElement("strong");
+        strong.textContent = focus.topic;
+        const detail = document.createElement("span");
+        detail.textContent = `${focus.focus}${focus.count > 1 ? ` · ${focus.count} soal` : ""}`;
+        row.append(topicIcon, strong, detail);
+        adviceList.append(row);
+      });
+    }
 
     $("resultSummary").textContent =
       `${score} dari ${total} soal dijawab dengan benar.${goal ? ` Target belajarmu: “${goal}”.` : ""}`;
