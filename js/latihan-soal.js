@@ -2762,11 +2762,32 @@
     const total = questions.length;
     const points = total ? Math.round((score / total) * 100) : 0;
     const topicsCompleted = [...new Set(questions.map((q) => q.topic))];
+    const topicResults = topicsCompleted.map((topic) => {
+      const items = questions.map((question, index) => ({ question, answer: answered[index] }))
+        .filter((item) => item.question.topic === topic);
+      const correctCount = items.filter((item) => item.answer?.correct).length;
+      const incorrectItems = items.filter((item) => item.answer && !item.answer.correct);
+      return {
+        topic,
+        score: items.length ? Math.round((correctCount / items.length) * 100) : 0,
+        total: items.length,
+        weakTopics: incorrectItems.length ? [topic] : [],
+        weakIndicators: incorrectItems.map(({ question, answer }) => ({
+          topic, indicator: question.indicator || answer.indicator || question.prompt,
+          prompt: question.prompt, level: question.level,
+        })),
+      };
+    });
+    const weakTopics = [...new Set(topicResults.filter((item) => item.weakTopics.length).map((item) => item.topic))];
+    const weakIndicators = topicResults.flatMap((item) => item.weakIndicators);
 
     window.recordLearningProgress?.("latihan", "latihan", null, {
       score: points,
       total,
       topics: topicsCompleted,
+      topicResults,
+      weakTopics,
+      weakIndicators,
     });
     window.trackBangunRuangActivity?.("practice_completed", {
       title: "Latihan Soal",

@@ -542,6 +542,22 @@
     applyQuizMascots();
     const maxScore = questions.length * 20;
     const percent = Math.round((score / maxScore) * 100);
+    const quizTopicNames = [...new Set(questions.map((question) => question.topic).filter(Boolean))];
+    const quizTopicResults = quizTopicNames.map((topic) => {
+      const items = questions.map((question, questionIndex) => ({ question, answer: answers[questionIndex] }))
+        .filter((item) => item.question.topic === topic);
+      const correctCount = items.filter((item) => item.answer === item.question.answer).length;
+      const incorrectItems = items.filter((item) => item.answer !== item.question.answer);
+      return {
+        topic,
+        score: items.length ? Math.round((correctCount / items.length) * 100) : 0,
+        total: items.length,
+        weakTopics: incorrectItems.length ? [topic] : [],
+        weakIndicators: incorrectItems.map(({ question }) => ({ topic, indicator: question[0] || question.prompt, level: question[4] || question.level || "" })),
+      };
+    });
+    const quizWeakTopics = [...new Set(quizTopicResults.filter((item) => item.weakTopics.length).map((item) => item.topic))];
+    const quizWeakIndicators = quizTopicResults.flatMap((item) => item.weakIndicators);
     if (selectedType === "materi" && planQuizTopics.length > 1) {
       planQuizTopics.forEach((topic) => {
         const topicQuestions = questions
@@ -551,6 +567,13 @@
         const topicPercent = topicQuestions.length ? Math.round((topicCorrect / topicQuestions.length) * 100) : 0;
         window.recordLearningProgress?.("kuis", "materi", topic, {
           score: topicPercent, points: topicCorrect * 20, total: topicQuestions.length,
+          weakTopics: topicQuestions.some((item) => item.answer !== item.question.answer) ? [topic] : [],
+          weakIndicators: topicQuestions.filter((item) => item.answer !== item.question.answer)
+            .map((item) => ({ topic, indicator: item.question[0] || item.question.prompt, level: item.question[4] || item.question.level || "" })),
+          topicResults: [{ topic, score: topicPercent, total: topicQuestions.length,
+            weakTopics: topicQuestions.some((item) => item.answer !== item.question.answer) ? [topic] : [],
+            weakIndicators: topicQuestions.filter((item) => item.answer !== item.question.answer)
+              .map((item) => ({ topic, indicator: item.question[0] || item.question.prompt, level: item.question[4] || item.question.level || "" })) }],
         });
       });
     } else {
@@ -558,7 +581,9 @@
         "kuis",
         selectedType,
         selectedType === "materi" ? topicSelect.value : null,
-        { score: percent, points: score, total: questions.length },
+        { score: percent, points: score, total: questions.length,
+          topics: quizTopicNames, weakTopics: quizWeakTopics,
+          weakIndicators: quizWeakIndicators, topicResults: quizTopicResults },
       );
     }
     window.trackBangunRuangActivity?.("quiz_completed", {

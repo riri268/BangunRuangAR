@@ -74,6 +74,8 @@
     const score = hasValidScore ? Number(scoreValue) : null;
     const weakTopics = Array.isArray(details.weakTopics) ? details.weakTopics : [];
     const incorrectTopics = Array.isArray(details.incorrectTopics) ? details.incorrectTopics : [];
+    const weakIndicators = Array.isArray(details.weakIndicators) ? details.weakIndicators : [];
+    const topicResults = Array.isArray(details.topicResults) ? details.topicResults : [];
     let label = "";
     let itemTopic = "";
 
@@ -89,7 +91,7 @@
         if (!materials.some((item) => item.id === id)) return;
         state.quizzes.materi[id] = {
           completedAt: now, score, total: details.total || null,
-          weakTopics, incorrectTopics,
+          weakTopics, incorrectTopics, weakIndicators, topicResults,
         };
         itemTopic = materials.find((item) => item.id === id).name;
         label = `Kuis Per Materi · ${itemTopic}`;
@@ -97,7 +99,7 @@
         state.quizzes[subtype] = {
           completedAt: now, score, total: details.total || null,
           topics: Array.isArray(details.topics) ? details.topics : [],
-          weakTopics, incorrectTopics,
+          weakTopics, incorrectTopics, weakIndicators, topicResults,
         };
         label = subtype === "campuran" ? "Kuis Campuran" : "Kuis Tantangan";
       } else return;
@@ -109,6 +111,8 @@
         topics: Array.isArray(details.topics) ? details.topics : [],
         weakTopics,
         incorrectTopics,
+        weakIndicators,
+        topicResults,
       };
       label = "Latihan Soal";
     } else return;
@@ -118,6 +122,8 @@
       topics: Array.isArray(details.topics) ? details.topics : [],
       weakTopics,
       incorrectTopics,
+      weakIndicators,
+      topicResults,
     });
     state.history = state.history.slice(0, 30);
     writeState(state);
@@ -645,9 +651,14 @@
     const planTarget = String(firstDefined(
       plan.srlPlanTarget, plan.learningTarget, plan.target, plan.sasaran
     ) || "").trim();
-    const planTopics = cleanTopics(firstDefined(
+    const planTopics = [...new Set(cleanTopics(firstDefined(
       plan.topics, plan.selectedTopics, plan.materials, plan.materi
-    ));
+    )).map((topic) => {
+      const id = normalizeTopicId(topic);
+      if (id === "prismasegitiga") return "Prisma";
+      if (id === "limassegiempat") return "Limas";
+      return topic;
+    }))];
     const rawActivities = firstDefined(plan.activities, plan.selectedActivities, plan.kegiatan, []);
     const activityAliases = {
       material: "material", materi: "material",
@@ -679,84 +690,109 @@
     ) || "").trim();
 
     const scoreRecords = [];
-    const addScoreRecord = (record) => {
-      if (!isValidScore(record.value)) return;
+    const canonicalTopic = (value) => {
+      const id = normalizeTopicId(value);
+      const aliases = {
+        prismasegitiga: "Prisma", limassegiempat: "Limas",
+        prisma: "Prisma", limas: "Limas",
+      };
+      return topicNames[id] || aliases[id] || (typeof value === "string" ? value.trim() : "");
+    };
+    const canonicalId = (value) => normalizeTopicId(canonicalTopic(value));
+    const cleanIndicators = (values) => {
+      const list = Array.isArray(values) ? values : values ? [values] : [];
+      return list.map((item) => {
+        if (typeof item === "string") return item.trim();
+        if (!item || typeof item !== "object") return "";
+        const topic = canonicalTopic(item.topic || item.material || "");
+        const indicator = String(item.indicator || item.prompt || item.label || "").trim();
+        const level = String(item.level || "").trim();
+        if (!indicator) return "";
+        return `${topic ? `${topic} — ` : ""}${indicator}${level ? ` (${level})` : ""}`;
+      }).filter(Boolean);
+    };
+    const addTopicRecord = (record, topic, result) => {
+      if (!isValidScore(result?.score)) return;
       scoreRecords.push({
-        ...record,
-        topics: cleanTopics(record.topics),
-        weakTopics: cleanTopics(record.weakTopics || record.incorrectTopics || []),
-        time: dateValue(record.completedAt),
+        value: Number(result.score),
+        source: record.source,
+        type: record.type,
+        topics: [canonicalTopic(topic)],
+        weakTopics: cleanTopics(result.weakTopics || []).map(canonicalTopic),
+        weakIndicators: cleanIndicators(result.weakIndicators || []),
+        time: dateValue(result.completedAt || record.completedAt),
+      });
+    };
+    const addRecord = (record) => {
+      if (!record?.completedAt || !isValidScore(record.score)) return;
+      const topicResults = Array.isArray(record.topicResults) ? record.topicResults : [];
+      if (topicResults.length) {
+        topicResults.forEach((result) => addTopicRecord(record, result.topic || result.material, result));
+        return;
+      }
+      // Kompatibilitas dengan hasil lama yang belum memiliki rincian per materi.
+      const topics = cleanTopics(record.topics || (record.topic ? [record.topic] : []));
+      scoreRecords.push({
+        value: Number(record.score), source: record.source, type: record.type,
+        topics: topics.map(canonicalTopic), weakTopics: cleanTopics(record.weakTopics || record.incorrectTopics || []).map(canonicalTopic),
+        weakIndicators: cleanIndicators(record.weakIndicators || record.incorrectIndicators || []),
+        time: dateValue(record.completedAt), legacyAggregate: topics.length > 1,
       });
     };
 
-    (state.history || []).forEach((item) => {
-      addScoreRecord({
-        value: item?.score,
-        source: item?.label || "Hasil belajar",
-        type: item?.type || "",
-        topics: item?.topic ? [item.topic] : item?.topics,
-        weakTopics: item?.weakTopics || item?.incorrectTopics,
-        completedAt: item?.completedAt,
-      });
-    });
-
-    if (state.latihan?.completedAt) {
-      addScoreRecord({
-        value: state.latihan.score,
-        source: "Hasil Latihan Soal terakhir",
-        type: "latihan",
-        topics: state.latihan.topics,
-        weakTopics: state.latihan.weakTopics || state.latihan.incorrectTopics,
-        completedAt: state.latihan.completedAt,
-      });
-    }
-
     Object.entries(state.quizzes?.materi || {}).forEach(([id, item]) => {
       if (!item?.completedAt) return;
-      addScoreRecord({
-        value: item.score,
-        source: `Kuis Per Materi · ${topicNames[normalizeTopicId(id)] || id}`,
-        type: "kuis",
-        topics: [id],
-        weakTopics: item.weakTopics || item.incorrectTopics,
-        completedAt: item.completedAt,
-      });
+      addRecord({ ...item, type: "kuis", source: `Kuis Per Materi · ${canonicalTopic(id)}`, topics: [id] });
     });
-
     ["campuran", "tantangan"].forEach((key) => {
       const item = state.quizzes?.[key];
-      if (!item?.completedAt) return;
-      addScoreRecord({
-        value: item.score,
-        source: key === "campuran" ? "Kuis Campuran" : "Kuis Tantangan",
-        type: "kuis",
-        topics: item.topics,
-        weakTopics: item.weakTopics || item.incorrectTopics,
-        completedAt: item.completedAt,
-      });
+      if (item?.completedAt) addRecord({ ...item, type: "kuis", source: key === "campuran" ? "Kuis Campuran" : "Kuis Tantangan" });
     });
+    if (state.latihan?.completedAt) {
+      addRecord({ ...state.latihan, type: "latihan", source: "Latihan Soal" });
+    }
 
-    // Gunakan skor terbaru yang relevan dengan materi rencana bila tersedia.
-    // Jika tidak ada skor bertopik, gunakan skor terbaru yang tercatat.
     scoreRecords.sort((a, b) => b.time - a.time);
-    const matchingRecords = planTopics.length
-      ? scoreRecords.filter((record) =>
-          !record.topics.length || record.topics.some((topic) =>
-            planTopics.some((planned) => normalizeTopicId(planned) === normalizeTopicId(topic))))
-      : scoreRecords;
-    const scoreRecord = matchingRecords[0] || scoreRecords[0];
+    let effectiveScoreRecord = null;
+    let evaluatedTopics = [];
+    let coverageText = "";
+    if (planTopics.length) {
+      const latestByTopic = new Map();
+      planTopics.forEach((plannedTopic) => {
+        const plannedId = canonicalId(plannedTopic);
+        const match = scoreRecords.find((record) =>
+          record.topics.some((topic) => canonicalId(topic) === plannedId));
+        if (match) latestByTopic.set(plannedId, { ...match, plannedTopic: canonicalTopic(plannedTopic) });
+      });
+      evaluatedTopics = [...latestByTopic.values()];
+      if (evaluatedTopics.length) {
+        const average = evaluatedTopics.reduce((sum, item) => sum + Number(item.value), 0) / evaluatedTopics.length;
+        const allWeakTopics = [...new Set(evaluatedTopics.flatMap((item) => item.weakTopics || []))];
+        const allWeakIndicators = [...new Set(evaluatedTopics.flatMap((item) => item.weakIndicators || []))];
+        effectiveScoreRecord = {
+          value: Math.round(average),
+          source: `Rata-rata hasil terbaru ${evaluatedTopics.length} dari ${planTopics.length} materi`,
+          type: "combined",
+          topics: evaluatedTopics.map((item) => item.plannedTopic),
+          weakTopics: allWeakTopics,
+          weakIndicators: allWeakIndicators,
+          time: Math.max(...evaluatedTopics.map((item) => item.time || 0)),
+        };
+        coverageText = `Cakupan penilaian: ${evaluatedTopics.length} dari ${planTopics.length} materi rencana.`;
+      }
+    } else if (scoreRecords.length) {
+      effectiveScoreRecord = scoreRecords[0];
+    }
 
-    // Nilai dari modul SRL hanya menjadi cadangan jika belum ada hasil
-    // bertanggal yang tercatat pada progres belajar.
-    const storedPlanScore = firstDefined(plan.resultScore, plan.practiceScore, plan.quizScore);
-    const effectiveScoreRecord = scoreRecord || (isValidScore(storedPlanScore) ? {
-      value: storedPlanScore,
-      source: "Hasil penilaian Rencana Belajarku",
-      type: "srl",
-      topics: planTopics,
-      weakTopics: cleanTopics(plan.weakTopics || plan.incorrectTopics),
-      time: 0,
-    } : null);
+    // Nilai Rencana Belajarku hanya menjadi cadangan untuk data lama.
+    if (!effectiveScoreRecord) {
+      const storedPlanScore = firstDefined(plan.resultScore, plan.practiceScore, plan.quizScore);
+      if (isValidScore(storedPlanScore)) effectiveScoreRecord = {
+        value: Number(storedPlanScore), source: "Hasil penilaian Rencana Belajarku",
+        type: "srl", topics: planTopics, weakTopics: cleanTopics(plan.weakTopics || plan.incorrectTopics),
+        weakIndicators: cleanIndicators(plan.weakIndicators || plan.incorrectIndicators), time: 0,
+      };
+    }
 
     if (!effectiveScoreRecord) {
       host.innerHTML = `<div class="progress-evaluation-empty">
@@ -777,6 +813,7 @@
 
     const safeScore = Math.max(0, Math.min(100, Math.round(Number(effectiveScoreRecord.value))));
     const weakTopics = effectiveScoreRecord.weakTopics || [];
+    const weakIndicators = effectiveScoreRecord.weakIndicators || [];
     const focusTopics = weakTopics.length ? weakTopics
       : (effectiveScoreRecord.topics?.length ? effectiveScoreRecord.topics : planTopics);
     const focusText = focusTopics.join(", ");
@@ -820,7 +857,15 @@
     const low = safeScore < 60;
     const growing = safeScore >= 60 && safeScore < 80;
 
-    // Rekomendasi pertama secara eksplisit mengacu pada target yang dipilih.
+    // Dahulukan indikator kesalahan yang benar-benar terdeteksi dari jawaban siswa.
+    if (weakIndicators.length) {
+      const indicatorText = weakIndicators.slice(0, 2).join("; ");
+      addRecommendation("icon_materi.png", `Periksa kembali bagian yang belum tepat: ${indicatorText}. Baca pembahasan, lalu coba soal sejenis.`);
+    } else if (weakTopics.length) {
+      addRecommendation("icon_materi.png", `Perkuat kembali materi ${weakTopics.join(", ")} dengan membaca penjelasan dan mengerjakan contoh bertahap.`);
+    }
+
+    // Rekomendasi berikutnya mengacu pada target yang dipilih siswa.
     const targetText = normalize(planTarget);
     let targetAdvice = "";
     if (/jaring/.test(targetText)) {
@@ -977,6 +1022,7 @@
     </li>`).join("");
 
     const sourceLabel = escapeHTML(effectiveScoreRecord.source || "Hasil belajar terakhir");
+    const coverageLabel = coverageText ? ` ${escapeHTML(coverageText)}` : "";
     host.innerHTML = `<div class="progress-evaluation-result">
       <div class="progress-evaluation-top">
         <div class="progress-evaluation-score-card">
@@ -998,7 +1044,7 @@
         </div>
         <ol>${recommendationMarkup}</ol>
       </div>
-      <small class="progress-evaluation-source">${sourceLabel}. Evaluasi menggabungkan hasil belajar dengan tujuan, target, materi, strategi, dan aktivitas dalam Rencana Belajarmu. Kamu tetap menentukan langkah berikutnya.</small>
+      <small class="progress-evaluation-source">${sourceLabel}.${coverageLabel} Evaluasi menggabungkan hasil belajar dengan tujuan, target, materi, strategi, dan aktivitas dalam Rencana Belajarmu. Kamu tetap menentukan langkah berikutnya.</small>
     </div>`;
 
     setText("#progressMotivationText", low
