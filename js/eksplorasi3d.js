@@ -17,37 +17,37 @@
     kubus: {
       name: "Kubus", file: "kubus.glb", icon: "01_Kubus.png",
       description: "Kubus adalah bangun ruang yang memiliki 6 sisi berbentuk persegi dengan ukuran yang sama. Semua rusuknya sama panjang.",
-      faces: "6", edges: "12", vertices: "8", orbit: "35deg 72deg 3.1m"
+      faces: "6", edges: "12", vertices: "8", orbit: "35deg 72deg 3.1m", color: "#B98AFF"
     },
     balok: {
       name: "Balok", file: "balok.glb", icon: "02_Balok.png",
       description: "Balok memiliki 6 sisi berbentuk persegi panjang. Sisi-sisi yang berhadapan memiliki bentuk dan ukuran yang sama.",
-      faces: "6", edges: "12", vertices: "8", orbit: "35deg 72deg 3.6m"
+      faces: "6", edges: "12", vertices: "8", orbit: "35deg 72deg 3.6m", color: "#65C8FF"
     },
     prisma: {
       name: "Prisma Segitiga", file: "prisma.glb", icon: "03_Prisma.png",
       description: "Prisma segitiga memiliki dua sisi alas dan tutup berbentuk segitiga yang sejajar dan sama besar, serta tiga sisi tegak berbentuk persegi panjang.",
-      faces: "5", edges: "9", vertices: "6", orbit: "35deg 72deg 3.7m"
+      faces: "5", edges: "9", vertices: "6", orbit: "35deg 72deg 3.7m", color: "#FFD66B"
     },
     limas: {
       name: "Limas Segiempat", file: "limas.glb", icon: "04_Limas.png",
       description: "Limas segiempat memiliki alas berbentuk persegi dan empat sisi tegak berbentuk segitiga yang bertemu pada satu titik puncak.",
-      faces: "5", edges: "8", vertices: "5", orbit: "35deg 72deg 3.7m"
+      faces: "5", edges: "8", vertices: "5", orbit: "35deg 72deg 3.7m", color: "#8BE5B4"
     },
     tabung: {
       name: "Tabung", file: "tabung.glb", icon: "05_Tabung.png",
       description: "Tabung memiliki dua sisi datar berbentuk lingkaran yang sejajar serta satu sisi lengkung yang menyelimuti bagian samping.",
-      faces: "3", edges: "2", vertices: "0", orbit: "35deg 72deg 3.5m"
+      faces: "3", edges: "2", vertices: "0", orbit: "35deg 72deg 3.5m", color: "#FF9FCB"
     },
     kerucut: {
       name: "Kerucut", file: "kerucut.glb", icon: "06_Kerucut.png",
       description: "Kerucut memiliki alas berbentuk lingkaran, satu sisi lengkung, dan satu titik puncak.",
-      faces: "2", edges: "1", vertices: "1", orbit: "35deg 72deg 3.7m"
+      faces: "2", edges: "1", vertices: "1", orbit: "35deg 72deg 3.7m", color: "#C99AFF"
     },
     bola: {
       name: "Bola", file: "bola.glb", icon: "07_Bola.png",
       description: "Bola merupakan bangun ruang sisi lengkung yang seluruh permukaannya melengkung dan setiap titik pada permukaannya berjarak sama dari titik pusat.",
-      facesLabel: "Jumlah Sisi Lengkung", faces: "1", edges: "0", vertices: "0", orbit: "35deg 72deg 4.1m"
+      facesLabel: "Jumlah Sisi Lengkung", faces: "1", edges: "0", vertices: "0", orbit: "35deg 72deg 4.1m", color: "#FFC16B"
     }
   };
 
@@ -59,6 +59,35 @@
 
   function toast(message) {
     if (typeof window.showToast === "function") window.showToast(message);
+  }
+
+  // Pewarnaan hanya diterapkan pada material model GLB di halaman Eksplorasi 3D.
+  // Tidak mengubah file GLB, struktur halaman, kamera, maupun kontrol interaksi.
+  function applyModelColor(shapeKey) {
+    const data = shapes[shapeKey];
+    const materials = viewer.model?.materials;
+    if (!data?.color || !materials?.length) return;
+
+    const hex = data.color.replace("#", "");
+    const rgb = [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
+
+    materials.forEach(material => {
+      try {
+        const pbr = material.pbrMetallicRoughness;
+        if (!pbr) return;
+
+        // Faktor warna mempertahankan tekstur GLB yang sudah ada, bila tersedia.
+        pbr.setBaseColorFactor([rgb[0], rgb[1], rgb[2], 0.94]);
+        pbr.setMetallicFactor(0.12);
+        pbr.setRoughnessFactor(0.24);
+
+        // Alpha ringan memberi kesan glossy/translusen tanpa membuat model terlalu pudar.
+        material.setAlphaMode("BLEND");
+      } catch (error) {
+        // Jika sebuah material tidak mendukung salah satu properti, model tetap ditampilkan.
+        console.warn("Sebagian pengaturan warna model tidak dapat diterapkan:", error);
+      }
+    });
   }
 
   function selectShape(key) {
@@ -123,6 +152,7 @@
 
   viewer.addEventListener("load", () => {
     loading.classList.add("is-hidden");
+    applyModelColor(currentKey);
     // Normalisasi ukuran fisik model GLB. Beberapa file memiliki satuan
     // ekspor berbeda sehingga tampak jauh lebih besar/kecil dari model lain.
     try {
