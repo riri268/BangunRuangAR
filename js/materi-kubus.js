@@ -11,21 +11,45 @@
   const buildView = document.getElementById("kubusBuildView");
   const formulaView = document.getElementById("kubusFormulaView");
   const model = document.getElementById("kubusInteractiveModel");
+  // Model pengamatan kubus tidak berputar otomatis.
+  // Kamera tetap dapat diputar manual melalui camera-controls.
+  function disableKubusAutoRotate(target = model) {
+    if (!target) return;
+    target.removeAttribute("auto-rotate");
+    target.removeAttribute("auto-rotate-delay");
+    target.removeAttribute("rotation-per-second");
+  }
+  disableKubusAutoRotate();
+
   const stepButtons = [...view.querySelectorAll("[data-kubus-step]")];
   const dots = [...view.querySelectorAll(".kubus-progress-dots span")];
+  // Model utama selalu memakai GLB lavender asli agar bentuk, warna,
+  // material, dan pencahayaan tidak berubah saat mode unsur dipilih.
+  // Setiap tombol memakai GLB dengan kelompok unsur yang sudah diberi warna.
+  // Geometri dan koordinat semua varian identik; hanya warna vertex yang berbeda.
   const modelPaths = {
-    base: "assets/models/materi/kubus/kubus_materi_lavender.glb",
-    face: "assets/models/materi/kubus/kubus_materi_sisi.glb",
-    edge: "assets/models/materi/kubus/kubus_materi_rusuk.glb",
-    vertex: "assets/models/materi/kubus/kubus_materi_titik_sudut.glb",
+    face: "assets/models/materi/kubus/kubus_materi_sisi_warna.glb",
+    edge: "assets/models/materi/kubus/kubus_materi_rusuk_biru.glb",
+    vertex: "assets/models/materi/kubus/kubus_materi_titik_oranye.glb",
   };
+
+  // File jangkar hanya menjadi sumber koordinat. Model yang ditampilkan
+  // tetap GLB lavender utama; ketiga file ini tidak pernah mengganti model.
+  const anchorPaths = {
+    face: "assets/models/materi/kubus/kubus_materi_sisi_anchor.glb",
+    edge: "assets/models/materi/kubus/kubus_materi_rusuk_anchor.glb",
+    vertex: "assets/models/materi/kubus/kubus_materi_titik_anchor.glb",
+  };
+
+  // Koordinat penanda dibaca langsung dari geometri GLB yang benar-benar
+  // ditampilkan agar tidak ada selisih origin, skala, atau orientasi.
   const modes = {
     face: {
       label: "Sisi",
       count: 6,
       color: "warna-warni",
       description:
-        "Sisi kubus berbentuk persegi. Semua sisinya memiliki bentuk dan ukuran yang sama.",
+        "Sisi adalah bidang datar yang membatasi bagian luar kubus. Setiap sisi berbentuk persegi dan memiliki ukuran yang sama.",
       prefix: "Sisi_",
     },
     edge: {
@@ -41,7 +65,7 @@
       count: 8,
       color: "oren",
       description:
-        "Titik sudut adalah titik pertemuan tiga rusuk kubus. Kubus mempunyai delapan titik sudut.",
+        "Titik sudut adalah titik tempat tiga rusuk kubus bertemu. Kubus mempunyai delapan titik sudut.",
       prefix: "Titik_Sudut_",
     },
   };
@@ -49,6 +73,36 @@
   let selectedName = null;
   let pointerStart = null;
   let zoom = 3.4;
+
+  // Satu hotspot mengikuti unsur yang sedang dipilih pada model 3D.
+  let annotationHotspot = null;
+  let annotationLabel = null;
+  if (model) {
+    // Elemen luar hanya menjadi jangkar koordinat model-viewer.
+    // Tulisan ditempatkan pada elemen anak agar CSS tidak menimpa transform
+    // proyeksi 3D yang dihitung otomatis oleh model-viewer.
+    annotationHotspot = document.createElement("span");
+    annotationHotspot.className = "kubus-3d-annotation";
+    annotationHotspot.slot = "hotspot-annotation";
+    annotationHotspot.setAttribute("aria-hidden", "true");
+    const annotationDot = document.createElement("span");
+    annotationDot.className = "kubus-3d-annotation-dot";
+    annotationDot.setAttribute("aria-hidden", "true");
+
+    annotationLabel = document.createElement("span");
+    annotationLabel.className = "kubus-3d-annotation-label";
+    annotationLabel.textContent = "SISI ATAS";
+
+    const annotationContent = document.createElement("span");
+    annotationContent.className = "kubus-3d-annotation-content";
+
+    // Dot, garis, dan label berada dalam satu wrapper di dalam hotspot.
+    // Wrapper menjadi acuan posisi anak; elemen hotspot sendiri tetap
+    // sepenuhnya dikendalikan oleh proyeksi bawaan model-viewer.
+    annotationContent.append(annotationDot, annotationLabel);
+    annotationHotspot.appendChild(annotationContent);
+    model.appendChild(annotationHotspot);
+  }
 
   const pageClasses = [
     "page-materi",
@@ -115,10 +169,7 @@
     );
     const next = document.getElementById("kubusContinue");
     if (next) {
-      next.setAttribute(
-        "aria-label",
-        "Lanjut ke tahap berikutnya",
-      );
+      next.setAttribute("aria-label", "Lanjut ke tahap berikutnya");
       next.textContent = "➜";
     }
     const progress = view.querySelector(".kubus-progress-dots");
@@ -126,18 +177,289 @@
       progress.setAttribute("aria-label", `Tahap ${activeIndex + 1} dari 4`);
     if (isShape && model) {
       requestAnimationFrame(() => {
-        model.setAttribute("auto-rotate", "");
-        model.setAttribute("auto-rotate-delay", "0");
-        model.setAttribute("rotation-per-second", "16deg");
+        disableKubusAutoRotate(model);
         model.setAttribute("camera-controls", "");
-        model.setAttribute("src", modelPaths[activeMode] || modelPaths.base);
+        const desiredModelPath = modelPaths[activeMode] || modelPaths.face;
+        if (model.getAttribute("src") !== desiredModelPath) {
+          model.setAttribute("src", desiredModelPath);
+        }
       });
     }
     const main = document.querySelector(".main-content");
     if (main) main.scrollTo({ top: 0, behavior: "smooth" });
   }
-  function setSelection(name) {
+  // model-viewer mengembalikan Vector3D (objek x/y/z), bukan Array.
+  // Konversi eksplisit ini diperlukan agar hasil sentuhan dapat diproses
+  // oleh logika pemilihan unsur dan dipasang kembali sebagai hotspot.
+  function vectorToArray(vector) {
+    if (Array.isArray(vector) || ArrayBuffer.isView(vector)) {
+      return Array.from(vector).slice(0, 3).map(Number);
+    }
+    if (
+      vector &&
+      Number.isFinite(Number(vector.x)) &&
+      Number.isFinite(Number(vector.y)) &&
+      Number.isFinite(Number(vector.z))
+    ) {
+      return [Number(vector.x), Number(vector.y), Number(vector.z)];
+    }
+    if (vector && typeof vector.toString === "function") {
+      const values = vector.toString().match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi);
+      if (values && values.length >= 3) return values.slice(0, 3).map(Number);
+    }
+    return [];
+  }
+
+  function formatModelVector(vector) {
+    return vector.map((value) => `${Number(value).toFixed(3)}m`).join(" ");
+  }
+
+  // Koordinat Anchor_* pada GLB jangkar sudah menggunakan ruang koordinat
+  // yang sama dengan geometri GLB model kubus yang ditampilkan. Karena itu
+  // posisi dan normal dipakai langsung tanpa pertukaran sumbu tambahan.
+  // Konversi sumbu (x, y, z) -> (x, z, -y) justru menggeser hotspot ke
+  // unsur lain sehingga label tampak mengambang di atas bidang kubus.
+  function convertAnchorToModelViewerSpace(vector) {
+    return [vector[0], vector[1], vector[2]];
+  }
+
+  // Baca node Anchor_* yang memang disediakan di GLB jangkar.
+  // Setelah konversi basis, seluruh koordinat berada pada ruang koordinat
+  // yang dipakai model-viewer untuk model lavender dan untuk hasil raycast.
+  // Hotspot kemudian diproyeksikan ulang oleh model-viewer saat kamera
+  // diputar/di-zoom, sehingga label mengikuti unsur dan tertutup di belakang.
+  const glbAnchorCache = new Map();
+
+  function multiplyMat4(a, b) {
+    const out = new Array(16).fill(0);
+    for (let col = 0; col < 4; col++) {
+      for (let row = 0; row < 4; row++) {
+        for (let k = 0; k < 4; k++) {
+          out[col * 4 + row] += a[k * 4 + row] * b[col * 4 + k];
+        }
+      }
+    }
+    return out;
+  }
+
+  function nodeLocalMatrix(node) {
+    if (Array.isArray(node.matrix) && node.matrix.length === 16) {
+      return node.matrix.map(Number);
+    }
+    const t = node.translation || [0, 0, 0];
+    const s = node.scale || [1, 1, 1];
+    const q = node.rotation || [0, 0, 0, 1];
+    const [x, y, z, w] = q.map(Number);
+    const [sx, sy, sz] = s.map(Number);
+    const [tx, ty, tz] = t.map(Number);
+    return [
+      (1 - 2 * (y * y + z * z)) * sx,
+      2 * (x * y + z * w) * sx,
+      2 * (x * z - y * w) * sx,
+      0,
+      2 * (x * y - z * w) * sy,
+      (1 - 2 * (x * x + z * z)) * sy,
+      2 * (y * z + x * w) * sy,
+      0,
+      2 * (x * z + y * w) * sz,
+      2 * (y * z - x * w) * sz,
+      (1 - 2 * (x * x + y * y)) * sz,
+      0,
+      tx,
+      ty,
+      tz,
+      1,
+    ];
+  }
+
+  function transformPoint(matrix, point) {
+    const [x, y, z] = point;
+    const w = matrix[3] * x + matrix[7] * y + matrix[11] * z + matrix[15];
+    const divisor = w && Math.abs(w) > 1e-12 ? w : 1;
+    return [
+      (matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12]) / divisor,
+      (matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13]) / divisor,
+      (matrix[2] * x + matrix[6] * y + matrix[10] * z + matrix[14]) / divisor,
+    ];
+  }
+
+  function transformNormal(matrix, normal) {
+    const a = matrix[0], b = matrix[4], c = matrix[8];
+    const d = matrix[1], e = matrix[5], f = matrix[9];
+    const g = matrix[2], h = matrix[6], i = matrix[10];
+    const A = e * i - f * h;
+    const B = f * g - d * i;
+    const C = d * h - e * g;
+    const det = a * A + b * B + c * C;
+    if (!Number.isFinite(det) || Math.abs(det) < 1e-12) return normal;
+    const inv = 1 / det;
+    const nx = (A * normal[0] + B * normal[1] + C * normal[2]) * inv;
+    const ny =
+      ((c * h - b * i) * normal[0] +
+        (a * i - c * g) * normal[1] +
+        (b * g - a * h) * normal[2]) * inv;
+    const nz =
+      ((b * f - c * e) * normal[0] +
+        (c * d - a * f) * normal[1] +
+        (a * e - b * d) * normal[2]) * inv;
+    const length = Math.hypot(nx, ny, nz) || 1;
+    return [nx / length, ny / length, nz / length];
+  }
+
+  async function readGlbAnchors(mode) {
+    const url = anchorPaths[mode];
+    if (!url) return null;
+    if (glbAnchorCache.has(url)) return glbAnchorCache.get(url);
+
+    const pending = (async () => {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Gagal membaca file jangkar Kubus: ${url}`);
+      }
+      const buffer = await response.arrayBuffer();
+      const glbView = new DataView(buffer);
+      if (glbView.getUint32(0, true) !== 0x46546c67) {
+        throw new Error("Format file jangkar GLB tidak valid.");
+      }
+
+      let offset = 12;
+      let gltf = null;
+      while (offset + 8 <= buffer.byteLength) {
+        const chunkLength = glbView.getUint32(offset, true);
+        const chunkType = glbView.getUint32(offset + 4, true);
+        offset += 8;
+        if (offset + chunkLength > buffer.byteLength) break;
+        if (chunkType === 0x4e4f534a) {
+          const jsonText = new TextDecoder()
+            .decode(new Uint8Array(buffer, offset, chunkLength))
+            .replace(/\0+$/, "")
+            .trim();
+          gltf = JSON.parse(jsonText);
+          break;
+        }
+        offset += chunkLength;
+      }
+
+      if (!gltf?.nodes?.length) {
+        throw new Error("Node Anchor_* tidak ditemukan di file GLB.");
+      }
+
+      // Hitung matriks dunia seluruh node, bukan hanya membaca translation
+      // mentah. Ini menjaga posisi benar jika kelak ada transformasi parent.
+      const worldMatrices = new Array(gltf.nodes.length);
+      const visit = (index, parentMatrix) => {
+        const node = gltf.nodes[index];
+        const worldMatrix = multiplyMat4(parentMatrix, nodeLocalMatrix(node));
+        worldMatrices[index] = worldMatrix;
+        (node.children || []).forEach((child) => visit(child, worldMatrix));
+      };
+      const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+      (gltf.scenes?.[gltf.scene || 0]?.nodes || []).forEach((root) => {
+        visit(root, identity);
+      });
+
+      const anchors = new Map();
+      gltf.nodes.forEach((node, index) => {
+        const metadata = node.extras?.kubusAnchor;
+        if (
+          !node.name?.startsWith("Anchor_") ||
+          !metadata?.target ||
+          metadata.type !== mode
+        ) return;
+
+        const matrix = worldMatrices[index] || nodeLocalMatrix(node);
+        const anchorPosition = transformPoint(matrix, [0, 0, 0]);
+        const localNormal = Array.isArray(metadata.normal)
+          ? metadata.normal
+          : [0, 0, 1];
+
+        const anchorNormal = transformNormal(matrix, localNormal);
+        anchors.set(metadata.target, {
+          position: convertAnchorToModelViewerSpace(anchorPosition),
+          normal: convertAnchorToModelViewerSpace(anchorNormal),
+        });
+      });
+
+      const expectedCount = modes[mode].count;
+      if (anchors.size !== expectedCount) {
+        throw new Error(
+          `Jumlah jangkar ${modes[mode].label} tidak sesuai: ditemukan ${anchors.size}, seharusnya ${expectedCount}.`,
+        );
+      }
+      return anchors;
+    })();
+
+    glbAnchorCache.set(url, pending);
+    try {
+      return await pending;
+    } catch (error) {
+      glbAnchorCache.delete(url);
+      console.error("[Kubus] Gagal membaca koordinat Anchor_*:", error);
+      return null;
+    }
+  }
+
+  async function getAnnotationAnchors(mode = activeMode) {
+    return readGlbAnchors(mode);
+  }
+
+  async function getAnnotationAnchor(name, mode = activeMode) {
+    const anchors = await getAnnotationAnchors(mode);
+    return anchors?.get(name) || null;
+  }
+
+  async function updateAnnotation(name) {
+    if (!annotationHotspot) return;
+
+    const requestedMode = activeMode;
+    annotationHotspot.hidden = true;
+
+    // Ambil koordinat Anchor_* untuk unsur yang dipilih dari GLB jangkar.
+    const anchor = await getAnnotationAnchor(name, requestedMode);
+    // Abaikan hasil lama jika siswa sudah memilih unsur atau mode lain.
+    if (!anchor || requestedMode !== activeMode || selectedName !== name)
+      return;
+
+    const label =
+      requestedMode === "face"
+        ? `SISI ${name.replace("Sisi_", "").replaceAll("_", " ").toUpperCase()}`
+        : requestedMode === "edge"
+          ? `RUSUK ${name.split("_").pop()}`
+          : `TITIK SUDUT ${name.split("_").pop()}`;
+
+    if (annotationLabel) annotationLabel.textContent = label;
+    annotationHotspot.setAttribute(
+      "data-position",
+      // Gunakan koordinat Anchor_* yang ditetapkan untuk unsur ini.
+      // Titik dan label mengikuti proyeksi 3D model-viewer saat model diputar.
+      formatModelVector(anchor.position),
+    );
+    annotationHotspot.setAttribute(
+      "data-normal",
+      formatModelVector(anchor.normal),
+    );
+    // Aktifkan pengujian keterlihatan model-viewer agar hotspot yang
+    // berada di sisi belakang kubus tidak mengambang di atas sisi depan.
+    annotationHotspot.setAttribute("data-visibility-attribute", "visible");
+    annotationHotspot.dataset.mode = requestedMode;
+    annotationHotspot.hidden = false;
+    // Perbarui proyeksi setelah posisi jangkar lokal model berubah.
+    const refreshAnnotationHotspot = () => {
+      if (
+        annotationHotspot &&
+        model &&
+        typeof model.updateHotspot === "function"
+      ) {
+        model.updateHotspot("hotspot-annotation");
+      }
+    };
+    refreshAnnotationHotspot();
+    requestAnimationFrame(refreshAnnotationHotspot);
+  }
+
+  function setSelection(name, hitPosition, hitNormal) {
     selectedName = name;
+    updateAnnotation(name);
     const info = modes[activeMode];
     const index = Number(name.match(/(\d+)$/)?.[1] || 1);
     const labels = {
@@ -149,18 +471,27 @@
       Sisi_Kiri: "Kiri",
     };
     const title = document.getElementById("kubusSelectedTitle");
+    const example = document.getElementById("kubusSelectedExample");
     const text = document.getElementById("kubusSelectedText");
     const count = document.getElementById("kubusSelectedCount");
     const kicker = document.getElementById("kubusSelectedKicker");
-    if (title)
-      title.textContent =
-        activeMode === "face"
-          ? `Sisi ${labels[name] || index}`
-          : `${info.label} ${index}`;
+    const selectedLabel =
+      activeMode === "face"
+        ? `Sisi ${labels[name] || index}`
+        : activeMode === "edge"
+          ? `Rusuk ${index}`
+          : `Titik Sudut ${index}`;
+
+    // Judul utama tetap menunjukkan konsep umum; nama bagian yang disentuh
+    // ditampilkan terpisah agar siswa tidak mengira kubus hanya memiliki sisi atas.
+    if (title) title.textContent = `${info.label} Kubus`;
+    if (example)
+      example.textContent = `Contoh ${info.label.toLowerCase()} yang dipilih: ${selectedLabel}`;
     if (text) text.textContent = info.description;
     if (count)
-      count.textContent = `Semua ${info.count} ${info.label.toLowerCase()} ditampilkan`;
-    if (kicker) kicker.textContent = `SOROTAN ${info.color.toUpperCase()}`;
+      count.textContent = `Jumlah seluruhnya: ${info.count} ${info.label.toLowerCase()}`;
+    if (kicker)
+      kicker.textContent = `MENGENAL ${info.label.toUpperCase()} KUBUS`;
   }
   function chooseMode(mode) {
     if (!modes[mode]) return;
@@ -170,19 +501,24 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
+    // Pilih contoh awal yang benar-benar berada pada bagian kubus
+    // yang terlihat dari sudut kamera awal (atas-depan-kanan).
+    // Rusuk_02 berada pada pertemuan sisi atas dan sisi depan;
+    // Titik_Sudut_06 berada pada ujung kanan rusuk tersebut.
     const firstExample = {
       face: "Sisi_Atas",
-      edge: "Rusuk_01",
-      vertex: "Titik_Sudut_01",
+      edge: "Rusuk_02",
+      vertex: "Titik_Sudut_06",
     }[mode];
     if (model) {
-      const nextSrc = modelPaths[mode];
-      if (model.getAttribute("src") !== nextSrc)
-        model.setAttribute("src", nextSrc);
+      // Ganti hanya varian warna model. Seluruh varian memakai geometri,
+      // skala, orientasi, dan koordinat jangkar yang sama.
+      disableKubusAutoRotate(model);
       model.setAttribute("camera-controls", "");
-      model.setAttribute("auto-rotate", "");
-      model.setAttribute("auto-rotate-delay", "0");
-      model.setAttribute("rotation-per-second", "16deg");
+      const desiredModelPath = modelPaths[mode] || modelPaths.face;
+      if (model.getAttribute("src") !== desiredModelPath) {
+        model.setAttribute("src", desiredModelPath);
+      }
     }
     setSelection(firstExample);
   }
@@ -197,90 +533,118 @@
     const q = a.map((v, i) => v + t * ab[i]);
     return Math.hypot(...p.map((v, i) => v - q[i]));
   }
-  function chooseByHit(position, normal) {
-    // Titik hasil raycast berada pada koordinat lokal model; kubus dibuat
-    // berpusat di origin dengan titik sudut sekitar +/-1.
-    const p = Array.from(position || [])
-      .slice(0, 3)
-      .map(Number);
-    const n = Array.from(normal || [])
-      .slice(0, 3)
-      .map(Number);
+  function dot3(a, b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  }
+
+  function subtract3(a, b) {
+    return a.map((value, index) => value - b[index]);
+  }
+
+  function length3(vector) {
+    return Math.hypot(...vector);
+  }
+
+  async function chooseByHit(position, normal) {
+    const p = vectorToArray(position);
+    const n = vectorToArray(normal);
     if (p.length !== 3 || p.some((v) => !Number.isFinite(v))) return false;
+
+    const requestedMode = activeMode;
+    const anchors = await getAnnotationAnchors(requestedMode);
+    if (!anchors || requestedMode !== activeMode) return false;
+
     let name = null;
-    if (activeMode === "face") {
-      if (n.length !== 3 || n.some((v) => !Number.isFinite(v))) return false;
-      let axis = 0;
-      if (Math.abs(n[1]) > Math.abs(n[axis])) axis = 1;
-      if (Math.abs(n[2]) > Math.abs(n[axis])) axis = 2;
-      const sign = n[axis] >= 0 ? 1 : -1;
-      name =
-        axis === 0
-          ? sign > 0
-            ? "Sisi_Kanan"
-            : "Sisi_Kiri"
-          : axis === 1
-            ? sign > 0
-              ? "Sisi_Belakang"
-              : "Sisi_Depan"
-            : sign > 0
-              ? "Sisi_Atas"
-              : "Sisi_Bawah";
-    } else if (activeMode === "edge") {
-      let best = Infinity;
-      for (const [edge, a, b] of edge_specs_for_pick) {
-        const d = distanceToSegment(p, a, b);
-        if (d < best) {
-          best = d;
-          name = edge;
+    if (requestedMode === "face") {
+      // Pilih bidang berdasarkan jarak titik sentuh ke bidang jangkar,
+      // bukan dengan mengasumsikan ukuran kubus selalu tepat +/-1.
+      let bestDistance = Infinity;
+      for (const [candidate, anchor] of anchors) {
+        if (!candidate.startsWith("Sisi_")) continue;
+        const distance = Math.abs(
+          dot3(subtract3(p, anchor.position), anchor.normal),
+        );
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          name = candidate;
         }
       }
-      // Hindari salah memilih rusuk ketika siswa menyentuh bagian tengah sisi.
-      if (best > 0.2) return false;
+    } else if (requestedMode === "vertex") {
+      let bestDistance = Infinity;
+      for (const [candidate, anchor] of anchors) {
+        if (!candidate.startsWith("Titik_Sudut_")) continue;
+        const distance = length3(subtract3(p, anchor.position));
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          name = candidate;
+        }
+      }
+      const vertexPositions = [...anchors.entries()]
+        .filter(([key]) => key.startsWith("Titik_Sudut_"))
+        .map(([, anchor]) => anchor.position);
+      const edgeScale =
+        vertexPositions.length > 1
+          ? Math.min(
+              ...vertexPositions.flatMap((a, i) =>
+                vertexPositions
+                  .slice(i + 1)
+                  .map((b) => length3(subtract3(a, b))),
+              ),
+            )
+          : 1;
+      if (bestDistance > edgeScale * 0.22) return false;
     } else {
-      let best = Infinity;
-      for (const [vertex, v] of vertex_specs_for_pick) {
-        const d = Math.hypot(...p.map((x, i) => x - v[i]));
-        if (d < best) {
-          best = d;
-          name = vertex;
+      const vertices = [...anchors.entries()]
+        .filter(([key]) => key.startsWith("Titik_Sudut_"))
+        .map(([key, anchor]) => ({ key, position: anchor.position }));
+      if (vertices.length !== 8) return false;
+
+      // Dua vertex membentuk rusuk jika jaraknya sama dengan panjang rusuk
+      // terpendek pada delapan vertex model yang sebenarnya.
+      const pairDistances = [];
+      for (let i = 0; i < vertices.length; i++) {
+        for (let j = i + 1; j < vertices.length; j++) {
+          pairDistances.push(
+            length3(subtract3(vertices[i].position, vertices[j].position)),
+          );
         }
       }
-      // Titik sudut berupa bola kecil di tiap pojok kubus.
-      if (best > 0.22) return false;
-    }
-    if (name) {
-      setSelection(name);
-      return true;
-    }
-    return false;
-  }
-  const edge_specs_for_pick = [];
-  for (let axis = 0; axis < 3; axis++) {
-    const other = [0, 1, 2].filter((i) => i !== axis);
-    for (const s1 of [-1, 1])
-      for (const s2 of [-1, 1]) {
-        const a = [0, 0, 0],
-          b = [0, 0, 0];
-        a[other[0]] = b[other[0]] = s1;
-        a[other[1]] = b[other[1]] = s2;
-        a[axis] = -1;
-        b[axis] = 1;
-        edge_specs_for_pick.push([
-          `Rusuk_${String(edge_specs_for_pick.length + 1).padStart(2, "0")}`,
-          a,
-          b,
-        ]);
+      const edgeLength = Math.min(...pairDistances);
+      let bestDistance = Infinity;
+
+      for (let i = 0; i < vertices.length; i++) {
+        for (let j = i + 1; j < vertices.length; j++) {
+          const a = vertices[i].position;
+          const b = vertices[j].position;
+          const segmentLength = length3(subtract3(a, b));
+          if (Math.abs(segmentLength - edgeLength) > edgeLength * 0.08)
+            continue;
+
+          const distance = distanceToSegment(p, a, b);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            const midpoint = a.map((value, index) => (value + b[index]) / 2);
+            let nearestEdge = Infinity;
+            for (const [candidate, anchor] of anchors) {
+              if (!candidate.startsWith("Rusuk_")) continue;
+              const midpointDistance = length3(
+                subtract3(midpoint, anchor.position),
+              );
+              if (midpointDistance < nearestEdge) {
+                nearestEdge = midpointDistance;
+                name = candidate;
+              }
+            }
+          }
+        }
       }
+      if (bestDistance > edgeLength * 0.18) return false;
+    }
+
+    if (!name || requestedMode !== activeMode) return false;
+    setSelection(name, p, n);
+    return true;
   }
-  const vertex_specs_for_pick = [];
-  for (const x of [-1, 1])
-    for (const y of [-1, 1])
-      for (const z of [-1, 1])
-        vertex_specs_for_pick.push([
-          `Titik_Sudut_${String(vertex_specs_for_pick.length + 1).padStart(2, "0")}`,
-          [x, y, z],
-        ]);
 
   document
     .querySelectorAll('[data-materi-topic="Kubus"]')
@@ -335,7 +699,12 @@
   stepButtons.forEach((button) =>
     button.addEventListener("click", () => {
       const stage = button.dataset.kubusStep;
-      if (stage === "observe" || stage === "shape" || stage === "build" || stage === "formula") {
+      if (
+        stage === "observe" ||
+        stage === "shape" ||
+        stage === "build" ||
+        stage === "formula"
+      ) {
         showStage(stage);
       }
     }),
@@ -361,15 +730,22 @@
     }),
   );
   if (model) {
+    model.addEventListener("load", () => {
+      if (annotationHotspot && selectedName) {
+        updateAnnotation(selectedName);
+      }
+    });
+
     let lastHandledClick = 0;
-    function selectAtClientPoint(clientX, clientY) {
+    async function selectAtClientPoint(clientX, clientY) {
       if (typeof model.positionAndNormalFromPoint !== "function") return false;
       const rect = model.getBoundingClientRect();
-      const hit = model.positionAndNormalFromPoint(
-        clientX - rect.left,
-        clientY - rect.top,
-      );
-      return hit ? chooseByHit(hit.position, hit.normal) : false;
+      // API model-viewer meminta koordinat piksel relatif terhadap elemen.
+      const localX = clientX - rect.left;
+      const localY = clientY - rect.top;
+      const hit = model.positionAndNormalFromPoint(localX, localY);
+      if (!hit || !hit.position) return false;
+      return await chooseByHit(hit.position, hit.normal);
     }
     model.addEventListener("pointerdown", (event) => {
       pointerStart = {
@@ -378,7 +754,7 @@
         pointerId: event.pointerId,
       };
     });
-    model.addEventListener("pointerup", (event) => {
+    model.addEventListener("pointerup", async (event) => {
       if (!pointerStart || pointerStart.pointerId !== event.pointerId) return;
       const moved = Math.hypot(
         event.clientX - pointerStart.x,
@@ -387,20 +763,23 @@
       pointerStart = null;
       // Geseran digunakan untuk memutar kamera; hanya tap/klik yang memilih bagian.
       if (moved > 8) return;
-      if (selectAtClientPoint(event.clientX, event.clientY))
+      if (await selectAtClientPoint(event.clientX, event.clientY))
         lastHandledClick = Date.now();
+    });
+    model.addEventListener("pointercancel", () => {
+      pointerStart = null;
     });
     // Fallback untuk browser yang mengirim click tetapi tidak meneruskan pointerup
     // ke elemen model-viewer. Cegah pemilihan ganda setelah pointerup.
-    model.addEventListener("click", (event) => {
+    model.addEventListener("click", async (event) => {
       if (Date.now() - lastHandledClick < 350) return;
-      selectAtClientPoint(event.clientX, event.clientY);
+      await selectAtClientPoint(event.clientX, event.clientY);
     });
     model.addEventListener("load", () => {
-      model.setAttribute("auto-rotate", "");
-      model.setAttribute("auto-rotate-delay", "0");
-      model.setAttribute("rotation-per-second", "16deg");
+      disableKubusAutoRotate(model);
       model.setAttribute("camera-controls", "");
+      // Pasang ulang koordinat penanda pada model yang baru selesai dimuat.
+      if (selectedName) updateAnnotation(selectedName);
     });
   }
   // Interaksi Bongkar & Bentuk: seluruh model ini dibuat khusus untuk halaman Materi.
@@ -568,38 +947,45 @@
     const exampleSide = document.getElementById("kubusExampleSide");
     const exampleText = document.getElementById("kubusExampleText");
 
-    if (kicker) kicker.textContent = isVolume
-      ? "RUMUS VOLUME"
-      : isArea
-        ? "RUMUS LUAS PERMUKAAN"
-        : "RUMUS PANJANG KERANGKA";
-    if (equation) equation.textContent = isVolume
-      ? "V = s × s × s = s³"
-      : isArea
-        ? "L = 6 × s × s = 6s²"
-        : "K = 12 × s";
-    if (explanation) explanation.textContent = isVolume
-      ? "Volume menunjukkan banyaknya ruang di dalam kubus. Kalikan panjang sisi sebanyak tiga kali."
-      : isArea
-        ? "Kubus memiliki 6 sisi berbentuk persegi yang sama luas. Hitung luas satu sisi, lalu kalikan 6."
-        : "Kerangka kubus tersusun dari 12 rusuk yang sama panjang. Kalikan panjang satu rusuk dengan 12.";
-    if (calculation) calculation.textContent = isVolume
-      ? `V = ${side} × ${side} × ${side} = ${volume.toLocaleString("id-ID")} cm³`
-      : isArea
-        ? `L = 6 × (${side} × ${side}) = ${area.toLocaleString("id-ID")} cm²`
-        : `K = 12 × ${side} = ${frame.toLocaleString("id-ID")} cm`;
-    if (answerLabel) answerLabel.textContent = isVolume
-      ? "Volume kubus"
-      : isArea
-        ? "Luas permukaan kubus"
-        : "Panjang kerangka kubus";
-    if (answer) answer.textContent = `${result.toLocaleString("id-ID")} ${unit}`;
+    if (kicker)
+      kicker.textContent = isVolume
+        ? "RUMUS VOLUME"
+        : isArea
+          ? "RUMUS LUAS PERMUKAAN"
+          : "RUMUS PANJANG KERANGKA";
+    if (equation)
+      equation.textContent = isVolume
+        ? "V = s × s × s = s³"
+        : isArea
+          ? "L = 6 × s × s = 6s²"
+          : "K = 12 × s";
+    if (explanation)
+      explanation.textContent = isVolume
+        ? "Volume menunjukkan banyaknya ruang di dalam kubus. Kalikan panjang sisi sebanyak tiga kali."
+        : isArea
+          ? "Kubus memiliki 6 sisi berbentuk persegi yang sama luas. Hitung luas satu sisi, lalu kalikan 6."
+          : "Kerangka kubus tersusun dari 12 rusuk yang sama panjang. Kalikan panjang satu rusuk dengan 12.";
+    if (calculation)
+      calculation.textContent = isVolume
+        ? `V = ${side} × ${side} × ${side} = ${volume.toLocaleString("id-ID")} cm³`
+        : isArea
+          ? `L = 6 × (${side} × ${side}) = ${area.toLocaleString("id-ID")} cm²`
+          : `K = 12 × ${side} = ${frame.toLocaleString("id-ID")} cm`;
+    if (answerLabel)
+      answerLabel.textContent = isVolume
+        ? "Volume kubus"
+        : isArea
+          ? "Luas permukaan kubus"
+          : "Panjang kerangka kubus";
+    if (answer)
+      answer.textContent = `${result.toLocaleString("id-ID")} ${unit}`;
     if (exampleSide) exampleSide.textContent = `${side} cm`;
-    if (exampleText) exampleText.textContent = isVolume
-      ? `Jika panjang setiap rusuk kotak ${side} cm, volume atau ruang di dalamnya adalah ${volume.toLocaleString("id-ID")} cm³.`
-      : isArea
-        ? `Satu sisi kotak memiliki luas ${side} × ${side} = ${square.toLocaleString("id-ID")} cm². Karena ada 6 sisi, luas seluruh permukaannya ${area.toLocaleString("id-ID")} cm².`
-        : `Kotak memiliki 12 rusuk yang sama panjang. Total panjang seluruh rusuknya adalah 12 × ${side} = ${frame.toLocaleString("id-ID")} cm.`;
+    if (exampleText)
+      exampleText.textContent = isVolume
+        ? `Jika panjang setiap rusuk kotak ${side} cm, volume atau ruang di dalamnya adalah ${volume.toLocaleString("id-ID")} cm³.`
+        : isArea
+          ? `Satu sisi kotak memiliki luas ${side} × ${side} = ${square.toLocaleString("id-ID")} cm². Karena ada 6 sisi, luas seluruh permukaannya ${area.toLocaleString("id-ID")} cm².`
+          : `Kotak memiliki 12 rusuk yang sama panjang. Total panjang seluruh rusuknya adalah 12 × ${side} = ${frame.toLocaleString("id-ID")} cm.`;
   }
 
   formulaModel?.addEventListener("load", () => {
@@ -613,7 +999,20 @@
   // Proyeksikan 12 rusuk dari delapan titik sudut model ke SVG overlay.
   // Hotspot visibility dari model-viewer menyembunyikan rusuk yang tertutup.
   const edgeSvg = document.getElementById("kubusFormulaEdgeLines");
-  const edgeDefinitions = [["vmmm", "vpmm", "edge-01", "front"], ["vmmp", "vpmp", "edge-02", "front"], ["vmpm", "vppm", "edge-03", "front"], ["vmpp", "vppp", "edge-04", "front"], ["vmmm", "vmpm", "edge-05", "side"], ["vmmp", "vmpp", "edge-06", "side"], ["vpmm", "vppm", "edge-07", "side"], ["vpmp", "vppp", "edge-08", "side"], ["vmmm", "vmmp", "edge-09", "vertical"], ["vmpm", "vmpp", "edge-10", "vertical"], ["vpmm", "vpmp", "edge-11", "vertical"], ["vppm", "vppp", "edge-12", "vertical"]];
+  const edgeDefinitions = [
+    ["vmmm", "vpmm", "edge-01", "front"],
+    ["vmmp", "vpmp", "edge-02", "front"],
+    ["vmpm", "vppm", "edge-03", "front"],
+    ["vmpp", "vppp", "edge-04", "front"],
+    ["vmmm", "vmpm", "edge-05", "side"],
+    ["vmmp", "vmpp", "edge-06", "side"],
+    ["vpmm", "vppm", "edge-07", "side"],
+    ["vpmp", "vppp", "edge-08", "side"],
+    ["vmmm", "vmmp", "edge-09", "vertical"],
+    ["vmpm", "vmpp", "edge-10", "vertical"],
+    ["vpmm", "vpmp", "edge-11", "vertical"],
+    ["vppm", "vppp", "edge-12", "vertical"],
+  ];
   function drawKubusEdges() {
     if (!formulaModel || !edgeSvg || !formulaModel.queryHotspot) return;
     const stage = document.getElementById("kubusDimensionStage");
@@ -621,13 +1020,18 @@
     const stageRect = stage.getBoundingClientRect();
     const modelRect = formulaModel.getBoundingClientRect();
     if (!stageRect.width || !stageRect.height) return;
-    edgeSvg.setAttribute("viewBox", `0 0 ${stageRect.width} ${stageRect.height}`);
+    edgeSvg.setAttribute(
+      "viewBox",
+      `0 0 ${stageRect.width} ${stageRect.height}`,
+    );
     edgeSvg.setAttribute("width", String(stageRect.width));
     edgeSvg.setAttribute("height", String(stageRect.height));
     const ns = "http://www.w3.org/2000/svg";
     const lines = [];
     edgeDefinitions.forEach(([from, to, edgeName, axisColor], index) => {
-      const visibility = formulaModel.querySelector(`[slot="hotspot-${edgeName}"]`);
+      const visibility = formulaModel.querySelector(
+        `[slot="hotspot-${edgeName}"]`,
+      );
       if (!visibility || !visibility.hasAttribute("data-visible")) return;
       const a = formulaModel.queryHotspot(`hotspot-vertex-${from}`);
       const b = formulaModel.queryHotspot(`hotspot-vertex-${to}`);
@@ -637,8 +1041,10 @@
       const x2 = b.canvasPosition.x + modelRect.left - stageRect.left;
       const y2 = b.canvasPosition.y + modelRect.top - stageRect.top;
       const line = document.createElementNS(ns, "line");
-      line.setAttribute("x1", String(x1)); line.setAttribute("y1", String(y1));
-      line.setAttribute("x2", String(x2)); line.setAttribute("y2", String(y2));
+      line.setAttribute("x1", String(x1));
+      line.setAttribute("y1", String(y1));
+      line.setAttribute("x2", String(x2));
+      line.setAttribute("y2", String(y2));
       line.setAttribute("class", `axis-${axisColor}`);
       lines.push(line);
     });
@@ -658,12 +1064,7 @@
       const baseColor = pbr.baseColorFactor;
       if (!baseColor || baseColor.length < 3) return;
 
-      pbr.setBaseColorFactor([
-        baseColor[0],
-        baseColor[1],
-        baseColor[2],
-        0.74,
-      ]);
+      pbr.setBaseColorFactor([baseColor[0], baseColor[1], baseColor[2], 0.74]);
 
       if (typeof material.setAlphaMode === "function") {
         material.setAlphaMode("BLEND");
@@ -683,15 +1084,17 @@
   }
   sideRange?.addEventListener("input", () => updateFormula(sideRange.value));
   sideInput?.addEventListener("input", () => updateFormula(sideInput.value));
-  formulaButtons.forEach((button) => button.addEventListener("click", () => {
-    formulaMode = button.dataset.formulaMode;
-    formulaButtons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle("is-active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    updateFormula(sideInput?.value || 4);
-  }));
+  formulaButtons.forEach((button) =>
+    button.addEventListener("click", () => {
+      formulaMode = button.dataset.formulaMode;
+      formulaButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      updateFormula(sideInput?.value || 4);
+    }),
+  );
   updateFormula(4);
 
   setBuildState("whole");

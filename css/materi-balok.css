@@ -1653,3 +1653,89 @@ body.page-balok #balokFormulaView .balok-dimension-slider-row .formula-number-in
   letter-spacing: .08em;
   line-height: 1.25;
 }
+
+
+/* PENYEMPURNAAN JELAJAHI BAGIAN BALOK
+   Menyamakan hierarki tombol dan kejelasan informasi dengan halaman Kubus.
+   Seluruh aturan dibatasi pada panel Jelajahi Bagian Balok. */
+body.page-balok #balokView .kubus-explore-card .kubus-explore-intro {
+  margin: 8px 2px 14px !important;
+  color: #344675 !important;
+  font-size: clamp(12px, 1vw, 14px) !important;
+  font-weight: 800 !important;
+  line-height: 1.55 !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: clamp(7px, 1vw, 12px) !important;
+  margin: 0 0 14px !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  min-height: clamp(88px, 8.2vw, 106px) !important;
+  padding: 9px 5px 10px !important;
+  border-width: 1.5px !important;
+  border-radius: 18px !important;
+  font-family: Nunito, Arial, sans-serif !important;
+  font-size: clamp(12px, .95vw, 14px) !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button:hover { transform: translateY(-2px) !important; }
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button .kubus-part-icon {
+  display: grid !important; place-items: center !important;
+  width: 36px !important; height: 36px !important; flex: 0 0 36px !important;
+  margin: 0 0 1px !important; border: 2px solid rgba(255,255,255,.95) !important;
+  border-radius: 11px !important; color: #fff !important; font-size: 20px !important;
+  line-height: 1 !important; box-shadow: 0 3px 8px rgba(62,73,130,.14) !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button[data-kubus-part="face"] .kubus-part-icon { background: linear-gradient(145deg,#f47dbb,#dc4f9b) !important; }
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button[data-kubus-part="edge"] .kubus-part-icon { background: linear-gradient(145deg,#65c9f5,#299edb) !important; }
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button[data-kubus-part="vertex"] .kubus-part-icon { background: linear-gradient(145deg,#ffc84f,#eea51e) !important; }
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button small {
+  display: block !important; margin: 0 !important; color: #657397 !important;
+  font-size: clamp(10px,.78vw,11px) !important; font-weight: 850 !important; line-height: 1.2 !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button[data-kubus-part="face"].is-active {
+  border-color: #e66eae !important; background: linear-gradient(145deg,#fffafd,#fff0f7) !important;
+  box-shadow: 0 0 0 2px rgba(230,110,174,.12),0 5px 12px rgba(184,103,159,.13) !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button[data-kubus-part="edge"].is-active {
+  border-color: #45afe4 !important; background: linear-gradient(145deg,#fbfeff,#eaf7ff) !important;
+  box-shadow: 0 0 0 2px rgba(69,175,228,.12),0 5px 12px rgba(70,157,205,.13) !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button[data-kubus-part="vertex"].is-active {
+  border-color: #edb33c !important; background: linear-gradient(145deg,#fffefa,#fff5df) !important;
+  box-shadow: 0 0 0 2px rgba(237,179,60,.13),0 5px 12px rgba(221,170,72,.14) !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-selected-info { padding: clamp(14px,1.5vw,20px) !important; border-radius: 21px !important; }
+body.page-balok #balokView .kubus-explore-card .kubus-selected-kicker { margin-bottom: 7px !important; font-size: 10px !important; font-weight: 950 !important; letter-spacing: .09em !important; }
+body.page-balok #balokView .kubus-explore-card #balokSelectedTitle {
+  margin: 0 0 7px !important; color: #172d68 !important;
+  font-size: clamp(20px,1.8vw,27px) !important; font-weight: 950 !important; line-height: 1.2 !important;
+}
+body.page-balok #balokView .kubus-explore-card .kubus-selected-example {
+  display: inline-flex; max-width: 100%; margin: 0 0 10px; padding: 5px 10px;
+  border-radius: 999px; background: rgba(255,255,255,.82); color: #5b4a8d;
+  font-size: clamp(10px,.82vw,12px); font-weight: 900; line-height: 1.35;
+}
+body.page-balok #balokView .kubus-explore-card #balokSelectedText {
+  margin: 0 !important; color: #344675 !important;
+  font-size: clamp(12px,.98vw,14px) !important; font-weight: 750 !important; line-height: 1.6 !important;
+}
+body.page-balok #balokView .kubus-explore-card #balokSelectedCount { margin-top: 11px !important; font-size: clamp(10px,.82vw,12px) !important; font-weight: 900 !important; }
+@media (max-width: 560px) {
+  body.page-balok #balokView .kubus-explore-card .kubus-part-tabs { gap: 6px !important; }
+  body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button { min-height: 86px !important; padding: 7px 3px 8px !important; border-radius: 14px !important; }
+  body.page-balok #balokView .kubus-explore-card .kubus-part-tabs button .kubus-part-icon { width: 32px !important; height: 32px !important; flex-basis: 32px !important; font-size: 18px !important; }
+}

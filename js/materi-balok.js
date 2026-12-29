@@ -147,21 +147,31 @@
     const text = document.getElementById("balokSelectedText");
     const count = document.getElementById("balokSelectedCount");
     const kicker = document.getElementById("balokSelectedKicker");
+    const example = document.getElementById("balokSelectedExample");
     if (title)
       title.textContent =
         activeMode === "face"
           ? `Sisi ${labels[name] || index}`
           : `${info.label} ${index}`;
+    if (example) {
+      const selectedLabel =
+        activeMode === "face"
+          ? `Sisi ${labels[name] || index}`
+          : `${info.label} ${index}`;
+      example.textContent = `Contoh ${info.label.toLowerCase()} yang dipilih: ${selectedLabel}`;
+    }
     if (text) text.textContent = info.description;
     if (count)
-      count.textContent = `Semua ${info.count} ${info.label.toLowerCase()} ditampilkan`;
+      count.textContent = `Jumlah seluruhnya: ${info.count} ${
+        activeMode === "vertex" ? "titik" : info.label.toLowerCase()
+      }`;
     if (kicker) {
       const kickerLabels = {
-        face: "SOROTAN WARNA-WARNI",
-        edge: "SOROTAN BIRU",
-        vertex: "SOROTAN OREN",
+        face: "MENGENAL SISI BALOK",
+        edge: "MENGENAL RUSUK BALOK",
+        vertex: "MENGENAL TITIK SUDUT BALOK",
       };
-      kicker.textContent = kickerLabels[activeMode] || "SOROTAN WARNA-WARNI";
+      kicker.textContent = kickerLabels[activeMode] || "MENGENAL UNSUR BALOK";
     }
   }
   function chooseMode(mode) {

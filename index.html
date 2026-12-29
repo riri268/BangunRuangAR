@@ -14,7 +14,7 @@
     />
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/materi.css" rel="stylesheet" />
-    <link href="css/materi-kubus.css" rel="stylesheet" />
+    <link href="css/materi-kubus.css?v=kubus-hotspot-anchor-assets-20261229d" rel="stylesheet" />
     <link href="css/materi-bola.css" rel="stylesheet" />
     <link href="css/materi-tabung.css" rel="stylesheet" />
     <link href="css/materi-prisma.css" rel="stylesheet" />
@@ -732,7 +732,7 @@
                   min-camera-orbit="auto 20deg 2.2m"
                   rotation-per-second="16deg"
                   shadow-intensity="0.8"
-                  src="assets/models/materi/kubus/kubus_materi_lavender.glb"
+                  src="assets/models/materi/kubus/kubus_materi_sisi_warna.glb"
                   touch-action="pan-y"
                 >
                   <button
@@ -753,10 +753,19 @@
                   atas.
                 </p>
               </div>
-              <div class="kubus-model-controls">
-                <button data-kubus-zoom="in" type="button">＋ Perbesar</button>
-                <button data-kubus-zoom="out" type="button">－ Perkecil</button>
-                <button data-kubus-zoom="reset" type="button">↺ Reset</button>
+              <div class="kubus-model-controls" aria-label="Kontrol zoom model 3D">
+                <button class="kubus-zoom-button" data-kubus-zoom="in" type="button">
+                  <img src="assets/images/Eksplorasi3D/08_zoom_in.png" alt="" />
+                  <span>Perbesar</span>
+                </button>
+                <button class="kubus-zoom-button" data-kubus-zoom="out" type="button">
+                  <img src="assets/images/Eksplorasi3D/09_zoom_out.png" alt="" />
+                  <span>Perkecil</span>
+                </button>
+                <button class="kubus-zoom-button kubus-zoom-reset" data-kubus-zoom="reset" type="button" aria-label="Reset zoom">
+                  <img src="assets/images/Eksplorasi3D/11_refresh.png" alt="" />
+                  <span>Reset</span>
+                </button>
               </div>
             </section>
             <aside class="kubus-explore-card">
@@ -768,8 +777,9 @@
                 <h2>Jelajahi Bagian Kubus</h2>
               </div>
               <p class="kubus-explore-intro">
-                Pilih salah satu tombol berikut, lalu sentuh bagian yang ingin
-                kamu pelajari.
+                Yuk, kenali tiga unsur kubus! Pilih salah satu tombol, lalu amati
+                bagian yang disorot pada model 3D. Sentuh bagian tersebut untuk
+                mengetahui nama dan ciri-cirinya.
               </p>
               <div
                 aria-label="Pilih unsur kubus"
@@ -804,22 +814,26 @@
               </div>
               <article aria-live="polite" class="kubus-selected-info">
                 <div class="kubus-selected-kicker" id="kubusSelectedKicker">
-                  BAGIAN YANG DIPILIH
+                  MENGENAL SISI KUBUS
                 </div>
                 <h2 id="kubusSelectedTitle">Sisi Kubus</h2>
+                <div class="kubus-selected-example" id="kubusSelectedExample">
+                  Contoh sisi yang dipilih: Sisi Atas
+                </div>
                 <p id="kubusSelectedText">
-                  Kubus memiliki 6 sisi. Setiap sisi berbentuk persegi dan
-                  memiliki ukuran yang sama.
+                  Sisi adalah bidang datar yang membatasi bagian luar kubus.
+                  Setiap sisi berbentuk persegi dan memiliki ukuran yang sama.
                 </p>
                 <div class="kubus-count-pill" id="kubusSelectedCount">
-                  6 sisi pada kubus
+                  Jumlah seluruhnya: 6 sisi
                 </div>
               </article>
               <div class="kubus-learning-tip">
                 <span>💡</span>
                 <p>
-                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna
-                  sorotan dengan nama bagian dan jumlahnya!
+                  Sisi = bidang datar. Rusuk = garis pertemuan dua sisi.
+                  Titik sudut = titik pertemuan tiga rusuk. Coba amati dan
+                  sentuh setiap unsur pada model 3D!
                 </p>
               </div>
             </aside>
@@ -3270,8 +3284,9 @@
                 <h2>Jelajahi Bagian Balok</h2>
               </div>
               <p class="kubus-explore-intro">
-                Pilih salah satu tombol berikut, lalu sentuh bagian yang ingin
-                kamu pelajari.
+                Pilih unsur balok yang ingin kamu pelajari. Amati warna sorotan
+                pada model 3D, lalu sentuh bagian tersebut untuk melihat nama
+                dan penjelasannya.
               </p>
               <div
                 aria-label="Pilih unsur balok"
@@ -3280,28 +3295,31 @@
               >
                 <button class="is-active" data-kubus-part="face" type="button">
                   <span class="kubus-part-icon face-icon">▦</span
-                  ><span>Sisi</span><small>6 bagian</small>
+                  ><span>Sisi</span><small>6 sisi</small>
                 </button>
                 <button data-kubus-part="edge" type="button">
                   <span class="kubus-part-icon edge-icon">━</span
-                  ><span>Rusuk</span><small>12 bagian</small>
+                  ><span>Rusuk</span><small>12 rusuk</small>
                 </button>
                 <button data-kubus-part="vertex" type="button">
                   <span class="kubus-part-icon vertex-icon">●</span
-                  ><span>Titik Sudut</span><small>8 bagian</small>
+                  ><span>Titik Sudut</span><small>8 titik</small>
                 </button>
               </div>
               <article aria-live="polite" class="kubus-selected-info">
                 <div class="kubus-selected-kicker" id="balokSelectedKicker">
-                  SOROTAN WARNA-WARNI
+                  MENGENAL SISI BALOK
                 </div>
-                <h2 id="balokSelectedTitle">Sisi Balok</h2>
+                <h2 id="balokSelectedTitle">Sisi Atas</h2>
+                <div class="kubus-selected-example" id="balokSelectedExample">
+                  Contoh sisi yang dipilih: Sisi Atas
+                </div>
                 <p id="balokSelectedText">
                   Balok memiliki 6 sisi berbentuk persegi panjang. Sisi-sisi
                   yang berhadapan memiliki bentuk dan ukuran yang sama.
                 </p>
                 <div class="kubus-count-pill" id="balokSelectedCount">
-                  6 sisi pada balok
+                  Jumlah seluruhnya: 6 sisi
                 </div>
               </article>
               <div class="kubus-learning-tip">
@@ -6363,7 +6381,6 @@
     <script type="module" src="js/profile-access.js"></script>
     <script src="js/progress.js"></script>
     <script src="js/materi.js"></script>
-    <script src="js/materi-kubus.js"></script>
     <script src="js/materi-bola.js"></script>
     <script src="js/materi-tabung.js"></script>
     <script src="js/materi-prisma.js"></script>
@@ -6371,6 +6388,7 @@
     <script src="js/materi-kerucut.js"></script>
     <script src="js/materi-limas.js"></script>
     <script src="js/eksplorasi3d.js"></script>
+    <script src="js/materi-kubus.js"></script>  
     <script src="js/video.js?v=20261225-srl-architecture2"></script>
     <script src="js/latihan-soal.js?v=balok-pastel-20261226b"></script>
     <script src="js/rencana-belajar.js?v=20261227-design-reference-final1"></script>
