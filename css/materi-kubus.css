@@ -3418,3 +3418,814 @@ body.page-kubus .kubus-selected-example {
     content: none;
   }
 }
+
+
+/* Revisi: sembunyikan label nama unsur yang mengambang pada model 3D Kubus.
+   Hotspot/jangkar tetap dipertahankan agar fungsi pemilihan unsur tidak berubah. */
+#kubusInteractiveModel .kubus-3d-annotation-content {
+  display: none !important;
+}
+
+
+/* =========================================================
+   REVISI PANEL "JELAJAHI BAGIAN KUBUS"
+   Layout mengikuti rancangan referensi: penjelasan + fakta penting
+   + ringkasan Ingat. Model 3D tetap interaktif dan proporsional.
+   ========================================================= */
+body.page-kubus .kubus-shape-layout {
+  grid-template-columns: minmax(0, 1.18fr) minmax(370px, .92fr);
+  gap: clamp(12px, 1.35vw, 20px);
+  align-items: stretch;
+}
+body.page-kubus .kubus-model-card,
+body.page-kubus .kubus-explore-card {
+  padding: clamp(11px, 1.15vw, 16px);
+}
+body.page-kubus .kubus-interactive-stage {
+  min-height: 340px;
+  height: clamp(340px, 36vw, 455px);
+  max-height: 455px;
+}
+body.page-kubus #kubusInteractiveModel {
+  min-height: 340px;
+}
+body.page-kubus .kubus-explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid #eadfff;
+  border-radius: 25px;
+  background: linear-gradient(150deg, #fff 0%, #fff8fd 55%, #f5f4ff 100%);
+}
+body.page-kubus .kubus-info-ribbon {
+  margin-bottom: 8px;
+}
+body.page-kubus .kubus-explore-instruction {
+  margin: 2px 1px 10px;
+  color: #1b2c68;
+  font-size: clamp(11px, .9vw, 13px);
+  line-height: 1.4;
+  font-weight: 900;
+}
+body.page-kubus .kubus-part-tabs {
+  gap: 7px;
+}
+body.page-kubus .kubus-part-tabs button {
+  min-height: 82px;
+  padding: 7px 4px;
+  border-radius: 15px;
+  gap: 2px;
+  font-size: clamp(11px, .9vw, 13px);
+}
+body.page-kubus .kubus-part-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  font-size: 22px;
+}
+body.page-kubus .kubus-part-tabs small {
+  font-size: 10px;
+}
+body.page-kubus .kubus-selected-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(10px, 1.2vw, 17px);
+  align-items: stretch;
+  margin-top: 10px;
+  padding: clamp(11px, 1.15vw, 16px);
+  border: 1px solid #e8d7f6;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff5fb, #f5f1ff);
+}
+body.page-kubus .kubus-selected-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+body.page-kubus .kubus-selected-kicker {
+  margin-bottom: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #9a2786;
+  background: #f8d9f0;
+  font-size: clamp(9px, .72vw, 11px);
+  letter-spacing: .55px;
+}
+body.page-kubus .kubus-selected-info h2 {
+  display: inline-flex;
+  margin: 0 0 8px;
+  padding: 5px 12px;
+  border-radius: 13px;
+  color: #142d75;
+  background: #d9f0ff;
+  font-size: clamp(19px, 1.55vw, 25px);
+  line-height: 1.2;
+}
+body.page-kubus .kubus-selected-info p {
+  color: #1d326d;
+  font-size: clamp(11px, .88vw, 13px);
+  line-height: 1.55;
+  font-weight: 850;
+}
+body.page-kubus .kubus-count-pill {
+  margin-top: 10px;
+  padding: 7px 11px;
+  color: #6225b9;
+  background: #ead3ff;
+  font-size: clamp(10px, .8vw, 12px);
+}
+body.page-kubus .kubus-important-box {
+  min-width: 0;
+  align-self: stretch;
+  padding: 10px;
+  border: 2px dashed #e99aca;
+  border-radius: 18px;
+  background: rgba(255,255,255,.88);
+}
+body.page-kubus .kubus-important-box h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 7px 8px;
+  border-radius: 999px;
+  color: #1b3478;
+  background: #e9e3ff;
+  font-size: clamp(11px, .95vw, 15px);
+  line-height: 1.25;
+  font-weight: 1000;
+  text-align: center;
+}
+body.page-kubus .kubus-important-box h3 span {
+  color: #ffb900;
+  font-size: 21px;
+}
+body.page-kubus .kubus-important-box ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.page-kubus .kubus-important-box li {
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: #1b326d;
+  font-size: clamp(10px, .82vw, 13px);
+  line-height: 1.4;
+  font-weight: 900;
+}
+body.page-kubus .kubus-important-check {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #67e887, #20bf58);
+  box-shadow: 0 3px 7px rgba(28, 181, 82, .2);
+  font-size: 20px;
+  font-weight: 1000;
+}
+body.page-kubus .kubus-important-box mark {
+  padding: 1px 4px;
+  border-radius: 5px;
+  color: #142d75;
+  background: #ffe76a;
+}
+body.page-kubus .kubus-remember-banner {
+  display: grid;
+  grid-template-columns: 55px auto 3px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 2px dashed #f1cf43;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #fff9df, #fff2cf);
+}
+body.page-kubus .kubus-remember-banner img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+body.page-kubus .kubus-remember-banner strong {
+  padding: 9px 11px;
+  border-radius: 999px;
+  color: #1c3479;
+  background: linear-gradient(145deg, #ffe66d, #ffbd18);
+  box-shadow: 0 3px 0 rgba(227, 165, 13, .3);
+  font-size: clamp(12px, 1vw, 16px);
+  text-align: center;
+  white-space: nowrap;
+}
+body.page-kubus .kubus-remember-divider {
+  width: 3px;
+  height: 100%;
+  min-height: 42px;
+  border-radius: 3px;
+  background: #f4c52e;
+}
+body.page-kubus .kubus-remember-banner p {
+  margin: 0;
+  color: #1b326d;
+  font-size: clamp(11px, .9vw, 14px);
+  line-height: 1.5;
+  font-weight: 950;
+}
+body.page-kubus .kubus-remember-banner b {
+  color: #8121c6;
+}
+@media (max-width: 1100px) {
+  body.page-kubus .kubus-shape-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr);
+  }
+  body.page-kubus .kubus-interactive-stage {
+    height: clamp(320px, 38vw, 410px);
+    min-height: 320px;
+  }
+  body.page-kubus #kubusInteractiveModel {
+    min-height: 320px;
+  }
+}
+@media (max-width: 760px) {
+  body.page-kubus .kubus-shape-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.page-kubus .kubus-interactive-stage {
+    height: clamp(320px, 68vw, 430px);
+    min-height: 320px;
+  }
+  body.page-kubus .kubus-selected-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.page-kubus .kubus-important-box ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  body.page-kubus .kubus-part-tabs button {
+    min-height: 75px;
+  }
+  body.page-kubus .kubus-remember-banner {
+    grid-template-columns: 42px auto;
+    gap: 8px;
+    padding: 9px;
+  }
+  body.page-kubus .kubus-remember-banner img {
+    width: 40px;
+    height: 40px;
+  }
+  body.page-kubus .kubus-remember-divider {
+    display: none;
+  }
+  body.page-kubus .kubus-remember-banner p {
+    grid-column: 1 / -1;
+    padding-top: 5px;
+    border-top: 2px solid #f4d45a;
+  }
+  body.page-kubus .kubus-important-box ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+
+/* =========================================================
+   V2 — RAPATKAN PANEL BONGKAR & BENTUK KUBUS
+   Fokus: hilangkan ruang kosong, pertahankan ikon kesimpulan,
+   dan sesuaikan pita judul dengan referensi panel Bola.
+   ========================================================= */
+body.page-kubus .kubus-build-layout {
+  align-items: start !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important;
+  gap: clamp(12px, 1.25vw, 18px) !important;
+}
+
+body.page-kubus .kubus-build-info-card {
+  align-self: start !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  padding: clamp(13px, 1.25vw, 18px) !important;
+  background: linear-gradient(145deg, #fff 0%, #fffafd 100%) !important;
+}
+
+body.page-kubus .kubus-build-info-card .kubus-info-ribbon {
+  display: inline-flex !important;
+  align-self: flex-start !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  min-height: 43px !important;
+  height: auto !important;
+  gap: 7px !important;
+  padding: 4px 17px 4px 6px !important;
+  border: 2px solid rgba(255,255,255,.96) !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  background: linear-gradient(100deg, #d83db7 0%, #9748e8 54%, #4389ed 100%) !important;
+  box-shadow: 0 4px 0 rgba(187,157,244,.42), 0 6px 13px rgba(100,65,175,.16) !important;
+  margin: 0 0 1px !important;
+  box-sizing: border-box !important;
+}
+
+body.page-kubus .kubus-build-info-card .kubus-info-ribbon img {
+  flex: 0 0 43px !important;
+  width: 43px !important;
+  height: 43px !important;
+  object-fit: contain !important;
+  margin: -5px 0 -5px -3px !important;
+}
+
+body.page-kubus .kubus-build-info-card .kubus-info-ribbon h2 {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: clamp(14px, 1.12vw, 18px) !important;
+  line-height: 1.15 !important;
+  font-weight: 1000 !important;
+  white-space: nowrap !important;
+}
+
+body.page-kubus .kubus-build-explanation {
+  display: grid !important;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+  align-items: center !important;
+  gap: clamp(10px, 1vw, 15px) !important;
+  min-width: 0 !important;
+}
+
+body.page-kubus .kubus-build-detail {
+  min-width: 0 !important;
+  padding: 3px 10px 3px 1px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-right: 2px solid #efb5d8 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.page-kubus .kubus-build-detail .kubus-build-kicker {
+  display: block !important;
+  margin: 0 0 8px !important;
+  color: #a34fc0 !important;
+  font-size: clamp(9px, .7vw, 11px) !important;
+  letter-spacing: .65px !important;
+  line-height: 1.3 !important;
+  font-weight: 1000 !important;
+}
+
+body.page-kubus .kubus-build-detail h2 {
+  display: inline-block !important;
+  max-width: 100% !important;
+  margin: 0 0 8px !important;
+  padding: 6px 11px !important;
+  border-radius: 12px !important;
+  color: #17316d !important;
+  background: linear-gradient(100deg, #d9f1ff, #e7eaff) !important;
+  font-size: clamp(16px, 1.25vw, 21px) !important;
+  line-height: 1.2 !important;
+}
+
+body.page-kubus .kubus-build-detail p {
+  margin: 0 !important;
+  color: #23396e !important;
+  font-size: clamp(10px, .78vw, 12px) !important;
+  line-height: 1.55 !important;
+  font-weight: 800 !important;
+}
+
+body.page-kubus .kubus-build-observe {
+  min-width: 0 !important;
+  padding: 10px !important;
+  border: 2px dashed #e9a8d1 !important;
+  border-radius: 19px !important;
+  background: rgba(255,255,255,.8) !important;
+}
+
+body.page-kubus .kubus-build-observe h3 {
+  position: relative !important;
+  width: max-content !important;
+  max-width: calc(100% + 8px) !important;
+  margin: -20px 0 8px -2px !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  color: #21366f !important;
+  background: linear-gradient(100deg, #e9dcff, #f2dcff) !important;
+  font-size: clamp(9px, .75vw, 12px) !important;
+  line-height: 1.2 !important;
+  font-weight: 1000 !important;
+  text-align: center !important;
+}
+
+body.page-kubus .kubus-build-observe ol {
+  display: grid !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+body.page-kubus .kubus-build-observe li {
+  display: grid !important;
+  grid-template-columns: 27px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  padding: 7px 8px !important;
+  border-radius: 14px !important;
+  color: #1d326b !important;
+  background: #e9f9e9 !important;
+}
+
+body.page-kubus .kubus-build-observe li:nth-child(2) {
+  background: #e6f6ff !important;
+}
+
+body.page-kubus .kubus-build-observe li:nth-child(3) {
+  background: #ffedf5 !important;
+}
+
+body.page-kubus .kubus-build-number {
+  display: grid !important;
+  place-items: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  color: #17436d !important;
+  background: #a8eb8e !important;
+  font-size: 14px !important;
+  font-weight: 1000 !important;
+}
+
+body.page-kubus .kubus-build-observe li:nth-child(2) .kubus-build-number {
+  background: #9cdef4 !important;
+}
+
+body.page-kubus .kubus-build-observe li:nth-child(3) .kubus-build-number {
+  background: #f4a9cf !important;
+}
+
+body.page-kubus .kubus-build-observe li p {
+  margin: 0 !important;
+  font-size: clamp(9px, .72vw, 11px) !important;
+  line-height: 1.35 !important;
+  font-weight: 850 !important;
+}
+
+body.page-kubus .kubus-build-observe li b {
+  color: #7627b8 !important;
+}
+
+body.page-kubus .kubus-build-conclusion {
+  display: grid !important;
+  grid-template-columns: 43px auto 3px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 9px 10px !important;
+  border: 2px dashed #edcf61 !important;
+  border-radius: 17px !important;
+  background: linear-gradient(105deg, #fff9df, #fffdf3) !important;
+}
+
+body.page-kubus .kubus-build-conclusion img {
+  display: block !important;
+  width: 42px !important;
+  height: 42px !important;
+  object-fit: contain !important;
+}
+
+body.page-kubus .kubus-build-conclusion strong {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 34px !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  color: #24366d !important;
+  background: linear-gradient(145deg, #ffe77b, #ffd53c) !important;
+  font-size: clamp(10px, .82vw, 13px) !important;
+  font-weight: 1000 !important;
+  white-space: nowrap !important;
+}
+
+body.page-kubus .kubus-build-conclusion-divider {
+  width: 3px !important;
+  height: 42px !important;
+  border-radius: 3px !important;
+  background: #efc94e !important;
+}
+
+body.page-kubus .kubus-build-conclusion p {
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #1e3470 !important;
+  font-size: clamp(10px, .82vw, 13px) !important;
+  line-height: 1.4 !important;
+  font-weight: 900 !important;
+}
+
+@media (max-width: 1100px) {
+  body.page-kubus .kubus-build-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .96fr) !important;
+  }
+  body.page-kubus .kubus-build-explanation {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  body.page-kubus .kubus-build-detail {
+    padding: 2px 0 10px !important;
+    border-right: 0 !important;
+    border-bottom: 2px solid #efb5d8 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body.page-kubus .kubus-build-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.page-kubus .kubus-build-stage {
+    height: clamp(300px, 48vw, 390px) !important;
+    min-height: 300px !important;
+  }
+}
+
+@media (max-width: 620px) {
+  body.page-kubus .kubus-build-info-card .kubus-info-ribbon h2 {
+    white-space: normal !important;
+  }
+  body.page-kubus .kubus-build-explanation {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.page-kubus .kubus-build-detail {
+    padding: 2px 0 10px !important;
+    border-right: 0 !important;
+    border-bottom: 2px solid #efb5d8 !important;
+  }
+  body.page-kubus .kubus-build-conclusion {
+    grid-template-columns: 36px auto minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+  body.page-kubus .kubus-build-conclusion img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  body.page-kubus .kubus-build-conclusion-divider {
+    display: none !important;
+  }
+}
+
+/* Revisi final: samakan bidang latar panel Bongkar & Bentuk Kubus
+   dengan panel Bola. Prioritas !important diperlukan karena aturan V2
+   sebelumnya menetapkan background dan alignment dengan !important. */
+body.page-kubus .kubus-build-layout {
+  align-items: stretch !important;
+}
+
+body.page-kubus .kubus-build-model-card,
+body.page-kubus .kubus-build-info-card {
+  background: linear-gradient(145deg, #ffffff 0%, #fffafd 100%) !important;
+}
+
+/* Panel informasi mengisi tinggi kolom seperti panel Bongkar & Bentuk Bola. */
+body.page-kubus .kubus-build-info-card {
+  align-self: stretch !important;
+}
+
+@media (max-width: 900px) {
+  body.page-kubus .kubus-build-info-card {
+    align-self: stretch !important;
+  }
+}
+
+
+/* =========================================================
+   PENYESUAIAN FINAL — PANEL BONGKAR & BENTUK KUBUS
+   Mengikuti komposisi visual referensi materi Bola:
+   panel model lebih ringkas di kiri, panel informasi lebih
+   lapang di kanan, dengan teks yang mudah dibaca.
+   Tidak mengubah struktur maupun perilaku interaksi.
+   ========================================================= */
+body.page-kubus .kubus-build-layout {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1fr) !important;
+  gap: clamp(12px, 1.25vw, 19px) !important;
+  align-items: stretch !important;
+}
+
+body.page-kubus .kubus-build-model-card,
+body.page-kubus .kubus-build-info-card {
+  min-width: 0 !important;
+  border: 1px solid rgba(226, 215, 246, 0.95) !important;
+  border-radius: 27px !important;
+  background: #ffffff !important;
+  box-shadow:
+    0 8px 22px rgba(93, 77, 155, 0.09),
+    inset 0 1px 0 #ffffff !important;
+}
+
+body.page-kubus .kubus-build-model-card {
+  padding: clamp(15px, 1.45vw, 21px) !important;
+}
+
+body.page-kubus .kubus-build-info-card {
+  align-self: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: clamp(17px, 1.6vw, 24px) !important;
+  padding: clamp(17px, 1.55vw, 23px) !important;
+  background: #ffffff !important;
+}
+
+body.page-kubus .kubus-build-info-card .kubus-info-ribbon {
+  min-height: 54px !important;
+  gap: 9px !important;
+  padding: 5px 21px 5px 7px !important;
+}
+
+body.page-kubus .kubus-build-info-card .kubus-info-ribbon img {
+  flex-basis: 54px !important;
+  width: 54px !important;
+  height: 54px !important;
+  margin: -6px 0 -6px -4px !important;
+}
+
+body.page-kubus .kubus-build-info-card .kubus-info-ribbon h2 {
+  font-size: clamp(18px, 1.45vw, 25px) !important;
+  line-height: 1.16 !important;
+}
+
+body.page-kubus .kubus-build-explanation {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
+  align-items: center !important;
+  gap: clamp(13px, 1.15vw, 19px) !important;
+}
+
+body.page-kubus .kubus-build-detail {
+  padding: 5px 13px 5px 2px !important;
+}
+
+body.page-kubus .kubus-build-detail .kubus-build-kicker {
+  margin-bottom: 10px !important;
+  font-size: clamp(11px, 0.82vw, 13px) !important;
+}
+
+body.page-kubus .kubus-build-detail h2 {
+  margin-bottom: 10px !important;
+  padding: 7px 13px !important;
+  font-size: clamp(19px, 1.45vw, 25px) !important;
+}
+
+body.page-kubus .kubus-build-detail p {
+  font-size: clamp(13px, 0.95vw, 16px) !important;
+  line-height: 1.55 !important;
+}
+
+body.page-kubus .kubus-build-observe {
+  padding: 12px !important;
+  border-radius: 21px !important;
+  background: #ffffff !important;
+}
+
+body.page-kubus .kubus-build-observe h3 {
+  margin-top: -22px !important;
+  margin-bottom: 10px !important;
+  padding: 7px 12px !important;
+  font-size: clamp(11px, 0.85vw, 14px) !important;
+}
+
+body.page-kubus .kubus-build-observe ol {
+  gap: 8px !important;
+}
+
+body.page-kubus .kubus-build-observe li {
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  gap: 9px !important;
+  padding: 9px 10px !important;
+  border-radius: 16px !important;
+}
+
+body.page-kubus .kubus-build-number {
+  width: 33px !important;
+  height: 33px !important;
+  font-size: 17px !important;
+}
+
+body.page-kubus .kubus-build-observe li p {
+  font-size: clamp(11px, 0.82vw, 14px) !important;
+  line-height: 1.42 !important;
+}
+
+body.page-kubus .kubus-build-conclusion {
+  grid-template-columns: 52px auto 3px minmax(0, 1fr) !important;
+  gap: clamp(9px, 0.9vw, 14px) !important;
+  padding: 12px 14px !important;
+  border-radius: 19px !important;
+}
+
+body.page-kubus .kubus-build-megaphone {
+  display: grid !important;
+  place-items: center !important;
+  width: 50px !important;
+  height: 50px !important;
+  font-size: 39px !important;
+  line-height: 1 !important;
+}
+
+body.page-kubus .kubus-build-conclusion strong {
+  min-height: 39px !important;
+  padding: 7px 13px !important;
+  font-size: clamp(12px, 0.92vw, 15px) !important;
+}
+
+body.page-kubus .kubus-build-conclusion-divider {
+  height: 48px !important;
+}
+
+body.page-kubus .kubus-build-conclusion p {
+  font-size: clamp(12px, 0.95vw, 16px) !important;
+  line-height: 1.45 !important;
+}
+
+@media (max-width: 1100px) {
+  body.page-kubus .kubus-build-layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr) !important;
+  }
+
+  body.page-kubus .kubus-build-explanation {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+
+  body.page-kubus .kubus-build-detail {
+    padding: 3px 0 12px !important;
+    border-right: 0 !important;
+    border-bottom: 2px solid #efb5d8 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body.page-kubus .kubus-build-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body.page-kubus .kubus-build-stage {
+    height: clamp(330px, 48vw, 410px) !important;
+    min-height: 330px !important;
+  }
+}
+
+@media (max-width: 620px) {
+  body.page-kubus .kubus-build-info-card .kubus-info-ribbon {
+    min-height: 47px !important;
+    padding-right: 13px !important;
+  }
+
+  body.page-kubus .kubus-build-info-card .kubus-info-ribbon img {
+    flex-basis: 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+  }
+
+  body.page-kubus .kubus-build-info-card .kubus-info-ribbon h2 {
+    white-space: normal !important;
+    font-size: 17px !important;
+  }
+
+  body.page-kubus .kubus-build-conclusion {
+    grid-template-columns: 40px auto minmax(0, 1fr) !important;
+    gap: 7px !important;
+    padding: 10px !important;
+  }
+
+  body.page-kubus .kubus-build-megaphone {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 30px !important;
+  }
+
+  body.page-kubus .kubus-build-conclusion-divider {
+    display: none !important;
+  }
+
+  body.page-kubus .kubus-build-conclusion p {
+    grid-column: 1 / -1 !important;
+    padding-top: 8px !important;
+    border-top: 2px solid #f0d66d !important;
+  }
+}

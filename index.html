@@ -776,10 +776,8 @@
                 />
                 <h2>Jelajahi Bagian Kubus</h2>
               </div>
-              <p class="kubus-explore-intro">
-                Yuk, kenali tiga unsur kubus! Pilih salah satu tombol, lalu amati
-                bagian yang disorot pada model 3D. Sentuh bagian tersebut untuk
-                mengetahui nama dan ciri-cirinya.
+              <p class="kubus-explore-instruction">
+                Pilih salah satu unsur berikut untuk melihat penjelasannya.
               </p>
               <div
                 aria-label="Pilih unsur kubus"
@@ -813,29 +811,33 @@
                 </button>
               </div>
               <article aria-live="polite" class="kubus-selected-info">
-                <div class="kubus-selected-kicker" id="kubusSelectedKicker">
-                  MENGENAL SISI KUBUS
+                <div class="kubus-selected-main">
+                  <div class="kubus-selected-kicker" id="kubusSelectedKicker">
+                    MENGENAL SISI KUBUS
+                  </div>
+                  <h2 id="kubusSelectedTitle">Sisi Kubus</h2>
+                  <p id="kubusSelectedText">
+                    Sisi adalah bidang datar yang membatasi bagian luar kubus.
+                    Setiap sisi berbentuk persegi dan memiliki ukuran yang sama.
+                  </p>
+                  <div class="kubus-count-pill" id="kubusSelectedCount">
+                    Jumlah seluruhnya: 6 sisi
+                  </div>
                 </div>
-                <h2 id="kubusSelectedTitle">Sisi Kubus</h2>
-                <div class="kubus-selected-example" id="kubusSelectedExample">
-                  Contoh sisi yang dipilih: Sisi Atas
-                </div>
-                <p id="kubusSelectedText">
-                  Sisi adalah bidang datar yang membatasi bagian luar kubus.
-                  Setiap sisi berbentuk persegi dan memiliki ukuran yang sama.
-                </p>
-                <div class="kubus-count-pill" id="kubusSelectedCount">
-                  Jumlah seluruhnya: 6 sisi
-                </div>
+                <section class="kubus-important-box" aria-label="Informasi penting">
+                  <h3><span aria-hidden="true">✦</span> Informasi Penting</h3>
+                  <ul id="kubusImportantList">
+                    <li><span class="kubus-important-check" aria-hidden="true">✓</span><span>Kubus memiliki <mark>6 sisi</mark> berbentuk <mark>persegi</mark>.</span></li>
+                    <li><span class="kubus-important-check" aria-hidden="true">✓</span><span>Semua sisi kubus <mark>sama besar</mark>.</span></li>
+                  </ul>
+                </section>
               </article>
-              <div class="kubus-learning-tip">
-                <span>💡</span>
-                <p>
-                  Sisi = bidang datar. Rusuk = garis pertemuan dua sisi.
-                  Titik sudut = titik pertemuan tiga rusuk. Coba amati dan
-                  sentuh setiap unsur pada model 3D!
-                </p>
-              </div>
+              <aside class="kubus-remember-banner">
+                <img src="assets/images/latihansoal/icons/09_video_clapperboard.png" alt="" />
+                <strong>Ingat!</strong>
+                <span class="kubus-remember-divider" aria-hidden="true"></span>
+                <p>Kubus memiliki <b>6 sisi berbentuk persegi</b>, <b>12 rusuk</b>, dan <b>8 titik sudut</b>.</p>
+              </aside>
             </aside>
           </main>
           <main class="kubus-build-layout" hidden="" id="kubusBuildView">
@@ -972,25 +974,43 @@
                 />
                 <h2>Bagaimana Kubus Tersusun?</h2>
               </div>
-              <article aria-live="polite" class="kubus-build-detail">
-                <span class="kubus-build-kicker" id="kubusBuildKicker"
-                  >BENTUK AWAL</span
-                >
-                <h2 id="kubusBuildTitle">Kubus Utuh</h2>
-                <p id="kubusBuildText">
-                  Kubus tersusun dari enam sisi berbentuk persegi yang saling
-                  bertemu pada rusuknya.
-                </p>
-                <div class="kubus-build-fact" id="kubusBuildFact">
-                  6 sisi • 12 rusuk • 8 titik sudut
-                </div>
-              </article>
-              <div class="kubus-learning-tip">
-                <span>🌟</span>
-                <p>
-                  Ingat! Kubus memiliki enam sisi berbentuk persegi yang sama
-                  besar, 12 rusuk sama panjang, dan 8 titik sudut.
-                </p>
+
+              <div class="kubus-build-explanation">
+                <article aria-live="polite" class="kubus-build-detail">
+                  <span class="kubus-build-kicker" id="kubusBuildKicker"
+                    >BENTUK AWAL</span
+                  >
+                  <h2 id="kubusBuildTitle">Kubus Utuh</h2>
+                  <p id="kubusBuildText">
+                    Kubus tersusun dari enam sisi berbentuk persegi yang saling
+                    bertemu pada rusuknya.
+                  </p>
+                </article>
+
+                <section class="kubus-build-observe" aria-label="Hal penting tentang susunan kubus">
+                  <h3>Apa yang perlu kamu perhatikan?</h3>
+                  <ol>
+                    <li>
+                      <span class="kubus-build-number">1</span>
+                      <p>Memiliki <b>6 sisi</b> berbentuk persegi yang sama besar.</p>
+                    </li>
+                    <li>
+                      <span class="kubus-build-number">2</span>
+                      <p>Memiliki <b>12 rusuk</b> dengan panjang yang sama.</p>
+                    </li>
+                    <li>
+                      <span class="kubus-build-number">3</span>
+                      <p>Memiliki <b>8 titik sudut</b>, yaitu titik pertemuan tiga rusuk.</p>
+                    </li>
+                  </ol>
+                </section>
+              </div>
+
+              <div class="kubus-build-conclusion">
+                <span class="kubus-build-megaphone" aria-hidden="true">📣</span>
+                <strong>Kesimpulan:</strong>
+                <span class="kubus-build-conclusion-divider" aria-hidden="true"></span>
+                <p id="kubusBuildFact">6 sisi • 12 rusuk • 8 titik sudut</p>
               </div>
             </aside>
           </main>
@@ -6358,29 +6378,36 @@
               </div>
             </div>
           </form>
-        </div>
-      </section
+            </div>
+  </section>
 
-    <div aria-live="polite" class="toast" id="toast" role="status"></div>
-    <script src="js/app.js"></script>
-    <script type="module" src="js/auth-role.js"></script>
-    <script type="module" src="js/profile.js"></script>
-    <script type="module" src="js/profile-access.js"></script>
-    <script src="js/progress.js"></script>
-    <script src="js/materi.js"></script>
-    <script src="js/materi-bola.js"></script>
-    <script src="js/materi-tabung.js"></script>
-    <script src="js/materi-prisma.js"></script>
-    <script src="js/materi-balok.js"></script>
-    <script src="js/materi-kerucut.js?v=20261231-kerucut-fix1"></script>
-    <script src="js/materi-limas.js"></script>
-    <script src="js/eksplorasi3d.js"></script>
-    <script src="js/materi-kubus.js"></script>  
-    <script src="js/video.js?v=20261225-srl-architecture2"></script>
-    <script src="js/latihan-soal.js?v=balok-pastel-20261226b"></script>
-    <script src="js/rencana-belajar.js?v=20261227-design-reference-final1"></script>
-    <script src="js/kuis.js?v=20261225-srl-architecture1"></script>
-    <script type="module" src="js/tabung-build-3d-v17.js"></script>
-  
+  <div aria-live="polite" class="toast" id="toast" role="status"></div>
+
+<script src="js/app.js"></script>
+
+<script type="module" src="js/auth-role.js"></script>
+<script type="module" src="js/profile.js"></script>
+<script type="module" src="js/profile-access.js"></script>
+
+<script src="js/progress.js"></script>
+<script src="js/materi.js"></script>
+
+<script src="js/materi-bola.js"></script>
+<script src="js/materi-tabung.js"></script>
+<script src="js/materi-prisma.js"></script>
+<script src="js/materi-balok.js"></script>
+<script src="js/materi-kerucut.js?v=20261231-kerucut-fix1"></script>
+<script src="js/materi-limas.js"></script>
+
+<script src="js/eksplorasi3d.js"></script>
+<script src="js/materi-kubus.js"></script>
+
+<script src="js/video.js?v=20261225-srl-architecture2"></script>
+<script src="js/latihan-soal.js?v=balok-pastel-20261226b"></script>
+<script src="js/rencana-belajar.js?v=20261227-design-reference-final1"></script>
+<script src="js/kuis.js?v=20261225-srl-architecture1"></script>
+
+<script type="module" src="js/tabung-build-3d-v17.js"></script>
+
 </body>
 </html>

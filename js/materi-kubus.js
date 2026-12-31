@@ -475,6 +475,7 @@
     const text = document.getElementById("kubusSelectedText");
     const count = document.getElementById("kubusSelectedCount");
     const kicker = document.getElementById("kubusSelectedKicker");
+    const importantList = document.getElementById("kubusImportantList");
     const selectedLabel =
       activeMode === "face"
         ? `Sisi ${labels[name] || index}`
@@ -492,6 +493,27 @@
       count.textContent = `Jumlah seluruhnya: ${info.count} ${info.label.toLowerCase()}`;
     if (kicker)
       kicker.textContent = `MENGENAL ${info.label.toUpperCase()} KUBUS`;
+
+    // Poin penting berubah mengikuti unsur yang dipilih siswa.
+    const importantFacts = {
+      face: [
+        "Kubus memiliki <mark>6 sisi</mark> berbentuk <mark>persegi</mark>.",
+        "Semua sisi kubus <mark>sama besar</mark>.",
+      ],
+      edge: [
+        "Kubus memiliki <mark>12 rusuk</mark>.",
+        "Semua rusuk kubus <mark>sama panjang</mark>.",
+      ],
+      vertex: [
+        "Kubus memiliki <mark>8 titik sudut</mark>.",
+        "Setiap titik sudut merupakan pertemuan <mark>3 rusuk</mark>.",
+      ],
+    };
+    if (importantList) {
+      importantList.innerHTML = (importantFacts[activeMode] || importantFacts.face)
+        .map((fact) => `<li><span class="kubus-important-check" aria-hidden="true">✓</span><span>${fact}</span></li>`)
+        .join("");
+    }
   }
   function chooseMode(mode) {
     if (!modes[mode]) return;
