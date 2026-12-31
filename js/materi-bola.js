@@ -4,7 +4,7 @@
   if (!view || view.dataset.bolaBound === 'true') return;
   view.dataset.bolaBound = 'true';
   const body = document.body;
-  const stages = ['observe','shape','build','formula'];
+  const stages = ['observe','shape','build'];
   const panels = [...view.querySelectorAll('[data-bola-panel]')];
   const stepButtons = [...view.querySelectorAll('[data-bola-step]')];
   const dots = [...view.querySelectorAll('.bola-progress span')];
@@ -15,10 +15,26 @@
   let activeBuild = 'whole';
   let activeFormula = 'volume';
   const info = {
-    center: ['Titik Pusat','Titik pusat adalah titik yang berada di tengah bola dan berjarak sama ke seluruh titik pada permukaan bola.'],
-    radius: ['Jari-jari','Jari-jari adalah ruas garis yang menghubungkan titik pusat bola dengan satu titik pada permukaan bola.'],
-    diameter: ['Diameter','Diameter adalah ruas garis yang melalui titik pusat dan menghubungkan dua titik pada permukaan bola. Panjang diameter dua kali jari-jari.'],
-    surface: ['Permukaan Bola','Permukaan bola merupakan satu bidang lengkung yang membatasi seluruh bagian ruang bola. Bola tidak memiliki rusuk maupun titik sudut.']
+    center: {
+      title: 'Titik Pusat',
+      description: 'Titik pusat adalah titik di tengah bola yang berjarak sama ke seluruh titik pada permukaan bola.',
+      points: ['Terletak tepat <strong>di tengah bola</strong>.', '<strong>Berjarak sama</strong> ke semua titik pada permukaan bola.']
+    },
+    radius: {
+      title: 'Jari-jari',
+      description: 'Jari-jari adalah ruas garis dari titik pusat bola menuju satu titik pada permukaan bola.',
+      points: ['Menghubungkan <strong>titik pusat</strong> dengan satu titik pada permukaan bola.', 'Semua jari-jari pada bola yang sama memiliki <strong>panjang yang sama</strong>.']
+    },
+    diameter: {
+      title: 'Diameter',
+      description: 'Diameter adalah ruas garis yang menghubungkan dua titik pada permukaan bola dan melewati titik pusat.',
+      points: ['Diameter selalu <strong>melewati titik pusat</strong> bola.', 'Panjang diameter adalah <strong>dua kali jari-jari</strong>: d = 2 × r.']
+    },
+    surface: {
+      title: 'Permukaan Bola',
+      description: 'Permukaan bola adalah satu bidang lengkung yang menyelimuti dan membatasi seluruh bagian luar bola.',
+      points: ['Seluruh permukaan bola berbentuk <strong>lengkung</strong>.', 'Bola tidak memiliki <strong>rusuk</strong> dan tidak memiliki <strong>titik sudut</strong>.']
+    }
   };
   const buildInfo = {
     whole: ['Bola Utuh','Bola merupakan bangun ruang yang seluruh permukaannya melengkung. Model ini menunjukkan bentuk bola sebelum dipotong.','assets/models/materi/bola/bola_materi.glb'],
@@ -32,11 +48,39 @@
     if (!stages.includes(stage)) return;
     currentStage = stage;
     panels.forEach(p => { p.hidden = p.dataset.bolaPanel !== stage; });
-    stepButtons.forEach(b => { const on=b.dataset.bolaStep===stage; b.classList.toggle('is-active',on); b.setAttribute('aria-current',on?'step':'false'); });
-    const i=stages.indexOf(stage); dots.forEach((d,n)=>d.classList.toggle('is-active',n===i));
-    view.querySelector('.bola-progress')?.setAttribute('aria-label',`Tahap ${i+1} dari 4`);
-    if (stage==='shape') activatePart(activePart);
-    if (stage==='build') activateBuild(activeBuild);
+    const lab = view.querySelector('#bolaLaboratory');
+    if (lab) lab.hidden = true;
+    const labButton = view.querySelector('[data-bola-lab-nav]');
+    labButton?.classList.remove('is-lab-active');
+    labButton?.removeAttribute('aria-current');
+    stepButtons.forEach(b => {
+      const on = b.dataset.bolaStep === stage;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-current', on ? 'step' : 'false');
+    });
+    const i = stages.indexOf(stage);
+    dots.forEach((d,n) => d.classList.toggle('is-active', n === i));
+    view.querySelector('.bola-progress')?.setAttribute('aria-label',`Tahap ${i+1} dari 3`);
+    if (stage === 'shape') activatePart(activePart);
+    if (stage === 'build') activateBuild(activeBuild);
+    scrollTop();
+  }
+
+  function showLaboratory() {
+    currentStage = 'lab';
+    panels.forEach(p => { p.hidden = true; });
+    const lab = view.querySelector('#bolaLaboratory');
+    if (!lab) return;
+    lab.hidden = false;
+    const labButton = view.querySelector('[data-bola-lab-nav]');
+    labButton?.classList.add('is-lab-active');
+    labButton?.setAttribute('aria-current', 'page');
+    stepButtons.forEach(b => {
+      b.classList.remove('is-active');
+      b.setAttribute('aria-current', 'false');
+    });
+    dots.forEach(d => d.classList.remove('is-active'));
+    view.querySelector('.bola-progress')?.setAttribute('aria-label','Laboratorium Rumus Bola');
     scrollTop();
   }
   function openBola() {
@@ -66,9 +110,14 @@
   function activatePart(part) {
     if (!info[part]) return; activePart=part;
     view.querySelectorAll('[data-bola-part]').forEach(b=>{const on=b.dataset.bolaPart===part;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
-    const [title,description]=info[part];
+    const detail = info[part];
+    const { title, description } = detail;
     const titleEl=view.querySelector('#bolaInfoTitle'), textEl=view.querySelector('#bolaInfoText'), kicker=view.querySelector('#bolaInfoKicker');
-    if(titleEl)titleEl.textContent=title;if(textEl)textEl.textContent=description;if(kicker)kicker.textContent=`EKSPLORASI ${title.toUpperCase()}`;
+    if(titleEl)titleEl.textContent=title;
+    if(textEl)textEl.textContent=description;
+    if(kicker)kicker.textContent=`EKSPLORASI ${title.toUpperCase()}`;
+    const pointsEl = view.querySelector('#bolaInfoPoints');
+    if (pointsEl) pointsEl.innerHTML = detail.points.map(point => `<li><span aria-hidden="true">✓</span><p>${point}</p></li>`).join('');
     const model=view.querySelector('#bolaInteractiveModel');
     const paths={center:'assets/models/materi/bola/bola_materi_pusat.glb',radius:'assets/models/materi/bola/bola_materi_jari_jari.glb',diameter:'assets/models/materi/bola/bola_materi_diameter.glb',surface:'assets/models/materi/bola/bola_materi_permukaan.glb'};
     const stage=view.querySelector('.bola-model-stage');
@@ -87,6 +136,54 @@
     const model=view.querySelector('#bolaBuildModel');if(model && model.getAttribute('src')!==path)model.setAttribute('src',path);
     const titleEl=view.querySelector('#bolaBuildTitle'),textEl=view.querySelector('#bolaBuildText'),label=view.querySelector('#bolaBuildLabel');
     if(titleEl)titleEl.textContent=title;if(textEl)textEl.textContent=description;if(label)label.textContent=title;
+
+    // Rincian pengamatan dan kesimpulan mengikuti tahap bongkar/bentuk yang dipilih.
+    const observations = view.querySelector('#bolaBuildObservations');
+    const conclusion = view.querySelector('#bolaBuildConclusion');
+    const buildDetails = {
+      whole: {
+        rows: [
+          'Memiliki satu permukaan lengkung yang menyelimuti seluruh bagian bola.',
+          'Tidak memiliki rusuk karena tidak ada pertemuan antara dua sisi datar.',
+          'Tidak memiliki titik sudut karena tidak ada pertemuan rusuk.'
+        ],
+        summary: 'Bola memiliki <b>1 permukaan lengkung</b>, <b>0 rusuk</b>, dan <b>0 titik sudut</b>.'
+      },
+      section: {
+        rows: [
+          'Bidang potong melalui titik pusat membentuk penampang berbentuk lingkaran.',
+          'Lingkaran penampang menunjukkan bentuk bidang potong pada bola.',
+          'Semakin jauh bidang potong dari pusat, ukuran penampang semakin kecil.'
+        ],
+        summary: 'Penampang bola berbentuk <b>lingkaran</b>. Jika bidang melalui pusat, terbentuk lingkaran terbesar.'
+      },
+      halves: {
+        rows: [
+          'Bola terbagi menjadi dua bagian yang sama besar.',
+          'Setiap bagian disebut belahan bola.',
+          'Bidang potong berbentuk lingkaran menjadi bidang datar pada masing-masing belahan.'
+        ],
+        summary: 'Satu bola utuh dapat dibagi menjadi <b>dua belahan bola</b> yang sama besar.'
+      },
+      join: {
+        rows: [
+          'Dua belahan bola disatukan pada bidang potongnya.',
+          'Kedua bagian membentuk kembali permukaan bola yang utuh.',
+          'Bentuk akhirnya kembali memiliki satu permukaan lengkung.'
+        ],
+        summary: 'Dua belahan bola dapat digabungkan kembali menjadi <b>satu bola utuh</b>.'
+      }
+    };
+    const detail = buildDetails[mode];
+    if (observations && detail) {
+      observations.innerHTML = `<h4>Apa yang perlu kamu perhatikan?</h4>
+        ${detail.rows.map((row,index) => `<div class="bola-build-observation observation-${['green','blue','pink'][index]}">
+          <b>${index+1}</b><p>${row}</p></div>`).join('')}`;
+    }
+    if (conclusion && detail) {
+      conclusion.innerHTML = `<img src="assets/images/latihansoal/icons/09_video_clapperboard.png"
+        alt="" aria-hidden="true"><strong>Kesimpulan:</strong><p>${detail.summary}</p>`;
+    }
   }
   function format(n,d=1){return n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});}
 
@@ -97,168 +194,142 @@
   // Pilihan rumus bola disusun mengikuti pola visual Laboratorium Rumus Kerucut.
   const formulaContent = {
     volume: {
-      title: 'Rumus Volume Bola',
+      title: 'Rumus Volume',
       equation: 'V = ⁴⁄₃ × π × r³',
-      explanation: 'Volume bola adalah ukuran ruang yang dapat diisi di dalam bola.',
+      explanation: 'Menghitung isi ruang di dalam bola.',
       substitution: r => `V = ⁴⁄₃ × 3,14159 × ${r}³`,
       unit: 'cm³',
       parts: [
-        ['Faktor pengali', '⁴⁄₃', 'Sepertiga dikali empat'],
-        ['Nilai π', '3,14159', 'Konstanta lingkaran'],
-        ['Jari-jari pangkat tiga', 'r³', 'r × r × r']
+        ['Pengali', '⁴⁄₃', 'Empat per tiga'],
+        ['Konstanta π', '3,14159', 'Nilai tetap'],
+        ['Jari-jari', 'r³', 'r × r × r']
       ],
-      hint: 'Gunakan jari-jari (r), bukan diameter. Pangkat tiga berarti r dikalikan dengan r sebanyak tiga faktor.'
+      hint: 'Gunakan jari-jari (r) dalam cm. Hasil volume dinyatakan dalam cm³.'
     },
     area: {
-      title: 'Rumus Luas Permukaan Bola',
+      title: 'Rumus Luas Permukaan',
       equation: 'L = 4 × π × r²',
-      explanation: 'Luas permukaan adalah luas seluruh bidang lengkung yang menyelimuti bola.',
+      explanation: 'Menghitung luas seluruh permukaan bola.',
       substitution: r => `L = 4 × 3,14159 × ${r}²`,
       unit: 'cm²',
       parts: [
-        ['Faktor pengali', '4', 'Pengali pada rumus bola'],
-        ['Nilai π', '3,14159', 'Konstanta lingkaran'],
-        ['Jari-jari kuadrat', 'r²', 'r × r']
+        ['Pengali', '4', 'Faktor rumus'],
+        ['Konstanta π', '3,14159', 'Nilai tetap'],
+        ['Jari-jari', 'r²', 'r × r']
       ],
-      hint: 'Untuk luas permukaan bola, jari-jari dikuadratkan terlebih dahulu, kemudian dikalikan 4π.'
+      hint: 'Gunakan jari-jari (r) dalam cm. Hasil luas permukaan dinyatakan dalam cm².'
     },
     half: {
-      title: 'Rumus Volume Setengah Bola',
+      title: 'Rumus Setengah Bola',
       equation: 'V½ = ²⁄₃ × π × r³',
-      explanation: 'Setengah bola memiliki volume setengah dari volume bola utuh.',
+      explanation: 'Menghitung isi satu belahan bola.',
       substitution: r => `V½ = ²⁄₃ × 3,14159 × ${r}³`,
       unit: 'cm³',
       parts: [
-        ['Faktor pengali', '²⁄₃', 'Setengah dari ⁴⁄₃'],
-        ['Nilai π', '3,14159', 'Konstanta lingkaran'],
-        ['Jari-jari pangkat tiga', 'r³', 'r × r × r']
+        ['Pengali', '²⁄₃', 'Dua per tiga'],
+        ['Konstanta π', '3,14159', 'Nilai tetap'],
+        ['Jari-jari', 'r³', 'r × r × r']
       ],
-      hint: 'Rumus ini digunakan untuk menghitung isi satu belahan bola, bukan bola utuh.'
+      hint: 'Setengah bola memiliki volume setengah dari volume bola utuh. Hasil dinyatakan dalam cm³.'
     },
-    diameter: {
-      title: 'Hubungan Jari-jari dan Diameter',
-      equation: 'd = 2 × r  |  r = d ÷ 2',
-      explanation: 'Diameter melewati titik pusat bola dan panjangnya dua kali jari-jari.',
-      substitution: r => `d = 2 × ${r}`,
-      unit: 'cm',
-      parts: [
-        ['Jari-jari (r)', r => `${r} cm`, 'Jarak pusat ke permukaan'],
-        ['Pengali', '2', 'Diameter terdiri dari dua jari-jari'],
-        ['Diameter (d)', r => { const d = 2 * Number(r.replace(',','.')); return `${format(d, Number.isInteger(d) ? 0 : 1)} cm`; }, 'Panjang garis melalui pusat']
-      ],
-      hint: 'Jika diketahui jari-jari, kalikan dua untuk memperoleh diameter. Jika diketahui diameter, bagi dua untuk memperoleh jari-jari.'
-    }
+
   };
 
-  // Panel pengantar rumus memakai ilustrasi siswi seperti panel instruksi Kerucut.
-  const formulaIntro = view.querySelector('.bola-formula-intro');
-  if (formulaIntro && !formulaIntro.querySelector('.bola-formula-intro-content')) {
-    const introText = formulaIntro.querySelector('p');
-    const message = introText?.textContent.trim() ||
-      'Amati model 3D, atur jari-jari, lalu perhatikan perubahan hasil perhitungan bola.';
-    const content = document.createElement('div');
-    content.className = 'bola-formula-intro-content';
-    content.innerHTML = `
-      <img src="assets/images/siswi.png" alt="Ilustrasi siswi belajar"
-        onerror="this.hidden = true">
-      <div class="bola-formula-intro-bubble"><p></p></div>`;
-    content.querySelector('p').textContent = message;
-    if (introText) introText.replaceWith(content);
-    else formulaIntro.appendChild(content);
-  }
-
-  // Gunakan ikon PNG yang konsisten dan ilustrasi benda berbentuk bola.
-  const exampleRibbon = view.querySelector('.bola-example .bola-ribbon');
-  const exampleIcon = exampleRibbon?.querySelector('span');
-  if (exampleRibbon && exampleIcon) {
-    const image = document.createElement('img');
-    image.src = 'assets/images/materi/icons/07_clipboard.png';
-    image.alt = '';
-    image.setAttribute('aria-hidden', 'true');
-    exampleIcon.replaceWith(image);
-  }
-
-  const exampleCard = view.querySelector('.bola-example');
-  if (exampleCard && !exampleCard.querySelector('.bola-example-visual')) {
-    const visual = document.createElement('div');
-    visual.className = 'bola-example-visual';
-    visual.innerHTML = `
-      <img src="assets/images/materi/bola/12_objek_pengamatan_bola.png"
-        alt="Bola basket, bola tenis, dan kelereng sebagai contoh benda berbentuk bola">
-      <div>
-        <strong>Benda berbentuk bola</strong>
-        <small>Bola basket, bola tenis, dan kelereng</small>
-      </div>`;
-    const paragraph = exampleCard.querySelector('p');
-    if (paragraph) paragraph.insertAdjacentElement('beforebegin', visual);
-    else exampleCard.appendChild(visual);
-  }
+  // Panel laboratorium dibuat ringkas: satu judul, satu model 3D, dan satu area rumus.
+  // Konten pengantar/contoh lama dihapus agar tidak mengulang instruksi yang sama.
+  view.querySelector('.bola-formula-intro')?.remove();
+  view.querySelector('.bola-example')?.remove();
 
   const formulaTabs = view.querySelector('.bola-formula-tabs');
   if (formulaTabs) {
     formulaTabs.innerHTML = `
       <button type="button" data-bola-formula="volume" class="is-active" aria-pressed="true">
-        <span class="bola-formula-icon formula-pink" aria-hidden="true">▦</span>
-        <strong>Volume</strong><small>Isi ruang bola</small>
+        <img src="assets/images/materi/bola/04_bola_3d.png" alt="" aria-hidden="true">
+        <span><strong>Volume</strong><small>Isi ruang bola</small></span>
       </button>
       <button type="button" data-bola-formula="area" aria-pressed="false">
-        <span class="bola-formula-icon formula-yellow" aria-hidden="true">◯</span>
-        <strong>Luas Permukaan</strong><small>Bidang lengkung</small>
+        <img src="assets/images/materi/bola/10_permukaan_bola.png" alt="" aria-hidden="true">
+        <span><strong>Luas Permukaan</strong><small>Bidang lengkung bola</small></span>
       </button>
       <button type="button" data-bola-formula="half" aria-pressed="false">
-        <span class="bola-formula-icon formula-blue" aria-hidden="true">◒</span>
-        <strong>Setengah Bola</strong><small>Separuh volume</small>
-      </button>
-      <button type="button" data-bola-formula="diameter" aria-pressed="false">
-        <span class="bola-formula-icon formula-green" aria-hidden="true">◩</span>
-        <strong>r &amp; Diameter</strong><small>Hubungan ukuran</small>
+        <img src="assets/images/materi/bola/09_belah_bola.png" alt="" aria-hidden="true">
+        <span><strong>Setengah Bola</strong><small>Separuh volume bola</small></span>
       </button>`;
   }
 
   const equations = view.querySelector('.bola-equations');
-  if (equations) {
-    equations.innerHTML = `
-      <div class="bola-equation-focus">
-        <small id="bolaFormulaTitle">RUMUS VOLUME</small>
-        <strong id="bolaFormulaEquation">V = ⁴⁄₃ × π × r³</strong>
-        <p id="bolaFormulaExplanation">Volume bola adalah ukuran ruang yang dapat diisi di dalam bola.</p>
-        <div class="bola-formula-substitution" id="bolaFormulaSubstitution">V = ⁴⁄₃ × 3,14159 × 4³</div>
-        <div class="bola-formula-result">
-          <span id="bolaFormulaResultLabel">Volume bola</span>
-          <strong id="bolaFormulaWorkedResult">268,1 cm³</strong>
+  const formulaModelCard = view.querySelector('.bola-formula-model');
+  const calculator = view.querySelector('.bola-calculator');
+  const laboratory = view.querySelector('#bolaLaboratory');
+  const formulaLeft = view.querySelector('.bola-formula-left');
+  const formulaRight = view.querySelector('.bola-formula-right');
+
+  // Judul ditempatkan satu kali pada bagian paling atas laboratorium.
+  if (laboratory && !laboratory.querySelector('.bola-lab-heading')) {
+    laboratory.insertAdjacentHTML('afterbegin', `
+      <header class="bola-lab-heading">
+        <div class="bola-lab-title">
+          <img src="assets/images/materi/icons/03_jelajahi_unsur.png" alt="" aria-hidden="true">
+          <h1>Laboratorium Rumus Bola</h1>
         </div>
-      </div>`;
+        <p>Pilih rumus yang ingin kamu pelajari dan hitung hasilnya.</p>
+      </header>`);
   }
 
-  const calculator = view.querySelector('.bola-calculator');
-  if (calculator && !view.querySelector('.bola-formula-breakdown')) {
-    calculator.insertAdjacentHTML('beforeend', `
-      <section class="bola-formula-breakdown" aria-label="Bagian-bagian rumus bola">
-        <h3><span aria-hidden="true">💡</span> Pahami bagian-bagian rumus</h3>
-        <div class="bola-breakdown-grid">
-          <article class="bola-breakdown-card breakdown-radius">
-            <small id="bolaPartOneTitle">Faktor pengali</small>
-            <strong id="bolaPartOneFormula">⁴⁄₃</strong>
-            <b id="bolaPartOneValue">Sepertiga dikali empat</b>
-          </article>
-          <article class="bola-breakdown-card breakdown-diameter">
-            <small id="bolaPartTwoTitle">Nilai π</small>
-            <strong id="bolaPartTwoFormula">3,14159</strong>
-            <b id="bolaPartTwoValue">Konstanta lingkaran</b>
-          </article>
-          <article class="bola-breakdown-card breakdown-pi">
-            <small id="bolaPartThreeTitle">Jari-jari pangkat tiga</small>
-            <strong id="bolaPartThreeFormula">r³</strong>
-            <b id="bolaPartThreeValue">r × r × r</b>
-          </article>
-        </div>
-        <p class="bola-formula-hint" id="bolaFormulaHint">Gunakan jari-jari (r), bukan diameter. Pangkat tiga berarti r dikalikan dengan r sebanyak tiga faktor.</p>
-      </section>`);
+  // Model 3D tetap di kolom kiri, terpisah dari panel rumus.
+  if (formulaLeft && formulaModelCard && formulaModelCard.parentElement !== formulaLeft) formulaLeft.append(formulaModelCard);
+  if (formulaRight && calculator && calculator.parentElement !== formulaRight) formulaRight.append(calculator);
+  calculator?.querySelector('.bola-ribbon')?.remove();
+
+  if (formulaModelCard && !formulaModelCard.querySelector('.bola-model-controls')) {
+    const controls = document.createElement('div');
+    controls.className = 'bola-model-controls';
+    controls.setAttribute('aria-label', 'Kontrol model 3D');
+    controls.innerHTML = `
+      <button type="button" data-bola-formula-camera="zoom-in"><img src="assets/images/latihansoal/icons/05_perbesar.png" alt="" aria-hidden="true"><span>Perbesar</span></button>
+      <button type="button" data-bola-formula-camera="zoom-out"><img src="assets/images/latihansoal/icons/06_perkecil.png" alt="" aria-hidden="true"><span>Perkecil</span></button>
+      <button type="button" data-bola-formula-camera="reset"><img src="assets/images/latihansoal/icons/07_reset.png" alt="" aria-hidden="true"><span>Reset</span></button>`;
+    formulaModelCard.append(controls);
+  }
+  formulaModelCard?.querySelector('.bola-model-legend')?.remove();
+  formulaModelCard?.querySelector('.bola-model-caption-text')?.remove();
+
+  if (equations) {
+    equations.innerHTML = `
+      <section class="bola-equation-focus">
+        <span class="bola-lab-kicker" id="bolaFormulaTitle">Rumus Volume Bola</span>
+        <strong id="bolaFormulaEquation">V = ⁴⁄₃ × π × r³</strong>
+        <p id="bolaFormulaExplanation">Menghitung isi ruang di dalam bola.</p>
+      </section>
+      <section class="bola-worked-panel" aria-label="Contoh perhitungan">
+        <span class="bola-lab-kicker">Contoh Perhitungan</span>
+        <div class="bola-worked-steps"><span class="bola-check-icon" aria-hidden="true">✓</span><div class="bola-formula-substitution" id="bolaFormulaSubstitution">V = ⁴⁄₃ × 3,14159 × 4³</div></div>
+        <div class="bola-worked-result-row"><span class="bola-check-icon" aria-hidden="true">✓</span><div class="bola-formula-result"><span id="bolaFormulaResultLabel">Volume bola</span><strong id="bolaFormulaWorkedResult">268,1 cm³</strong></div></div>
+      </section>`;
+  }
+
+  // Banner pengingat hanya satu dan menjadi baris penuh paling bawah.
+  if (calculator && laboratory && !laboratory.querySelector('.bola-remember-banner')) {
+    laboratory.insertAdjacentHTML('beforeend', `
+      <aside class="bola-remember-banner">
+        <img src="assets/images/latihansoal/icons/09_video_clapperboard.png?v=20261230" alt="" aria-hidden="true">
+        <strong>Ingat!</strong>
+        <p id="bolaFormulaHint">Bola memiliki 1 permukaan lengkung, tidak memiliki rusuk, dan tidak memiliki titik sudut.</p>
+      </aside>`);
   }
 
   // Garis geometri pada model formula mengikuti proyeksi titik jangkar 3D,
   // memakai pola overlay yang sama dengan Laboratorium Rumus Kerucut.
   const formulaModel = view.querySelector('#bolaFormulaModel');
+  // Perbesar framing kamera pada model GLB yang sama agar bola lebih jelas terlihat.
+  // Geometri, material, hotspot, dan interaksi rotasi tetap dipertahankan.
+  if (formulaModel) {
+    // Kamera lebih dekat agar bola memenuhi panel seperti gambar acuan.
+    // Model GLB, material, hotspot, dan interaksi rotasi tetap sama.
+    formulaModel.setAttribute('min-camera-orbit', 'auto 10deg 1.35m');
+    formulaModel.setAttribute('camera-orbit', '0deg 75deg 1.85m');
+    formulaModel.setAttribute('field-of-view', '30deg');
+  }
   const measureOverlay = view.querySelector('#bolaMeasureOverlay');
   const measureLabels = {
     center: view.querySelector('#bolaCenterLabel'),
@@ -344,77 +415,68 @@
   if (typeof ResizeObserver !== 'undefined' && measureOverlay) {
     new ResizeObserver(scheduleBolaMeasureUpdate).observe(measureOverlay);
   }
-  // Panel ukuran bola mengikuti pola Atur Ukuran Limas:
-  // judul, kemudian baris parameter dengan slider dan input cm sejajar.
-  // Elemen input asli dipindahkan agar ID dan sinkronisasi perhitungan tetap utuh.
-  const formulaModelCard = view.querySelector('.bola-formula-model');
+  // Pengaturan ukuran di Laboratorium Rumus: cukup satu slider jari-jari.
+  // Pengaturan jari-jari dan ringkasan simbol disusun mengikuti desain acuan.
+  const calculatorPanel = view.querySelector('.bola-calculator');
+  const formulaSection = view.querySelector('.bola-laboratory-section');
   const radiusLabel = view.querySelector('.bola-range-label');
   const radiusRange = view.querySelector('#bolaRadiusRange');
   const radiusNumber = view.querySelector('.bola-number-wrap');
-  if (formulaModelCard && radiusLabel && radiusRange && radiusNumber) {
-    let sizeControls = view.querySelector('.bola-size-controls');
-    if (!sizeControls) {
-      sizeControls = document.createElement('section');
-      sizeControls.className = 'bola-size-controls limas-dimension-control';
-      sizeControls.setAttribute('aria-label', 'Pengaturan ukuran bola');
-      sizeControls.innerHTML = `
-        <div class="formula-control-heading bola-size-heading">
-          <img src="assets/images/materi/bola/06_jari_jari.png" alt="" aria-hidden="true">
-          <div>
-            <h2>Atur Ukuran Bola</h2>
-            <p>Geser pengatur atau masukkan ukuran sendiri.</p>
-          </div>
-        </div>
-        <div class="limas-dimension-row balok-dimension-row bola-dimension-row">
-          <label class="balok-dimension-name" for="bolaRadiusRange">Jari-jari (r)</label>
-          <div class="balok-dimension-slider-row" id="bolaRadiusSliderRow"></div>
-        </div>
-        <div class="limas-dimension-row balok-dimension-row bola-dimension-row">
-          <label class="balok-dimension-name" for="bolaDiameterRange">Diameter (d)</label>
-          <div class="balok-dimension-slider-row" id="bolaDiameterSliderRow"></div>
-        </div>
-        <p class="bola-dimension-note">Diameter selalu dua kali jari-jari (d = 2 × r).</p>`;
-      formulaModelCard.insertAdjacentElement('afterend', sizeControls);
-    }
-
+  if (calculatorPanel && formulaSection && radiusLabel && radiusRange && radiusNumber) {
+    const sizeControls = document.createElement('section');
+    sizeControls.className = 'bola-size-controls limas-dimension-control';
+    sizeControls.setAttribute('aria-label', 'Pengaturan jari-jari bola');
+    sizeControls.innerHTML = `
+      <div class="formula-control-heading bola-size-heading">
+        <img src="assets/images/materi/bola/06_jari_jari.png" alt="" aria-hidden="true">
+        <div><h2>Atur Jari-jari Bola</h2><p>Geser pengatur untuk mengubah ukuran bola.</p></div>
+      </div>
+      <div class="limas-dimension-row balok-dimension-row bola-dimension-row">
+        <label class="balok-dimension-name" for="bolaRadiusRange">Jari-jari (r)</label>
+        <div class="balok-dimension-slider-row" id="bolaRadiusSliderRow"></div>
+      </div>`;
     const radiusInput = radiusNumber.querySelector('input');
     const radiusNumberWrap = document.createElement('label');
     radiusNumberWrap.className = 'formula-number-input';
     radiusNumberWrap.htmlFor = 'bolaRadiusInput';
     radiusNumberWrap.append(radiusInput, Object.assign(document.createElement('span'), {textContent:'cm'}));
     sizeControls.querySelector('#bolaRadiusSliderRow').append(radiusRange, radiusNumberWrap);
+    radiusLabel.remove();
+    radiusNumber.remove();
+    calculatorPanel.querySelector('.bola-radius-help')?.remove();
+    calculatorPanel.querySelector('.bola-results')?.remove();
+    calculatorPanel.querySelector('#bolaCalculationNote')?.remove();
 
-    // Simpan node nilai lama untuk sinkronisasi perhitungan, tetapi sembunyikan
-    // seluruh label lama agar tidak muncul sebagai teks tambahan di bawah panel.
-    radiusLabel.hidden = true;
-    radiusLabel.setAttribute('aria-hidden', 'true');
-    sizeControls.appendChild(radiusLabel);
+    formulaSection.insertBefore(sizeControls, formulaSection.querySelector('.bola-remember-banner'));
 
-    // Slider dan input diameter dibuat langsung di baris parameter yang sama
-    // dengan jari-jari, bukan di dalam kartu bersarang yang mengubah lebarnya.
-    const diameterRange = document.createElement('input');
-    diameterRange.id = 'bolaDiameterRange';
-    diameterRange.type = 'range';
-    diameterRange.min = '2';
-    diameterRange.max = '30';
-    diameterRange.step = '1';
-    diameterRange.value = '8';
-    diameterRange.setAttribute('aria-label', 'Atur diameter bola');
+    const breakdown = document.createElement('section');
+    breakdown.className = 'bola-formula-breakdown';
+    breakdown.setAttribute('aria-label', 'Kenali simbol rumus bola');
+    breakdown.innerHTML = `
+      <h3>Kenali Simbol Rumus</h3>
+      <div class="bola-breakdown-grid">
+        <article class="bola-breakdown-card breakdown-radius">
+          <small>Pengali</small><strong id="bolaPartOneFormula">${fractionMarkup(4,3)}</strong><b id="bolaPartOneValue">Empat per tiga</b>
+        </article>
+        <article class="bola-breakdown-card breakdown-diameter">
+          <small>Konstanta π</small><strong id="bolaPartTwoFormula">3,14159</strong><b id="bolaPartTwoValue">Nilai tetap (pi)</b>
+        </article>
+        <article class="bola-breakdown-card breakdown-pi">
+          <small>Jari-jari</small><strong id="bolaPartThreeFormula">r³</strong><b id="bolaPartThreeValue">r × r × r (pangkat tiga)</b>
+        </article>
+      </div>`;
+    formulaSection.insertBefore(breakdown, formulaSection.querySelector('.bola-remember-banner'));
 
-    const diameterInputWrap = document.createElement('label');
-    diameterInputWrap.className = 'formula-number-input';
-    diameterInputWrap.htmlFor = 'bolaDiameterInput';
-    const diameterInput = document.createElement('input');
-    diameterInput.id = 'bolaDiameterInput';
-    diameterInput.type = 'number';
-    diameterInput.min = '2';
-    diameterInput.max = '30';
-    diameterInput.step = '1';
-    diameterInput.value = '8';
-    const diameterUnit = document.createElement('span');
-    diameterUnit.textContent = 'cm';
-    diameterInputWrap.append(diameterInput, diameterUnit);
-    sizeControls.querySelector('#bolaDiameterSliderRow').append(diameterRange, diameterInputWrap);
+    // Panel Kenali Simbol berada di kolom kanan, setelah kalkulator
+    // dan sebelum banner Ingat, mengikuti susunan Laboratorium Kerucut.
+    if (formulaRight) formulaRight.append(breakdown);
+
+    // Susun dua kolom independen seperti Laboratorium Rumus Kerucut:
+    // kolom kiri berisi model dan pengaturan jari-jari; kolom kanan
+    // berisi kalkulator, simbol rumus, lalu banner Ingat.
+    if (formulaLeft) formulaLeft.append(sizeControls);
+    const rememberBanner = laboratory?.querySelector('.bola-remember-banner');
+    if (formulaRight && rememberBanner) formulaRight.append(rememberBanner);
   }
 
   function updateCalculation(value) {
@@ -458,9 +520,6 @@
     } else if (activeFormula === 'half') {
       result = halfVolume;
       resultLabel = 'Volume setengah bola';
-    } else if (activeFormula === 'diameter') {
-      result = diameter;
-      resultLabel = 'Diameter bola';
     }
 
     const title = view.querySelector('#bolaFormulaTitle');
@@ -477,7 +536,6 @@
         volume: `V = ${fractionMarkup(4,3)} × π × r<sup>3</sup>`,
         area: `L = 4 × π × r<sup>2</sup>`,
         half: `V½ = ${fractionMarkup(2,3)} × π × r<sup>3</sup>`,
-        diameter: `d = 2 × r <span class="bola-equation-divider">|</span> r = d ÷ 2`
       };
       equation.innerHTML = equationMarkup[activeFormula] || equationMarkup.volume;
     }
@@ -486,41 +544,49 @@
       const substitutionMarkup = {
         volume: `V = ${fractionMarkup(4,3)} × 3,14159 × ${radiusText}<sup>3</sup>`,
         area: `L = 4 × 3,14159 × ${radiusText}<sup>2</sup>`,
-        half: `V½ = ${fractionMarkup(2,3)} × 3,14159 × ${radiusText}<sup>3</sup>`,
-        diameter: `d = 2 × ${radiusText}`
+        half: `V½ = ${fractionMarkup(2,3)} × 3,14159 × ${radiusText}<sup>3</sup>`
       };
       substitution.innerHTML = substitutionMarkup[activeFormula] || substitutionMarkup.volume;
     }
     if (resultLabelEl) resultLabelEl.textContent = resultLabel;
-    const resultDigits = activeFormula === 'diameter' && Number.isInteger(result) ? 0 : 1;
-    if (worked) worked.textContent = `${format(result, resultDigits)} ${selected.unit}`;
-    if (hint) hint.textContent = selected.hint;
-
-    const partTitles = ['#bolaPartOneTitle', '#bolaPartTwoTitle', '#bolaPartThreeTitle'];
-    const partFormulas = ['#bolaPartOneFormula', '#bolaPartTwoFormula', '#bolaPartThreeFormula'];
-    const partValues = ['#bolaPartOneValue', '#bolaPartTwoValue', '#bolaPartThreeValue'];
-    selected.parts.forEach((part, index) => {
-      const titleEl = view.querySelector(partTitles[index]);
-      const formulaEl = view.querySelector(partFormulas[index]);
-      const valueEl = view.querySelector(partValues[index]);
-      if (titleEl) titleEl.textContent = part[0];
-      if (formulaEl) {
-        const formulaValue = typeof part[1] === 'function' ? part[1](radiusText) : part[1];
-        formulaEl.innerHTML = formulaValue === '⁴⁄₃' ? fractionMarkup(4,3)
-          : formulaValue === '²⁄₃' ? fractionMarkup(2,3)
-          : formulaValue;
-      }
-      if (valueEl) valueEl.textContent = typeof part[2] === 'function' ? part[2](radiusText) : part[2];
-    });
+    if (worked) worked.textContent = `${format(result, 1)} ${selected.unit}`;
+    if (hint) {
+      hint.innerHTML = 'Bola memiliki <span class="bola-keypoint bola-keypoint-surface">1 permukaan lengkung</span>, <span class="bola-keypoint bola-keypoint-edge">tidak memiliki rusuk</span>, dan <span class="bola-keypoint bola-keypoint-vertex">tidak memiliki titik sudut</span>.';
+    }
 
     const note = view.querySelector('#bolaCalculationNote');
-    if (note) note.textContent = `Dengan jari-jari ${radiusText} cm, diameter bola adalah ${format(diameter, r % 1 ? 1 : 0)} cm. Hasil di atas mengikuti rumus yang dipilih.`;
+    if (note) note.textContent = `Diameter bola: ${format(diameter, r % 1 ? 1 : 0)} cm (d = 2 × r).`;
     scheduleBolaMeasureUpdate();
   }
 
   stepButtons.forEach(b=>b.addEventListener('click',()=>showStage(b.dataset.bolaStep)));
+  // Tombol keempat hanya menuju laboratorium; tidak mengganti atau
+  // mengubah tiga tahap pembelajaran yang sudah ada.
+  const labNavButton = view.querySelector('[data-bola-lab-nav]');
+  const labSection = view.querySelector('#bolaLaboratory');
+  labNavButton?.addEventListener('click', () => {
+    if (!labSection) return;
+    showLaboratory();
+    window.setTimeout(() => labSection.focus({ preventScroll: true }), 350);
+  });
+  stepButtons.forEach(b => b.addEventListener('click', () => {
+    labNavButton?.classList.remove('is-lab-active');
+    labNavButton?.removeAttribute('aria-current');
+  }));
   view.querySelectorAll('[data-bola-part]').forEach(b=>b.addEventListener('click',()=>activatePart(b.dataset.bolaPart)));
   view.querySelectorAll('[data-bola-build]').forEach(b=>b.addEventListener('click',()=>activateBuild(b.dataset.bolaBuild)));
+  view.querySelectorAll('[data-bola-formula-camera]').forEach(b=>b.addEventListener('click',()=>{
+    if (!formulaModel) return;
+    const orbit = formulaModel.getCameraOrbit();
+    if (b.dataset.bolaFormulaCamera === 'reset') {
+      formulaModel.cameraOrbit = '0deg 75deg 1.85m';
+      formulaModel.fieldOfView = '30deg';
+    } else {
+      const factor = b.dataset.bolaFormulaCamera === 'zoom-in' ? 0.82 : 1.22;
+      formulaModel.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${Math.max(1.35, Math.min(6, orbit.radius * factor))}m`;
+    }
+    scheduleBolaMeasureUpdate();
+  }));
   view.querySelectorAll('[data-bola-camera]').forEach(b=>b.addEventListener('click',()=>{
     const model=view.querySelector('#bolaInteractiveModel');if(!model)return;
     const orbit=model.getCameraOrbit();
@@ -546,7 +612,6 @@
   view.querySelector('#bolaBack')?.addEventListener('click',backToMateri);
   view.querySelector('#bolaVideoButton')?.addEventListener('click',()=>{const videoLink=document.querySelector('[data-page="Video"]');if(videoLink)videoLink.click();else toast('Video pengantar Bola belum ditautkan.');});
   document.querySelectorAll('[data-materi-topic="Bola"],[data-material="Bola"]').forEach(b=>b.addEventListener('click',openBola));
-  formulaModel?.addEventListener('load', scheduleBolaMeasureUpdate);
   updateCalculation(4);
   window.openBolaMaterial=openBola;
 })();

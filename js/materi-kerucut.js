@@ -24,23 +24,38 @@
       label: "Sisi",
       count: 2,
       color: "pink",
-      description: "Kerucut memiliki dua sisi yang berbeda: alas berbentuk lingkaran dan selimut berbentuk bidang lengkung. Keduanya tidak datar pada bagian yang sama.",
+      description: "Kerucut memiliki dua sisi yang berbeda: alas berbentuk lingkaran dan selimut berbentuk bidang lengkung.",
+      points: [
+        "Alas berbentuk <strong>lingkaran</strong> dan menjadi bidang dasar kerucut.",
+        "Selimut merupakan <strong>bidang lengkung</strong> yang mengerucut hingga ke titik puncak."
+      ],
+      countText: "2 sisi: 1 alas lingkaran + 1 selimut lengkung"
     },
     edge: {
       label: "Rusuk Lengkung",
       count: 1,
       color: "biru",
-      description: "Kerucut memiliki satu rusuk lengkung. Rusuk ini berupa garis melingkar yang menjadi batas antara alas dan selimut.",
+      description: "Rusuk kerucut adalah garis lengkung berbentuk lingkaran yang menjadi batas pertemuan alas dan selimut.",
+      points: [
+        "Berbentuk <strong>garis lengkung melingkar</strong> pada tepi alas.",
+        "Menjadi batas pertemuan antara <strong>alas lingkaran</strong> dan <strong>selimut kerucut</strong>."
+      ],
+      countText: "1 rusuk lengkung: batas alas dan selimut"
     },
     vertex: {
       label: "Titik Puncak",
       count: 1,
       color: "oranye",
-      description: "Kerucut memiliki satu titik puncak, yaitu titik tempat selimut kerucut bertemu dan membentuk ujung kerucut.",
+      description: "Titik puncak adalah titik paling atas kerucut, tempat seluruh garis pembentuk pada selimut bertemu.",
+      points: [
+        "Terletak di <strong>ujung atas kerucut</strong>, tepat di atas pusat alas.",
+        "Menjadi tempat bertemunya sisi-sisi lengkung pembentuk <strong>selimut kerucut</strong>."
+      ],
+      countText: "1 titik puncak pada ujung kerucut"
     },
   };
   let activeMode = "face";
-  let zoom = 3.4;
+  let zoom = 3.8;
   let pointerStart = null;
 
   const pageClasses = [
@@ -143,18 +158,21 @@
     if (shapeView) shapeView.dataset.activePart = activeMode;
     if (title) title.textContent = part || info.label;
     if (text) text.textContent = info.description;
-    if (count) count.textContent = activeMode === "face"
-      ? "2 sisi: alas lingkaran + selimut lengkung"
-      : activeMode === "edge"
-        ? "1 rusuk lengkung pada batas alas dan selimut"
-        : "1 titik puncak pada kerucut";
-    if (kicker) {
-      const highlightLabel = activeMode === "face"
-        ? "SOROTAN PINK DAN BIRU"
+    if (count) count.textContent = info.countText;
+    if (kicker) kicker.textContent = `EKSPLORASI ${info.label.toUpperCase()}`;
+    const points = document.getElementById("kerucutImportantPoints");
+    if (points) {
+      points.innerHTML = info.points.map((point) =>
+        `<li><span aria-hidden="true">✓</span><p>${point}</p></li>`
+      ).join("");
+    }
+    const reminder = document.getElementById("kerucutRememberText");
+    if (reminder) {
+      reminder.innerHTML = activeMode === "face"
+        ? "Kerucut memiliki <b>2 sisi</b>, yaitu alas lingkaran dan selimut lengkung."
         : activeMode === "edge"
-          ? "SOROTAN BIRU"
-          : "SOROTAN OREN";
-      kicker.textContent = highlightLabel;
+          ? "Kerucut memiliki <b>1 rusuk lengkung</b> yang membatasi alas dan selimut."
+          : "Kerucut memiliki <b>1 titik puncak</b> pada ujung atas tempat selimut bertemu."; 
     }
   }
   function chooseMode(mode) {
@@ -231,8 +249,8 @@
     if (!model) return;
     const action = button.dataset.kubusZoom;
     if (action === "reset") {
-      zoom = 3.4;
-      model.setAttribute("camera-orbit", "35deg 72deg 3.4m");
+      zoom = 3.8;
+      model.setAttribute("camera-orbit", "35deg 72deg 3.8m");
       return;
     }
     zoom = Math.max(2.2, Math.min(6, zoom * (action === "in" ? .82 : 1.22)));
@@ -292,6 +310,29 @@
       caption: "Jaring-jaring disusun kembali hingga membentuk kerucut utuh.",
     },
   };
+
+  const buildObservations = {
+    whole: [
+      "Memiliki satu alas berbentuk lingkaran.",
+      "Memiliki satu selimut berbentuk bidang lengkung.",
+      "Alas dan selimut menyatu membentuk kerucut utuh."
+    ],
+    explode: [
+      "Alas lingkaran bergerak terpisah dari selimut.",
+      "Selimut tetap berbentuk bidang lengkung.",
+      "Kedua bagian tersebut merupakan penyusun kerucut."
+    ],
+    net: [
+      "Selimut kerucut dibuka menjadi juring lingkaran.",
+      "Alas tetap berbentuk satu lingkaran.",
+      "Juring dan lingkaran membentuk jaring-jaring kerucut."
+    ],
+    rebuild: [
+      "Juring digulung hingga membentuk selimut kerucut.",
+      "Lingkaran dipasangkan sebagai alas.",
+      "Kedua bagian kembali membentuk kerucut utuh."
+    ]
+  };
   buildModel?.addEventListener("load", () => {
     buildModel.style.opacity = "1";
   });
@@ -321,14 +362,27 @@
       button.setAttribute("aria-pressed", String(active));
     });
     const info = buildCopy[state];
+    const infoHeading = document.getElementById("kerucutBuildInfoHeading");
+    if (infoHeading) infoHeading.textContent = `Apa yang Terjadi? — ${info.title}`;
     const kicker = document.getElementById("kerucutBuildKicker");
     const title = document.getElementById("kerucutBuildTitle");
     const text = document.getElementById("kerucutBuildText");
     const fact = document.getElementById("kerucutBuildFact");
+    const observations = document.getElementById("kerucutBuildObservations");
     if (kicker) kicker.textContent = info.kicker;
     if (title) title.textContent = info.title;
     if (text) text.textContent = info.text;
     if (fact) fact.textContent = info.fact;
+    if (observations) {
+      observations.innerHTML = `
+        <h4>Apa yang perlu kamu perhatikan?</h4>
+        ${buildObservations[state].map((point, index) => `
+          <div class="kerucut-build-observation ${["observation-green", "observation-blue", "observation-pink"][index]}">
+            <b>${index + 1}</b><p>${point}</p>
+          </div>
+        `).join("")}
+      `;
+    }
     if (buildCaption) buildCaption.textContent = info.caption;
   }
   buildView?.querySelectorAll("[data-build-action]").forEach((button) =>
@@ -349,6 +403,36 @@
   // Hotspot model-viewer memakai koordinat lokal model sehingga label ukuran
   // ikut bergerak ketika siswa memutar kerucut dengan mouse.
   const formulaModel = document.getElementById("kerucutFormulaModel");
+
+  // Framing model mengikuti skala tampilan Laboratorium Rumus Bola,
+  // tetapi tetap mempertahankan model dan overlay ukuran khusus Kerucut.
+  if (formulaModel) {
+    formulaModel.setAttribute("camera-target", "0m 0m 0m");
+    formulaModel.setAttribute("camera-orbit", "0deg 72deg 3.8m");
+    formulaModel.setAttribute("min-camera-orbit", "auto 15deg 2.7m");
+    formulaModel.setAttribute("max-camera-orbit", "auto 165deg 7m");
+    formulaModel.setAttribute("field-of-view", "32deg");
+    formulaModel.setAttribute("disable-pan", "");
+  }
+
+  view.querySelectorAll("[data-kerucut-formula-camera]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!formulaModel) return;
+      const action = button.dataset.kerucutFormulaCamera;
+      if (action === "reset") {
+        formulaModel.cameraOrbit = "0deg 72deg 3.8m";
+        formulaModel.fieldOfView = "32deg";
+      } else {
+        const orbit = formulaModel.getCameraOrbit?.();
+        if (!orbit) return;
+        const factor = action === "zoom-in" ? 0.82 : 1.22;
+        const radius = Math.max(2.7, Math.min(7, orbit.radius * factor));
+        formulaModel.cameraOrbit = `${orbit.theta}rad ${orbit.phi}rad ${radius}m`;
+      }
+      requestAnimationFrame(updateConeMeasureOverlay);
+    });
+  });
+
   function updateConeModelGeometry(radius, height, slant) {
     if (!formulaModel) return;
     // Model GLB dasar menggunakan ukuran awal r=7 dan t=12.
@@ -581,16 +665,31 @@
       </button>`;
   }
 
-  if (formulaCard && !formulaCard.querySelector(".cone-formula-parts")) {
-    formulaCard.insertAdjacentHTML("beforeend", `
-      <section class="cone-formula-parts" aria-label="Pahami bagian-bagian rumus">
-        <h3><span aria-hidden="true">💡</span> Pahami bagian-bagian rumus</h3>
+  const formulaResultColumn = formulaView?.querySelector(".formula-result-column");
+  if (formulaResultColumn && !formulaResultColumn.querySelector(".cone-formula-parts")) {
+    formulaResultColumn.insertAdjacentHTML("beforeend", `
+      <section class="cone-formula-parts" aria-label="Kenali simbol rumus kerucut">
+        <h3><span aria-hidden="true">💡</span> Kenali Simbol Rumus</h3>
         <div class="cone-formula-part-grid">
-          <article class="cone-formula-part part-pink"><strong>Luas alas (Lₐ)</strong><span>π × r²</span><b id="kerucutPartBase">153,94 cm²</b></article>
-          <article class="cone-formula-part part-blue"><strong>Garis pelukis (s)</strong><span>√(r² + t²)</span><b id="kerucutPartSlant">13 cm</b></article>
-          <article class="cone-formula-part part-mint"><strong>Luas selimut (Lₛ)</strong><span>π × r × s</span><b id="kerucutPartLateral">285,88 cm²</b></article>
+          <article class="cone-formula-part part-pink">
+            <strong>Jari-jari (r)</strong>
+            <span>Jarak pusat alas ke tepi lingkaran</span>
+            <b id="kerucutPartRadius">7 cm</b>
+          </article>
+          <article class="cone-formula-part part-blue">
+            <strong>Tinggi tegak (t)</strong>
+            <span>Jarak tegak alas ke titik puncak</span>
+            <b id="kerucutPartHeight">12 cm</b>
+          </article>
+          <article class="cone-formula-part part-mint">
+            <strong>Garis pelukis (s)</strong>
+            <span>√(r² + t²)</span>
+            <b id="kerucutPartSlant">13 cm</b>
+          </article>
         </div>
-        <p class="cone-formula-note" id="kerucutFormulaNote">Ingat! Tinggi (t) diukur tegak dari alas ke puncak, sedangkan garis pelukis (s) adalah garis miring dari puncak ke tepi alas.</p>
+        <p class="cone-formula-note" id="kerucutFormulaNote">
+          π adalah konstanta lingkaran (≈ 3,14). Pada rumus volume, gunakan tinggi tegak (t), bukan garis pelukis (s).
+        </p>
       </section>`);
   }
 
@@ -644,12 +743,12 @@
     if (get("FormulaAnswerLabel")) get("FormulaAnswerLabel").textContent = active.answerLabel;
     if (get("FormulaAnswer")) get("FormulaAnswer").textContent = `${format(result.value)} cm${formulaMode === "volume" ? "³" : "²"}`;
 
-    const partBase = document.getElementById("kerucutPartBase");
+    const partRadius = document.getElementById("kerucutPartRadius");
+    const partHeight = document.getElementById("kerucutPartHeight");
     const partSlant = document.getElementById("kerucutPartSlant");
-    const partLateral = document.getElementById("kerucutPartLateral");
-    if (partBase) partBase.textContent = `${format(base)} cm²`;
+    if (partRadius) partRadius.textContent = `${format(r)} cm`;
+    if (partHeight) partHeight.textContent = `${format(t)} cm`;
     if (partSlant) partSlant.textContent = `${format(s)} cm`;
-    if (partLateral) partLateral.textContent = `${format(lateral)} cm²`;
 
     const note = document.getElementById("kerucutFormulaNote");
     if (note) {

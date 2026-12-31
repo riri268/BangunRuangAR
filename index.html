@@ -19,7 +19,7 @@
     <link href="css/materi-tabung.css" rel="stylesheet" />
     <link href="css/materi-prisma.css" rel="stylesheet" />
     <link href="css/materi-balok.css" rel="stylesheet" />
-    <link href="css/materi-kerucut.css" rel="stylesheet" />
+    <link href="css/materi-kerucut.css?v=20261231-kerucut-fix1" rel="stylesheet" />
     <link href="css/eksplorasi3d.css" rel="stylesheet" />
     <link href="css/video.css" rel="stylesheet" />
     <link href="css/latihan-soal.css?v=result-appreciation-20261226" rel="stylesheet" />
@@ -1140,8 +1140,7 @@
                     src="assets/images/materi/icons/06_lampu_petunjuk.png"
                   />
                   <div>
-                    <h2>Pilih yang ingin dihitung</h2>
-                    <p>Ketuk salah satu kartu rumus.</p>
+                    <h2></h2>
                   </div>
                 </div>
                 <div
@@ -1234,7 +1233,7 @@
             </aside>
           </main>
           <div class="kubus-bottom-navigation">
-            <div aria-label="Tahap 1 dari 4" class="kubus-progress-dots">
+            <div aria-label="Tahap 1 dari 3" class="kubus-progress-dots">
               <span class="active"></span><span></span><span></span
               ><span></span>
             </div>
@@ -1280,8 +1279,17 @@
               <img alt="" src="assets/images/materi/icons/04_plus.png" />
               <span>Bongkar &amp; Bentuk!</span>
             </button>
-            <button class="bola-step" data-bola-step="formula" type="button">
-              <span aria-hidden="true" class="bola-sigma">∑</span>
+            <button
+              class="bola-step bola-lab-step"
+              data-bola-lab-nav
+              type="button"
+              aria-controls="bolaLaboratory"
+              aria-label="Buka Laboratorium Rumus Bola"
+            >
+              <img
+                alt=""
+                src="assets/images/materi/bola/11_kalkulator_rumus_bola.png"
+              />
               <span>Pahami Rumus!</span>
             </button>
           </nav>
@@ -1410,12 +1418,18 @@
                   ↻ Seret untuk memutar · Scroll atau cubit untuk zoom
                 </div>
               </div>
-              <div class="bola-model-controls">
-                <button type="button" data-bola-camera="reset">↻ Reset</button
-                ><button type="button" data-bola-camera="zoom-in">
-                  ＋ Perbesar</button
-                ><button type="button" data-bola-camera="zoom-out">
-                  － Perkecil
+              <div class="bola-model-controls" aria-label="Kontrol ukuran model 3D">
+                <button type="button" data-bola-camera="zoom-in" aria-label="Perbesar model">
+                  <img src="assets/images/latihansoal/icons/05_perbesar.png" alt="" aria-hidden="true">
+                  <span>Perbesar</span>
+                </button>
+                <button type="button" data-bola-camera="zoom-out" aria-label="Perkecil model">
+                  <img src="assets/images/latihansoal/icons/06_perkecil.png" alt="" aria-hidden="true">
+                  <span>Perkecil</span>
+                </button>
+                <button type="button" data-bola-camera="reset" aria-label="Reset model">
+                  <img src="assets/images/latihansoal/icons/07_reset.png" alt="" aria-hidden="true">
+                  <span>Reset</span>
                 </button>
               </div>
             </div>
@@ -1442,19 +1456,27 @@
                   <b>◉</b><span>Permukaan</span>
                 </button>
               </div>
-              <article class="bola-info-box" aria-live="polite">
-                <span class="bola-info-kicker" id="bolaInfoKicker"
-                  >UNSUR BOLA</span
-                >
-                <h3 id="bolaInfoTitle">Titik Pusat</h3>
-                <p id="bolaInfoText">
-                  Titik pusat adalah titik yang berada di tengah bola dan
-                  berjarak sama ke seluruh titik pada permukaan bola.
-                </p>
+              <article class="bola-info-box bola-info-layout" aria-live="polite">
+                <div class="bola-info-definition">
+                  <span class="bola-info-kicker" id="bolaInfoKicker">EKSPLORASI TITIK PUSAT</span>
+                  <h3 id="bolaInfoTitle">Titik Pusat</h3>
+                  <p id="bolaInfoText">
+                    Titik pusat adalah titik di tengah bola yang berjarak sama
+                    ke seluruh titik pada permukaan bola.
+                  </p>
+                </div>
+                <div class="bola-info-important" aria-label="Informasi penting">
+                  <h4><span aria-hidden="true">✨</span> Informasi Penting</h4>
+                  <ul id="bolaInfoPoints">
+                    <li><span aria-hidden="true">✓</span><p>Terletak tepat <strong>di tengah bola</strong>.</p></li>
+                    <li><span aria-hidden="true">✓</span><p><strong>Berjarak sama</strong> ke semua titik pada permukaan bola.</p></li>
+                  </ul>
+                </div>
               </article>
-              <div class="bola-note">
-                💡 Bola mempunyai satu permukaan lengkung, tidak memiliki rusuk,
-                dan tidak memiliki titik sudut.
+              <div class="bola-note bola-shape-reminder">
+                <img src="assets/images/latihansoal/icons/09_video_clapperboard.png" alt="" aria-hidden="true">
+                <strong>Ingat!</strong>
+                <p>Bola memiliki <b>1 permukaan lengkung</b>, tidak memiliki <b>rusuk</b>, dan tidak memiliki <b>titik sudut</b>.</p>
               </div>
             </aside>
           </section>
@@ -1539,41 +1561,50 @@
                   src="assets/images/materi/icons/06_lampu_petunjuk.png"
                   alt=""
                 />
-                <h2>Apa yang Terjadi?</h2>
+                <h2 id="bolaBuildInfoHeading">Apa yang Terjadi pada Bola?</h2>
               </div>
               <article class="bola-build-info" aria-live="polite">
-                <span class="bola-build-info-kicker">BENTUK BOLA</span>
-                <h3 id="bolaBuildTitle">Bola Utuh</h3>
-                <p id="bolaBuildText">
-                  Bola merupakan bangun ruang yang seluruh permukaannya
-                  melengkung.
-                </p>
-                <div class="bola-build-summary">
-                  1 permukaan lengkung · tanpa rusuk · tanpa titik sudut
+                <div class="bola-build-intro">
+                  <span class="bola-build-info-kicker">MENGAMATI BENTUK BOLA</span>
+                  <h3 id="bolaBuildTitle">Bola Utuh</h3>
+                  <p id="bolaBuildText">
+                    Bola merupakan bangun ruang tiga dimensi yang seluruh
+                    bagian permukaannya berbentuk lengkung. Bola utuh tidak
+                    memiliki bagian datar seperti bangun ruang lainnya.
+                  </p>
+                </div>
+                <section class="bola-build-observations" id="bolaBuildObservations"
+                  aria-label="Hal yang perlu diperhatikan">
+                  <h4>Apa yang perlu kamu perhatikan?</h4>
+                  <div class="bola-build-observation observation-green">
+                    <b>1</b><p>Memiliki satu permukaan lengkung yang menyelimuti seluruh bagian bola.</p>
+                  </div>
+                  <div class="bola-build-observation observation-blue">
+                    <b>2</b><p>Tidak memiliki rusuk karena tidak ada pertemuan antara dua sisi datar.</p>
+                  </div>
+                  <div class="bola-build-observation observation-pink">
+                    <b>3</b><p>Tidak memiliki titik sudut karena tidak ada pertemuan rusuk.</p>
+                  </div>
+                </section>
+                <div class="bola-build-conclusion" id="bolaBuildConclusion">
+                  <img src="assets/images/latihansoal/icons/09_video_clapperboard.png"
+                    alt="" aria-hidden="true">
+                  <strong>Kesimpulan:</strong>
+                  <p>Bola memiliki <b>1 permukaan lengkung</b>, <b>0 rusuk</b>,
+                    dan <b>0 titik sudut</b>.</p>
                 </div>
               </article>
             </aside>
           </section>
 
           <section
-            class="bola-panel bola-formula"
-            data-bola-panel="formula"
+            class="bola-laboratory-section bola-formula"
+            id="bolaLaboratory"
+            aria-label="Laboratorium Rumus Bola"
+            tabindex="-1"
             hidden
           >
             <div class="bola-formula-left">
-              <article class="bola-card bola-formula-intro">
-                <div class="bola-ribbon">
-                  <img
-                    src="assets/images/materi/icons/07_clipboard.png"
-                    alt=""
-                  />
-                  <h1>Yuk, Pahami Rumus Bola!</h1>
-                </div>
-                <p>
-                  Gunakan model 3D dan ubah jari-jari untuk melihat pengaruhnya
-                  terhadap volume dan luas permukaan bola.
-                </p>
-              </article>
               <article class="bola-card bola-formula-model">
                 <div class="bola-formula-model-head">
                   <span><img src="assets/images/materi/bola/06_jari_jari.png" alt="" aria-hidden="true"> LABORATORIUM RUMUS</span>
@@ -1587,7 +1618,7 @@
                     camera-controls
                     disable-pan
                     camera-target="0m 0m 0m"
-                    camera-orbit="0deg 75deg 6.4m"
+                    camera-orbit="0deg 75deg 4.8m"
                     min-camera-orbit="auto 10deg 2.2m"
                     max-camera-orbit="auto 170deg 14m"
                     field-of-view="35deg"
@@ -1614,41 +1645,13 @@
                   <div class="bola-measure-label is-diameter" id="bolaDiameterMeasureLabel">d = 8 cm</div>
 
                 </div>
-                <div class="bola-model-legend" aria-label="Keterangan warna unsur bola">
-                  <span><i class="is-center"></i><b>O</b> Titik pusat</span>
-                  <span><i class="is-radius"></i><b>r</b> Jari-jari</span>
-                  <span><i class="is-diameter"></i><b>d</b> Diameter</span>
-                </div>
-                <p class="bola-model-caption-text">Bola memiliki satu titik pusat. Jari-jari menghubungkan pusat ke permukaan, sedangkan diameter melewati pusat dan menghubungkan dua titik pada permukaan.</p>
               </article>
             </div>
             <div class="bola-formula-right">
               <article class="bola-card bola-calculator">
-                <div class="bola-ribbon">
-                  <span>💡</span>
-                  <h2>Pilih yang ingin dihitung</h2>
-                </div>
-                <div class="bola-formula-tabs">
-                  <button
-                    type="button"
-                    class="is-active"
-                    data-bola-formula="volume"
-                  >
-                    Volume</button
-                  ><button type="button" data-bola-formula="area">
-                    Luas Permukaan
-                  </button>
-                </div>
-                <div class="bola-equations">
-                  <div>
-                    <small>Rumus Volume Bola</small><strong>V = ⁴⁄₃ πr³</strong>
-                  </div>
-                  <div>
-                    <small>Rumus Luas Permukaan Bola</small
-                    ><strong>L = 4πr²</strong>
-                  </div>
-                </div>
-                <label class="bola-range-label" for="bolaRadiusRange"
+                <div class="bola-formula-tabs" aria-label="Pilih rumus"></div>
+                <div class="bola-equations" aria-live="polite"></div>
+<label class="bola-range-label" for="bolaRadiusRange"
                   ><span>Atur jari-jari bola</span
                   ><strong id="bolaRadiusValue">4 cm</strong></label
                 ><input
@@ -1659,6 +1662,7 @@
                   step="0.5"
                   value="4"
                 />
+                <p class="bola-radius-help">Geser untuk mengubah jari-jari (r). Nilai ini digunakan otomatis pada rumus dan hasil perhitungan.</p>
                 <div class="bola-number-wrap">
                   <label for="bolaRadiusInput">Jari-jari (cm)</label
                   ><input
@@ -1670,30 +1674,6 @@
                     value="4"
                   />
                 </div>
-                <div class="bola-results">
-                  <div>
-                    <small>Volume (V)</small
-                    ><strong id="bolaVolumeResult">268,1 cm³</strong>
-                  </div>
-                  <div>
-                    <small>Luas Permukaan (L)</small
-                    ><strong id="bolaAreaResult">201,1 cm²</strong>
-                  </div>
-                </div>
-                <p class="bola-calc-note" id="bolaCalculationNote">
-                  Hasil dihitung menggunakan π ≈ 3,14159.
-                </p>
-              </article>
-              <article class="bola-card bola-example">
-                <div class="bola-ribbon">
-                  <span>🏀</span>
-                  <h2>Contoh dalam Kehidupan</h2>
-                </div>
-                <p>
-                  Bayangkan sebuah bola basket dengan jari-jari 4 cm. Kamu dapat
-                  mengubah jari-jari di atas untuk melihat bagaimana hasil
-                  perhitungannya berubah.
-                </p>
               </article>
             </div>
           </section>
@@ -1703,8 +1683,7 @@
               ‹ Kembali ke Materi
             </button>
             <div class="bola-progress" aria-label="Tahap 1 dari 4">
-              <span class="is-active"></span><span></span><span></span
-              ><span></span>
+              <span class="is-active"></span><span></span><span></span>
             </div>
             <button id="bolaNext" type="button" aria-label="Tahap berikutnya">
               ➜
@@ -2286,8 +2265,7 @@
                     />
                     <div>
                       <h2>Pilih yang ingin dihitung</h2>
-                      <p>Ketuk salah satu kartu rumus.</p>
-                    </div>
+                      </div>
                   </div>
                   <div
                     class="formula-choice-buttons tabung-formula-options"
@@ -2966,7 +2944,6 @@
                   />
                   <div>
                     <h2>Pilih yang ingin dihitung</h2>
-                    <p>Ketuk salah satu kartu rumus.</p>
                   </div>
                 </div>
                 <div
@@ -3614,7 +3591,6 @@
                   />
                   <div>
                     <h2>Pilih yang ingin dihitung</h2>
-                    <p>Ketuk salah satu kartu rumus.</p>
                   </div>
                 </div>
                 <div
@@ -3912,20 +3888,20 @@
                     <span aria-hidden="true">⌖</span> Lihat dalam AR
                   </button>
                 </model-viewer>
-                <div class="kubus-model-hint">
-                  ↻ Seret untuk memutar · Scroll atau cubit untuk zoom · Sentuh
-                  bagian kerucut untuk memilih
-                </div>
-                <p class="kubus-ar-note">
-                  Mode AR memerlukan perangkat dan browser yang mendukung. Jika
-                  tidak tersedia, kamu tetap dapat mengeksplorasi model 3D di
-                  atas.
-                </p>
               </div>
-              <div class="kubus-model-controls">
-                <button data-kubus-zoom="in" type="button">＋ Perbesar</button>
-                <button data-kubus-zoom="out" type="button">－ Perkecil</button>
-                <button data-kubus-zoom="reset" type="button">↺ Reset</button>
+              <div class="kubus-model-controls kerucut-model-controls" aria-label="Kontrol ukuran model 3D">
+                <button type="button" data-kubus-zoom="in" aria-label="Perbesar model">
+                  <img src="assets/images/latihansoal/icons/05_perbesar.png" alt="" aria-hidden="true">
+                  <span>Perbesar</span>
+                </button>
+                <button type="button" data-kubus-zoom="out" aria-label="Perkecil model">
+                  <img src="assets/images/latihansoal/icons/06_perkecil.png" alt="" aria-hidden="true">
+                  <span>Perkecil</span>
+                </button>
+                <button type="button" data-kubus-zoom="reset" aria-label="Reset model">
+                  <img src="assets/images/latihansoal/icons/07_reset.png" alt="" aria-hidden="true">
+                  <span>Reset</span>
+                </button>
               </div>
             </section>
             <aside class="kubus-explore-card">
@@ -3958,24 +3934,32 @@
                   ><span>Titik Puncak</span><small>1 bagian</small>
                 </button>
               </div>
-              <article aria-live="polite" class="kubus-selected-info">
-                <div class="kubus-selected-kicker" id="kerucutSelectedKicker">
-                  BAGIAN YANG DIPILIH
+              <article aria-live="polite" class="kerucut-info-layout">
+                <div class="kerucut-info-definition">
+                  <span class="kerucut-info-kicker" id="kerucutSelectedKicker">EKSPLORASI SISI KERUCUT</span>
+                  <h2 id="kerucutSelectedTitle">Alas dan Selimut</h2>
+                  <p id="kerucutSelectedText">
+                    Kerucut memiliki dua sisi yang berbeda: alas berbentuk
+                    lingkaran dan selimut berbentuk bidang lengkung.
+                  </p>
+                  <div class="kubus-count-pill" id="kerucutSelectedCount">
+                    2 sisi: 1 alas lingkaran + 1 selimut lengkung
+                  </div>
                 </div>
-                <h2 id="kerucutSelectedTitle">Alas dan Selimut</h2>
-                <p id="kerucutSelectedText">
-                  Kerucut memiliki dua sisi, yaitu alas berbentuk lingkaran dan
-                  selimut berbentuk bidang lengkung.
-                </p>
-                <div class="kubus-count-pill" id="kerucutSelectedCount">
-                  2 sisi · 1 alas lingkaran + 1 selimut lengkung
+                <div class="kerucut-info-important" aria-label="Informasi penting">
+                  <h3><span aria-hidden="true">✨</span> Informasi Penting</h3>
+                  <ul id="kerucutImportantPoints">
+                    <li><span aria-hidden="true">✓</span><p>Alas berbentuk <strong>lingkaran</strong> dan menjadi bidang dasar kerucut.</p></li>
+                    <li><span aria-hidden="true">✓</span><p>Selimut merupakan <strong>bidang lengkung</strong> yang mengerucut hingga ke titik puncak.</p></li>
+                  </ul>
                 </div>
               </article>
-              <div class="kubus-learning-tip">
-                <span>💡</span>
-                <p>
-                  Coba pilih ketiga unsur secara bergantian. Cocokkan warna
-                  sorotan dengan nama bagian dan jumlahnya!
+              <div class="kerucut-shape-reminder">
+                <img src="assets/images/latihansoal/icons/09_video_clapperboard.png" alt="" aria-hidden="true">
+                <strong>Ingat!</strong>
+                <p id="kerucutRememberText">
+                  Kerucut memiliki <b>2 sisi</b>, <b>1 rusuk lengkung</b>,
+                  dan <b>1 titik puncak</b>.
                 </p>
               </div>
             </aside>
@@ -4012,7 +3996,7 @@
                     auto-rotate
                     auto-rotate-delay="0"
                     rotation-per-second="10deg"
-                    camera-orbit="0deg 68deg 5.2m"
+                    camera-orbit="0deg 68deg 6.2m"
                     field-of-view="34deg"
                     environment-image="neutral"
                     exposure="1.15"
@@ -4074,76 +4058,58 @@
                 ruang kerucut dengan dua bagian penyusun jaring-jaringnya.
               </p>
             </section>
-            <aside class="kubus-build-info-card">
-              <div class="kubus-ribbon-title kubus-info-ribbon">
+            <aside class="kubus-build-info-card kerucut-build-info-card">
+              <div class="kubus-ribbon-title kubus-info-ribbon kerucut-build-info-ribbon">
                 <img
                   alt=""
                   src="assets/images/materi/icons/06_lampu_petunjuk.png"
                 />
-                <h2>Bagaimana Kerucut Tersusun?</h2>
+                <h2>Apa yang Terjadi?</h2>
               </div>
-              <article aria-live="polite" class="kubus-build-detail">
-                <span class="kubus-build-kicker" id="kerucutBuildKicker"
-                  >BENTUK AWAL</span
-                >
-                <h2 id="kerucutBuildTitle">Kerucut Utuh</h2>
-                <p id="kerucutBuildText">
-                  Kerucut tersusun atas satu alas berbentuk lingkaran dan satu
-                  selimut berbentuk bidang lengkung.
-                </p>
-                <div class="kubus-build-fact" id="kerucutBuildFact">
-                  2 sisi • 1 rusuk lengkung • 1 titik puncak
+              <article aria-live="polite" class="kerucut-build-explainer">
+                <div class="kerucut-build-intro">
+                  <span class="kubus-build-kicker" id="kerucutBuildKicker">BENTUK AWAL</span>
+                  <h3 id="kerucutBuildTitle">Kerucut Utuh</h3>
+                  <p id="kerucutBuildText">
+                    Kerucut tersusun atas satu alas berbentuk lingkaran dan satu
+                    selimut berbentuk bidang lengkung.
+                  </p>
+                </div>
+                <section class="kerucut-build-observations" id="kerucutBuildObservations"
+                  aria-label="Hal yang perlu diperhatikan">
+                  <h4>Apa yang perlu kamu perhatikan?</h4>
+                  <div class="kerucut-build-observation observation-green">
+                    <b>1</b><p>Alas kerucut berbentuk lingkaran.</p>
+                  </div>
+                  <div class="kerucut-build-observation observation-blue">
+                    <b>2</b><p>Selimut kerucut merupakan bidang lengkung.</p>
+                  </div>
+                  <div class="kerucut-build-observation observation-pink">
+                    <b>3</b><p>Keduanya menyatu membentuk kerucut.</p>
+                  </div>
+                </section>
+                <div class="kerucut-build-conclusion" id="kerucutBuildConclusion">
+                  <img src="assets/images/latihansoal/icons/09_video_clapperboard.png"
+                    alt="" aria-hidden="true">
+                  <strong>Kesimpulan:</strong>
+                  <p id="kerucutBuildFact">2 sisi • 1 rusuk lengkung • 1 titik puncak</p>
                 </div>
               </article>
-              <div class="kubus-learning-tip kerucut-build-tip">
-                <span>🌟</span>
-                <p>
-                  Ingat! Jaring-jaring kerucut terdiri atas satu juring
-                  lingkaran dan satu lingkaran sebagai alas.
-                </p>
-              </div>
             </aside>
           </main>
           <main class="kubus-formula-layout" hidden="" id="kerucutFormulaView">
-            <section class="formula-learning-column">
-              <header class="formula-page-heading">
-                <div class="kubus-ribbon-title formula-ribbon">
-                  <img
-                    alt=""
-                    src="assets/images/materi/icons/07_clipboard.png"
-                  />
-                  <h1>Yuk, Pahami Rumus Kerucut!</h1>
-                </div>
-              </header>
-              <div
-                aria-label="Petunjuk memahami rumus kerucut"
-                class="formula-instruction-card"
-                role="note"
-              >
+            <header class="formula-page-heading kerucut-formula-heading">
+              <div class="kubus-ribbon-title formula-ribbon">
                 <img
-                  alt="Ilustrasi siswa laki-laki yang mengajak belajar"
-                  class="formula-student-boy"
-                  src="assets/images/siswa.png"
+                  alt=""
+                  src="assets/images/materi/kerucut/04_kerucut_3d.png"
                 />
-                <div class="formula-instruction-bubble">
-                  <p>
-                    Amati unsur ukuran kerucut, atur jari-jari dan tinggi, lalu
-                    lihat bagaimana hasil perhitungan volume dan luas permukaan
-                    berubah.
-                  </p>
-                </div>
+                <h1>Laboratorium Rumus Kerucut</h1>
               </div>
+              <p>Pilih rumus yang ingin kamu pelajari dan hitung hasilnya.</p>
+            </header>
+            <section class="formula-learning-column">
               <div class="formula-model-card">
-                <div class="formula-card-topline">
-                  <span class="formula-chip"
-                    ><img
-                      alt=""
-                      src="assets/images/materi/kerucut/04_kerucut_3d.png"
-                    />
-                    LABORATORIUM RUMUS</span
-                  >
-                  <span class="formula-hint">↻ Seret model untuk memutar</span>
-                </div>
                 <div class="cone-model-stage">
                   <model-viewer
                     alt="Model 3D kerucut dengan penanda jari-jari, tinggi, dan garis pelukis"
@@ -4184,16 +4150,24 @@
                   <div class="cone-measure-label is-height" id="kerucutHeightLabel">t = <b id="kerucutModelHeight">12</b> cm</div>
                   <div class="cone-measure-label is-radius" id="kerucutRadiusLabel">r = <b id="kerucutModelRadius">7</b> cm</div>
                 </div>
+                <div class="cone-model-controls" aria-label="Kontrol model 3D">
+                  <button type="button" data-kerucut-formula-camera="zoom-in" aria-label="Perbesar model">
+                    <img src="assets/images/latihansoal/icons/05_perbesar.png" alt="" aria-hidden="true">
+                    <span>Perbesar</span>
+                  </button>
+                  <button type="button" data-kerucut-formula-camera="zoom-out" aria-label="Perkecil model">
+                    <img src="assets/images/latihansoal/icons/06_perkecil.png" alt="" aria-hidden="true">
+                    <span>Perkecil</span>
+                  </button>
+                  <button type="button" data-kerucut-formula-camera="reset" aria-label="Reset model">
+                    <img src="assets/images/latihansoal/icons/07_reset.png" alt="" aria-hidden="true">
+                    <span>Reset</span>
+                  </button>
+                </div>
                 <div class="limas-model-legend cone-model-legend" aria-label="Keterangan warna ukuran kerucut">
                   <span class="limas-legend-item"><i class="limas-legend-swatch base"></i><b>r</b> Jari-jari</span>
                   <span class="limas-legend-item"><i class="limas-legend-swatch height"></i><b>t</b> Tinggi tegak</span>
                   <span class="limas-legend-item"><i class="limas-legend-swatch slant"></i><b>s</b> Garis pelukis</span>
-                </div>
-                <div class="formula-model-caption">
-                  <span class="formula-dot pink"></span
-                  ><span class="formula-dot blue"></span
-                  ><span class="formula-dot yellow"></span>
-                  <strong>Kerucut memiliki jari-jari alas, tinggi tegak, dan garis pelukis.</strong>
                 </div>
               </div>
               <div class="formula-side-control kerucut-dimension-control">
@@ -4238,16 +4212,6 @@
             </section>
             <aside class="formula-result-column">
               <div class="formula-choice-card">
-                <div class="formula-card-title">
-                  <img
-                    alt=""
-                    src="assets/images/materi/icons/06_lampu_petunjuk.png"
-                  />
-                  <div>
-                    <h2>Pilih yang ingin dihitung</h2>
-                    <p>Ketuk salah satu kartu rumus.</p>
-                  </div>
-                </div>
                 <div
                   aria-label="Pilih jenis perhitungan"
                   class="formula-choice-buttons"
@@ -4259,8 +4223,29 @@
                     data-formula-mode="volume"
                     type="button"
                   >
-                    <span class="formula-choice-icon volume-icon">▦</span
-                    ><strong>Volume</strong><small>Isi ruang kerucut</small>
+                    <span class="formula-choice-icon volume-icon">▦</span>
+                    <strong>Volume</strong>
+                    <small>Isi ruang kerucut</small>
+                  </button>
+                  <button
+                    aria-pressed="false"
+                    class="formula-choice"
+                    data-formula-mode="base"
+                    type="button"
+                  >
+                    <span class="formula-choice-icon area-icon">◉</span>
+                    <strong>Luas Alas</strong>
+                    <small>Satu lingkaran</small>
+                  </button>
+                  <button
+                    aria-pressed="false"
+                    class="formula-choice"
+                    data-formula-mode="lateral"
+                    type="button"
+                  >
+                    <span class="formula-choice-icon frame-icon">◒</span>
+                    <strong>Luas Selimut</strong>
+                    <small>Bidang lengkung</small>
                   </button>
                   <button
                     aria-pressed="false"
@@ -4268,64 +4253,67 @@
                     data-formula-mode="area"
                     type="button"
                   >
-                    <span class="formula-choice-icon area-icon">▧</span
-                    ><strong>Luas Permukaan</strong
-                    ><small>Luas alas + selimut</small>
+                    <span class="formula-choice-icon surface-icon">▧</span>
+                    <strong>Luas Permukaan</strong>
+                    <small>Alas + selimut</small>
                   </button>
                 </div>
-                <div aria-live="polite" class="formula-equation-card">
-                  <span
-                    class="formula-equation-kicker"
-                    id="kerucutFormulaKicker"
-                    >RUMUS VOLUME</span
-                  >
-                  <div class="formula-equation" id="kerucutFormulaEquation">
-                    V = ⅓πr²t
-                  </div>
-                  <p id="kerucutFormulaExplanation">
-                    Sepertiga dari luas alas dikalikan tinggi kerucut.
-                  </p>
-                  <div
-                    class="formula-calculation"
-                    id="kerucutFormulaCalculation"
-                  >
-                    V = ⅓ × π × 7² × 12
-                  </div>
-                  <div class="formula-answer">
-                    <span id="kerucutFormulaAnswerLabel">Volume kerucut</span
-                    ><strong id="kerucutFormulaAnswer">615,75 cm³</strong>
-                  </div>
-                </div>
               </div>
-              <div class="formula-example-card">
-                <div class="formula-card-title">
-                  <img
-                    alt=""
-                    src="assets/images/materi/icons/07_clipboard.png"
-                  />
-                  <div>
-                    <h2>Contoh dalam kehidupan</h2>
-                    <p>Bayangkan sebuah topi ulang tahun berbentuk kerucut.</p>
-                  </div>
-                </div>
-                <div class="formula-example-visual">
-                  <img
-                    alt="Topi Ulang Tahun berbentuk kerucut"
-                    class="kerucut-example-image"
-                    src="assets/images/materi/kerucut/02_topi_ulang_tahun.png"
-                  />
-                  <div>
-                    <strong>Topi ulang tahun</strong
-                    ><small
-                      >Jari-jari × tinggi
-                      <b id="kerucutExampleSide">7 × 12 cm</b></small
+              <div class="cone-formula-result-grid">
+                  <section aria-live="polite" class="formula-equation-card">
+                    <span
+                      class="formula-equation-kicker"
+                      id="kerucutFormulaKicker"
+                      >RUMUS VOLUME</span
                     >
-                  </div>
+                    <div class="formula-equation" id="kerucutFormulaEquation">
+                      V = ⅓πr²t
+                    </div>
+                    <p id="kerucutFormulaExplanation">
+                      Sepertiga dari luas alas dikalikan tinggi kerucut.
+                    </p>
+                  </section>
+                  <section class="cone-calculation-card" aria-label="Contoh perhitungan">
+                    <div class="cone-calculation-heading">
+                      <span aria-hidden="true">✓</span>
+                      <strong>Contoh Perhitungan</strong>
+                    </div>
+                    <div
+                      class="formula-calculation"
+                      id="kerucutFormulaCalculation"
+                    >
+                      V = ⅓ × π × 7² × 12
+                    </div>
+                    <div class="formula-answer">
+                      <span id="kerucutFormulaAnswerLabel">Volume kerucut</span
+                      ><strong id="kerucutFormulaAnswer">615,75 cm³</strong>
+                    </div>
+                  </section>
+              </div>
+              <section class="cone-formula-parts" aria-label="Kenali simbol rumus kerucut">
+                <h3>Kenali Simbol Rumus</h3>
+                <div class="cone-formula-part-grid">
+                  <article class="cone-formula-part cone-part-radius">
+                    <strong>Jari-jari (r)</strong>
+                    <b id="kerucutPartRadius">7 cm</b>
+                  </article>
+                  <article class="cone-formula-part cone-part-height">
+                    <strong>Tinggi tegak (t)</strong>
+                    <b id="kerucutPartHeight">12 cm</b>
+                  </article>
+                  <article class="cone-formula-part cone-part-slant">
+                    <strong>Garis pelukis (s)</strong>
+                    <b id="kerucutPartSlant">13,89 cm</b>
+                  </article>
                 </div>
-                <p id="kerucutExampleText">
-                  Gunakan jari-jari alas dan tinggi untuk menghitung volume
-                  kerucut.
+                <p class="cone-formula-note" id="kerucutFormulaNote">
+                  Untuk volume, gunakan tinggi tegak (t), bukan garis pelukis (s).
                 </p>
+              </section>
+              <div class="cone-remember-banner" role="note" aria-label="Ingat sifat kerucut">
+                <img src="assets/images/latihansoal/icons/09_video_clapperboard.png" alt="" aria-hidden="true">
+                <strong>Ingat!</strong>
+                <p>Kerucut memiliki <em>2 sisi</em>, <em>1 rusuk lengkung</em>, dan <em>1 titik puncak</em>.</p>
               </div>
             </aside>
           </main>
@@ -4871,7 +4859,6 @@
                   />
                   <div>
                     <h2>Pilih yang ingin dihitung</h2>
-                    <p>Ketuk salah satu kartu rumus.</p>
                   </div>
                 </div>
                 <div
@@ -6385,7 +6372,7 @@
     <script src="js/materi-tabung.js"></script>
     <script src="js/materi-prisma.js"></script>
     <script src="js/materi-balok.js"></script>
-    <script src="js/materi-kerucut.js"></script>
+    <script src="js/materi-kerucut.js?v=20261231-kerucut-fix1"></script>
     <script src="js/materi-limas.js"></script>
     <script src="js/eksplorasi3d.js"></script>
     <script src="js/materi-kubus.js"></script>  
